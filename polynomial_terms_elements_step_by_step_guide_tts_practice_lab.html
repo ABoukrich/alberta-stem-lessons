@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polynomial Terms &amp; Elements: Step-by-Step Guide + TTS + Practice Lab</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --navy: #1e293b;
+      --navy-dark: #0f172a;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --blue: #2563eb;
+      --blue-tint: #eff6ff;
+      --red: #dc2626;
+      --red-tint: #fef2f2;
+      --amber: #d97706;
+      --amber-tint: #fffbeb;
+      --amber-border: #fde68a;
+      --purple: #7c3aed;
+      --purple-tint: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --emerald: #059669;
+      --emerald-tint: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --red-border: #fecaca;
+      --border: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 22px -4px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .math-var {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: #ffffff;
+      color: var(--navy-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .stat-score {
+      color: var(--teal);
+      border-color: #99f6e4;
+      background: var(--teal-bg);
+    }
+
+    .stat-streak {
+      color: #b45309;
+      border-color: var(--amber-border);
+      background: var(--amber-tint);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--teal-bg);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: -0.02em;
+    }
+
+    /* TTS Control Bar */
+    .tts-bar {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tts-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-teal {
+      background: #14b8a6;
+      color: #042f2e;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: #2dd4bf;
+    }
+
+    .btn-dark-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-dark-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-soft);
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0d9488;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: #6d28d9;
+    }
+
+    .tts-select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 220px;
+    }
+
+    .tts-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .speaking-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: #5eead4;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .speaking-pill.active {
+      display: inline-flex;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .wave-bars span {
+      width: 3px;
+      height: 100%;
+      background: #2dd4bf;
+      border-radius: 2px;
+      animation: waveBounce 0.7s infinite ease-in-out;
+    }
+
+    .wave-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bars span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes waveBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    /* Step Controls & Pills */
+    .step-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .step-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .step-pill:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .step-pill.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+      transform: scale(1.06);
+    }
+
+    .step-pill.completed {
+      background: var(--teal-bg);
+      color: var(--teal);
+      border-color: #99f6e4;
+    }
+
+    /* Narration Box */
+    .narration-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .narration-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      background: #ffffff;
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .step-heading {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-top: 4px;
+    }
+
+    .narration-text {
+      font-size: 15px;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .step-callout {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    /* Visual Diagram Stage */
+    .diagram-stage {
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .top-expr-wrapper {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-expr-box {
+      background: var(--bg-soft);
+      border: 3px solid var(--navy);
+      border-radius: 16px;
+      padding: 14px 28px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .expr-seg-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .expr-seg-btn:hover {
+      background: #ffffff;
+      border-color: #cbd5e1;
+    }
+
+    .expr-seg-btn.active-blue {
+      background: var(--blue-tint);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .expr-seg-btn.active-red {
+      background: var(--red-tint);
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .expr-seg-btn.active-amber {
+      background: var(--amber-tint);
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .svg-connector-layer {
+      width: 100%;
+      height: 64px;
+      display: block;
+      overflow: visible;
+    }
+
+    @media (max-width: 768px) {
+      .svg-connector-layer {
+        height: 28px;
+      }
+      .expr-seg-btn {
+        font-size: 22px;
+        padding: 4px 10px;
+      }
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 860px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .term-card {
+      background: #ffffff;
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .term-card.dimmed {
+      opacity: 0.55;
+    }
+
+    .term-card.highlight-blue {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+      transform: translateY(-3px);
+    }
+
+    .term-card.highlight-red {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
+      transform: translateY(-3px);
+    }
+
+    .term-card.highlight-amber {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18);
+      transform: translateY(-3px);
+    }
+
+    .term-card-header {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .term-card-header.blue { background: var(--blue-tint); color: var(--blue); }
+    .term-card-header.red { background: var(--red-tint); color: var(--red); }
+    .term-card-header.amber { background: var(--amber-tint); color: var(--amber); }
+
+    .term-card-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .term-rows {
+      list-style: none;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .term-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-page);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-size: 14px;
+    }
+
+    .term-row:hover {
+      background: var(--bg-soft);
+      border-color: #cbd5e1;
+    }
+
+    .term-row.row-highlight {
+      background: var(--teal-bg);
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18);
+    }
+
+    .row-label {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .row-val-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .row-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .mini-speak-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--teal);
+    }
+
+    .mini-speak-btn:hover {
+      background: var(--teal-bg);
+      border-color: var(--teal);
+    }
+
+    .term-card-footer {
+      padding: 10px 14px;
+      background: var(--bg-page);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* Sandbox Section */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .chip-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    .x-badge {
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .eval-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .sandbox-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-term-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .mini-term-card.concept-active {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+    }
+
+    .mini-term-head {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-term-line {
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+
+    .mini-term-line.hl {
+      background: #99f6e4;
+      color: #042f2e;
+      font-weight: 800;
+    }
+
+    /* Practice Lab Styles */
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mastery-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .mastery-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-soft);
+      color: var(--navy-dark);
+    }
+
+    .filter-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .filter-btn.tricky-tab.active {
+      background: var(--purple);
+      border-color: var(--purple);
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.tricky-card {
+      border-color: var(--purple-border);
+    }
+
+    .q-card.solved-correct {
+      border-color: var(--emerald);
+    }
+
+    .q-card.solved-wrong {
+      border-color: var(--red);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-cat-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    .q-cat-tag.tricky {
+      background: var(--purple-tint);
+      color: var(--purple);
+    }
+
+    .scope-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .scope-badge.visible {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .scope-badge.hidden {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .q-type-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .q-prompt {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 14px;
+    }
+
+    .expr-display-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .expr-token {
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      color: var(--navy-dark);
+    }
+
+    .expr-token.hl-amber {
+      background: var(--amber-tint);
+      border-color: var(--amber);
+      color: #92400e;
+    }
+
+    .clicker-token {
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .clicker-token:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+    }
+
+    .clicker-token.correct,
+    .mcq-btn.correct {
+      background: var(--emerald-tint);
+      border-color: var(--emerald);
+      color: #065f46;
+    }
+
+    .clicker-token.wrong,
+    .mcq-btn.wrong {
+      background: var(--red-tint);
+      border-color: var(--red);
+      color: #991b1b;
+    }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .mcq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mcq-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-page);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mcq-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+    }
+
+    .numeric-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .numeric-input {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-size: 16px;
+      font-weight: 700;
+      width: 190px;
+    }
+
+    .numeric-input:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .matcher-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .matcher-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+    }
+
+    .matcher-row.row-ok {
+      border-color: var(--emerald);
+      background: var(--emerald-tint);
+    }
+
+    .matcher-row.row-bad {
+      border-color: var(--red);
+      background: var(--red-tint);
+    }
+
+    .matcher-select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      background: #ffffff;
+    }
+
+    .feedback-panel {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .feedback-panel.ok {
+      background: var(--emerald-tint);
+      border-color: var(--emerald-border);
+      color: #064e3b;
+    }
+
+    .feedback-panel.bad {
+      background: var(--red-tint);
+      border-color: var(--red-border);
+      color: #7f1d1d;
+    }
+
+    .tricky-callout {
+      margin-top: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--purple-tint);
+      border: 1px solid var(--purple-border);
+      color: #4c1d95;
+      font-size: 13.5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon"><span class="math-var">4x²</span></div>
+        <div>
+          <div class="brand-title">Polynomial Terms &amp; Elements Explorer</div>
+          <div class="brand-sub">11-Step Visual Lesson • Voice Reader • 28-Question Practice Lab</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Page Sections">
+        <a href="#part-1" class="nav-link">Part 1: 11-Step Lesson</a>
+        <a href="#sandbox-section" class="nav-link">Interactive Sandbox</a>
+        <a href="#part-2" class="nav-link">Part 2: Practice Lab</a>
+      </nav>
+
+      <div class="header-stats">
+        <span id="header-score" class="stat-pill stat-score">Score: 0 / 28</span>
+        <span id="header-streak" class="stat-pill stat-streak">Streak: 0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =================================================================== -->
+    <!-- PART 1: 11-STEP VISUAL LESSON WITH TEXT-TO-SPEECH READER            -->
+    <!-- =================================================================== -->
+    <section id="part-1" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Part 1 • Guided Interactive Lesson</span>
+          <h1 class="section-title">Anatomy of a Polynomial: <span class="mono">4<span class="math-var">x</span>² &minus; 7<span class="math-var">x</span> + 9</span></h1>
+        </div>
+      </div>
+
+      <!-- Web Speech API (TTS) Control Bar -->
+      <div class="tts-bar">
+        <div class="tts-group">
+          <button type="button" id="tts-play-btn" class="btn btn-teal">▶ Read Step Aloud</button>
+          <button type="button" id="tts-replay-btn" class="btn btn-dark-ghost">↻ Replay</button>
+          <button type="button" id="tts-stop-btn" class="btn btn-dark-ghost">■ Stop</button>
+          <span id="tts-wave" class="speaking-pill">
+            <span class="wave-bars"><span></span><span></span><span></span></span>
+            <span>Speaking...</span>
+          </span>
+        </div>
+
+        <div class="tts-group">
+          <label class="tts-checkbox-label">
+            <input type="checkbox" id="tts-autoadvance" />
+            <span>Auto-Advance Steps</span>
+          </label>
+
+          <select id="tts-voice" class="tts-select" aria-label="Select Voice">
+            <option value="0">Google UK English Male (Default)</option>
+          </select>
+
+          <select id="tts-rate" class="tts-select" aria-label="Speech Speed">
+            <option value="0.85">0.85x Speed</option>
+            <option value="1.0">1.0x Speed</option>
+            <option value="1.12" selected>1.12x (Default)</option>
+            <option value="1.25">1.25x Speed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step Navigation Controls -->
+      <div class="step-nav-bar">
+        <button type="button" id="prev-step-btn" class="btn btn-outline" disabled>← Previous Step</button>
+        <div id="step-pills" class="step-pills" aria-label="Lesson Steps">
+          <button type="button" class="step-pill active" data-step="1">1</button>
+          <button type="button" class="step-pill" data-step="2">2</button>
+          <button type="button" class="step-pill" data-step="3">3</button>
+          <button type="button" class="step-pill" data-step="4">4</button>
+          <button type="button" class="step-pill" data-step="5">5</button>
+          <button type="button" class="step-pill" data-step="6">6</button>
+          <button type="button" class="step-pill" data-step="7">7</button>
+          <button type="button" class="step-pill" data-step="8">8</button>
+          <button type="button" class="step-pill" data-step="9">9</button>
+          <button type="button" class="step-pill" data-step="10">10</button>
+          <button type="button" class="step-pill" data-step="11">11</button>
+        </div>
+        <button type="button" id="next-step-btn" class="btn btn-primary">Next Step →</button>
+      </div>
+
+      <!-- Synchronized Explanation & Script Panel (Static Default Content + JS Updates) -->
+      <div class="narration-box">
+        <div class="narration-header">
+          <div>
+            <span id="step-kicker" class="step-kicker">Step 1 of 11 • Overview &amp; Splitting Terms</span>
+            <h2 id="step-heading" class="step-heading">What Are Algebraic Terms? (4<span class="math-var">x</span>² &minus; 7<span class="math-var">x</span> + 9)</h2>
+          </div>
+          <button type="button" id="narration-listen-btn" class="btn btn-outline">🔊 Listen to Step</button>
+        </div>
+        <p id="step-text" class="narration-text">
+          In algebra, plus (+) and minus (&minus;) signs act like dividers that split an expression into separate building blocks called <strong>terms</strong>. Looking at <strong>4<span class="math-var">x</span>² &minus; 7<span class="math-var">x</span> + 9</strong>, there are 3 distinct terms: <strong>Term 1 (4<span class="math-var">x</span>²)</strong>, <strong>Term 2 (&minus;7<span class="math-var">x</span>)</strong>, and <strong>Term 3 (+9)</strong>.
+        </p>
+        <div id="step-callout" class="step-callout" style="display:none;"></div>
+      </div>
+
+      <!-- Visual Diagram: Top Dark-Navy Box + Teal SVG Arrows + 3 Breakdown Cards (Statically Rendered!) -->
+      <div class="diagram-stage">
+        <div class="top-expr-wrapper">
+          <div id="top-expr-box" class="top-expr-box">
+            <button type="button" class="expr-seg-btn active-blue" data-tid="1">4<span class="math-var">x</span>²</button>
+            <button type="button" class="expr-seg-btn active-red" data-tid="2">&minus; 7<span class="math-var">x</span></button>
+            <button type="button" class="expr-seg-btn active-amber" data-tid="3">+ 9</button>
+          </div>
+        </div>
+
+        <svg id="connector-svg" class="svg-connector-layer" preserveAspectRatio="none">
+          <defs>
+            <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f766e" />
+            </marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb" />
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626" />
+            </marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d97706" />
+            </marker>
+          </defs>
+          <g id="connector-lines"></g>
+        </svg>
+
+        <div id="term-cards-grid" class="cards-grid">
+          <!-- Static Initial Cards (Enhanced & Re-rendered dynamically on step changes) -->
+          <article class="term-card highlight-blue" data-tid="1">
+            <div>
+              <div class="term-card-header blue">
+                <span class="term-card-title">Term 1: 4<span class="math-var">x</span>²</span>
+                <span class="row-tag">Quadratic Term</span>
+              </div>
+              <ul class="term-rows">
+                <li class="term-row"><span class="row-label">Coefficient:</span><span class="row-val-group"><span>4</span></span></li>
+                <li class="term-row"><span class="row-label">Variable:</span><span class="row-val-group"><span><span class="math-var">x</span></span><span class="row-tag">Exponent: 2</span></span></li>
+                <li class="term-row"><span class="row-label">Expanded:</span><span class="row-val-group"><span>4 · <span class="math-var">x</span> · <span class="math-var">x</span></span></span></li>
+                <li class="term-row"><span class="row-label">Degree of Term:</span><span class="row-val-group"><span>2</span><span class="row-tag">Quadratic</span></span></li>
+              </ul>
+            </div>
+            <div class="term-card-footer"><span>Click any row to compare</span></div>
+          </article>
+
+          <article class="term-card highlight-red" data-tid="2">
+            <div>
+              <div class="term-card-header red">
+                <span class="term-card-title">Term 2: &minus;7<span class="math-var">x</span></span>
+                <span class="row-tag">Linear Term</span>
+              </div>
+              <ul class="term-rows">
+                <li class="term-row"><span class="row-label">Coefficient:</span><span class="row-val-group"><span>&minus;7</span><span class="row-tag">keep sign!</span></span></li>
+                <li class="term-row"><span class="row-label">Variable:</span><span class="row-val-group"><span><span class="math-var">x</span></span><span class="row-tag">Exponent: 1</span></span></li>
+                <li class="term-row"><span class="row-label">Expanded:</span><span class="row-val-group"><span>&minus;7 · <span class="math-var">x</span></span></span></li>
+                <li class="term-row"><span class="row-label">Degree of Term:</span><span class="row-val-group"><span>1</span><span class="row-tag">Linear</span></span></li>
+              </ul>
+            </div>
+            <div class="term-card-footer"><span>Click any row to compare</span></div>
+          </article>
+
+          <article class="term-card highlight-amber" data-tid="3">
+            <div>
+              <div class="term-card-header amber">
+                <span class="term-card-title">Term 3: +9</span>
+                <span class="row-tag">Constant Term</span>
+              </div>
+              <ul class="term-rows">
+                <li class="term-row"><span class="row-label">Role:</span><span class="row-val-group"><span>Constant Term</span></span></li>
+                <li class="term-row"><span class="row-label">Variable:</span><span class="row-val-group"><span>None</span><span class="row-tag">no letter</span></span></li>
+                <li class="term-row"><span class="row-label">Value:</span><span class="row-val-group"><span>Fixed at 9</span></span></li>
+                <li class="term-row"><span class="row-label">Degree of Term:</span><span class="row-val-group"><span>0</span><span class="row-tag">9 · <span class="math-var">x</span>⁰</span></span></li>
+              </ul>
+            </div>
+            <div class="term-card-footer"><span>Click any row to compare</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- INTERACTIVE EXPLORATION SANDBOX (PRESETS + VOCAB + LIVE X SLIDER)   -->
+    <!-- =================================================================== -->
+    <section id="sandbox-section" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Interactive Exploration Sandbox</span>
+          <h2 class="section-title">Switch Polynomials, Highlight Concepts &amp; Evaluate <span class="math-var">x</span></h2>
+        </div>
+      </div>
+
+      <div class="sandbox-grid">
+        <div class="control-box">
+          <span class="control-label">1. Choose a Polynomial Preset (Including Complete Standard Form)</span>
+          <div id="preset-pills" class="pill-wrap"></div>
+        </div>
+
+        <div class="control-box">
+          <span class="control-label">2. Highlight a Concept Across All Terms</span>
+          <div id="vocab-pills" class="pill-wrap"></div>
+        </div>
+      </div>
+
+      <div class="control-box" style="margin-bottom: 18px;">
+        <span class="control-label">3. Live Variable Evaluator — Slide <span class="math-var">x</span> from &minus;5 to +5</span>
+        <div class="slider-row">
+          <input type="range" id="x-slider" min="-5" max="5" step="1" value="2" />
+          <span id="x-value-badge" class="x-badge"><span class="math-var">x</span> = 2</span>
+        </div>
+        <div id="eval-banner" class="eval-banner">At <span class="math-var">x</span> = 2: &nbsp; <span class="mono">16 &minus; 14 + 9 = 11</span></div>
+      </div>
+
+      <div id="sandbox-cards" class="sandbox-cards"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PART 2: 28-QUESTION PRACTICE LAB + INFINITE PROCEDURAL GENERATORS   -->
+    <!-- =================================================================== -->
+    <section id="part-2" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Part 2 • Interactive Mastery Lab</span>
+          <h2 class="section-title">Practice Lab: 28 Curated Questions + Infinite Generators</h2>
+        </div>
+        <div class="tts-group">
+          <button type="button" id="gen-standard-btn" class="btn btn-primary">🎲 New Standard Question</button>
+          <button type="button" id="gen-tricky-btn" class="btn btn-purple">🧠 New Tricky Trap Question</button>
+        </div>
+      </div>
+
+      <!-- Mastery Progress Bars -->
+      <div id="mastery-grid" class="mastery-grid"></div>
+
+      <!-- Category Filter Tabs -->
+      <div id="filter-bar" class="filter-bar"></div>
+
+      <!-- Questions List -->
+      <div id="questions-list" class="questions-list"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    Polynomial Terms &amp; Elements Explorer • Interactive Algebra Guide with Web Speech API &amp; Visible vs. Hidden 0xⁿ Standard Form Support
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. LESSON DATA (4x² - 7x + 9) & ALL 11 GUIDED STEPS
+      ===================================================================== */
+      var DIAGRAM_TERMS = [
+        {
+          id: 1,
+          heroText: '4x²',
+          title: 'Term 1: 4x²',
+          theme: 'blue',
+          roleLabel: 'Quadratic Term',
+          summarySpeech: 'Term 1 is 4 x squared. Its coefficient is 4, its variable is x, its exponent is 2, its expanded form is 4 times x times x, and its degree is 2.',
+          rows: [
+            { key: 'coefficient', label: 'Coefficient', value: '4', tag: '', speech: 'The coefficient of Term 1 is 4.' },
+            { key: 'variable', label: 'Variable', value: 'x', tag: 'Exponent: 2', speech: 'In Term 1, the variable is x and the exponent is 2.' },
+            { key: 'expanded', label: 'Expanded', value: '4 · x · x', tag: '', speech: 'In expanded form, 4 x squared is 4 times x times x.' },
+            { key: 'degree', label: 'Degree of Term', value: '2', tag: 'Quadratic', speech: 'The degree of Term 1 is 2.' }
+          ]
+        },
+        {
+          id: 2,
+          heroText: '− 7x',
+          title: 'Term 2: −7x',
+          theme: 'red',
+          roleLabel: 'Linear Term',
+          summarySpeech: 'Term 2 is negative 7 x. Keep the negative sign! Its coefficient is negative 7, its variable is x with an invisible exponent of 1, its expanded form is negative 7 times x, and its degree is 1.',
+          rows: [
+            { key: 'coefficient', label: 'Coefficient', value: '−7', tag: 'keep sign!', speech: 'Keep the minus sign! The coefficient of Term 2 is negative 7.' },
+            { key: 'variable', label: 'Variable', value: 'x', tag: 'Exponent: 1', speech: 'In negative 7 x, the variable is x and its invisible exponent is 1.' },
+            { key: 'expanded', label: 'Expanded', value: '−7 · x', tag: '', speech: 'In expanded form, negative 7 x is negative 7 times x.' },
+            { key: 'degree', label: 'Degree of Term', value: '1', tag: 'Linear', speech: 'Because x has an invisible exponent of 1, the degree of Term 2 is 1.' }
+          ]
+        },
+        {
+          id: 3,
+          heroText: '+ 9',
+          title: 'Term 3: +9',
+          theme: 'amber',
+          roleLabel: 'Constant Term',
+          summarySpeech: 'Term 3 is positive 9. Its role is the Constant Term, it has no variable, its value is fixed at 9, and its degree is 0 because 9 equals 9 times x to the zero power.',
+          rows: [
+            { key: 'role', label: 'Role', value: 'Constant Term', tag: '', speech: 'Term 3 is the Constant Term because it has no variable.' },
+            { key: 'variable', label: 'Variable', value: 'None', tag: 'no letter', speech: 'Term 3 has no variable.' },
+            { key: 'value', label: 'Value', value: 'Fixed at 9', tag: '', speech: 'The value of Term 3 is fixed at 9.' },
+            { key: 'degree', label: 'Degree of Term', value: '0', tag: '9 · x⁰', speech: 'The degree of the constant term positive 9 is 0, because 9 equals 9 times x to the zero power.' }
+          ]
+        }
+      ];
+
+      var LESSON_STEPS = [
+        {
+          step: 1,
+          kicker: 'Step 1 of 11 • Overview & Splitting Terms',
+          heading: 'What Are Algebraic Terms? (4x² − 7x + 9)',
+          targetTerms: [1, 2, 3],
+          targetRows: [],
+          display: 'In algebra, plus (+) and minus (−) signs act like dividers that split an expression into separate building blocks called <strong>terms</strong>. Looking at <strong>4x² − 7x + 9</strong>, there are 3 distinct terms: <strong>Term 1 (4x²)</strong>, <strong>Term 2 (−7x)</strong>, and <strong>Term 3 (+9)</strong>.',
+          speech: 'In algebra, plus and minus signs act like dividers that split an expression into separate building blocks called terms. Looking at 4 x squared minus 7 x plus 9, there are 3 distinct terms: Term 1 is 4 x squared, Term 2 is negative 7 x, and Term 3 is positive 9.',
+          callout: ''
+        },
+        {
+          step: 2,
+          kicker: 'Step 2 of 11 • Term 1 Coefficient',
+          heading: 'Term 1 (4x²): Identifying the Coefficient (4)',
+          targetTerms: [1],
+          targetRows: ['coefficient'],
+          display: 'A <strong>coefficient</strong> is the numerical factor multiplying a variable. In Term 1 (<strong>4x²</strong>), the number directly in front of x² is <strong>4</strong>. Therefore, the coefficient of Term 1 is <strong>4</strong>.',
+          speech: 'A coefficient is the numerical factor multiplying a variable. In Term 1, 4 x squared, the number directly in front of x squared is 4. Therefore, the coefficient of Term 1 is 4.',
+          callout: ''
+        },
+        {
+          step: 3,
+          kicker: 'Step 3 of 11 • Term 1 Variable & Exponent',
+          heading: 'Term 1 (4x²): Variable (x) & Exponent (2)',
+          targetTerms: [1],
+          targetRows: ['variable'],
+          display: 'In <strong>4x²</strong>, the letter <strong>x</strong> is the <strong>variable</strong> (representing an unknown quantity), and the small raised <strong>2</strong> is the <strong>exponent</strong>. Notice that the exponent 2 applies only to the base x, not to 4.',
+          speech: 'In 4 x squared, the letter x is the variable, representing an unknown quantity, and the small raised 2 is the exponent. Notice that the exponent 2 applies only to the base x, not to 4.',
+          callout: ''
+        },
+        {
+          step: 4,
+          kicker: 'Step 4 of 11 • Term 1 Expanded Form & Degree',
+          heading: 'Term 1 (4x²): Expanded Form (4 · x · x) & Degree (2)',
+          targetTerms: [1],
+          targetRows: ['expanded', 'degree'],
+          display: 'Writing <strong>4x²</strong> in <strong>expanded form</strong> gives <strong>4 · x · x</strong>. The <strong>degree of a single-variable term</strong> is the exponent on its variable. Since x has an exponent of 2, the degree of Term 1 is <strong>2</strong> (a quadratic term).',
+          speech: 'Writing 4 x squared in expanded form gives 4 times x times x. The degree of a single-variable term is the exponent on its variable. Since x has an exponent of 2, the degree of Term 1 is 2, which is called a quadratic term.',
+          callout: ''
+        },
+        {
+          step: 5,
+          kicker: 'Step 5 of 11 • Term 2 Coefficient & Sign Rule',
+          heading: 'Term 2 (−7x): Always Keep the Negative Sign! (Coefficient = −7)',
+          targetTerms: [2],
+          targetRows: ['coefficient'],
+          display: 'Move to Term 2: <strong>−7x</strong>. A classic mistake is dropping the minus sign and saying 7. Always attach the sign immediately in front of a term to its coefficient! Because there is a minus sign before 7x, the coefficient is <strong>−7</strong>.',
+          speech: 'Move to Term 2: negative 7 x. A classic mistake is dropping the minus sign and saying 7. Always attach the sign immediately in front of a term to its coefficient! Because there is a minus sign before 7 x, the coefficient is negative 7.',
+          callout: '<strong>Sign Rule:</strong> Subtracting 7x is identical to adding −7x: <span class="mono">4x² − 7x + 9 = 4x² + (−7x) + 9</span>.'
+        },
+        {
+          step: 6,
+          kicker: 'Step 6 of 11 • Term 2 Variable & Invisible Exponent',
+          heading: 'Term 2 (−7x): Variable (x) & Invisible Exponent (1)',
+          targetTerms: [2],
+          targetRows: ['variable'],
+          display: 'In <strong>−7x</strong>, the variable is <strong>x</strong>. Even though no exponent is printed above x, every standalone variable has an <strong>invisible exponent of 1</strong> because <span class="mono">x = x¹</span>.',
+          speech: 'In negative 7 x, the variable is x. Even though no exponent is printed above x, every standalone variable has an invisible exponent of 1 because x equals x to the first power.',
+          callout: ''
+        },
+        {
+          step: 7,
+          kicker: 'Step 7 of 11 • Term 2 Expanded Form & Degree',
+          heading: 'Term 2 (−7x): Expanded Form (−7 · x) & Degree (1)',
+          targetTerms: [2],
+          targetRows: ['expanded', 'degree'],
+          display: 'In expanded form, <strong>−7x</strong> is <strong>−7 · x</strong>. Because the invisible exponent on x is 1 (<span class="mono">−7x¹</span>), the <strong>degree of Term 2 is 1</strong> (a linear term).',
+          speech: 'In expanded form, negative 7 x is negative 7 times x. Because the invisible exponent on x is 1, the degree of Term 2 is 1, which is called a linear term.',
+          callout: ''
+        },
+        {
+          step: 8,
+          kicker: 'Step 8 of 11 • Term 3 Constant Term',
+          heading: 'Term 3 (+9): Role as the Constant Term',
+          targetTerms: [3],
+          targetRows: ['role', 'variable', 'value'],
+          display: 'Look at the last term: <strong>+9</strong>. Because there is no variable attached to 9, its value never changes when x changes. Its role is the <strong>Constant Term</strong>, its variable is <strong>None</strong>, and its value is <strong>fixed at 9</strong>.',
+          speech: 'Look at the last term: positive 9. Because there is no variable attached to 9, its value never changes when x changes. Its role is the Constant Term, its variable is None, and its value is fixed at 9.',
+          callout: ''
+        },
+        {
+          step: 9,
+          kicker: 'Step 9 of 11 • Why Constant Terms Have Degree 0',
+          heading: 'Term 3 (+9): Why the Degree of the Last Term Is 0',
+          targetTerms: [3],
+          targetRows: ['degree'],
+          display: 'Students often ask: <em>"Why is the degree of +9 equal to 0 instead of 1?"</em> By the Zero Exponent Rule, any non-zero variable raised to the 0 power equals 1 (<span class="mono">x⁰ = 1</span>). Thus, <span class="mono">9 = 9 · 1 = 9 · x⁰</span>. Since the exponent on x is <strong>0</strong>, the degree of any non-zero constant term is always <strong>0</strong>!',
+          speech: 'Students often ask: Why is the degree of positive 9 equal to 0 instead of 1? By the Zero Exponent Rule, any non-zero variable raised to the zero power equals 1. Thus, 9 equals 9 times 1, which equals 9 times x to the zero power. Since the exponent on x is 0, the degree of any non-zero constant term is always 0!',
+          callout: '<strong>Algebraic Proof:</strong> <span class="mono">+9 = 9 · 1 = 9 · x⁰</span> &nbsp;→&nbsp; Exponent on <span class="mono">x</span> is <strong>0</strong> &nbsp;→&nbsp; <strong>Degree of Term = 0</strong>.'
+        },
+        {
+          step: 10,
+          kicker: 'Step 10 of 11 • Overall Polynomial Degree',
+          heading: 'Comparing Term Degrees (2, 1, 0) & Polynomial Degree',
+          targetTerms: [1, 2, 3],
+          targetRows: ['degree'],
+          display: 'Compare all three terms: Term 1 (<strong>4x²</strong>) has degree <strong>2</strong>, Term 2 (<strong>−7x</strong>) has degree <strong>1</strong>, and Term 3 (<strong>+9</strong>) has degree <strong>0</strong>. The <strong>degree of the entire polynomial</strong> is the highest term degree—here, <strong>2</strong>.',
+          speech: 'Compare all three terms: Term 1, 4 x squared, has degree 2; Term 2, negative 7 x, has degree 1; and Term 3, positive 9, has degree 0. The degree of the entire polynomial is the highest term degree—here, 2.',
+          callout: '<strong>Summary:</strong> Term 1 (<span class="mono">4x²</span>): Degree <strong>2</strong> &nbsp;|&nbsp; Term 2 (<span class="mono">−7x</span>): Degree <strong>1</strong> &nbsp;|&nbsp; Term 3 (<span class="mono">+9</span>): Degree <strong>0</strong>.'
+        },
+        {
+          step: 11,
+          kicker: 'Step 11 of 11 • Visible Terms vs. Hidden 0xⁿ Terms',
+          heading: 'Visible (Written) Terms vs. Hidden 0xⁿ Placeholder Terms',
+          targetTerms: [1, 2, 3],
+          targetRows: [],
+          display: 'When a polynomial skips powers of x (such as <strong>2x⁴</strong> or <strong>−2x⁴ − 9x</strong>), always check whether a question asks about <strong>👁️ VISIBLE TERMS ONLY</strong> (just the written terms) or <strong>👻 INCLUDING HIDDEN 0xⁿ TERMS</strong> (complete descending standard form with zero-coefficient placeholders down to x⁰).',
+          speech: 'When a polynomial skips powers of x, such as 2 x to the fourth or negative 2 x to the fourth minus 9 x, always check whether a question asks about visible terms only, or all terms including hidden zero placeholder terms in complete descending standard form.',
+          callout: '<table class="compare-table"><thead><tr><th>Polynomial</th><th>👁️ VISIBLE TERMS ONLY (Written)</th><th>👻 INCLUDING HIDDEN 0xⁿ TERMS (Descending Standard Form)</th></tr></thead><tbody><tr><td><strong><span class="mono">2x⁴</span></strong></td><td><strong>1 visible term:</strong><br>• 1st visible: <span class="mono">2x⁴</span> (Coeff: 2, Deg: 4)</td><td><strong>5 total terms (<span class="mono">2x⁴ + 0x³ + 0x² + 0x¹ + 0</span>):</strong><br>• 1st (visible): <span class="mono">2x⁴</span> (Coeff 2, Deg 4)<br>• 2nd (hidden): <span class="mono">0x³</span> (Coeff 0, Deg 3)<br>• 3rd (hidden): <span class="mono">0x²</span> (Coeff 0, Deg 2)<br>• 4th (hidden): <span class="mono">0x¹</span> (Coeff 0, Deg 1)<br>• 5th (hidden): <span class="mono">+0</span> (Coeff 0, Deg 0)</td></tr><tr><td><strong><span class="mono">−2x⁴ − 9x</span></strong></td><td><strong>2 visible terms:</strong><br>• 1st visible: <span class="mono">−2x⁴</span> (Coeff: −2, Deg: 4)<br>• 2nd visible: <span class="mono">−9x</span> (Coeff: −9, Deg: 1)</td><td><strong>5 total terms (<span class="mono">−2x⁴ + 0x³ + 0x² − 9x¹ + 0</span>):</strong><br>• 1st (visible): <span class="mono">−2x⁴</span> (Coeff −2, Deg 4)<br>• 2nd (hidden): <span class="mono">0x³</span> (Coeff 0, Deg 3)<br>• 3rd (hidden): <span class="mono">0x²</span> (Coeff 0, Deg 2)<br>• 4th (visible): <span class="mono">−9x¹</span> (Coeff −9, Deg 1)<br>• 5th (hidden): <span class="mono">+0</span> (Coeff 0, Deg 0)</td></tr></tbody></table>'
+        }
+      ];
+
+      /* =====================================================================
+         2. SANDBOX PRESETS & VOCABULARY HIGHLIGHTS
+      ===================================================================== */
+      var SANDBOX_PRESETS = [
+        {
+          id: 'p1',
+          label: '4x² − 7x + 9',
+          terms: [
+            { text: '4x²', coeff: 4, exp: 2, isConst: false, expanded: '4 · x · x' },
+            { text: '−7x', coeff: -7, exp: 1, isConst: false, expanded: '−7 · x' },
+            { text: '+9', coeff: 9, exp: 0, isConst: true, expanded: '9 · x⁰' }
+          ]
+        },
+        {
+          id: 'p2',
+          label: '3x³ + 5x² − 2x + 8',
+          terms: [
+            { text: '3x³', coeff: 3, exp: 3, isConst: false, expanded: '3 · x · x · x' },
+            { text: '+5x²', coeff: 5, exp: 2, isConst: false, expanded: '5 · x · x' },
+            { text: '−2x', coeff: -2, exp: 1, isConst: false, expanded: '−2 · x' },
+            { text: '+8', coeff: 8, exp: 0, isConst: true, expanded: '8 · x⁰' }
+          ]
+        },
+        {
+          id: 'p3',
+          label: '−x² + 4x − 1',
+          terms: [
+            { text: '−x²', coeff: -1, exp: 2, isConst: false, expanded: '−1 · x · x' },
+            { text: '+4x', coeff: 4, exp: 1, isConst: false, expanded: '4 · x' },
+            { text: '−1', coeff: -1, exp: 0, isConst: true, expanded: '−1 · x⁰' }
+          ]
+        },
+        {
+          id: 'p4',
+          label: '−2x⁴ + 0x³ + 0x² − 9x¹ + 0',
+          terms: [
+            { text: '−2x⁴', coeff: -2, exp: 4, isConst: false, expanded: '−2 · x · x · x · x' },
+            { text: '+0x³', coeff: 0, exp: 3, isConst: false, expanded: '0 · x · x · x' },
+            { text: '+0x²', coeff: 0, exp: 2, isConst: false, expanded: '0 · x · x' },
+            { text: '−9x¹', coeff: -9, exp: 1, isConst: false, expanded: '−9 · x' },
+            { text: '+0', coeff: 0, exp: 0, isConst: true, expanded: '0 · x⁰' }
+          ]
+        },
+        {
+          id: 'p5',
+          label: '2x⁴ + 0x³ + 0x² + 0x¹ + 0',
+          terms: [
+            { text: '2x⁴', coeff: 2, exp: 4, isConst: false, expanded: '2 · x · x · x · x' },
+            { text: '+0x³', coeff: 0, exp: 3, isConst: false, expanded: '0 · x · x · x' },
+            { text: '+0x²', coeff: 0, exp: 2, isConst: false, expanded: '0 · x · x' },
+            { text: '+0x¹', coeff: 0, exp: 1, isConst: false, expanded: '0 · x' },
+            { text: '+0', coeff: 0, exp: 0, isConst: true, expanded: '0 · x⁰' }
+          ]
+        }
+      ];
+
+      var VOCAB_CONCEPTS = [
+        { key: 'none', label: 'Show All' },
+        { key: 'coeff', label: 'Coefficient' },
+        { key: 'var', label: 'Variable' },
+        { key: 'exp', label: 'Exponent' },
+        { key: 'expanded', label: 'Expanded Form' },
+        { key: 'degree', label: 'Degree of Term' },
+        { key: 'constant', label: 'Constant Term' }
+      ];
+
+      /* =====================================================================
+         3. PRACTICE LAB: ALL 28 CURATED QUESTIONS ACROSS 5 CATEGORIES
+      ===================================================================== */
+      var CATEGORIES = [
+        { id: 'all', label: 'All Questions' },
+        { id: 'terms', label: '1. Identifying Terms & Signs' },
+        { id: 'coeffs', label: '2. Coefficients' },
+        { id: 'vars', label: '3. Variables & Exponents' },
+        { id: 'degrees', label: '4. Degree of Each Term & Constants' },
+        { id: 'tricky', label: '🧠 Tricky Traps & Hidden Terms' }
+      ];
+
+      var CURATED_QUESTIONS = [
+        // --- Category 1: Identifying Terms & Signs (Q1 - Q4) ---
+        {
+          id: 'q1', category: 'terms', scope: 'visible', catLabel: '1. Identifying Terms & Signs', type: 'clicker',
+          prompt: 'Click directly on the 2nd visible term of 5x³ − 8x² + 2x − 11.',
+          segments: ['5x³', '− 8x²', '+ 2x', '− 11'], correctIndex: 1,
+          explanation: 'Counting visible terms only, plus and minus signs separate terms and stay attached to the term after them. The 2nd visible term is −8x².',
+          speech: 'Correct! Counting visible terms only, the second visible term is negative 8 x squared.'
+        },
+        {
+          id: 'q2', category: 'terms', scope: 'visible', catLabel: '1. Identifying Terms & Signs', type: 'clicker',
+          prompt: 'Click on the visible Constant Term in −3x⁴ + 6x² − x + 15.',
+          segments: ['−3x⁴', '+ 6x²', '− x', '+ 15'], correctIndex: 3,
+          explanation: 'The visible constant term has no variable attached. Here, +15 is the constant term.',
+          speech: 'Spot on! The visible constant term has no variable attached. Here, positive 15 is the constant term.'
+        },
+        {
+          id: 'q3', category: 'terms', scope: 'visible', catLabel: '1. Identifying Terms & Signs', type: 'mcq',
+          prompt: 'How many visible (written) terms are in 9x⁴ − 4x³ + 7x² − x + 2?',
+          options: ['3 visible terms', '4 visible terms', '5 visible terms', '9 visible terms'], correctIndex: 2,
+          explanation: 'Separated by + and − signs: (1) 9x⁴, (2) −4x³, (3) +7x², (4) −x, and (5) +2 — 5 visible terms in total.',
+          speech: 'Count the visible terms separated by plus and minus signs: 9 x to the fourth, negative 4 x cubed, positive 7 x squared, negative x, and positive 2. That makes 5 visible terms.'
+        },
+        {
+          id: 'q4', category: 'terms', scope: 'visible', catLabel: '1. Identifying Terms & Signs', type: 'truefalse',
+          prompt: 'True or False: In 4x² − 7x + 9, the 2nd visible term is 7x (without the minus sign).',
+          correctBool: false,
+          explanation: 'False! Subtraction signs always stay attached to the term that immediately follows them, so the 2nd visible term is −7x.',
+          speech: 'False! Subtraction signs always stay attached to the term that immediately follows them, so the second visible term is negative 7 x.'
+        },
+
+        // --- Category 2: Coefficients (Q5 - Q9) ---
+        {
+          id: 'q5', category: 'coeffs', scope: 'visible', catLabel: '2. Coefficients', type: 'numeric',
+          prompt: 'What is the coefficient of the highlighted 2nd visible term in 6x³ − 9x + 4?',
+          segments: ['6x³', '− 9x', '+ 4'], highlightIndex: 1, placeholder: 'e.g. -9', correctAnswer: -9,
+          explanation: 'Because the highlighted visible term is −9x, keep the minus sign! Its coefficient is −9.',
+          speech: 'Because the highlighted visible term is negative 9 x, keep the minus sign! Its coefficient is negative 9.'
+        },
+        {
+          id: 'q6', category: 'coeffs', scope: 'visible', catLabel: '2. Coefficients', type: 'mcq',
+          prompt: 'What is the coefficient of the 1st visible term (−x²) in −x² + 5x − 3?',
+          options: ['1', '−1', '2', '−x'], correctIndex: 1,
+          explanation: 'When only a minus sign precedes a variable (−x² = −1 · x²), the coefficient is −1.',
+          speech: 'When only a minus sign precedes a variable, negative x squared equals negative 1 times x squared, so the coefficient is negative 1.'
+        },
+        {
+          id: 'q7', category: 'coeffs', scope: 'visible', catLabel: '2. Coefficients', type: 'truefalse',
+          prompt: 'True or False: The coefficient of the visible term −7x is 7.',
+          correctBool: false,
+          explanation: 'False! Never drop the negative sign. The coefficient of −7x is −7.',
+          speech: 'False! Never drop the negative sign. The coefficient of negative 7 x is negative 7.'
+        },
+        {
+          id: 'q8', category: 'coeffs', scope: 'visible', catLabel: '2. Coefficients', type: 'numeric',
+          prompt: 'Enter the coefficient of the leading visible term (12x⁵) in 12x⁵ − 3x² + 1.',
+          segments: ['12x⁵', '− 3x²', '+ 1'], highlightIndex: 0, placeholder: 'Enter number', correctAnswer: 12,
+          explanation: 'In 12x⁵, the numerical factor multiplying x⁵ is 12.',
+          speech: 'In 12 x to the fifth, the numerical factor multiplying x to the fifth is 12.'
+        },
+        {
+          id: 'q9', category: 'coeffs', scope: 'visible', catLabel: '2. Coefficients', type: 'numeric',
+          prompt: 'What is the coefficient of the visible linear term (+x) in 3x² + x − 6?',
+          segments: ['3x²', '+ x', '− 6'], highlightIndex: 1, placeholder: 'Enter number', correctAnswer: 1,
+          explanation: 'A standalone +x has an invisible multiplier of 1 (+1 · x), so its coefficient is 1.',
+          speech: 'A standalone positive x has an invisible multiplier of 1, so its coefficient is 1.'
+        },
+
+        // --- Category 3: Variables & Exponents (Q10 - Q13) ---
+        {
+          id: 'q10', category: 'vars', scope: 'visible', catLabel: '3. Variables & Exponents', type: 'numeric',
+          prompt: 'What is the invisible exponent of x in the highlighted visible term −11x?',
+          segments: ['3x²', '− 11x', '+ 8'], highlightIndex: 1, placeholder: 'Enter exponent', correctAnswer: 1,
+          explanation: 'Whenever a variable x has no visible superscript exponent, its exponent is 1 (x = x¹).',
+          speech: 'Whenever a variable x has no visible superscript exponent, its exponent is 1, because x equals x to the first power.'
+        },
+        {
+          id: 'q11', category: 'vars', scope: 'visible', catLabel: '3. Variables & Exponents', type: 'mcq',
+          prompt: 'Which choice shows the correct expanded form of 4x²?',
+          options: ['4 · 4 · x · x', '4 · x · x', '4 · x · 2', '4 + x + x'], correctIndex: 1,
+          explanation: 'The exponent 2 applies ONLY to the variable x, not to 4. Thus 4x² = 4 · x · x.',
+          speech: 'The exponent 2 applies only to the variable x, not to 4. Thus 4 x squared equals 4 times x times x.'
+        },
+        {
+          id: 'q12', category: 'vars', scope: 'visible', catLabel: '3. Variables & Exponents', type: 'mcq',
+          prompt: 'In 4x² − 7x + 9, which visible term has NO variable?',
+          options: ['Term 1 (4x²)', 'Term 2 (−7x)', 'Term 3 (+9)', 'All terms have a variable'], correctIndex: 2,
+          explanation: 'Term 3 (+9) is a constant term—it has no variable.',
+          speech: 'Term 3, positive 9, is a constant term—it has no variable.'
+        },
+        {
+          id: 'q13', category: 'vars', scope: 'visible', catLabel: '3. Variables & Exponents', type: 'truefalse',
+          prompt: 'True or False: In 5x³, the exponent 3 means you multiply 5 three times (5 · 5 · 5 · x).',
+          correctBool: false,
+          explanation: 'False! The exponent 3 applies only to x, so the expanded form is 5 · x · x · x.',
+          speech: 'False! The exponent 3 applies only to x, so the expanded form is 5 times x times x times x.'
+        },
+
+        // --- Category 4: Degree of Each Term & Constants (Q14 - Q18) ---
+        {
+          id: 'q14', category: 'degrees', scope: 'visible', catLabel: '4. Degree of Each Term & Constants', type: 'numeric',
+          prompt: 'What is the degree of the highlighted visible constant term (+14) in 6x² − 3x + 14?',
+          segments: ['6x²', '− 3x', '+ 14'], highlightIndex: 2, placeholder: 'Enter degree', correctAnswer: 0,
+          explanation: 'Because +14 is a constant term (14 = 14 · x⁰), the exponent on x is 0, so its degree is 0!',
+          speech: 'Because positive 14 is a constant term, equal to 14 times x to the zero power, the exponent on x is 0, so its degree is 0!'
+        },
+        {
+          id: 'q15', category: 'degrees', scope: 'visible', catLabel: '4. Degree of Each Term & Constants', type: 'truefalse',
+          prompt: 'True or False: Because +9 has no variable written next to it, its degree is 1.',
+          correctBool: false,
+          explanation: 'False! A term with x¹ (like −7x) has degree 1. A constant term like +9 equals 9 · x⁰, so its degree is 0!',
+          speech: 'False! A term with x to the first power has degree 1. A constant term like positive 9 equals 9 times x to the zero power, so its degree is 0!'
+        },
+        {
+          id: 'q16', category: 'degrees', scope: 'visible', catLabel: '4. Degree of Each Term & Constants', type: 'matcher',
+          prompt: 'Match each VISIBLE term of −2x³ + 9x − 5 to its exact Degree:',
+          rows: [
+            { label: '1st visible term: −2x³', options: ['0', '1', '2', '3'], correctOption: '3' },
+            { label: '2nd visible term: +9x', options: ['0', '1', '2', '3'], correctOption: '1' },
+            { label: '3rd visible term: −5 (Constant)', options: ['0', '1', '2', '3'], correctOption: '0' }
+          ],
+          explanation: '−2x³ has exponent 3 (degree 3), +9x has invisible exponent 1 (degree 1), and −5 is a constant (degree 0).',
+          speech: 'Negative 2 x cubed has degree 3, positive 9 x has degree 1, and the constant negative 5 has degree 0.'
+        },
+        {
+          id: 'q17', category: 'degrees', scope: 'visible', catLabel: '4. Degree of Each Term & Constants', type: 'mcq',
+          prompt: 'Why is the degree of any non-zero constant term (like +9 or −5) always equal to 0?',
+          options: [
+            'Because 0 is the smallest whole number',
+            'Because any constant c equals c · x⁰ (since x⁰ = 1), giving an exponent of 0',
+            'Because constant terms have a coefficient of 0',
+            'Actually, constant terms have degree 1'
+          ],
+          correctIndex: 1,
+          explanation: 'Since x⁰ = 1, writing 9 · x⁰ equals 9 · 1 = 9, showing that the exponent on x is 0.',
+          speech: 'Since x to the zero power equals 1, writing 9 times x to the zero power equals 9 times 1, which is 9, showing that the exponent on x is 0.'
+        },
+        {
+          id: 'q18', category: 'degrees', scope: 'visible', catLabel: '4. Degree of Each Term & Constants', type: 'numeric',
+          prompt: 'What is the degree of the highlighted leading visible term in 8x⁴ − 5x² + 2x − 1?',
+          segments: ['8x⁴', '− 5x²', '+ 2x', '− 1'], highlightIndex: 0, placeholder: 'Enter degree', correctAnswer: 4,
+          explanation: 'In 8x⁴, x is raised to the 4th power, so the degree of this term is 4.',
+          speech: 'In 8 x to the fourth, x is raised to the fourth power, so the degree of this term is 4.'
+        },
+
+        // --- Category 5: 🧠 Tricky Traps & Hidden Terms (Q19 - Q28) ---
+        {
+          id: 'q19', category: 'tricky', scope: 'hidden', catLabel: '🧠 Tricky Traps & Hidden Terms', type: 'numeric',
+          prompt: 'In 2x⁴ (written as 2x⁴ + 0x³ + 0x² + 0x¹ + 0): What is the coefficient of the second-degree (x²) term?',
+          segments: ['2x⁴', '+ 0x³ (hidden)', '+ 0x² (hidden)', '+ 0x¹ (hidden)', '+ 0 (hidden)'], highlightIndex: 2, placeholder: 'Enter coefficient', correctAnswer: 0,
+          trickyNote: 'When including hidden 0xⁿ placeholder terms (2x⁴ + 0x³ + 0x² + 0x¹ + 0), the second-degree (x²) term is the 3rd term in line: 0x², so its coefficient is 0!',
+          explanation: 'The coefficient of the second-degree (x²) term is 0, because 2x⁴ = 2x⁴ + 0x³ + 0x² + 0x¹ + 0.',
+          speech: 'Including hidden zero placeholder terms, the coefficient of the second-degree x squared term is 0.'
+        },
+        {
+          id: 'q20', category: 'tricky', scope: 'hidden', catLabel: '🧠 Tricky Traps & Hidden Terms', type: 'mcq',
+          prompt: 'In 2x⁴ (written as 2x⁴ + 0x³ + 0x² + 0x¹ + 0): What are the degree and coefficient of the 2nd term (0x³)?',
+          options: [
+            'Degree 2, Coefficient 0 (that is the 3rd term, 0x²)',
+            'Degree 3, Coefficient 0 (the 2nd term is the hidden 0x³ term)',
+            'Degree 4, Coefficient 2 (that is the 1st visible term, 2x⁴)',
+            'There is no 2nd term (only true if counting VISIBLE terms only)'
+          ],
+          correctIndex: 1,
+          trickyNote: 'If counting VISIBLE terms only, 2x⁴ has just 1 visible term. When INCLUDING HIDDEN 0xⁿ TERMS (2x⁴ + 0x³ + 0x² + 0x¹ + 0), the 2nd term is 0x³ (Degree 3, Coefficient 0) and the 3rd term is 0x² (Degree 2, Coefficient 0)!',
+          explanation: 'When including hidden 0xⁿ terms in 2x⁴ + 0x³ + 0x² + 0x¹ + 0, the 2nd term is 0x³, which has Degree 3 and Coefficient 0.',
+          speech: 'When including hidden zero placeholder terms in 2 x to the fourth, the second term is 0 x cubed, which has Degree 3 and Coefficient 0.'
+        },
+        {
+          id: 'q21', category: 'tricky', scope: 'hidden', catLabel: '🧠 Tricky Traps & Hidden Terms', type: 'numeric',
+          prompt: 'In −2x⁴ − 9x (written as −2x⁴ + 0x³ + 0x² − 9x¹ + 0): What is the coefficient of the 2nd term (the hidden 0x³ term)?',
+          segments: ['−2x⁴', '+ 0x³ (hidden)', '+ 0x² (hidden)', '− 9x¹', '+ 0 (hidden)'], highlightIndex: 1, placeholder: 'Enter coefficient', correctAnswer: 0,
+          trickyNote: 'Compare both scopes: Counting VISIBLE terms only, −2x⁴ − 9x has 2 visible terms (−2x⁴ and −9x, so the 2nd visible term has coefficient −9). When INCLUDING HIDDEN 0xⁿ TERMS (−2x⁴ + 0x³ + 0x² − 9x¹ + 0), the 2nd term is the hidden 0x³ term with coefficient 0!',
+          explanation: 'Including hidden 0xⁿ terms, the 2nd term is 0x³ and its coefficient is 0! (Whereas if counting visible terms only, the 2nd visible term is −9x with coefficient −9.)',
+          speech: 'Including hidden zero placeholder terms, the second term is 0 x cubed and its coefficient is 0!'
+        },
+        {
+          id: 'q22', category: 'tricky', scope: 'visible', catLabel: '🧠 Tricky Traps & Hidden Terms', type: 'numeric',
+          prompt: 'In −2x⁴ − 9x: What is the degree of the 2nd visible term (−9x)?',
+          segments: ['−2x⁴ (1st visible)', '− 9x (2nd visible)'], highlightIndex: 1, placeholder: 'Enter degree', correctAnswer: 1,
+          trickyNote: 'Counting VISIBLE terms only, −9x is the 2nd visible term (and the 4th term if hidden 0x³ and 0x² are included). Because −9x = −9x¹, its degree is 1 (not 0)!',
+          explanation: 'The degree of the 2nd visible term (−9x) is 1, because x has an invisible exponent of 1.',
+          speech: 'Counting visible terms only, the degree of the second visible term, negative 9 x, is 1, because x has an invisible exponent of 1.'
+        },
+        {
+          id: 'q23', category: 'tricky', scope: 'hidden', catLabel: '🧠 Tricky Traps & Hidden Terms', type: 'numeric',
+          prompt: 'In −2x⁴ − 9x (written as −2x⁴ + 0x³ + 0x² − 9x¹ + 0): What is the 5th (last) hidden constant term?',
+          segments: ['−2x⁴', '+ 0x³ (hidden)', '+ 0x² (hidden)', '− 9x¹', '+ 0 (hidden)'], highlightIndex: 4, placeholder: 'Enter constant', correctAnswer: 0,
+          trickyNote: 'In −2x⁴ − 9x, −9 is the coefficient of the linear term (−9x¹), NOT the constant term! Including hidden terms, the 5th (degree-0) constant term at the end is 0.',
+          explanation: 'The hidden constant term (5th term, degree 0) is 0!',
+          speech: 'Including hidden terms, the fifth constant term at the end is 0!'
+        },
+        {
+          id: 'q24', category: 'tricky', scope: 'hidden', catLabel: '🧠 Tricky Traps & Hidden Terms', type: 'matcher',
+          prompt: 'Match all 5 descending terms of −2x⁴ − 9x (−2x⁴ + 0x³ + 0x² − 9x¹ + 0):',
+          rows: [
+            { label: '1st term (visible): −2x⁴', options: ['Coeff −2, Deg 4', 'Coeff 0, Deg 3', 'Coeff 0, Deg 2', 'Coeff −9, Deg 1', 'Coeff 0, Deg 0'], correctOption: 'Coeff −2, Deg 4' },
+            { label: '2nd term (hidden): 0x³', options: ['Coeff −2, Deg 4', 'Coeff 0, Deg 3', 'Coeff 0, Deg 2', 'Coeff −9, Deg 1', 'Coeff 0, Deg 0'], correctOption: 'Coeff 0, Deg 3' },
+            { label: '3rd term (hidden): 0x²', options: ['Coeff −2, Deg 4', 'Coeff 0, Deg 3', 'Coeff 0, Deg 2', 'Coeff −9, Deg 1', 'Coeff 0, Deg 0'], correctOption: 'Coeff 0, Deg 2' },
+            { label: '4th term (visible): −9x¹', options: ['Coeff −2, Deg 4', 'Coeff 0, Deg 3', 'Coeff 0, Deg 2', 'Coeff −9, Deg 1', 'Coeff 0, Deg 0'], correctOption: 'Coeff −9, Deg 1' },
+            { label: '5th term (hidden): +0', options: ['Coeff −2, Deg 4', 'Coeff 0, Deg 3', 'Coeff 0, Deg 2', 'Coeff −9, Deg 1', 'Coeff 0, Deg 0'], correctOption: 'Coeff 0, Deg 0' }
+          ],
+          trickyNote: 'This degree-4 polynomial has 2 visible terms (−2x⁴ and −9x¹) plus 3 hidden zero-placeholder terms (0x³, 0x², and +0), totaling 5 terms in descending order.',
+          explanation: 'Complete X-Ray matched! Term 1 (visible) is −2x⁴, Term 2 (hidden) is 0x³, Term 3 (hidden) is 0x², Term 4 (visible) is −9x¹, and Term 5 (hidden) is +0.',
+          speech: 'Complete X-Ray matched! All 5 descending terms—both visible and hidden—are identified.'
+        },
+        {
+          id: 'q25', category: 'tricky', scope: 'visible', catLabel: '🧠 Tricky Traps & Hidden Terms', type: 'numeric',
+          prompt: 'Constant-Exponent Trap: In 3x² + 5², what is the degree of the 2nd visible term (5²)?',
+          segments: ['3x²', '+ 5²'], highlightIndex: 1, placeholder: 'Enter degree', correctAnswer: 0,
+          trickyNote: 'Seeing the exponent 2 on 5² tricks many students into answering 2! Degree ONLY counts exponents on VARIABLES. Since 5² = 25 = 25x⁰, there is no variable!',
+          explanation: 'The degree of 5² is 0! Because 5² = 25 has no variable, it is a pure constant term.',
+          speech: 'The degree of 5 squared is 0! Degree only counts exponents on variables. Since 5 squared equals 25, it is a pure constant term.'
+        },
+        {
+          id: 'q26', category: 'tricky', scope: 'visible', catLabel: '🧠 Tricky Traps & Hidden Terms', type: 'mcq',
+          prompt: 'Invisible Coefficients Trap: In −x³ + x − 5, what are the coefficients of the 1st and 2nd visible terms?',
+          options: ['0 and 0', '3 and 1', '−1 and +1', '−3 and +1'],
+          correctIndex: 2,
+          trickyNote: 'A variable alone always has an invisible 1 in front of it: −x³ = −1 · x³ and +x = +1 · x. Never answer 0!',
+          explanation: 'The 1st visible term (−x³) has coefficient −1, and the 2nd visible term (+x) has coefficient +1.',
+          speech: 'The first visible term, negative x cubed, has coefficient negative 1, and the second visible term, positive x, has coefficient positive 1.'
+        },
+        {
+          id: 'q27', category: 'tricky', scope: 'visible', catLabel: '🧠 Tricky Traps & Hidden Terms', type: 'mcq',
+          prompt: 'Zero-Power vs. First-Power Trap: Which expression has degree 1: 7, 7x, or 7x⁰?',
+          options: ['7 (only)', '7x (only)', '7x⁰ (only)', 'Both 7x and 7x⁰'],
+          correctIndex: 1,
+          trickyNote: 'Since x⁰ = 1, 7x⁰ = 7 · 1 = 7 (degree 0). Only 7x = 7x¹ has degree 1!',
+          explanation: '7x has degree 1 because x = x¹. Both 7 and 7x⁰ equal 7 and have degree 0.',
+          speech: '7 x has degree 1 because x equals x to the first power. Both 7 and 7 x to the zero power equal 7 and have degree 0.'
+        },
+        {
+          id: 'q28', category: 'tricky', scope: 'visible', catLabel: '🧠 Tricky Traps & Hidden Terms', type: 'numeric',
+          prompt: 'Multi-Variable Term Degree: What is the degree of the single visible term 5x²y³?',
+          segments: ['5x²y³'], highlightIndex: 0, placeholder: 'Enter degree', correctAnswer: 5,
+          trickyNote: 'When a single term multiplies two variables together (x² and y³), ADD all variable exponents together: 2 + 3 = 5!',
+          explanation: 'The degree of 5x²y³ is 5, found by summing the exponents of both variables: 2 + 3 = 5.',
+          speech: 'The degree of 5 x squared y cubed is 5, found by summing the exponents of both variables: 2 plus 3 equals 5.'
+        }
+      ];
+
+      /* =====================================================================
+         4. APPLICATION STATE
+      ===================================================================== */
+      var state = {
+        currentStep: 1,
+        inspectRowKey: null,
+        sandboxPresetId: 'p1',
+        sandboxVocab: 'none',
+        sandboxX: 2,
+        activeCategory: 'all',
+        questions: CURATED_QUESTIONS.slice(),
+        responses: {},
+        streak: 0,
+        genCount: 0,
+        ttsSupported: ('speechSynthesis' in window),
+        voices: [],
+        selectedVoiceIdx: 0,
+        userPickedVoice: false,
+        isSpeaking: false,
+        autoAdvance: false
+      };
+
+      function fmtMath(str) {
+        return String(str).replace(/x/g, '<span class="math-var">x</span>').replace(/y/g, '<span class="math-var">y</span>');
+      }
+
+      /* =====================================================================
+         5. WEB SPEECH API (TTS) — EXACT GOOGLE UK ENGLISH MALE & 1.12x RATE
+      ===================================================================== */
+      function loadVoices() {
+        if (!state.ttsSupported) return;
+        var voices = window.speechSynthesis.getVoices();
+        state.voices = voices;
+        var voiceSelect = document.getElementById('tts-voice');
+        if (!voiceSelect) return;
+
+        if (!voices || voices.length === 0) {
+          voiceSelect.innerHTML = '<option value="0">Default System Voice</option>';
+          state.selectedVoiceIdx = 0;
+          return;
+        }
+
+        var bestIdx = 0;
+        for (var i = 0; i < voices.length; i++) {
+          var v = voices[i];
+          if (v.name && v.name.toLowerCase().indexOf('google uk english male') !== -1) {
+            bestIdx = i;
+            break;
+          }
+        }
+
+        var optsHtml = '';
+        for (var j = 0; j < voices.length; j++) {
+          var label = voices[j].name + ' (' + voices[j].lang + ')';
+          optsHtml += '<option value="' + j + '">' + label + '</option>';
+        }
+        voiceSelect.innerHTML = optsHtml;
+
+        if (!state.userPickedVoice) {
+          state.selectedVoiceIdx = bestIdx;
+        }
+        voiceSelect.value = String(state.selectedVoiceIdx);
+      }
+
+      function updateTTSUI() {
+        var playBtn = document.getElementById('tts-play-btn');
+        var wave = document.getElementById('tts-wave');
+        if (state.isSpeaking) {
+          playBtn.textContent = '⏸ Pause Narration';
+          wave.classList.add('active');
+        } else {
+          playBtn.textContent = '▶ Read Step Aloud';
+          wave.classList.remove('active');
+        }
+      }
+
+      function stopSpeech() {
+        if (!state.ttsSupported) return;
+        window.speechSynthesis.cancel();
+        state.isSpeaking = false;
+        updateTTSUI();
+      }
+
+      function speakText(text, isStepNarration) {
+        if (!state.ttsSupported || !text) return;
+        window.speechSynthesis.cancel();
+
+        var utter = new SpeechSynthesisUtterance(text);
+        var rateSelect = document.getElementById('tts-rate');
+        utter.rate = parseFloat(rateSelect.value) || 1.12;
+        utter.pitch = 1.0;
+
+        if (state.voices.length > 0 && state.voices[state.selectedVoiceIdx]) {
+          utter.voice = state.voices[state.selectedVoiceIdx];
+        }
+
+        utter.onstart = function () {
+          state.isSpeaking = true;
+          updateTTSUI();
+        };
+
+        utter.onend = function () {
+          state.isSpeaking = false;
+          updateTTSUI();
+          if (isStepNarration && state.autoAdvance && state.currentStep < LESSON_STEPS.length) {
+            setTimeout(function () {
+              if (state.autoAdvance && !state.isSpeaking && state.currentStep < LESSON_STEPS.length) {
+                goToStep(state.currentStep + 1, true);
+              }
+            }, 600);
+          }
+        };
+
+        utter.onerror = function () {
+          state.isSpeaking = false;
+          updateTTSUI();
+        };
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      function speakCurrentStep() {
+        var stepObj = LESSON_STEPS[state.currentStep - 1];
+        if (stepObj) {
+          speakText(stepObj.speech, true);
+        }
+      }
+
+      /* =====================================================================
+         6. PART 1 RENDERING: 11-STEP DIAGRAM & CONNECTOR ARROWS
+      ===================================================================== */
+      function goToStep(stepNum, autoSpeak) {
+        var next = Math.max(1, Math.min(LESSON_STEPS.length, stepNum));
+        var wasSpeaking = state.isSpeaking;
+        stopSpeech();
+        state.currentStep = next;
+        state.inspectRowKey = null;
+        renderLesson();
+        if (autoSpeak || wasSpeaking) {
+          speakCurrentStep();
+        }
+      }
+
+      function renderLesson() {
+        var stepObj = LESSON_STEPS[state.currentStep - 1];
+
+        document.getElementById('prev-step-btn').disabled = (state.currentStep === 1);
+        document.getElementById('next-step-btn').disabled = (state.currentStep === LESSON_STEPS.length);
+
+        // Step Pills
+        var pillsHtml = '';
+        for (var i = 0; i < LESSON_STEPS.length; i++) {
+          var s = LESSON_STEPS[i];
+          var cls = 'step-pill';
+          if (s.step === state.currentStep) cls += ' active';
+          else if (s.step < state.currentStep) cls += ' completed';
+          pillsHtml += '<button type="button" class="' + cls + '" data-step="' + s.step + '">' + s.step + '</button>';
+        }
+        var pillsEl = document.getElementById('step-pills');
+        pillsEl.innerHTML = pillsHtml;
+        var pillBtns = pillsEl.querySelectorAll('.step-pill');
+        for (var p = 0; p < pillBtns.length; p++) {
+          pillBtns[p].addEventListener('click', function () {
+            goToStep(Number(this.getAttribute('data-step')), false);
+          });
+        }
+
+        // Narration Box
+        document.getElementById('step-kicker').textContent = stepObj.kicker;
+        document.getElementById('step-heading').innerHTML = fmtMath(stepObj.heading);
+        document.getElementById('step-text').innerHTML = fmtMath(stepObj.display);
+
+        var calloutEl = document.getElementById('step-callout');
+        if (stepObj.callout) {
+          calloutEl.style.display = 'block';
+          calloutEl.innerHTML = fmtMath(stepObj.callout);
+        } else {
+          calloutEl.style.display = 'none';
+          calloutEl.innerHTML = '';
+        }
+
+        // Top Expression Segments
+        var topBox = document.getElementById('top-expr-box');
+        var segHtml = '';
+        for (var t = 0; t < DIAGRAM_TERMS.length; t++) {
+          var term = DIAGRAM_TERMS[t];
+          var isAct = stepObj.targetTerms.indexOf(term.id) !== -1;
+          var segCls = 'expr-seg-btn';
+          if (isAct) segCls += ' active-' + term.theme;
+          segHtml += '<button type="button" class="' + segCls + '" data-tid="' + term.id + '">' + fmtMath(term.heroText) + '</button>';
+        }
+        topBox.innerHTML = segHtml;
+
+        var segBtns = topBox.querySelectorAll('.expr-seg-btn');
+        for (var sb = 0; sb < segBtns.length; sb++) {
+          segBtns[sb].addEventListener('click', function () {
+            var tid = Number(this.getAttribute('data-tid'));
+            var jump = { 1: 2, 2: 5, 3: 8 };
+            goToStep(jump[tid] || 1, false);
+          });
+        }
+
+        // 3 Term Breakdown Cards
+        var cardsGrid = document.getElementById('term-cards-grid');
+        var cardsHtml = '';
+        for (var c = 0; c < DIAGRAM_TERMS.length; c++) {
+          var cardTerm = DIAGRAM_TERMS[c];
+          var cardActive = stepObj.targetTerms.indexOf(cardTerm.id) !== -1;
+          var cardCls = 'term-card';
+          if (cardActive) {
+            cardCls += ' highlight-' + cardTerm.theme;
+          } else if (stepObj.targetTerms.length > 0) {
+            cardCls += ' dimmed';
+          }
+
+          var rowsHtml = '';
+          for (var r = 0; r < cardTerm.rows.length; r++) {
+            var row = cardTerm.rows[r];
+            var rowHl = (cardActive && stepObj.targetRows.indexOf(row.key) !== -1) || (state.inspectRowKey === row.key);
+            rowsHtml += '<li class="term-row' + (rowHl ? ' row-highlight' : '') + '" data-rkey="' + row.key + '" data-speech="' + row.speech.replace(/"/g, '&quot;') + '">' +
+              '<span class="row-label">' + row.label + ':</span>' +
+              '<span class="row-val-group">' +
+                '<span>' + fmtMath(row.value) + '</span>' +
+                (row.tag ? '<span class="row-tag">' + fmtMath(row.tag) + '</span>' : '') +
+                '<button type="button" class="mini-speak-btn" title="Listen to row">🔊</button>' +
+              '</span>' +
+            '</li>';
+          }
+
+          cardsHtml += '<article class="' + cardCls + '" data-tid="' + cardTerm.id + '">' +
+            '<div>' +
+              '<div class="term-card-header ' + cardTerm.theme + '">' +
+                '<span class="term-card-title">' + fmtMath(cardTerm.title) + '</span>' +
+                '<span class="row-tag">' + cardTerm.roleLabel + '</span>' +
+              '</div>' +
+              '<ul class="term-rows">' + rowsHtml + '</ul>' +
+            '</div>' +
+            '<div class="term-card-footer">' +
+              '<span>Click any row to compare</span>' +
+              '<button type="button" class="btn btn-outline read-card-btn" style="padding:4px 10px;font-size:12px;" data-tid="' + cardTerm.id + '">🔊 Read Card</button>' +
+            '</div>' +
+          '</article>';
+        }
+        cardsGrid.innerHTML = cardsHtml;
+
+        var rowEls = cardsGrid.querySelectorAll('.term-row');
+        for (var re = 0; re < rowEls.length; re++) {
+          rowEls[re].addEventListener('click', function () {
+            var rk = this.getAttribute('data-rkey');
+            var sp = this.getAttribute('data-speech');
+            state.inspectRowKey = (state.inspectRowKey === rk) ? null : rk;
+            renderLesson();
+            speakText(sp, false);
+          });
+        }
+
+        var readBtns = cardsGrid.querySelectorAll('.read-card-btn');
+        for (var rb = 0; rb < readBtns.length; rb++) {
+          readBtns[rb].addEventListener('click', function (e) {
+            e.stopPropagation();
+            var tid = Number(this.getAttribute('data-tid'));
+            for (var k = 0; k < DIAGRAM_TERMS.length; k++) {
+              if (DIAGRAM_TERMS[k].id === tid) {
+                speakText(DIAGRAM_TERMS[k].summarySpeech, false);
+                break;
+              }
+            }
+          });
+        }
+
+        requestAnimationFrame(drawConnectorArrows);
+      }
+
+      function drawConnectorArrows() {
+        var svg = document.getElementById('connector-svg');
+        var group = document.getElementById('connector-lines');
+        var topBox = document.getElementById('top-expr-box');
+        var cards = document.querySelectorAll('#term-cards-grid .term-card');
+        if (!svg || !group || !topBox || cards.length === 0) return;
+
+        var svgRect = svg.getBoundingClientRect();
+        if (svgRect.width === 0 || svgRect.height === 0) return;
+
+        var topRect = topBox.getBoundingClientRect();
+        var stepObj = LESSON_STEPS[state.currentStep - 1];
+        var startY = Math.max(0, topRect.bottom - svgRect.top - 2);
+        var endY = svgRect.height - 4;
+        var centerX = topRect.left + (topRect.width / 2) - svgRect.left;
+
+        var linesHtml = '';
+        for (var i = 0; i < cards.length; i++) {
+          var term = DIAGRAM_TERMS[i];
+          var cardRect = cards[i].getBoundingClientRect();
+          var x1 = centerX + ((i - 1) * Math.min(48, topRect.width / 4));
+          var x2 = cardRect.left + (cardRect.width / 2) - svgRect.left;
+          var isAct = stepObj.targetTerms.indexOf(term.id) !== -1;
+
+          var stroke = '#0f766e';
+          var marker = 'arrow-teal';
+          if (isAct && term.theme === 'blue') { stroke = '#2563eb'; marker = 'arrow-blue'; }
+          if (isAct && term.theme === 'red') { stroke = '#dc2626'; marker = 'arrow-red'; }
+          if (isAct && term.theme === 'amber') { stroke = '#d97706'; marker = 'arrow-amber'; }
+
+          linesHtml += '<line x1="' + x1.toFixed(1) + '" y1="' + startY.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + endY.toFixed(1) + '" stroke="' + stroke + '" stroke-width="' + (isAct ? '3.5' : '2.5') + '" stroke-linecap="round" marker-end="url(#' + marker + ')" />';
+        }
+        group.innerHTML = linesHtml;
+      }
+
+      /* =====================================================================
+         7. INTERACTIVE SANDBOX RENDERING
+      ===================================================================== */
+      function renderSandbox() {
+        var presetEl = document.getElementById('preset-pills');
+        var pHtml = '';
+        for (var i = 0; i < SANDBOX_PRESETS.length; i++) {
+          var p = SANDBOX_PRESETS[i];
+          pHtml += '<button type="button" class="chip-btn' + (p.id === state.sandboxPresetId ? ' active' : '') + '" data-pid="' + p.id + '">' + fmtMath(p.label) + '</button>';
+        }
+        presetEl.innerHTML = pHtml;
+        var pBtns = presetEl.querySelectorAll('.chip-btn');
+        for (var pb = 0; pb < pBtns.length; pb++) {
+          pBtns[pb].addEventListener('click', function () {
+            state.sandboxPresetId = this.getAttribute('data-pid');
+            renderSandbox();
+          });
+        }
+
+        var vocabEl = document.getElementById('vocab-pills');
+        var vHtml = '';
+        for (var v = 0; v < VOCAB_CONCEPTS.length; v++) {
+          var vc = VOCAB_CONCEPTS[v];
+          vHtml += '<button type="button" class="chip-btn' + (vc.key === state.sandboxVocab ? ' active' : '') + '" data-vkey="' + vc.key + '">' + vc.label + '</button>';
+        }
+        vocabEl.innerHTML = vHtml;
+        var vBtns = vocabEl.querySelectorAll('.chip-btn');
+        for (var vb = 0; vb < vBtns.length; vb++) {
+          vBtns[vb].addEventListener('click', function () {
+            state.sandboxVocab = this.getAttribute('data-vkey');
+            renderSandbox();
+          });
+        }
+
+        var activePreset = SANDBOX_PRESETS[0];
+        for (var k = 0; k < SANDBOX_PRESETS.length; k++) {
+          if (SANDBOX_PRESETS[k].id === state.sandboxPresetId) {
+            activePreset = SANDBOX_PRESETS[k];
+            break;
+          }
+        }
+
+        var xVal = state.sandboxX;
+        document.getElementById('x-value-badge').innerHTML = '<span class="math-var">x</span> = ' + xVal;
+
+        var total = 0;
+        var parts = [];
+        var cardsHtml = '';
+
+        for (var t = 0; t < activePreset.terms.length; t++) {
+          var tm = activePreset.terms[t];
+          var termVal = tm.isConst ? tm.coeff : tm.coeff * Math.pow(xVal, tm.exp);
+          total += termVal;
+          parts.push((termVal >= 0 && t > 0 ? '+ ' : '') + termVal);
+
+          var isConstHighlight = (state.sandboxVocab === 'constant' && tm.isConst);
+          cardsHtml += '<div class="mini-term-card' + (isConstHighlight ? ' concept-active' : '') + '">' +
+            '<div class="mini-term-head">' +
+              '<span>' + fmtMath(tm.text) + '</span>' +
+              '<span class="row-tag">= ' + termVal + '</span>' +
+            '</div>' +
+            '<div class="mini-term-line' + (state.sandboxVocab === 'coeff' ? ' hl' : '') + '"><span>Coefficient:</span><strong>' + tm.coeff + '</strong></div>' +
+            '<div class="mini-term-line' + (state.sandboxVocab === 'var' ? ' hl' : '') + '"><span>Variable:</span><strong>' + (tm.isConst ? 'None' : '<span class="math-var">x</span>') + '</strong></div>' +
+            '<div class="mini-term-line' + (state.sandboxVocab === 'exp' ? ' hl' : '') + '"><span>Exponent:</span><strong>' + tm.exp + '</strong></div>' +
+            '<div class="mini-term-line' + (state.sandboxVocab === 'expanded' ? ' hl' : '') + '"><span>Expanded:</span><strong>' + fmtMath(tm.expanded) + '</strong></div>' +
+            '<div class="mini-term-line' + (state.sandboxVocab === 'degree' ? ' hl' : '') + '"><span>Degree:</span><strong>' + tm.exp + '</strong></div>' +
+          '</div>';
+        }
+
+        document.getElementById('eval-banner').innerHTML = 'At <span class="math-var">x</span> = ' + xVal + ': &nbsp; <span class="mono">' + parts.join(' ') + ' = ' + total + '</span>';
+        document.getElementById('sandbox-cards').innerHTML = cardsHtml;
+      }
+
+      /* =====================================================================
+         8. PRACTICE LAB: RENDERING, GRADING & INFINITE GENERATORS
+      ===================================================================== */
+      function recordResponse(qId, isCorrect, userVal) {
+        if (state.responses[qId]) return;
+        state.responses[qId] = { isCorrect: isCorrect, userVal: userVal };
+        if (isCorrect) {
+          state.streak += 1;
+        } else {
+          state.streak = 0;
+        }
+        renderPracticeLab();
+      }
+
+      function generateInfiniteStandard() {
+        state.genCount += 1;
+        var n = state.genCount;
+        var a = Math.floor(Math.random() * 7) + 2;
+        var b = Math.floor(Math.random() * 8) + 2;
+        var c = Math.floor(Math.random() * 12) + 1;
+        var d = Math.floor(Math.random() * 3) + 3;
+
+        var templates = [
+          {
+            id: 'inf_std_' + n,
+            category: 'coeffs',
+            scope: 'visible',
+            catLabel: '2. Coefficients (Generated)',
+            type: 'numeric',
+            prompt: 'What is the coefficient of the 2nd visible term in ' + a + 'x² − ' + b + 'x + ' + c + '?',
+            segments: [a + 'x²', '− ' + b + 'x', '+ ' + c],
+            highlightIndex: 1,
+            placeholder: 'Enter coefficient',
+            correctAnswer: -b,
+            explanation: 'Keep the minus sign! The coefficient of the 2nd visible term (−' + b + 'x) is −' + b + '.',
+            speech: 'Keep the minus sign! The coefficient of negative ' + b + ' x is negative ' + b + '.'
+          },
+          {
+            id: 'inf_std_' + n,
+            category: 'degrees',
+            scope: 'visible',
+            catLabel: '4. Degree & Constants (Generated)',
+            type: 'numeric',
+            prompt: 'What is the degree of the last visible constant term (+' + c + ') in ' + a + 'x^' + d + ' − ' + b + 'x + ' + c + '?',
+            segments: [a + 'x^' + d, '− ' + b + 'x', '+ ' + c],
+            highlightIndex: 2,
+            placeholder: 'Enter degree',
+            correctAnswer: 0,
+            explanation: 'Since +' + c + ' = ' + c + ' · x⁰, any non-zero constant term has degree 0!',
+            speech: 'Since positive ' + c + ' equals ' + c + ' times x to the zero power, any non-zero constant term has degree 0!'
+          },
+          {
+            id: 'inf_std_' + n,
+            category: 'terms',
+            scope: 'visible',
+            catLabel: '1. Identifying Terms & Signs (Generated)',
+            type: 'clicker',
+            prompt: 'Click directly on the 2nd visible term in ' + a + 'x³ − ' + b + 'x² + ' + c + '.',
+            segments: [a + 'x³', '− ' + b + 'x²', '+ ' + c],
+            correctIndex: 1,
+            explanation: 'The minus sign stays attached to the 2nd visible term: −' + b + 'x².',
+            speech: 'The minus sign stays attached to the second visible term: negative ' + b + ' x squared.'
+          }
+        ];
+
+        var newQ = templates[n % templates.length];
+        state.questions.unshift(newQ);
+        state.activeCategory = 'all';
+        renderPracticeLab();
+      }
+
+      function generateInfiniteTricky() {
+        state.genCount += 1;
+        var n = state.genCount;
+        var a = Math.floor(Math.random() * 7) + 2;
+        var b = Math.floor(Math.random() * 9) + 2;
+        var expX = Math.floor(Math.random() * 3) + 2;
+        var expY = Math.floor(Math.random() * 4) + 2;
+
+        var traps = [
+          {
+            id: 'inf_trap_' + n,
+            category: 'tricky',
+            scope: 'hidden',
+            catLabel: '🧠 Tricky Traps & Hidden Terms (Generated)',
+            type: 'numeric',
+            prompt: 'In −' + a + 'x⁴ − ' + b + 'x (written as −' + a + 'x⁴ + 0x³ + 0x² − ' + b + 'x¹ + 0): What is the coefficient of the 2nd term (the hidden 0x³ term)?',
+            segments: ['−' + a + 'x⁴', '+ 0x³ (hidden)', '+ 0x² (hidden)', '− ' + b + 'x¹', '+ 0 (hidden)'],
+            highlightIndex: 1,
+            placeholder: 'Enter coefficient',
+            correctAnswer: 0,
+            trickyNote: 'Including hidden 0xⁿ placeholder terms (−' + a + 'x⁴ + 0x³ + 0x² − ' + b + 'x¹ + 0), the 2nd term is 0x³ (coefficient 0, degree 3). If counting VISIBLE terms only, the 2nd visible term would be −' + b + 'x (coefficient −' + b + ').',
+            explanation: 'Including hidden 0xⁿ terms, the coefficient of the 2nd term (0x³) is 0!',
+            speech: 'Including hidden zero placeholder terms, the coefficient of the second term, 0 x cubed, is 0!'
+          },
+          {
+            id: 'inf_trap_' + n,
+            category: 'tricky',
+            scope: 'hidden',
+            catLabel: '🧠 Tricky Traps & Hidden Terms (Generated)',
+            type: 'numeric',
+            prompt: 'In ' + a + 'x⁴ (written as ' + a + 'x⁴ + 0x³ + 0x² + 0x¹ + 0): What is the coefficient of the second-degree (x²) term?',
+            segments: [a + 'x⁴', '+ 0x³ (hidden)', '+ 0x² (hidden)', '+ 0x¹ (hidden)', '+ 0 (hidden)'],
+            highlightIndex: 2,
+            placeholder: 'Enter coefficient',
+            correctAnswer: 0,
+            trickyNote: 'Including hidden 0xⁿ terms, the second-degree (x²) term is the 3rd term in line: 0x², so its coefficient is 0!',
+            explanation: 'The coefficient of the second-degree (x²) term is 0.',
+            speech: 'The coefficient of the second-degree x squared term is 0.'
+          },
+          {
+            id: 'inf_trap_' + n,
+            category: 'tricky',
+            scope: 'visible',
+            catLabel: '🧠 Tricky Traps & Hidden Terms (Generated)',
+            type: 'numeric',
+            prompt: 'What is the degree of the single visible term ' + a + 'x^' + expX + 'y^' + expY + '?',
+            segments: [a + 'x^' + expX + 'y^' + expY],
+            highlightIndex: 0,
+            placeholder: 'Enter degree',
+            correctAnswer: expX + expY,
+            trickyNote: 'Add the exponents on all variables inside the single term: ' + expX + ' + ' + expY + ' = ' + (expX + expY) + '.',
+            explanation: 'Sum the variable exponents: ' + expX + ' + ' + expY + ' = ' + (expX + expY) + '.',
+            speech: 'Sum the variable exponents: ' + expX + ' plus ' + expY + ' equals ' + (expX + expY) + '.'
+          }
+        ];
+
+        var newTrap = traps[n % traps.length];
+        state.questions.unshift(newTrap);
+        state.activeCategory = 'tricky';
+        renderPracticeLab();
+      }
+
+      function renderPracticeLab() {
+        var total = state.questions.length;
+        var correctCount = 0;
+        var keys = Object.keys(state.responses);
+        for (var k = 0; k < keys.length; k++) {
+          if (state.responses[keys[k]].isCorrect) correctCount++;
+        }
+
+        document.getElementById('header-score').textContent = 'Score: ' + correctCount + ' / ' + total;
+        document.getElementById('header-streak').textContent = 'Streak: ' + state.streak;
+
+        // Mastery Progress Grid
+        var masteryEl = document.getElementById('mastery-grid');
+        var mHtml = '';
+        for (var c = 1; c < CATEGORIES.length; c++) {
+          var cat = CATEGORIES[c];
+          var catQs = state.questions.filter(function (q) { return q.category === cat.id; });
+          var catDone = catQs.filter(function (q) { return state.responses[q.id] && state.responses[q.id].isCorrect; }).length;
+          var pct = catQs.length ? Math.round((catDone / catQs.length) * 100) : 0;
+
+          mHtml += '<div class="mastery-item">' +
+            '<div class="mastery-top"><span>' + cat.label + '</span><span>' + catDone + '/' + catQs.length + '</span></div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+          '</div>';
+        }
+        masteryEl.innerHTML = mHtml;
+
+        // Category Filter Tabs
+        var filterEl = document.getElementById('filter-bar');
+        var fHtml = '';
+        for (var f = 0; f < CATEGORIES.length; f++) {
+          var fCat = CATEGORIES[f];
+          var count = (fCat.id === 'all')
+            ? state.questions.length
+            : state.questions.filter(function (q) { return q.category === fCat.id; }).length;
+          var fCls = 'filter-btn';
+          if (fCat.id === 'tricky') fCls += ' tricky-tab';
+          if (state.activeCategory === fCat.id) fCls += ' active';
+
+          fHtml += '<button type="button" class="' + fCls + '" data-cat="' + fCat.id + '">' + fCat.label + ' (' + count + ')</button>';
+        }
+        filterEl.innerHTML = fHtml;
+
+        var fBtns = filterEl.querySelectorAll('.filter-btn');
+        for (var fb = 0; fb < fBtns.length; fb++) {
+          fBtns[fb].addEventListener('click', function () {
+            state.activeCategory = this.getAttribute('data-cat');
+            renderPracticeLab();
+          });
+        }
+
+        // Filtered Questions
+        var visibleQs = (state.activeCategory === 'all')
+          ? state.questions
+          : state.questions.filter(function (q) { return q.category === state.activeCategory; });
+
+        var listEl = document.getElementById('questions-list');
+        var qHtml = '';
+
+        for (var idx = 0; idx < visibleQs.length; idx++) {
+          var q = visibleQs[idx];
+          var resp = state.responses[q.id];
+          var cardCls = 'q-card';
+          if (q.category === 'tricky') cardCls += ' tricky-card';
+          if (resp) cardCls += resp.isCorrect ? ' solved-correct' : ' solved-wrong';
+
+          var bodyHtml = '';
+
+          if (q.type === 'clicker') {
+            bodyHtml += '<div class="expr-display-strip">';
+            for (var s = 0; s < q.segments.length; s++) {
+              var tokCls = 'expr-token clicker-token';
+              if (resp) {
+                if (s === q.correctIndex) tokCls += ' correct';
+                else if (s === resp.userVal && !resp.isCorrect) tokCls += ' wrong';
+              }
+              bodyHtml += '<button type="button" class="' + tokCls + '" data-qid="' + q.id + '" data-sidx="' + s + '"' + (resp ? ' disabled' : '') + '>' + fmtMath(q.segments[s]) + '</button>';
+            }
+            bodyHtml += '</div>';
+          } else if (q.type === 'mcq') {
+            bodyHtml += '<div class="mcq-grid">';
+            for (var o = 0; o < q.options.length; o++) {
+              var mCls = 'mcq-btn';
+              if (resp) {
+                if (o === q.correctIndex) mCls += ' correct';
+                else if (o === resp.userVal && !resp.isCorrect) mCls += ' wrong';
+              }
+              bodyHtml += '<button type="button" class="' + mCls + '" data-qid="' + q.id + '" data-oidx="' + o + '"' + (resp ? ' disabled' : '') + '>' +
+                '<strong>' + String.fromCharCode(65 + o) + '.</strong> ' + fmtMath(q.options[o]) +
+              '</button>';
+            }
+            bodyHtml += '</div>';
+          } else if (q.type === 'truefalse') {
+            var tfVals = [true, false];
+            bodyHtml += '<div class="mcq-grid">';
+            for (var tf = 0; tf < tfVals.length; tf++) {
+              var val = tfVals[tf];
+              var tfCls = 'mcq-btn';
+              if (resp) {
+                if (val === q.correctBool) tfCls += ' correct';
+                else if (val === resp.userVal && !resp.isCorrect) tfCls += ' wrong';
+              }
+              bodyHtml += '<button type="button" class="' + tfCls + '" data-qid="' + q.id + '" data-tf="' + val + '"' + (resp ? ' disabled' : '') + '>' + (val ? 'True' : 'False') + '</button>';
+            }
+            bodyHtml += '</div>';
+          } else if (q.type === 'numeric') {
+            if (q.segments) {
+              bodyHtml += '<div class="expr-display-strip">';
+              for (var ns = 0; ns < q.segments.length; ns++) {
+                var nCls = 'expr-token' + (ns === q.highlightIndex ? ' hl-amber' : '');
+                bodyHtml += '<span class="' + nCls + '">' + fmtMath(q.segments[ns]) + '</span>';
+              }
+              bodyHtml += '</div>';
+            }
+            bodyHtml += '<form class="numeric-form" data-qid="' + q.id + '">' +
+              '<input type="text" class="numeric-input" placeholder="' + (q.placeholder || 'Enter number') + '" value="' + (resp ? resp.userVal : '') + '"' + (resp ? ' disabled' : '') + ' />' +
+              '<button type="submit" class="btn btn-primary"' + (resp ? ' disabled' : '') + '>Check Answer</button>' +
+            '</form>';
+          } else if (q.type === 'matcher') {
+            bodyHtml += '<div class="matcher-box">';
+            for (var mr = 0; mr < q.rows.length; mr++) {
+              var rowObj = q.rows[mr];
+              var chosen = resp ? resp.userVal[mr] : '';
+              var rowOk = resp && (chosen === rowObj.correctOption);
+              var mrCls = 'matcher-row' + (resp ? (rowOk ? ' row-ok' : ' row-bad') : '');
+
+              var selOpts = '<option value="">Select match...</option>';
+              for (var so = 0; so < rowObj.options.length; so++) {
+                var optStr = rowObj.options[so];
+                selOpts += '<option value="' + optStr + '"' + (chosen === optStr ? ' selected' : '') + '>' + optStr + '</option>';
+              }
+
+              bodyHtml += '<div class="' + mrCls + '">' +
+                '<strong>' + fmtMath(rowObj.label) + '</strong>' +
+                '<div>' +
+                  '<select class="matcher-select" data-qid="' + q.id + '" data-ridx="' + mr + '"' + (resp ? ' disabled' : '') + '>' + selOpts + '</select>' +
+                  (resp && !rowOk ? ' <span style="color:#065f46;font-size:12px;font-weight:800;">(Correct: ' + rowObj.correctOption + ')</span>' : '') +
+                '</div>' +
+              '</div>';
+            }
+            if (!resp) {
+              bodyHtml += '<div style="text-align:right;"><button type="button" class="btn btn-primary matcher-check-btn" data-qid="' + q.id + '">Verify Matches</button></div>';
+            }
+            bodyHtml += '</div>';
+          }
+
+          var feedbackHtml = '';
+          if (resp) {
+            feedbackHtml += '<div class="feedback-panel ' + (resp.isCorrect ? 'ok' : 'bad') + '">' +
+              '<div><strong>' + (resp.isCorrect ? '✓ Correct!' : '✗ Not quite.') + '</strong> ' + fmtMath(q.explanation) + '</div>' +
+              '<button type="button" class="btn btn-outline listen-exp-btn" data-qid="' + q.id + '">🔊 Listen to Explanation</button>' +
+            '</div>';
+            if (q.trickyNote) {
+              feedbackHtml += '<div class="tricky-callout"><strong>🧠 WHY IT\'S TRICKY:</strong> ' + fmtMath(q.trickyNote) + '</div>';
+            }
+          }
+
+          var scopeBadgeHtml = (q.scope === 'hidden')
+            ? '<span class="scope-badge hidden">👻 INCLUDING HIDDEN 0xⁿ TERMS</span>'
+            : '<span class="scope-badge visible">👁️ VISIBLE TERMS ONLY</span>';
+
+          qHtml += '<article class="' + cardCls + '">' +
+            '<div class="q-meta">' +
+              '<div class="q-meta-left">' +
+                '<span class="q-cat-tag' + (q.category === 'tricky' ? ' tricky' : '') + '">Q' + (idx + 1) + ' • ' + q.catLabel + '</span>' +
+                scopeBadgeHtml +
+              '</div>' +
+              '<span class="q-type-tag">' + q.type + '</span>' +
+            '</div>' +
+            '<div class="q-prompt">' + fmtMath(q.prompt) + '</div>' +
+            bodyHtml +
+            feedbackHtml +
+          '</article>';
+        }
+
+        listEl.innerHTML = qHtml;
+
+        // Bind question event handlers
+        var clickerBtns = listEl.querySelectorAll('.clicker-token');
+        for (var cb = 0; cb < clickerBtns.length; cb++) {
+          clickerBtns[cb].addEventListener('click', function () {
+            var qid = this.getAttribute('data-qid');
+            var sidx = Number(this.getAttribute('data-sidx'));
+            var qObj = findQuestion(qid);
+            if (qObj) recordResponse(qid, sidx === qObj.correctIndex, sidx);
+          });
+        }
+
+        var mcqBtns = listEl.querySelectorAll('.mcq-btn[data-oidx]');
+        for (var mb = 0; mb < mcqBtns.length; mb++) {
+          mcqBtns[mb].addEventListener('click', function () {
+            var qid = this.getAttribute('data-qid');
+            var oidx = Number(this.getAttribute('data-oidx'));
+            var qObj = findQuestion(qid);
+            if (qObj) recordResponse(qid, oidx === qObj.correctIndex, oidx);
+          });
+        }
+
+        var tfBtns = listEl.querySelectorAll('.mcq-btn[data-tf]');
+        for (var tb = 0; tb < tfBtns.length; tb++) {
+          tfBtns[tb].addEventListener('click', function () {
+            var qid = this.getAttribute('data-qid');
+            var chosenBool = (this.getAttribute('data-tf') === 'true');
+            var qObj = findQuestion(qid);
+            if (qObj) recordResponse(qid, chosenBool === qObj.correctBool, chosenBool);
+          });
+        }
+
+        var numForms = listEl.querySelectorAll('.numeric-form');
+        for (var nf = 0; nf < numForms.length; nf++) {
+          numForms[nf].addEventListener('submit', function (e) {
+            e.preventDefault();
+            var qid = this.getAttribute('data-qid');
+            var input = this.querySelector('.numeric-input');
+            var raw = input.value.trim().replace(/−/g, '-');
+            if (raw === '' || isNaN(Number(raw))) {
+              input.style.borderColor = '#dc2626';
+              input.focus();
+              return;
+            }
+            var val = Number(raw);
+            var qObj = findQuestion(qid);
+            if (qObj) recordResponse(qid, val === qObj.correctAnswer, val);
+          });
+        }
+
+        var matchBtns = listEl.querySelectorAll('.matcher-check-btn');
+        for (var mcb = 0; mcb < matchBtns.length; mcb++) {
+          matchBtns[mcb].addEventListener('click', function () {
+            var qid = this.getAttribute('data-qid');
+            var qObj = findQuestion(qid);
+            if (!qObj) return;
+            var sels = listEl.querySelectorAll('.matcher-select[data-qid="' + qid + '"]');
+            var chosenArr = [];
+            var missing = false;
+            for (var s = 0; s < sels.length; s++) {
+              if (!sels[s].value) {
+                sels[s].style.borderColor = '#dc2626';
+                missing = true;
+              }
+              chosenArr.push(sels[s].value);
+            }
+            if (missing) return;
+            var allOk = true;
+            for (var r = 0; r < qObj.rows.length; r++) {
+              if (chosenArr[r] !== qObj.rows[r].correctOption) {
+                allOk = false;
+                break;
+              }
+            }
+            recordResponse(qid, allOk, chosenArr);
+          });
+        }
+
+        var listenBtns = listEl.querySelectorAll('.listen-exp-btn');
+        for (var lb = 0; lb < listenBtns.length; lb++) {
+          listenBtns[lb].addEventListener('click', function () {
+            var qid = this.getAttribute('data-qid');
+            var qObj = findQuestion(qid);
+            var resp = state.responses[qid];
+            if (qObj && resp) {
+              speakText((resp.isCorrect ? 'Correct! ' : 'Not quite. ') + qObj.speech, false);
+            }
+          });
+        }
+      }
+
+      function findQuestion(id) {
+        for (var i = 0; i < state.questions.length; i++) {
+          if (state.questions[i].id === id) return state.questions[i];
+        }
+        return null;
+      }
+
+      /* =====================================================================
+         9. INITIALIZATION & GLOBAL EVENT LISTENERS
+      ===================================================================== */
+      function initApp() {
+        if (state.ttsSupported) {
+          loadVoices();
+          if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+          }
+        } else {
+          document.getElementById('tts-play-btn').disabled = true;
+          document.getElementById('tts-replay-btn').disabled = true;
+          document.getElementById('tts-stop-btn').disabled = true;
+        }
+
+        document.getElementById('tts-play-btn').addEventListener('click', function () {
+          if (state.isSpeaking) {
+            stopSpeech();
+          } else {
+            speakCurrentStep();
+          }
+        });
+
+        document.getElementById('tts-replay-btn').addEventListener('click', function () {
+          speakCurrentStep();
+        });
+
+        document.getElementById('tts-stop-btn').addEventListener('click', function () {
+          stopSpeech();
+        });
+
+        document.getElementById('narration-listen-btn').addEventListener('click', function () {
+          speakCurrentStep();
+        });
+
+        document.getElementById('tts-autoadvance').addEventListener('change', function () {
+          state.autoAdvance = this.checked;
+        });
+
+        document.getElementById('tts-voice').addEventListener('change', function () {
+          state.selectedVoiceIdx = Number(this.value) || 0;
+          state.userPickedVoice = true;
+          if (state.isSpeaking) speakCurrentStep();
+        });
+
+        document.getElementById('tts-rate').addEventListener('change', function () {
+          if (state.isSpeaking) speakCurrentStep();
+        });
+
+        document.getElementById('prev-step-btn').addEventListener('click', function () {
+          goToStep(state.currentStep - 1, false);
+        });
+
+        document.getElementById('next-step-btn').addEventListener('click', function () {
+          goToStep(state.currentStep + 1, false);
+        });
+
+        document.getElementById('x-slider').addEventListener('input', function () {
+          state.sandboxX = Number(this.value);
+          renderSandbox();
+        });
+
+        document.getElementById('gen-standard-btn').addEventListener('click', generateInfiniteStandard);
+        document.getElementById('gen-tricky-btn').addEventListener('click', generateInfiniteTricky);
+
+        window.addEventListener('resize', drawConnectorArrows);
+
+        renderLesson();
+        renderSandbox();
+        renderPracticeLab();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
