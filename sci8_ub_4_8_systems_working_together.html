@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 Human Body Systems Working Together Explorer (Alberta POS Unit B)</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: #eef2f6;
+    color: #1e293b;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f172a, #0f766e, #1d4ed8);
+    color: #ffffff;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .header h1 { margin: 0; font-size: 1.35rem; }
+  .header p { margin: 4px 0 0; font-size: 0.88rem; color: #ccfbf1; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 24px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: center;
+  }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+  }
+  button:active { transform: scale(0.97); }
+  #btnPrev, #btnNext { background: #0f172a; color: #fff; }
+  #btnPrev:hover, #btnNext:hover { background: #334155; }
+  #btnVoice { background: #2563eb; color: #fff; }
+  #btnVoice.off { background: #64748b; }
+  #btnReplayAudio { background: #e0f2fe; color: #0369a1; }
+  #btnReplayAudio:hover { background: #bae6fd; }
+  select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 0.86rem;
+    max-width: 230px;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 520px 1fr;
+    gap: 0;
+  }
+  @media (max-width: 960px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .canvas-panel {
+    padding: 16px;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  canvas {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+  }
+  .info-panel {
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  @media (max-width: 600px) {
+    .step-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .step-btn {
+    padding: 8px 9px;
+    border-radius: 8px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+    text-align: center;
+    border: 2px solid transparent;
+  }
+  .step-btn:hover { background: #cbd5e1; }
+  .step-btn.active {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #115e59;
+    box-shadow: 0 3px 8px rgba(15, 118, 110, 0.25);
+  }
+  .job-banner {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border-left: 6px solid #2dd4bf;
+  }
+  .job-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: #1e293b;
+    color: #5eead4;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .job-banner h2 { margin: 0 0 6px; font-size: 1.3rem; color: #f8fafc; }
+  .job-banner p { margin: 0; font-size: 0.96rem; line-height: 1.52; color: #e2e8f0; }
+
+  .systems-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .sys-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: #1e293b;
+  }
+
+  .chain-card {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 10px;
+    padding: 12px 15px;
+  }
+  .chain-card h3 {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: #115e59;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .chain-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.86rem;
+    color: #1e293b;
+  }
+  .chain-item {
+    background: #ffffff;
+    padding: 7px 10px;
+    border-radius: 7px;
+    border-left: 4px solid #0d9488;
+    line-height: 1.4;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px;
+  }
+  .stat-label { font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+  .stat-val { font-size: 0.89rem; font-weight: 700; color: #0f172a; margin-top: 3px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Human Body Systems Working Together Explorer</h1>
+      <p>Grade 8 Science • Alberta Program of Studies (Unit B: Cells &amp; Systems — System Interdependence &amp; Homeostasis)</p>
+    </div>
+    <div style="background:#1e293b;padding:7px 13px;border-radius:8px;font-size:0.84rem;color:#5eead4;">
+      Click any Scenario or Organ Node to trace multi-system teamwork
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btnPrev">&larr; Previous Scenario</button>
+    <button id="btnNext">Next Scenario &rarr;</button>
+    <button id="btnVoice">&#128266; Voice: ON</button>
+    <button id="btnReplayAudio">&#128257; Read Scenario Again</button>
+    <select id="voiceSelect" title="Choose Narrator Voice">
+      <option value="">Google UK English Male</option>
+    </select>
+  </div>
+
+  <div class="main-grid">
+    <div class="canvas-panel">
+      <canvas id="networkCanvas" width="480" height="650"></canvas>
+      <div style="font-size:0.8rem;color:#64748b;margin-top:8px;">
+        Click any of the 8 scenario buttons or click directly on a system node in the body diagram.
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="step-grid" id="stepButtons"></div>
+
+      <div class="job-banner">
+        <div class="job-tag" id="jobTag">SCENARIO 1 OF 8 • CELLULAR ENERGY</div>
+        <h2 id="organTitle">1. Cellular Respiration (Fueling Every Cell)</h2>
+        <p id="organJob">
+          Every living cell needs ATP energy to survive. The digestive system breaks food into glucose, the respiratory system brings oxygen into the lungs, and the circulatory system delivers both glucose and oxygen to cells—then carries away carbon dioxide waste to be exhaled.
+        </p>
+      </div>
+
+      <div>
+        <div style="font-size:0.74rem;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">
+          Active Systems Teaming Up:
+        </div>
+        <div class="systems-badges" id="badgesWrap"></div>
+      </div>
+
+      <div class="chain-card">
+        <h3>&#9881;&#65039; Step-by-Step Inter-System Relay</h3>
+        <div class="chain-steps" id="chainSteps"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Trigger / Stimulus</div>
+          <div class="stat-val" id="statStim">Cells Need ATP Energy</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Main Messenger</div>
+          <div class="stat-val" id="statMess">Bloodstream (O2 + Glucose)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Homeostasis Goal</div>
+          <div class="stat-val" id="statGoal">Constant Cellular Energy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // System Node Coordinates on the Human Silhouette
+  var NODES = {
+    brain:   { label: "Nervous (Brain)", x: 240, y: 66,  color: "#7c3aed" },
+    lungs:   { label: "Respiratory (Lungs)", x: 186, y: 175, color: "#0284c7" },
+    heart:   { label: "Circulatory (Heart)", x: 252, y: 186, color: "#dc2626" },
+    stomach: { label: "Digestive (GI Tract)", x: 248, y: 266, color: "#d97706" },
+    pancreas:{ label: "Endocrine (Glands)", x: 288, y: 236, color: "#9333ea" },
+    kidneys: { label: "Excretory (Kidneys)", x: 186, y: 298, color: "#0891b2" },
+    muscle:  { label: "Muscular System", x: 146, y: 224, color: "#b91c1c" },
+    bone:    { label: "Skeletal (Bone/Marrow)", x: 278, y: 422, color: "#475569" },
+    skin:    { label: "Integumentary (Skin)", x: 334, y: 246, color: "#059669" }
+  };
+
+  var SCENARIOS = [
+    {
+      short: "1. Cell Energy",
+      tag: "SCENARIO 1 OF 8 • CELLULAR RESPIRATION",
+      title: "1. Cellular Respiration (Fueling Every Cell)",
+      job: "Every cell in your body needs ATP energy. The digestive system breaks food into glucose, the respiratory system pulls oxygen into the lungs, and the circulatory system transports both glucose and oxygen to body cells—then carries carbon dioxide waste back to the lungs to be exhaled.",
+      activeNodes: ["stomach", "lungs", "heart", "muscle"],
+      links: [
+        ["stomach", "heart"],
+        ["lungs", "heart"],
+        ["heart", "muscle"],
+        ["muscle", "lungs"]
+      ],
+      badges: [
+        { name: "Digestive System", bg: "#d97706" },
+        { name: "Respiratory System", bg: "#0284c7" },
+        { name: "Circulatory System", bg: "#dc2626" },
+        { name: "All Body Cells", bg: "#334155" }
+      ],
+      chain: [
+        "1. Digestive System absorbs glucose from digested carbohydrates into blood capillaries.",
+        "2. Respiratory System diffuses oxygen (O2) from lung alveoli into red blood cells.",
+        "3. Circulatory System pumps O2 and glucose to cells for cellular respiration, then returns CO2 waste to the lungs."
+      ],
+      stim: "Cells Need ATP Energy",
+      mess: "Bloodstream (O2 & Glucose)",
+      goal: "Steady Energy & Gas Exchange",
+      hitNode: "lungs"
+    },
+    {
+      short: "2. Sprinting",
+      tag: "SCENARIO 2 OF 8 • EXERCISE & MOVEMENT",
+      title: "2. Sprinting & Vigorous Exercise",
+      job: "When you sprint, your brain signals skeletal muscles to pull on bones via tendons. Working muscles burn oxygen rapidly and generate heat, prompting your brain to speed up breathing and heart rate while sweat glands cool the skin.",
+      activeNodes: ["brain", "muscle", "bone", "lungs", "heart", "skin"],
+      links: [
+        ["brain", "muscle"],
+        ["muscle", "bone"],
+        ["brain", "heart"],
+        ["lungs", "heart"],
+        ["heart", "muscle"],
+        ["heart", "skin"]
+      ],
+      badges: [
+        { name: "Nervous", bg: "#7c3aed" },
+        { name: "Muscular", bg: "#b91c1c" },
+        { name: "Skeletal", bg: "#475569" },
+        { name: "Respiratory", bg: "#0284c7" },
+        { name: "Circulatory", bg: "#dc2626" },
+        { name: "Integumentary", bg: "#059669" }
+      ],
+      chain: [
+        "1. Nervous System sends rapid motor signals to leg muscles; muscles contract and pull on leg bones.",
+        "2. Respiratory & Circulatory Systems increase breathing and heart rate to deliver extra O2 and clear CO2.",
+        "3. Integumentary System releases sweat onto skin so evaporation removes excess muscle heat."
+      ],
+      stim: "Voluntary Sprint & Rising CO2",
+      mess: "Motor Nerves & Fast Blood Flow",
+      goal: "Peak Muscle Power & Cooling",
+      hitNode: "muscle"
+    },
+    {
+      short: "3. Fight-or-Flight",
+      tag: "SCENARIO 3 OF 8 • EMERGENCY STRESS RESPONSE",
+      title: "3. Fight-or-Flight Stress Response",
+      job: "When your eyes or ears detect sudden danger, your brain signals the adrenal glands (endocrine system) to dump adrenaline into the blood. Within seconds, heart rate surges, lung airways widen, digestion pauses, and blood rushes to muscles.",
+      activeNodes: ["brain", "pancreas", "heart", "lungs", "muscle"],
+      links: [
+        ["brain", "pancreas"],
+        ["pancreas", "heart"],
+        ["heart", "lungs"],
+        ["heart", "muscle"]
+      ],
+      badges: [
+        { name: "Nervous System", bg: "#7c3aed" },
+        { name: "Endocrine (Adrenals)", bg: "#9333ea" },
+        { name: "Circulatory System", bg: "#dc2626" },
+        { name: "Respiratory System", bg: "#0284c7" },
+        { name: "Muscular System", bg: "#b91c1c" }
+      ],
+      chain: [
+        "1. Nervous System detects a sudden threat and signals the adrenal glands.",
+        "2. Endocrine System releases adrenaline hormone directly into the bloodstream.",
+        "3. Circulatory & Respiratory Systems boost pulse and oxygen intake to fuel instant muscle action."
+      ],
+      stim: "Sudden Threat / Startle",
+      mess: "Nerve Impulses + Adrenaline",
+      goal: "Rapid Survival Readiness",
+      hitNode: "pancreas"
+    },
+    {
+      short: "4. 37°C Body Temp",
+      tag: "SCENARIO 4 OF 8 • THERMOREGULATION",
+      title: "4. Maintaining 37°C Body Temperature",
+      job: "Your brain's hypothalamus acts like a thermostat. In freezing weather, skin blood vessels narrow to trap heat and muscles shiver to generate warmth. In hot weather, skin blood vessels widen and sweat glands release water to cool the body.",
+      activeNodes: ["brain", "skin", "heart", "muscle"],
+      links: [
+        ["skin", "brain"],
+        ["brain", "heart"],
+        ["heart", "skin"],
+        ["brain", "muscle"]
+      ],
+      badges: [
+        { name: "Nervous (Hypothalamus)", bg: "#7c3aed" },
+        { name: "Integumentary (Skin)", bg: "#059669" },
+        { name: "Circulatory System", bg: "#dc2626" },
+        { name: "Muscular (Shivering)", bg: "#b91c1c" }
+      ],
+      chain: [
+        "1. Integumentary System temperature sensors alert the brain's hypothalamus of cold or heat.",
+        "2. Circulatory System constricts skin vessels in cold (to save heat) or widens them in heat (to release heat).",
+        "3. Muscular System triggers rapid shivering in cold, while sweat glands cool skin in heat."
+      ],
+      stim: "External Cold or Heat Shift",
+      mess: "Sensory Nerves & Blood Flow",
+      goal: "Stable 37°C Internal Temp",
+      hitNode: "skin"
+    },
+    {
+      short: "5. Blood Sugar",
+      tag: "SCENARIO 5 OF 8 • GLUCOSE HOMEOSTASIS",
+      title: "5. Blood Sugar Balance (Insulin & Glucagon)",
+      job: "After a meal, digested glucose enters the bloodstream. The pancreas (endocrine system) detects rising sugar and releases insulin, telling liver and muscle cells to absorb glucose. Between meals, glucagon releases stored sugar back into blood.",
+      activeNodes: ["stomach", "pancreas", "heart", "muscle"],
+      links: [
+        ["stomach", "heart"],
+        ["heart", "pancreas"],
+        ["pancreas", "muscle"]
+      ],
+      badges: [
+        { name: "Digestive System", bg: "#d97706" },
+        { name: "Endocrine (Pancreas)", bg: "#9333ea" },
+        { name: "Circulatory System", bg: "#dc2626" },
+        { name: "Muscular & Liver Cells", bg: "#b91c1c" }
+      ],
+      chain: [
+        "1. Digestive System breaks down starch into glucose and absorbs it into the blood.",
+        "2. Endocrine System (Pancreas) releases insulin hormone into the circulatory system.",
+        "3. Muscular & Liver Cells unlock glucose channels to store energy and return blood sugar to normal."
+      ],
+      stim: "Meal Digestion / Fasting",
+      mess: "Insulin & Glucagon Hormones",
+      goal: "Balanced Blood Glucose",
+      hitNode: "stomach"
+    },
+    {
+      short: "6. Water & Waste",
+      tag: "SCENARIO 6 OF 8 • FLUID & pH HOMEOSTASIS",
+      title: "6. Water, Salt & Waste Balance",
+      job: "When you become dehydrated, the brain's pituitary gland releases ADH hormone into the blood. ADH signals the excretory system (kidneys) to reabsorb more water back into the bloodstream while filtering out toxic urea and excess acid.",
+      activeNodes: ["brain", "pancreas", "heart", "kidneys", "stomach"],
+      links: [
+        ["brain", "pancreas"],
+        ["pancreas", "heart"],
+        ["heart", "kidneys"],
+        ["stomach", "heart"]
+      ],
+      badges: [
+        { name: "Nervous & Endocrine (ADH)", bg: "#7c3aed" },
+        { name: "Excretory (Kidneys)", bg: "#0891b2" },
+        { name: "Circulatory System", bg: "#dc2626" },
+        { name: "Digestive (Water Intake)", bg: "#d97706" }
+      ],
+      chain: [
+        "1. Brain & Pituitary Gland detect concentrated blood and release ADH hormone.",
+        "2. Circulatory System carries ADH and urea-rich blood to the kidneys.",
+        "3. Excretory System (Nephrons) saves water for blood and excretes concentrated urine."
+      ],
+      stim: "Low Blood Water / Protein Waste",
+      mess: "ADH Hormone & Renal Blood",
+      goal: "Clean Blood, Water & pH 7.4",
+      hitNode: "kidneys"
+    },
+    {
+      short: "7. Reflex Arc",
+      tag: "SCENARIO 7 OF 8 • RAPID PROTECTIVE REFLEX",
+      title: "7. Hot Object Reflex Arc",
+      job: "If your hand touches a hot stove, skin pain receptors send an urgent signal to the spinal cord (nervous system), which immediately commands arm muscles to contract and pull your arm bones away—protecting tissues before the pain signal even reaches your brain.",
+      activeNodes: ["skin", "brain", "muscle", "bone"],
+      links: [
+        ["skin", "brain"],
+        ["brain", "muscle"],
+        ["muscle", "bone"]
+      ],
+      badges: [
+        { name: "Integumentary (Pain Sensors)", bg: "#059669" },
+        { name: "Nervous (Spinal Reflex)", bg: "#7c3aed" },
+        { name: "Muscular System", bg: "#b91c1c" },
+        { name: "Skeletal System", bg: "#475569" }
+      ],
+      chain: [
+        "1. Integumentary System heat/pain receptors fire an electrical impulse along sensory neurons.",
+        "2. Nervous System (Spinal Cord) routes an instant motor command back to the arm.",
+        "3. Muscular & Skeletal Systems contract biceps to pull the radius/ulna away from danger."
+      ],
+      stim: "Extreme Heat on Skin",
+      mess: "Fast Electrical Nerve Impulse",
+      goal: "Prevent Tissue Burn Damage",
+      hitNode: "brain"
+    },
+    {
+      short: "8. Immune Defense",
+      tag: "SCENARIO 8 OF 8 • PATHOGEN DEFENSE",
+      title: "8. Fighting Infection (Immune Teamwork)",
+      job: "When bacteria enter through a cut in the skin, red marrow inside bones produces extra white blood cells, the circulatory system rushes them to the wound, and the brain raises body temperature (fever) to slow pathogen growth.",
+      activeNodes: ["skin", "bone", "heart", "brain"],
+      links: [
+        ["skin", "brain"],
+        ["bone", "heart"],
+        ["heart", "skin"],
+        ["brain", "heart"]
+      ],
+      badges: [
+        { name: "Integumentary (Barrier)", bg: "#059669" },
+        { name: "Skeletal (Red Marrow)", bg: "#475569" },
+        { name: "Circulatory (WBC Transport)", bg: "#dc2626" },
+        { name: "Nervous (Fever Control)", bg: "#7c3aed" }
+      ],
+      chain: [
+        "1. Integumentary System provides the first physical barrier; a break triggers chemical alarm signals.",
+        "2. Skeletal System red bone marrow manufactures white blood cells (leukocytes).",
+        "3. Circulatory System delivers white blood cells to engulf bacteria while the brain triggers a protective fever."
+      ],
+      stim: "Cut Skin & Invading Bacteria",
+      mess: "White Blood Cells & Cytokines",
+      goal: "Destroy Pathogens & Heal",
+      hitNode: "bone"
+    }
+  ];
+
+  var currentStageIndex = 0;
+  var pulseTimer = 2.4;
+  var voiceEnabled = true;
+  var selectedVoice = null;
+  var lastTime = 0;
+  var animClock = 0;
+
+  var canvas = document.getElementById("networkCanvas");
+  var ctx = canvas.getContext("2d");
+  var btnPrev = document.getElementById("btnPrev");
+  var btnNext = document.getElementById("btnNext");
+  var btnVoice = document.getElementById("btnVoice");
+  var btnReplayAudio = document.getElementById("btnReplayAudio");
+  var voiceSelect = document.getElementById("voiceSelect");
+  var stepButtonsWrap = document.getElementById("stepButtons");
+
+  // Build 8 Scenario Buttons
+  SCENARIOS.forEach(function(sc, idx) {
+    var btn = document.createElement("button");
+    btn.className = "step-btn" + (idx === 0 ? " active" : "");
+    btn.textContent = sc.short;
+    btn.onclick = function() {
+      selectScenario(idx, true);
+    };
+    stepButtonsWrap.appendChild(btn);
+  });
+
+  // Load Google UK English Male by default
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    var voices = window.speechSynthesis.getVoices();
+    if (!voices || voices.length === 0) return;
+
+    voiceSelect.innerHTML = "";
+    var bestIdx = 0;
+
+    voices.forEach(function(v, idx) {
+      var opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = v.name + " (" + v.lang + ")";
+      voiceSelect.appendChild(opt);
+
+      if (v.name.toLowerCase().indexOf("google uk english male") !== -1) {
+        bestIdx = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIdx;
+    selectedVoice = voices[bestIdx] || null;
+  }
+
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  voiceSelect.onchange = function() {
+    if (!("speechSynthesis" in window)) return;
+    var voices = window.speechSynthesis.getVoices();
+    selectedVoice = voices[parseInt(voiceSelect.value, 10)] || null;
+    speakScenario(currentStageIndex);
+  };
+
+  function speakScenario(idx) {
+    if (!voiceEnabled || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var sc = SCENARIOS[idx];
+      var utter = new SpeechSynthesisUtterance(sc.title + ". " + sc.job);
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.pitch = 1.0;
+      utter.rate = 1.12;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function selectScenario(idx, allowSpeech) {
+    if (idx < 0) idx = 0;
+    if (idx >= SCENARIOS.length) idx = SCENARIOS.length - 1;
+
+    currentStageIndex = idx;
+    pulseTimer = 2.6;
+
+    var sc = SCENARIOS[idx];
+    document.getElementById("jobTag").textContent = sc.tag;
+    document.getElementById("organTitle").textContent = sc.title;
+    document.getElementById("organJob").textContent = sc.job;
+    document.getElementById("statStim").textContent = sc.stim;
+    document.getElementById("statMess").textContent = sc.mess;
+    document.getElementById("statGoal").textContent = sc.goal;
+
+    // Badges
+    var badgesWrap = document.getElementById("badgesWrap");
+    badgesWrap.innerHTML = "";
+    sc.badges.forEach(function(b) {
+      var span = document.createElement("span");
+      span.className = "sys-pill";
+      span.style.background = b.bg;
+      span.textContent = b.name;
+      badgesWrap.appendChild(span);
+    });
+
+    // Relay Chain Steps
+    var chainWrap = document.getElementById("chainSteps");
+    chainWrap.innerHTML = "";
+    sc.chain.forEach(function(line) {
+      var div = document.createElement("div");
+      div.className = "chain-item";
+      div.textContent = line;
+      chainWrap.appendChild(div);
+    });
+
+    var btns = stepButtonsWrap.children;
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = "step-btn" + (i === idx ? " active" : "");
+    }
+
+    if (allowSpeech) {
+      speakScenario(idx);
+    }
+  }
+
+  btnPrev.onclick = function() { selectScenario(currentStageIndex - 1, true); };
+  btnNext.onclick = function() { selectScenario(currentStageIndex + 1, true); };
+  btnReplayAudio.onclick = function() {
+    pulseTimer = 2.2;
+    speakScenario(currentStageIndex);
+  };
+
+  btnVoice.onclick = function() {
+    voiceEnabled = !voiceEnabled;
+    if (voiceEnabled) {
+      btnVoice.innerHTML = "&#128266; Voice: ON";
+      btnVoice.classList.remove("off");
+      speakScenario(currentStageIndex);
+    } else {
+      btnVoice.innerHTML = "&#128263; Voice: OFF";
+      btnVoice.classList.add("off");
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+  };
+
+  // Click any node on the body diagram to jump to a scenario centered on that system
+  canvas.onclick = function(e) {
+    var rect = canvas.getBoundingClientRect();
+    var scaleX = canvas.width / rect.width;
+    var scaleY = canvas.height / rect.height;
+    var mx = (e.clientX - rect.left) * scaleX;
+    var my = (e.clientY - rect.top) * scaleY;
+
+    var clickedKey = null;
+    var bestDist = 36;
+    Object.keys(NODES).forEach(function(key) {
+      var n = NODES[key];
+      var d = Math.hypot(mx - n.x, my - n.y);
+      if (d <= bestDist) {
+        bestDist = d;
+        clickedKey = key;
+      }
+    });
+
+    if (clickedKey) {
+      for (var i = 0; i < SCENARIOS.length; i++) {
+        if (SCENARIOS[i].hitNode === clickedKey) {
+          selectScenario(i, true);
+          return;
+        }
+      }
+    }
+  };
+
+  function drawSilhouette() {
+    ctx.save();
+    var bodyGrad = ctx.createLinearGradient(110, 24, 370, 560);
+    bodyGrad.addColorStop(0, "#f1f5f9");
+    bodyGrad.addColorStop(1, "#e2e8f0");
+    ctx.fillStyle = bodyGrad;
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 2;
+
+    // Head
+    ctx.beginPath();
+    ctx.ellipse(240, 66, 36, 44, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Torso, Arms & Legs
+    ctx.beginPath();
+    ctx.moveTo(220, 108);
+    ctx.lineTo(220, 132);
+    ctx.lineTo(156, 146);
+    ctx.lineTo(126, 252);
+    ctx.lineTo(114, 336);
+    ctx.lineTo(134, 340);
+    ctx.lineTo(154, 258);
+    ctx.lineTo(176, 192);
+    ctx.lineTo(182, 342);
+    ctx.lineTo(184, 488);
+    ctx.lineTo(190, 608);
+    ctx.lineTo(216, 608);
+    ctx.lineTo(224, 488);
+    ctx.lineTo(234, 362);
+    ctx.lineTo(246, 362);
+    ctx.lineTo(256, 488);
+    ctx.lineTo(264, 608);
+    ctx.lineTo(290, 608);
+    ctx.lineTo(296, 488);
+    ctx.lineTo(298, 342);
+    ctx.lineTo(304, 192);
+    ctx.lineTo(326, 258);
+    ctx.lineTo(346, 340);
+    ctx.lineTo(366, 336);
+    ctx.lineTo(354, 252);
+    ctx.lineTo(324, 146);
+    ctx.lineTo(260, 132);
+    ctx.lineTo(260, 108);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Subtle internal organ shapes for anatomical grounding
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+    ctx.lineWidth = 1.5;
+    // Lungs
+    ctx.beginPath();
+    ctx.ellipse(214, 182, 22, 36, 0.1, 0, Math.PI * 2);
+    ctx.ellipse(266, 182, 22, 36, -0.1, 0, Math.PI * 2);
+    ctx.stroke();
+    // Femur line
+    ctx.beginPath();
+    ctx.moveTo(278, 362); ctx.lineTo(278, 482);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawNetwork(timeSec) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawSilhouette();
+
+    var sc = SCENARIOS[currentStageIndex];
+
+    // 1. Draw Active Relay Connection Lines & Traveling Signal Pulses
+    sc.links.forEach(function(pair, idx) {
+      var n1 = NODES[pair[0]];
+      var n2 = NODES[pair[1]];
+
+      ctx.save();
+      ctx.strokeStyle = "#0d9488";
+      ctx.lineWidth = 3.5;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(n1.x, n1.y);
+      ctx.lineTo(n2.x, n2.y);
+      ctx.stroke();
+      ctx.restore();
+
+      // Animated traveling signal dot along each active pathway
+      var t = ((timeSec * 0.85) + idx * 0.25) % 1;
+      var px = n1.x + (n2.x - n1.x) * t;
+      var py = n1.y + (n2.y - n1.y) * t;
+
+      ctx.save();
+      ctx.shadowColor = "#14b8a6";
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = "#fde047";
+      ctx.strokeStyle = "#0f766e";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // 2. Draw All 9 System Nodes (Highlighting Active Ones)
+    Object.keys(NODES).forEach(function(key) {
+      var n = NODES[key];
+      var isActive = sc.activeNodes.indexOf(key) !== -1;
+      var pulse = (isActive && pulseTimer > 0) ? Math.sin(timeSec * 10) * 2.2 : 0;
+
+      ctx.save();
+      if (isActive) {
+        ctx.shadowColor = n.color;
+        ctx.shadowBlur = 16;
+      }
+      ctx.fillStyle = isActive ? n.color : "#cbd5e1";
+      ctx.strokeStyle = isActive ? "#ffffff" : "#64748b";
+      ctx.lineWidth = isActive ? 3 : 1.5;
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, (isActive ? 14 : 9) + pulse, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // 3. Draw Callout Labels & Leader Lines
+    ctx.save();
+    ctx.font = "600 10.5px Segoe UI, sans-serif";
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 1;
+
+    function drawNodeLabel(key, lx, ly) {
+      var n = NODES[key];
+      var isActive = sc.activeNodes.indexOf(key) !== -1;
+      ctx.fillStyle = isActive ? "#0f172a" : "#64748b";
+      ctx.font = (isActive ? "700 " : "600 ") + "10.5px Segoe UI, sans-serif";
+      ctx.beginPath();
+      ctx.moveTo(lx + (lx < n.x ? ctx.measureText(n.label).width + 4 : -4), ly - 4);
+      ctx.lineTo(n.x, n.y);
+      ctx.stroke();
+      ctx.fillText(n.label, lx, ly);
+    }
+
+    drawNodeLabel("brain", 30, 56);
+    drawNodeLabel("lungs", 24, 166);
+    drawNodeLabel("heart", 326, 174);
+    drawNodeLabel("muscle", 18, 224);
+    drawNodeLabel("pancreas", 326, 218);
+    drawNodeLabel("skin", 342, 262);
+    drawNodeLabel("stomach", 326, 306);
+    drawNodeLabel("kidneys", 22, 306);
+    drawNodeLabel("bone", 322, 422);
+    ctx.restore();
+  }
+
+  function loop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    var dt = (timestamp - lastTime) / 1000;
+    lastTime = timestamp;
+    animClock += dt;
+
+    if (pulseTimer > 0) {
+      pulseTimer = Math.max(0, pulseTimer - dt);
+    }
+
+    drawNetwork(animClock);
+    requestAnimationFrame(loop);
+  }
+
+  selectScenario(0, false);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
