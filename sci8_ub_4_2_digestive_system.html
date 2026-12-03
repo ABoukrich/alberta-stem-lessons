@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 Human Digestive System & pH Explorer (Alberta POS Unit B)</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: #eef2f6;
+    color: #1e293b;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #ffffff;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .header h1 { margin: 0; font-size: 1.35rem; }
+  .header p { margin: 4px 0 0; font-size: 0.88rem; color: #cbd5e1; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 24px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: center;
+  }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+  }
+  button:active { transform: scale(0.97); }
+  #btnPrev, #btnNext { background: #0f172a; color: #fff; }
+  #btnPrev:hover, #btnNext:hover { background: #334155; }
+  #btnVoice { background: #2563eb; color: #fff; }
+  #btnVoice.off { background: #64748b; }
+  #btnReplayAudio { background: #e0f2fe; color: #0369a1; }
+  #btnReplayAudio:hover { background: #bae6fd; }
+  select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 0.88rem;
+    max-width: 230px;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 520px 1fr;
+    gap: 0;
+  }
+  @media (max-width: 940px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .canvas-panel {
+    padding: 16px;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  canvas {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+  }
+  .info-panel {
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .step-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .step-btn {
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+    text-align: center;
+    border: 2px solid transparent;
+  }
+  .step-btn:hover { background: #cbd5e1; }
+  .step-btn.active {
+    background: #1d4ed8;
+    color: #ffffff;
+    border-color: #1e3a8a;
+    box-shadow: 0 3px 8px rgba(29, 78, 216, 0.25);
+  }
+  .job-banner {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border-left: 6px solid #22c55e;
+  }
+  .job-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: #1e293b;
+    color: #4ade80;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .job-banner h2 { margin: 0 0 6px; font-size: 1.3rem; color: #f8fafc; }
+  .job-banner p { margin: 0; font-size: 0.96rem; line-height: 1.52; color: #e2e8f0; }
+
+  /* Dedicated Interactive pH Meter Card */
+  .ph-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .ph-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ph-header h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #0f172a;
+  }
+  .ph-badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: #16a34a;
+  }
+  .ph-spectrum-wrap {
+    position: relative;
+    padding-top: 18px;
+    margin-bottom: 6px;
+  }
+  .ph-pointer {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    transition: left 0.4s ease;
+    text-align: center;
+  }
+  .ph-pointer-label {
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .ph-pointer-arrow {
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #0f172a;
+    margin: 0 auto;
+  }
+  .ph-spectrum {
+    height: 16px;
+    border-radius: 999px;
+    background: linear-gradient(to right,
+      #dc2626 0%,     /* pH 0-1 Strong Acid */
+      #f97316 21%,    /* pH 3 Acid */
+      #facc15 42%,    /* pH 6 Weak Acid */
+      #22c55e 50%,    /* pH 7 Neutral */
+      #06b6d4 64%,    /* pH 9 Weak Base */
+      #2563eb 82%,    /* pH 11-12 Base */
+      #6d28d9 100%    /* pH 14 Strong Base */
+    );
+    border: 1px solid rgba(15, 23, 42, 0.15);
+  }
+  .ph-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 4px;
+  }
+  .ph-explain {
+    margin: 8px 0 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: #334155;
+    background: #ffffff;
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px;
+  }
+  .stat-label { font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+  .stat-val { font-size: 0.9rem; font-weight: 700; color: #0f172a; margin-top: 3px; }
+  .nutrients {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .nutrients h3 { margin: 0 0 8px; font-size: 0.92rem; color: #334155; }
+  .bar-row { margin-bottom: 7px; }
+  .bar-header { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; }
+  .bar-bg { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Human Digestive System &amp; pH Explorer</h1>
+      <p>Grade 8 Science • Alberta Program of Studies (Unit B: Cells &amp; Systems — Mechanical, Chemical &amp; pH Environments)</p>
+    </div>
+    <div style="background:#1e293b;padding:7px 13px;border-radius:8px;font-size:0.84rem;color:#93c5fd;">
+      Click any Step or Organ to move bolus &amp; measure pH
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btnPrev">&larr; Previous Step</button>
+    <button id="btnNext">Next Step &rarr;</button>
+    <button id="btnVoice">&#128266; Voice: ON</button>
+    <button id="btnReplayAudio">&#128257; Read Step Again</button>
+    <select id="voiceSelect" title="Choose Narrator Voice">
+      <option value="">Google UK English Male</option>
+    </select>
+  </div>
+
+  <div class="main-grid">
+    <div class="canvas-panel">
+      <canvas id="anatomyCanvas" width="480" height="650"></canvas>
+      <div style="font-size:0.8rem;color:#64748b;margin-top:8px;">
+        Click any step button or click directly on an organ in the diagram.
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="step-grid" id="stepButtons"></div>
+
+      <div class="job-banner">
+        <div class="job-tag" id="jobTag">STEP 1 OF 8 • MECHANICAL &amp; CHEMICAL</div>
+        <h2 id="organTitle">1. Mouth &amp; Salivary Glands</h2>
+        <p id="organJob">
+          Teeth chew and grind food into smaller pieces to increase surface area (mechanical digestion). Three pairs of salivary glands release saliva containing the enzyme amylase, which begins breaking down starches into simple sugars at a neutral pH of 7.0.
+        </p>
+      </div>
+
+      <!-- Interactive pH Scale & Chemical Environment Meter -->
+      <div class="ph-card">
+        <div class="ph-header">
+          <h3>&#9879;&#65039; Organ pH Scale &amp; Enzyme Environment</h3>
+          <span class="ph-badge" id="phBadge" style="background:#16a34a;">pH 7.0 • NEUTRAL</span>
+        </div>
+        <div class="ph-spectrum-wrap">
+          <div class="ph-pointer" id="phPointer" style="left:50%;">
+            <div class="ph-pointer-label" id="phPointerLabel">pH 7.0</div>
+            <div class="ph-pointer-arrow"></div>
+          </div>
+          <div class="ph-spectrum"></div>
+          <div class="ph-ticks">
+            <span>0 (Strong Acid)</span>
+            <span>3</span>
+            <span>7 (Neutral)</span>
+            <span>11</span>
+            <span>14 (Strong Base)</span>
+          </div>
+        </div>
+        <p class="ph-explain" id="phExplain">
+          <strong>Why pH 7.0 matters:</strong> Salivary amylase works best in a neutral environment. If food becomes too acidic too early, amylase stops breaking down starches.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Digestion Type</div>
+          <div class="stat-val" id="statType">Mechanical + Chemical</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Key Secretion / Enzyme</div>
+          <div class="stat-val" id="statEnzyme">Salivary Amylase</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Chemical Condition</div>
+          <div class="stat-val" id="statPH">pH 7.0 (Neutral)</div>
+        </div>
+      </div>
+
+      <div class="nutrients">
+        <h3>Nutrient Breakdown &amp; Absorption at Current Step</h3>
+        <div class="bar-row">
+          <div class="bar-header"><span>Starch &rarr; Glucose (Carbohydrates)</span><span id="valCarb">20%</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="barCarb" style="width:20%;background:#f59e0b;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span>Proteins &rarr; Amino Acids</span><span id="valProt">0%</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="barProt" style="width:0%;background:#ef4444;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span>Fats &rarr; Fatty Acids &amp; Glycerol</span><span id="valFat">0%</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="barFat" style="width:0%;background:#10b981;"></div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom:0;">
+          <div class="bar-header"><span>Water &amp; Vitamin Reabsorption</span><span id="valWater">0%</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="barWater" style="width:0%;background:#3b82f6;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STAGES = [
+    {
+      id: "mouth",
+      short: "1. Mouth (pH 7.0)",
+      tag: "STEP 1 OF 8 • MECHANICAL & CHEMICAL",
+      title: "1. Mouth & Salivary Glands",
+      job: "Teeth chew and grind food into smaller pieces to increase surface area (mechanical digestion). Three pairs of salivary glands release saliva containing the enzyme amylase, which begins breaking down starches into simple sugars at a neutral pH of 7.0.",
+      type: "Mechanical + Chemical",
+      enzyme: "Salivary Amylase",
+      ph: "pH 7.0 (Neutral)",
+      phVal: 7.0,
+      phBadgeText: "pH 7.0 • NEUTRAL",
+      phColor: "#16a34a",
+      phExplain: "<strong>Why pH 7.0 matters:</strong> Salivary amylase requires a neutral pH (6.8–7.2) to break starch chains into maltose sugar and protect tooth enamel from acid erosion.",
+      targetT: 0.00,
+      hitBox: { x: 185, y: 112, r: 36 },
+      nutrients: [20, 0, 0, 0]
+    },
+    {
+      id: "esophagus",
+      short: "2. Esophagus (pH 7.0)",
+      tag: "STEP 2 OF 8 • TRANSPORT (PERISTALSIS)",
+      title: "2. Pharynx & Esophagus",
+      job: "The tongue pushes the chewed food ball (bolus) to the back of the throat. The epiglottis flap closes over the windpipe while wave-like smooth muscle contractions called peristalsis squeeze the bolus down into the stomach, keeping the environment neutral at pH 7.0.",
+      type: "Mechanical Transport",
+      enzyme: "Mucus Lubrication",
+      ph: "pH 7.0 (Neutral)",
+      phVal: 7.0,
+      phBadgeText: "pH 7.0 • NEUTRAL",
+      phColor: "#16a34a",
+      phExplain: "<strong>Why pH 7.0 matters:</strong> A ring of muscle (the lower esophageal sphincter) keeps harsh stomach acid out of the esophagus. If acid leaks upward, it causes heartburn.",
+      targetT: 0.15,
+      hitBox: { x: 235, y: 195, r: 28 },
+      nutrients: [25, 0, 0, 0]
+    },
+    {
+      id: "stomach",
+      short: "3. Stomach (pH 2.0)",
+      tag: "STEP 3 OF 8 • CHURNING & STRONG ACID",
+      title: "3. Stomach",
+      job: "Three layers of smooth muscle churn food into a liquid paste called chyme. Gastric glands secrete hydrochloric acid (HCl) which drops the pH to 2.0, killing harmful bacteria and activating the enzyme pepsin to digest proteins, while thick mucus protects the stomach wall.",
+      type: "Mechanical + Chemical",
+      enzyme: "HCl Acid + Pepsin",
+      ph: "pH 2.0 (Strong Acid)",
+      phVal: 2.0,
+      phBadgeText: "pH 2.0 • STRONG ACID",
+      phColor: "#dc2626",
+      phExplain: "<strong>Why pH 2.0 matters:</strong> Hydrochloric acid uncoils tough protein strands and turns inactive pepsinogen into active pepsin. Thick alkaline mucus prevents the stomach from digesting itself.",
+      targetT: 0.27,
+      hitBox: { x: 268, y: 298, r: 38 },
+      nutrients: [25, 55, 5, 5]
+    },
+    {
+      id: "liver",
+      short: "4. Liver/Bile (pH 7.6)",
+      tag: "STEP 4 OF 8 • HELPER ORGANS (ALKALINE BILE)",
+      title: "4. Liver & Gallbladder",
+      job: "Food never enters the liver or gallbladder. Instead, the liver produces slightly basic bile (pH 7.6) and the gallbladder stores and releases it into the duodenum to help neutralize stomach acid and emulsify large fat droplets into tiny droplets.",
+      type: "Helper Organ (Secretion)",
+      enzyme: "Bile Salts (Emulsifier)",
+      ph: "pH 7.6 (Slightly Basic)",
+      phVal: 7.6,
+      phBadgeText: "pH 7.6 • SLIGHTLY BASIC",
+      phColor: "#0284c7",
+      phExplain: "<strong>Why pH 7.6 matters:</strong> Bile salts act like dish soap on grease—breaking big fat globs into tiny droplets at an alkaline pH so fat-digesting enzymes can attack them.",
+      targetT: 0.37,
+      hitBox: { x: 192, y: 278, r: 42 },
+      nutrients: [40, 65, 55, 10]
+    },
+    {
+      id: "pancreas",
+      short: "5. Pancreas (pH 8.0)",
+      tag: "STEP 5 OF 8 • HELPER ORGAN (NEUTRALIZER)",
+      title: "5. Pancreas",
+      job: "Tucked behind the stomach, the pancreas secretes basic sodium bicarbonate (pH 8.0) to neutralize the pH 2.0 acid arriving from the stomach, along with pancreatic amylase, trypsin, and lipase enzymes.",
+      type: "Helper Organ (Secretion)",
+      enzyme: "Bicarbonate + Enzymes",
+      ph: "pH 8.0 (Basic / Alkaline)",
+      phVal: 8.0,
+      phBadgeText: "pH 8.0 • BASIC (ALKALINE)",
+      phColor: "#2563eb",
+      phExplain: "<strong>Why pH 8.0 matters:</strong> Sodium bicarbonate (baking soda) rapidly raises the pH from 2.0 up to ~7.5–8.0 so acid does not burn the small intestine and alkaline enzymes can activate.",
+      targetT: 0.41,
+      hitBox: { x: 256, y: 342, r: 30 },
+      nutrients: [80, 85, 80, 15]
+    },
+    {
+      id: "small",
+      short: "6. Small Int. (pH 7.5)",
+      tag: "STEP 6 OF 8 • NEUTRALIZATION & ABSORPTION",
+      title: "6. Small Intestine (Villi)",
+      job: "Inside this 6-metre coiled tube at a slightly basic pH of 7.5, intestinal enzymes finish breaking down all nutrients. Millions of finger-like villi then absorb glucose, amino acids, and fatty acids directly into blood capillaries.",
+      type: "Chemical + Absorption",
+      enzyme: "Intestinal Enzymes + Villi",
+      ph: "pH 7.5 (Slightly Basic)",
+      phVal: 7.5,
+      phBadgeText: "pH 7.5 • SLIGHTLY BASIC",
+      phColor: "#0891b2",
+      phExplain: "<strong>Why pH 7.5 matters:</strong> Small intestine enzymes (maltase, peptidase, lipase) are specifically shaped to work at pH 7.4–7.8—they would denature and stop working in stomach acid.",
+      targetT: 0.52,
+      hitBox: { x: 238, y: 428, r: 40 },
+      nutrients: [100, 100, 100, 35]
+    },
+    {
+      id: "large",
+      short: "7. Large Int. (pH 6.5)",
+      tag: "STEP 7 OF 8 • WATER RECOVERY",
+      title: "7. Large Intestine (Colon)",
+      job: "Remaining undigested fiber and liquid enter the large intestine where water and minerals are absorbed back into the bloodstream. Helpful gut bacteria ferment fiber into mild organic acids, bringing the colon to a slightly acidic pH of 6.5.",
+      type: "Water Absorption",
+      enzyme: "Gut Microbiome Bacteria",
+      ph: "pH 6.5 (Slightly Acidic)",
+      phVal: 6.5,
+      phBadgeText: "pH 6.5 • SLIGHTLY ACIDIC",
+      phColor: "#ca8a04",
+      phExplain: "<strong>Why pH 6.5 matters:</strong> Helpful gut bacteria produce Vitamin K and B vitamins while keeping the colon slightly acidic (pH 6.0–6.8), which prevents harmful bacteria from multiplying.",
+      targetT: 0.78,
+      hitBox: { x: 296, y: 415, r: 34 },
+      nutrients: [100, 100, 100, 95]
+    },
+    {
+      id: "rectum",
+      short: "8. Rectum (pH 6.5)",
+      tag: "STEP 8 OF 8 • ELIMINATION",
+      title: "8. Rectum & Anus",
+      job: "Solid undigested waste (feces) at roughly pH 6.5 is stored in the rectum until muscular sphincters push it out of the body through the anus, completing the digestive journey.",
+      type: "Elimination",
+      enzyme: "Muscular Sphincters",
+      ph: "pH 6.5 (Slightly Acidic)",
+      phVal: 6.5,
+      phBadgeText: "pH 6.5 • SLIGHTLY ACIDIC",
+      phColor: "#ca8a04",
+      phExplain: "<strong>Why pH 6.5 matters:</strong> Maintaining a healthy, slightly acidic waste pH around 6.5 reflects balanced water reabsorption and healthy gut flora.",
+      targetT: 0.97,
+      hitBox: { x: 238, y: 538, r: 30 },
+      nutrients: [100, 100, 100, 100]
+    }
+  ];
+
+  // Anatomical waypoint path matching the realistic organ layout
+  var PATH_POINTS = [
+    { x: 182, y: 114 }, // 0.00 Mouth teeth
+    { x: 210, y: 116 }, // Back of oral cavity
+    { x: 232, y: 128 }, // Pharynx
+    { x: 236, y: 165 }, // Upper esophagus
+    { x: 236, y: 205 }, // Mid esophagus
+    { x: 236, y: 245 }, // Lower esophagus
+    { x: 244, y: 268 }, // Cardiac sphincter / stomach entry
+    { x: 274, y: 288 }, // Stomach body
+    { x: 282, y: 316 }, // Greater curvature
+    { x: 256, y: 334 }, // Pylorus
+    { x: 216, y: 340 }, // Duodenum (bile & pancreatic entry)
+    { x: 208, y: 364 }, // Duodenal flexure
+    { x: 258, y: 382 }, // Jejunum loop 1
+    { x: 212, y: 402 }, // Jejunum loop 2
+    { x: 266, y: 420 }, // Ileum loop 3
+    { x: 212, y: 438 }, // Ileum loop 4
+    { x: 260, y: 456 }, // Ileum loop 5
+    { x: 188, y: 478 }, // Ileocecal valve -> Cecum
+    { x: 182, y: 425 }, // Ascending colon
+    { x: 184, y: 376 }, // Hepatic flexure
+    { x: 222, y: 362 }, // Transverse colon right
+    { x: 264, y: 366 }, // Transverse colon left
+    { x: 296, y: 382 }, // Splenic flexure
+    { x: 296, y: 432 }, // Descending colon
+    { x: 290, y: 478 }, // Sigmoid curve 1
+    { x: 256, y: 498 }, // Sigmoid curve 2
+    { x: 238, y: 522 }, // Rectum
+    { x: 238, y: 554 }  // Anus
+  ];
+
+  var canvas = document.getElementById("anatomyCanvas");
+  var ctx = canvas.getContext("2d");
+  var btnPrev = document.getElementById("btnPrev");
+  var btnNext = document.getElementById("btnNext");
+  var btnVoice = document.getElementById("btnVoice");
+  var btnReplayAudio = document.getElementById("btnReplayAudio");
+  var voiceSelect = document.getElementById("voiceSelect");
+  var stepButtonsWrap = document.getElementById("stepButtons");
+
+  var currentStageIndex = 0;
+  var currentT = STAGES[0].targetT;
+  var targetT = STAGES[0].targetT;
+  var isTransitioning = false;
+  var actionTimer = 1.6;
+  var voiceEnabled = true;
+  var selectedVoice = null;
+  var lastTime = 0;
+  var animClock = 0;
+
+  // Build Step Buttons
+  STAGES.forEach(function(st, idx) {
+    var btn = document.createElement("button");
+    btn.className = "step-btn" + (idx === 0 ? " active" : "");
+    btn.textContent = st.short;
+    btn.onclick = function() {
+      selectStep(idx, true);
+    };
+    stepButtonsWrap.appendChild(btn);
+  });
+
+  // Load Google UK English Male by default
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    var voices = window.speechSynthesis.getVoices();
+    if (!voices || voices.length === 0) return;
+
+    voiceSelect.innerHTML = "";
+    var bestIdx = 0;
+
+    voices.forEach(function(v, idx) {
+      var opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = v.name + " (" + v.lang + ")";
+      voiceSelect.appendChild(opt);
+
+      if (v.name.toLowerCase().indexOf("google uk english male") !== -1) {
+        bestIdx = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIdx;
+    selectedVoice = voices[bestIdx] || null;
+  }
+
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  voiceSelect.onchange = function() {
+    if (!("speechSynthesis" in window)) return;
+    var voices = window.speechSynthesis.getVoices();
+    selectedVoice = voices[parseInt(voiceSelect.value, 10)] || null;
+    speakStage(currentStageIndex);
+  };
+
+  function speakStage(idx) {
+    if (!voiceEnabled || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var st = STAGES[idx];
+      var utter = new SpeechSynthesisUtterance(st.title + ". " + st.job);
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.pitch = 1.0;
+      utter.rate = 1.12;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function selectStep(idx, allowSpeech) {
+    if (idx < 0) idx = 0;
+    if (idx >= STAGES.length) idx = STAGES.length - 1;
+
+    currentStageIndex = idx;
+    targetT = STAGES[idx].targetT;
+    isTransitioning = true;
+    actionTimer = 2.0;
+
+    var st = STAGES[idx];
+    document.getElementById("jobTag").textContent = st.tag;
+    document.getElementById("organTitle").textContent = st.title;
+    document.getElementById("organJob").textContent = st.job;
+    document.getElementById("statType").textContent = st.type;
+    document.getElementById("statEnzyme").textContent = st.enzyme;
+    document.getElementById("statPH").textContent = st.ph;
+
+    // Update pH Scale Pointer & Explanation
+    var pct = (st.phVal / 14) * 100;
+    document.getElementById("phPointer").style.left = pct + "%";
+    document.getElementById("phPointerLabel").textContent = "pH " + st.phVal.toFixed(1);
+    var badge = document.getElementById("phBadge");
+    badge.textContent = st.phBadgeText;
+    badge.style.background = st.phColor;
+    document.getElementById("phExplain").innerHTML = st.phExplain;
+
+    // Update Nutrient Bars
+    document.getElementById("valCarb").textContent = st.nutrients[0] + "%";
+    document.getElementById("barCarb").style.width = st.nutrients[0] + "%";
+    document.getElementById("valProt").textContent = st.nutrients[1] + "%";
+    document.getElementById("barProt").style.width = st.nutrients[1] + "%";
+    document.getElementById("valFat").textContent = st.nutrients[2] + "%";
+    document.getElementById("barFat").style.width = st.nutrients[2] + "%";
+    document.getElementById("valWater").textContent = st.nutrients[3] + "%";
+    document.getElementById("barWater").style.width = st.nutrients[3] + "%";
+
+    var btns = stepButtonsWrap.children;
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = "step-btn" + (i === idx ? " active" : "");
+    }
+
+    if (allowSpeech) {
+      speakStage(idx);
+    }
+  }
+
+  btnPrev.onclick = function() {
+    selectStep(currentStageIndex - 1, true);
+  };
+
+  btnNext.onclick = function() {
+    selectStep(currentStageIndex + 1, true);
+  };
+
+  btnReplayAudio.onclick = function() {
+    actionTimer = 1.6;
+    speakStage(currentStageIndex);
+  };
+
+  btnVoice.onclick = function() {
+    voiceEnabled = !voiceEnabled;
+    if (voiceEnabled) {
+      btnVoice.innerHTML = "&#128266; Voice: ON";
+      btnVoice.classList.remove("off");
+      speakStage(currentStageIndex);
+    } else {
+      btnVoice.innerHTML = "&#128263; Voice: OFF";
+      btnVoice.classList.add("off");
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+  };
+
+  canvas.onclick = function(e) {
+    var rect = canvas.getBoundingClientRect();
+    var scaleX = canvas.width / rect.width;
+    var scaleY = canvas.height / rect.height;
+    var mx = (e.clientX - rect.left) * scaleX;
+    var my = (e.clientY - rect.top) * scaleY;
+
+    var bestIdx = -1;
+    var bestDist = 9999;
+    STAGES.forEach(function(st, idx) {
+      var dx = mx - st.hitBox.x;
+      var dy = my - st.hitBox.y;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist <= st.hitBox.r && dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+
+    if (bestIdx !== -1) {
+      selectStep(bestIdx, true);
+    }
+  };
+
+  function getPointAlongPath(t) {
+    var clamped = Math.max(0, Math.min(1, t));
+    var maxIdx = PATH_POINTS.length - 1;
+    var exact = clamped * maxIdx;
+    var idx = Math.floor(exact);
+    var frac = exact - idx;
+    if (idx >= maxIdx) return PATH_POINTS[maxIdx];
+    var p1 = PATH_POINTS[idx];
+    var p2 = PATH_POINTS[idx + 1];
+    return {
+      x: p1.x + (p2.x - p1.x) * frac,
+      y: p1.y + (p2.y - p1.y) * frac
+    };
+  }
+
+  function drawRealisticAnatomy(timeSec) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // 1. Realistic Human Head, Neck & Torso Silhouette with Soft Gradient
+    ctx.save();
+    var bodyGrad = ctx.createLinearGradient(110, 40, 360, 560);
+    bodyGrad.addColorStop(0, "#f8d8c4");
+    bodyGrad.addColorStop(0.5, "#f3c6ac");
+    bodyGrad.addColorStop(1, "#eab698");
+    ctx.fillStyle = bodyGrad;
+    ctx.strokeStyle = "#c29278";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    ctx.moveTo(212, 24);
+    ctx.bezierCurveTo(168, 24, 152, 52, 150, 76);
+    ctx.lineTo(148, 84);
+    ctx.lineTo(134, 100);
+    ctx.quadraticCurveTo(133, 105, 144, 106);
+    ctx.lineTo(148, 111);
+    ctx.lineTo(144, 116);
+    ctx.lineTo(148, 122);
+    ctx.quadraticCurveTo(143, 134, 156, 139);
+    ctx.quadraticCurveTo(176, 145, 198, 144);
+    ctx.lineTo(200, 184);
+    ctx.bezierCurveTo(140, 196, 112, 224, 108, 275);
+    ctx.lineTo(116, 558);
+    ctx.quadraticCurveTo(240, 578, 364, 558);
+    ctx.lineTo(372, 275);
+    ctx.bezierCurveTo(368, 224, 340, 196, 280, 184);
+    ctx.lineTo(278, 135);
+    ctx.bezierCurveTo(298, 105, 294, 42, 248, 26);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Facial & anatomical details
+    ctx.strokeStyle = "#b07d62";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(156, 82);
+    ctx.quadraticCurveTo(164, 79, 171, 83);
+    ctx.stroke();
+    ctx.fillStyle = "#5c3d2e";
+    ctx.beginPath();
+    ctx.arc(161, 83, 2.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(246, 98, 11, -1.2, 1.4);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(198, 194);
+    ctx.quadraticCurveTo(162, 192, 135, 206);
+    ctx.moveTo(282, 194);
+    ctx.quadraticCurveTo(318, 192, 345, 206);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(180, 130, 105, 0.25)";
+    ctx.lineWidth = 5;
+    for (var r = 0; r < 5; r++) {
+      var ry = 218 + r * 18;
+      ctx.beginPath();
+      ctx.moveTo(155, ry);
+      ctx.quadraticCurveTo(240, ry + 14, 325, ry);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 2. Diaphragm Muscle Arch
+    ctx.save();
+    ctx.strokeStyle = "#be123c";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(152, 262);
+    ctx.quadraticCurveTo(240, 232, 328, 262);
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. Large Intestine (Colon with Haustra pouches)
+    ctx.save();
+    var colonPoints = [
+      { x: 186, y: 484 },
+      { x: 182, y: 446 },
+      { x: 180, y: 408 },
+      { x: 184, y: 374 },
+      { x: 214, y: 362 },
+      { x: 248, y: 364 },
+      { x: 282, y: 370 },
+      { x: 298, y: 396 },
+      { x: 298, y: 432 },
+      { x: 294, y: 468 },
+      { x: 274, y: 492 },
+      { x: 246, y: 504 },
+      { x: 238, y: 530 },
+      { x: 238, y: 556 }
+    ];
+
+    ctx.strokeStyle = "#b45309";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(184, 488);
+    ctx.quadraticCurveTo(172, 504, 180, 514);
+    ctx.stroke();
+
+    for (var h = 0; h < colonPoints.length; h++) {
+      var cp = colonPoints[h];
+      var isColonActive = (currentStageIndex === 6 && h < 12) || (currentStageIndex === 7 && h >= 11);
+      var hGrad = ctx.createRadialGradient(cp.x - 4, cp.y - 4, 3, cp.x, cp.y, 18);
+      hGrad.addColorStop(0, isColonActive ? "#fed7aa" : "#fde68a");
+      hGrad.addColorStop(0.7, isColonActive ? "#ea580c" : "#d97706");
+      hGrad.addColorStop(1, "#92400e");
+
+      ctx.fillStyle = hGrad;
+      ctx.beginPath();
+      ctx.arc(cp.x, cp.y, h >= 12 ? 12 : 16, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.strokeStyle = "rgba(255, 251, 235, 0.55)";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(colonPoints[0].x, colonPoints[0].y);
+    for (var c = 1; c < colonPoints.length - 1; c++) {
+      ctx.lineTo(colonPoints[c].x, colonPoints[c].y);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. Small Intestine
+    ctx.save();
+    var siColor = currentStageIndex === 5 ? "#e11d48" : "#f472b6";
+    var siHighlight = currentStageIndex === 5 ? "#fecdd3" : "#fbcfe8";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#9d174d";
+    ctx.lineWidth = 19;
+    ctx.beginPath();
+    ctx.moveTo(212, 344);
+    ctx.bezierCurveTo(272, 354, 272, 378, 206, 386);
+    ctx.bezierCurveTo(276, 394, 276, 418, 206, 424);
+    ctx.bezierCurveTo(276, 432, 274, 456, 208, 462);
+    ctx.bezierCurveTo(266, 468, 262, 484, 192, 480);
+    ctx.stroke();
+
+    ctx.strokeStyle = siColor;
+    ctx.lineWidth = 15;
+    ctx.stroke();
+
+    ctx.strokeStyle = siHighlight;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.restore();
+
+    // 5. Pancreas (Secretes Basic Bicarbonate pH 8.0)
+    ctx.save();
+    var panActive = currentStageIndex === 4;
+    ctx.fillStyle = panActive ? "#38bdf8" : "#fde047";
+    ctx.strokeStyle = panActive ? "#0369a1" : "#a16207";
+    ctx.lineWidth = 1.8;
+
+    var panBumps = [
+      { x: 224, y: 342, r: 11 },
+      { x: 240, y: 340, r: 10 },
+      { x: 256, y: 337, r: 9 },
+      { x: 272, y: 333, r: 8 },
+      { x: 286, y: 330, r: 6 }
+    ];
+    panBumps.forEach(function(b) {
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    });
+
+    ctx.strokeStyle = "#fef9c3";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(286, 330);
+    ctx.lineTo(214, 342);
+    ctx.stroke();
+    ctx.restore();
+
+    // 6. Esophagus
+    ctx.save();
+    ctx.strokeStyle = "#9f1239";
+    ctx.lineWidth = 16;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(222, 120);
+    ctx.quadraticCurveTo(236, 130, 236, 165);
+    ctx.lineTo(236, 260);
+    ctx.stroke();
+
+    ctx.strokeStyle = currentStageIndex === 1 ? "#fb7185" : "#f43f5e";
+    ctx.lineWidth = 12;
+    ctx.stroke();
+
+    ctx.fillStyle = "#fda4af";
+    ctx.beginPath();
+    ctx.ellipse(222, 136, 7, 3, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 7. Stomach (pH 2.0 Hydrochloric Acid Bath)
+    ctx.save();
+    var churn = (currentStageIndex === 2 && actionTimer > 0) ? Math.sin(timeSec * 14) * 3.5 : 0;
+    var stomGrad = ctx.createRadialGradient(265, 292, 8, 265, 298, 48);
+    stomGrad.addColorStop(0, currentStageIndex === 2 ? "#fecaca" : "#fecdd3");
+    stomGrad.addColorStop(0.65, currentStageIndex === 2 ? "#dc2626" : "#fb7185");
+    stomGrad.addColorStop(1, "#9f1239");
+
+    ctx.fillStyle = stomGrad;
+    ctx.strokeStyle = "#881337";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(232, 256);
+    ctx.bezierCurveTo(246, 240, 282 + churn, 246, 296 + churn, 276);
+    ctx.bezierCurveTo(308 + churn, 310, 284, 342, 250, 342);
+    ctx.lineTo(216, 340);
+    ctx.lineTo(216, 328);
+    ctx.bezierCurveTo(244, 326, 250, 298, 232, 268);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(136, 19, 55, 0.35)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(252, 268);
+    ctx.quadraticCurveTo(276, 292, 258, 324);
+    ctx.moveTo(264, 264);
+    ctx.quadraticCurveTo(288, 292, 268, 328);
+    ctx.stroke();
+    ctx.restore();
+
+    // 8. Liver & Gallbladder (Alkaline Bile pH 7.6)
+    ctx.save();
+    var liverGrad = ctx.createLinearGradient(154, 248, 265, 315);
+    liverGrad.addColorStop(0, currentStageIndex === 3 ? "#7f1d1d" : "#991b1b");
+    liverGrad.addColorStop(0.5, currentStageIndex === 3 ? "#b91c1c" : "#dc2626");
+    liverGrad.addColorStop(1, "#7f1d1d");
+
+    ctx.fillStyle = liverGrad;
+    ctx.strokeStyle = "#450a0a";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(156, 262);
+    ctx.bezierCurveTo(175, 242, 232, 244, 268, 260);
+    ctx.bezierCurveTo(252, 276, 224, 284, 198, 298);
+    ctx.bezierCurveTo(174, 312, 152, 318, 152, 296);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(254, 202, 202, 0.55)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(212, 246);
+    ctx.lineTo(204, 292);
+    ctx.stroke();
+
+    ctx.fillStyle = currentStageIndex === 3 ? "#15803d" : "#16a34a";
+    ctx.strokeStyle = "#14532d";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(194, 304, 8, 14, 0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = "#22c55e";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(200, 312);
+    ctx.lineTo(215, 338);
+    ctx.stroke();
+    ctx.restore();
+
+    // 9. Oral Cavity, Tongue, Salivary Glands & Chewing Teeth
+    ctx.save();
+    ctx.fillStyle = "#881337";
+    ctx.beginPath();
+    ctx.moveTo(148, 108);
+    ctx.quadraticCurveTo(190, 96, 224, 112);
+    ctx.lineTo(222, 128);
+    ctx.quadraticCurveTo(185, 132, 148, 120);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#fb7185";
+    ctx.beginPath();
+    ctx.ellipse(180, 121, 22, 6, -0.08, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = currentStageIndex === 0 ? "#facc15" : "#fde047";
+    ctx.strokeStyle = "#ca8a04";
+    ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.ellipse(226, 102, 10, 7, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(198, 136, 9, 5, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(172, 132, 7, 4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    var chewOffset = 0;
+    if (currentStageIndex === 0 && actionTimer > 0) {
+      chewOffset = Math.abs(Math.sin(timeSec * 12)) * 5.5;
+    }
+
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1;
+    for (var t = 0; t < 4; t++) {
+      var tx = 156 + t * 6.5;
+      ctx.beginPath();
+      ctx.roundRect(tx, 103, 5.5, 6, 1.5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.roundRect(tx, 115 + chewOffset, 5.5, 6, 1.5);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 10. Leader Lines & Anatomical + pH Labels
+    ctx.save();
+    ctx.font = "600 10.5px Segoe UI, sans-serif";
+    ctx.fillStyle = "#1e293b";
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 1;
+
+    function labelWithLine(text, lx, ly, px, py) {
+      ctx.beginPath();
+      ctx.moveTo(lx + (lx < px ? ctx.measureText(text).width + 4 : -4), ly - 4);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+      ctx.fillText(text, lx, ly);
+    }
+
+    labelWithLine("Salivary Glands", 252, 92, 234, 100);
+    labelWithLine("Mouth (pH 7.0)", 32, 114, 152, 112);
+    labelWithLine("Esophagus (pH 7.0)", 254, 198, 242, 198);
+    labelWithLine("Liver", 88, 274, 156, 274);
+    labelWithLine("Bile (pH 7.6)", 48, 314, 186, 306);
+    labelWithLine("Stomach (pH 2.0)", 312, 286, 294, 286);
+    labelWithLine("Pancreas (pH 8.0)", 312, 336, 286, 332);
+    labelWithLine("Small Int. (pH 7.5)", 312, 418, 270, 418);
+    labelWithLine("Large Int. (pH 6.5)", 32, 432, 178, 432);
+    labelWithLine("Rectum (pH 6.5)", 268, 544, 248, 544);
+    ctx.restore();
+
+    // 11. pH-Color-Coded Food Bolus / Chyme Marker
+    var pos = getPointAlongPath(currentT);
+    var activePhColor = STAGES[currentStageIndex].phColor;
+    ctx.save();
+    ctx.shadowColor = activePhColor;
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = activePhColor;
+    ctx.beginPath();
+    var radius = (currentStageIndex === 0 && actionTimer > 0) ? 8 + Math.sin(timeSec * 14) * 1.5 : 8.5;
+    ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function loop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    var dt = (timestamp - lastTime) / 1000;
+    lastTime = timestamp;
+    animClock += dt;
+
+    if (actionTimer > 0) {
+      actionTimer = Math.max(0, actionTimer - dt);
+    }
+
+    if (isTransitioning) {
+      var diff = targetT - currentT;
+      if (Math.abs(diff) < 0.004) {
+        currentT = targetT;
+        isTransitioning = false;
+      } else {
+        currentT += diff * Math.min(1, dt * 6.5);
+      }
+    }
+
+    drawRealisticAnatomy(animClock);
+    requestAnimationFrame(loop);
+  }
+
+  selectStep(0, false);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
