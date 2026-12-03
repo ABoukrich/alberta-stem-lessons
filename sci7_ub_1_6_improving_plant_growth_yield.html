@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.6 Improving Plant Growth & Yield • Visual Guide (Alberta Science 7)</title>
+  <style>
+    :root {
+      --bg: #f0f6f4;
+      --surface: #ffffff;
+      --soft: #f7faf9;
+      --border: #d5e2dd;
+      --text: #13241f;
+      --muted: #4b615a;
+      --green: #15803d;
+      --green-light: #dcfce7;
+      --blue: #1d4ed8;
+      --blue-light: #dbeafe;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #f3e8ff;
+      --rose: #be123c;
+      --rose-light: #ffe4e6;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(15, 35, 28, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+      font-size: 18px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      font-size: 32px;
+      background: var(--blue-light);
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 2px solid var(--border);
+      background: var(--soft);
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .auto-voice-btn {
+      border: 2px solid #93c5fd;
+      background: var(--blue-light);
+      color: #1e3a8a;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auto-voice-btn.on {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .reset-all-btn {
+      border: 2px solid #fecdd3;
+      background: var(--rose-light);
+      color: var(--rose);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reset-all-btn:hover {
+      background: #fecdd3;
+    }
+
+    .progress-bar-wrap {
+      background: #ecfdf5;
+      border-bottom: 1.5px solid #a7f3d0;
+      padding: 8px 20px;
+    }
+
+    .progress-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .progress-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .p-badge {
+      background: #ffffff;
+      border: 1.5px solid #6ee7b7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .save-status {
+      color: var(--green);
+      font-size: 0.82rem;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .step-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .big-nav-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .big-nav-btn.primary {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .big-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .dot.done {
+      background: var(--green-light);
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .dot.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .topic-banner {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topic-tag {
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .topic-banner h2 {
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .topic-banner p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .speak-big {
+      background: var(--amber-light);
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .speak-big:hover {
+      background: #fde68a;
+    }
+
+    .visual-stage {
+      background: var(--surface);
+      border: 3px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .tap-prompt {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 8px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .svg-box {
+      background: #f8fbfa;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .tap-target {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .tap-target:hover {
+      transform: scale(1.04);
+    }
+
+    .tap-target.selected {
+      filter: drop-shadow(0 0 10px rgba(29, 78, 216, 0.75));
+    }
+
+    .callout-card {
+      background: var(--blue-light);
+      border: 3px solid #60a5fa;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 230px;
+    }
+
+    .callout-emoji {
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .callout-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .callout-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .pic-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .pic-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .pic-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--green);
+    }
+
+    .pic-icon {
+      font-size: 48px;
+    }
+
+    .pic-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .pic-card p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mini-listen {
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .game-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .chip-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 16px;
+      background: var(--soft);
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      margin: 16px 0;
+      min-height: 76px;
+    }
+
+    .pic-chip {
+      background: var(--surface);
+      border: 3px solid var(--green);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pic-chip.picked {
+      background: var(--green);
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .bins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .bin {
+      border: 3px solid var(--border);
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      min-height: 170px;
+      cursor: pointer;
+    }
+
+    .bin:hover {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .bin-emoji {
+      font-size: 38px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .bin-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .bin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sorted-tag {
+      background: #fff;
+      border: 2px solid #86efac;
+      color: #14532d;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .quiz-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .q-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 12px 0 16px;
+      padding: 10px;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .q-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .q-pill.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .q-pill.incorrect {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .q-pill.current {
+      outline: 3px solid var(--blue);
+      outline-offset: 1px;
+    }
+
+    .level-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .lvl-1 { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+    .lvl-2 { background: #dbeafe; color: #1e40af; border: 1.5px solid #93c5fd; }
+    .lvl-3 { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; }
+    .lvl-4 { background: #f3e8ff; color: #5b21b6; border: 1.5px solid #d8b4fe; }
+    .lvl-5 { background: #ffe4e6; color: #9f1239; border: 1.5px solid #fda4af; }
+
+    .quiz-prompt {
+      font-size: 1.24rem;
+      font-weight: 800;
+      max-width: 780px;
+      margin: 0 auto 16px;
+      line-height: 1.45;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .q-choice {
+      background: var(--soft);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .q-choice:hover:not(:disabled) {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .q-choice.right {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .q-choice.wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .quiz-footer-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .banner-msg {
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: none;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .banner-msg.show {
+      display: block;
+    }
+
+    .banner-msg.ok {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .banner-msg.no {
+      background: #ffe4e6;
+      color: #881337;
+    }
+
+    @media (max-width: 780px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">🚜</div>
+        <div>
+          <h1>1.6 Improving Plant Growth & Yield</h1>
+          <p>Alberta Science 7 • Unit B: Plants for Food &amp; Fibre</p>
+        </div>
+      </div>
+
+      <div class="nav-pills">
+        <button class="nav-btn active" id="nav-learn" onclick="openTab('learn', this)">1. Picture Lessons</button>
+        <button class="nav-btn" id="nav-sort" onclick="openTab('sort', this)">2. Picture Sort</button>
+        <button class="nav-btn" id="nav-quiz" onclick="openTab('quiz', this)">3. Thinking Ladder (20)</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="auto-voice-btn on" id="autoVoiceBtn" onclick="toggleAutoVoice()">🔊 Auto-Read: ON</button>
+        <button class="reset-all-btn" onclick="resetAllSavedProgress()" title="Clear saved progress for a new student">↺ Reset Progress</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-inner">
+      <div class="progress-badges">
+        <span class="p-badge" id="progLessons">📖 Lessons Viewed: 1 / 8</span>
+        <span class="p-badge" id="progSort">🎯 Picture Sort: 0 / 8</span>
+        <span class="p-badge" id="progQuiz">⭐ Thinking Quiz: 0 / 20</span>
+      </div>
+      <span class="save-status" id="saveStatus">💾 Progress saved on this Chromebook</span>
+    </div>
+  </div>
+
+  <main>
+    <section id="panel-learn" class="panel active">
+      <div class="step-bar">
+        <button class="big-nav-btn" id="prevBtn" onclick="moveStep(-1)">⬅ Back</button>
+        <div class="dots" id="dotsContainer"></div>
+        <button class="big-nav-btn primary" id="nextBtn" onclick="moveStep(1)">Next ➡</button>
+      </div>
+
+      <div class="topic-banner">
+        <div>
+          <span class="topic-tag" id="stepCounter">PART 1 OF 8</span>
+          <h2 id="stepHeading">Loading...</h2>
+          <p id="stepShortText"></p>
+        </div>
+        <button class="speak-big" onclick="readCurrentStep()">🔊 Read Out Loud</button>
+      </div>
+
+      <div class="visual-stage">
+        <div class="tap-prompt" id="tapInstruction">👆 Tap any picture part below to hear and see what it does!</div>
+        <div class="stage-grid">
+          <div class="svg-box" id="svgStage"></div>
+          <div class="callout-card" id="calloutCard">
+            <div class="callout-emoji" id="callEmoji">🚜</div>
+            <div class="callout-title" id="callTitle">Tap a Picture Part</div>
+            <div class="callout-text" id="callText">Click on the picture to learn more.</div>
+            <button class="mini-listen" onclick="readCallout()">🔊 Listen Again</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pic-cards" id="picCardsGrid"></div>
+    </section>
+
+    <section id="panel-sort" class="panel">
+      <div class="game-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2>🎯 Tap & Sort Breeding, Soil Care, IPM & Risks</h2>
+            <p style="color:var(--muted); font-weight:600;">1. Tap a picture card. 2. Tap the matching science category below.</p>
+          </div>
+          <button class="big-nav-btn" onclick="resetGame()">↺ Reset Sort</button>
+        </div>
+
+        <div class="chip-tray" id="chipTray"></div>
+        <div class="banner-msg" id="sortMsg"></div>
+
+        <div class="bins-grid" id="binsGrid">
+          
+          <div class="bin" onclick="dropInto('Genetics & Breeding')">
+            <span class="bin-emoji">🧬</span>
+            <div class="bin-title">Genetics & Breeding</div>
+            <div class="bin-list" id="bin-Genetics & Breeding"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Soil & Nutrient Care')">
+            <span class="bin-emoji">🌱</span>
+            <div class="bin-title">Soil & Nutrient Care</div>
+            <div class="bin-list" id="bin-Soil & Nutrient Care"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Biological & IPM')">
+            <span class="bin-emoji">🐞</span>
+            <div class="bin-title">Biological & IPM</div>
+            <div class="bin-list" id="bin-Biological & IPM"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Ecosystem Risks')">
+            <span class="bin-emoji">⚠️</span>
+            <div class="bin-title">Ecosystem Risks</div>
+            <div class="bin-list" id="bin-Ecosystem Risks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-quiz" class="panel">
+      <div class="quiz-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <span style="font-weight:800; color:var(--muted);" id="qCount">Question 1 of 20</span>
+          <span style="font-weight:800; color:var(--green);" id="qScore">Score: 0 / 20</span>
+        </div>
+
+        <div class="q-nav-strip" id="qNavStrip"></div>
+
+        <div>
+          <span class="level-pill lvl-1" id="qLevelBadge">Level 1 • Foundation</span>
+        </div>
+
+        <div class="quiz-prompt" id="qText">Question text</div>
+        <button class="speak-big" style="margin-bottom:18px;" onclick="readQuiz()">🔊 Listen to Question</button>
+
+        <div class="quiz-grid" id="qChoices"></div>
+        <div class="banner-msg" id="qFeedback"></div>
+
+        <div class="quiz-footer-btns">
+          <button class="big-nav-btn" id="qPrevBtn" onclick="prevQ()">⬅ Previous</button>
+          <button class="big-nav-btn primary" id="qNextBtn" onclick="nextQ()">Next Question ➡</button>
+          <button class="big-nav-btn" onclick="resetQuizOnly()">↺ Retake Quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let preferredVoice = null;
+
+    function loadPreferredVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      preferredVoice =
+        voices.find(v => v.name === 'Google UK English Male') ||
+        voices.find(v => v.lang === 'en-GB' && v.name.toLowerCase().includes('male')) ||
+        voices.find(v => v.lang === 'en-GB') ||
+        voices.find(v => v.lang.startsWith('en')) ||
+        voices[0];
+    }
+
+    loadPreferredVoice();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadPreferredVoice;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!preferredVoice) loadPreferredVoice();
+
+      const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+      if (!cleanText) return;
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.95;
+      utterance.pitch = 1.0;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    const lessons = [{"tag": "PART 1 OF 8 • WHAT IS CROP YIELD?", "heading": "Understanding Crop Yield & Sustainable Farming", "shortText": "Yield is the amount of useful food or fibre harvested per unit of land, balanced with soil health.", "prompt": "👆 Tap High Crop Yield, Quality of Harvest, or Long-Term Sustainability!", "parts": [{"emoji": "🌾", "title": "1. Crop Yield (Bushels per Hectare)", "text": "Yield measures how much grain, fruit, vegetables, or fibre a farmer harvests from a given area of land."}, {"emoji": "🥗", "title": "2. Harvest Quality & Nutrition", "text": "Growers aim for high protein wheat, oil-rich canola seeds, and crisp, undamaged vegetables."}, {"emoji": "♻️", "title": "3. Sustainable Agriculture", "text": "Improving yield today without ruining soil, polluting water, or harming wildlife for future generations."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#f0fdf4\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌾</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Higher Yield</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">More Food per Hectare</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Feeds Growing World</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#eab308\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🥗</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Better Quality</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">High Protein & Oil</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Healthy Nutrition</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">♻️</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Sustainability</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Protects Soil & Water</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Works Long-Term</text>\n        </g></svg>", "cards": [{"icon": "🧬", "title": "Plant Genetics", "text": "Choosing stronger seed varieties raises yield before planting even begins."}, {"icon": "🚜", "title": "Field Management", "text": "Soil care, water timing, and pest control help plants reach full potential."}, {"icon": "⚖️", "title": "Trade-Offs", "text": "Every farming tool has benefits and environmental costs to balance carefully."}]}, {"tag": "PART 2 OF 8 • SELECTIVE BREEDING", "heading": "Selective Breeding: Choosing the Best Parent Plants", "shortText": "For thousands of years, farmers saved seeds from their best plants to create stronger crops.", "prompt": "👆 Tap Choosing Best Traits, Cross-Pollination, or Canola (Canadian Success)!", "parts": [{"emoji": "🏆", "title": "1. Selecting Desirable Traits", "text": "Farmers pick parent plants with larger seeds, stronger stems, disease resistance, or faster ripening."}, {"emoji": "🌸", "title": "2. Controlled Cross-Pollination", "text": "Breeders transfer pollen from one chosen parent flower to another to combine helpful traits in offspring."}, {"emoji": "🇨🇦", "title": "3. Canola: bred in Canada!", "text": "Canadian scientists used selective breeding on rapeseed to create Canola—healthy cooking oil and high-protein meal."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#fefce8\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#eab308\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🏆</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Pick Best Parents</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Big Seeds & Strong Stems</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Save Best Offspring</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌸</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Cross-Pollinate</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Combine Two Good Traits</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Takes Many Generations</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🇨🇦</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Canadian Canola</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Bred in Saskatchewan</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Top Alberta Cash Crop</text>\n        </g></svg>", "cards": [{"icon": "🌽", "title": "Ancient Corn", "text": "Selective breeding transformed tiny wild teosinte grass into large sweet corn cobs."}, {"icon": "⏳", "title": "Takes Years", "text": "Breeding a stable new crop variety through selection often takes 8–12 years."}, {"icon": "🧬", "title": "Narrow Gene Pool", "text": "Planting only one identical variety everywhere can make crops vulnerable to a new disease."}]}, {"tag": "PART 3 OF 8 • GENETIC MODIFICATION (GMOs)", "heading": "Genetic Engineering & Biotechnology in Crops", "shortText": "Scientists can insert a specific useful gene directly into a plant's DNA.", "prompt": "👆 Tap How Gene Transfer Works, Benefits of GM Crops, or Concerns & Testing!", "parts": [{"emoji": "🧬", "title": "1. Direct Gene Insertion", "text": "Scientists identify a single helpful gene (such as insect resistance) and place it into crop plant cells."}, {"emoji": "🛡️", "title": "2. Crop Benefits (Bt & Herbicide Tolerance)", "text": "Bt corn makes a natural bacterial protein that stops corn-borer caterpillars, reducing insecticide sprays."}, {"emoji": "⚖️", "title": "3. Stewardship & Resistance Risk", "text": "If farmers overuse one herbicide-tolerant crop, weeds can evolve resistance ('superweeds')."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#f3e8ff\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#7c3aed\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🧬</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Gene Transfer</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Moves 1 Specific Gene</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Faster Than Breeding</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🛡️</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Insect Protection</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Bt Corn Stops Caterpillars</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Fewer Chemical Sprays</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">⚖️</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Careful Use</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Prevent Resistant Weeds</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Rotate Traits & Crops</text>\n        </g></svg>", "cards": [{"icon": "🌾", "title": "Herbicide-Tolerant Canola", "text": "Lets Alberta farmers control weeds with zero-till seeding, saving topsoil."}, {"icon": "🍚", "title": "Golden Rice", "text": "Engineered to make Vitamin A to prevent childhood blindness in developing regions."}, {"icon": "🔬", "title": "Safety Testing", "text": "New genetically modified crops undergo years of food and environmental review."}]}, {"tag": "PART 4 OF 8 • CROP ROTATION & COVER CROPS", "heading": "Rotating Crops to Rebuild Soil & Break Pest Cycles", "shortText": "Planting different crop families each year keeps soil fertile and confuses pests.", "prompt": "👆 Tap Nitrogen-Fixing Legumes, Breaking Pest Cycles, or Green Manure Cover Crops!", "parts": [{"emoji": "🫛", "title": "1. Legumes Add Free Nitrogen", "text": "Peas, lentils, and clover have root nodules full of Rhizobium bacteria that turn air nitrogen into plant fertilizer."}, {"emoji": "🐛", "title": "2. Starving Crop-Specific Pests", "text": "When wheat is followed by canola and then peas, insects and fungi waiting for wheat die out."}, {"emoji": "🌱", "title": "3. Cover Crops & Green Manure", "text": "Clover or fall rye grown between cash crops prevents erosion and adds rich organic matter when turned in."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#f0fdf4\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🫛</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Legume Nodules</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Peas & Clover Fix N2</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Natural Soil Fertilizer</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🐛</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Break Pest Cycles</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Rotate Crop Families</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Stops Disease Buildup</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌱</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Cover Crops</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Protect Bare Soil</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Add Organic Humus</text>\n        </g></svg>", "cards": [{"icon": "🔄", "title": "4-Year Rotation", "text": "Example Alberta rotation: Wheat → Canola → Field Peas → Barley."}, {"icon": "🦠", "title": "Root Nodules", "text": "Tiny pink bumps on pea roots house helpful nitrogen-fixing bacteria."}, {"icon": "💰", "title": "Lower Fertilizer Cost", "text": "Crops planted after peas need much less chemical nitrogen fertilizer."}]}, {"tag": "PART 5 OF 8 • FERTILIZERS: ORGANIC VS. CHEMICAL", "heading": "Feeding Crops: Compost Manure vs. Synthetic Fertilizer", "shortText": "Both organic and synthetic fertilizers supply N-P-K nutrients, each with pros and cons.", "prompt": "👆 Tap Organic Fertilizers, Synthetic Chemical Fertilizers, or Precision GPS Application!", "parts": [{"emoji": "💩", "title": "Organic (Manure & Compost)", "text": "Releases nutrients slowly, builds dark humus, feeds earthworms, and improves soil water retention."}, {"emoji": "🧪", "title": "Synthetic Chemical Fertilizers", "text": "Give exact, fast-acting N-P-K doses—but add no humus and can wash into rivers if overapplied."}, {"emoji": "🛰️", "title": "Precision GPS Farming", "text": "Modern Alberta seeders use soil maps and GPS to place exact micro-doses right beside each seed."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#fffbeb\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#78350f\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">💩</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Organic Compost</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Builds Soil Humus</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Slow, Steady Release</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🧪</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Synthetic N-P-K</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Exact Fast Nutrients</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Risk of Lake Runoff</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🛰️</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">GPS Precision</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Right Dose & Place</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Cuts Waste & Cost</text>\n        </g></svg>", "cards": [{"icon": "4️⃣", "title": "4R Nutrient Stewardship", "text": "Right Source, Right Rate, Right Time, and Right Place."}, {"icon": "🌊", "title": "Buffer Strips", "text": "Planting grass strips beside streams filters fertilizer runoff before it hits water."}, {"icon": "🪱", "title": "Soil Life", "text": "Combining compost with careful mineral testing keeps soil biology thriving."}]}, {"tag": "PART 6 OF 8 • PESTS, WEEDS & CHEMICAL PESTICIDES", "heading": "Controlling Weeds, Insects & Plant Diseases", "shortText": "Pests reduce crop yields, so farmers must manage them carefully without harming ecosystems.", "prompt": "👆 Tap Herbicides, Insecticides & Fungicides, or Pesticide Resistance & Bioaccumulation!", "parts": [{"emoji": "🌿", "title": "Herbicides (Control Weeds)", "text": "Kill unwanted weeds that steal water, light, and nitrogen from growing food crops."}, {"emoji": "🦗", "title": "Insecticides & Fungicides", "text": "Protect crops from grasshoppers, flea beetles, and fungal blights—but can also harm honeybees."}, {"emoji": "⚠️", "title": "Resistance & Food Chain Buildup", "text": "Overusing one chemical breeds resistant super-pests and can build up in birds and predators."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#fef2f2\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌿</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Herbicides</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Stop Weed Competition</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Save Water & Minerals</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🦗</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Insecticides</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Stop Leaf-Eating Pests</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Must Protect Pollinators</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">⚠️</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Chemical Risks</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Pest Resistance</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">& Ecosystem Harm</text>\n        </g></svg>", "cards": [{"icon": "🐝", "title": "Protect Pollinators", "text": "Farmers spray in the evening when bees are back in their hives."}, {"icon": "🦅", "title": "DDT Lesson", "text": "Historic DDT insecticide built up in eagles and hawks, thinning eggshells until banned."}, {"icon": "🎯", "title": "Targeted Action", "text": "Modern pesticides break down faster and target specific pests."}]}, {"tag": "PART 7 OF 8 • BIOLOGICAL CONTROL & IPM", "heading": "Biological Control & Integrated Pest Management (IPM)", "shortText": "Using natural predators and smart farming reduces chemical pesticide use.", "prompt": "👆 Tap Biological Control (Natural Predators), Cultural Controls, or Integrated Pest Management!", "parts": [{"emoji": "🐞", "title": "1. Biological Control", "text": "Releasing natural enemies—like ladybugs eating aphids or parasitic wasps—to control pests naturally."}, {"emoji": "🚜", "title": "2. Cultural & Mechanical Controls", "text": "Crop rotation, resistant varieties, hand weeding, and trap crops prevent pest outbreaks early."}, {"emoji": "🧠", "title": "3. Integrated Pest Management (IPM)", "text": "Scouting fields first, using biological and cultural tools, and spraying chemicals only as a last resort."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#f0fdf4\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🐞</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Biological Control</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Ladybugs Eat Aphids</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Natural Food Web</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🚜</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Cultural Controls</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Rotation & Resistant Seed</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Prevent Outbreaks</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#15803d\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🧠</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">IPM Strategy</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Monitor & Combine Tools</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Minimal Chemical Use</text>\n        </g></svg>", "cards": [{"icon": "🔍", "title": "Field Scouting", "text": "Farmers count pests per square metre before deciding if treatment is needed."}, {"icon": "⚠️", "title": "Introduced Species Warning", "text": "Biocontrol predators must be tested so they do not become invasive pests themselves."}, {"icon": "🌿", "title": "Healthy Balance", "text": "IPM saves farmers money while protecting bees, worms, and clean water."}]}, {"tag": "PART 8 OF 8 • MONOCULTURE VS. BIODIVERSITY", "heading": "Balancing Large-Scale Production & Biodiversity", "shortText": "Planting huge fields of one genetic crop boosts efficiency but increases disease risk.", "prompt": "👆 Tap Monoculture Fields, Vulnerability to Outbreaks, or Polyculture & Habitat Strips!", "parts": [{"emoji": "🌾", "title": "Monoculture (One Single Crop)", "text": "Growing thousands of hectares of one identical crop makes planting and harvesting with machines fast."}, {"emoji": "🦠", "title": "High Outbreak Risk", "text": "If every plant has identical DNA, a single fungus or insect can sweep across the entire field rapidly."}, {"emoji": "🦋", "title": "Pollinator Strips & Biodiversity", "text": "Leaving native wildflower borders and wetlands around fields supports bees, pest-eating birds, and soil health."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#ecfeff\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#eab308\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌾</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Monoculture</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">One Crop Everywhere</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Easy Machine Harvest</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🦠</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Disease Risk</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Identical Plant DNA</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Pests Spread Fast</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🦋</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Biodiversity Strips</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Wildflowers & Wetlands</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Supports Bees & Birds</text>\n        </g></svg>", "cards": [{"icon": "🥔", "title": "Irish Potato Famine", "text": "Relying on one genetically identical potato variety led to devastating crop failure in 1845."}, {"icon": "🏦", "title": "Seed Banks", "text": "Global seed vaults preserve thousands of heirloom seeds to protect genetic diversity."}, {"icon": "🤝", "title": "Balanced Farms", "text": "Combining crop rotation, shelterbelts, and wildlife habitats builds resilient farms."}]}];
+    const sortCategories = ["Genetics & Breeding", "Soil & Nutrient Care", "Biological & IPM", "Ecosystem Risks"];
+    const sortItems = [{"id": "s1", "label": "🌸 Cross-Pollinating Best Parents", "cat": "Genetics & Breeding"}, {"id": "s2", "label": "🫛 Pea Roots Fixing Nitrogen", "cat": "Soil & Nutrient Care"}, {"id": "s3", "label": "🐞 Ladybugs Eating Aphids", "cat": "Biological & IPM"}, {"id": "s4", "label": "🌾 Huge Single-Crop Field", "cat": "Ecosystem Risks"}, {"id": "s5", "label": "🧬 Inserting Bt Insect Gene", "cat": "Genetics & Breeding"}, {"id": "s6", "label": "💩 Adding Compost & Manure", "cat": "Soil & Nutrient Care"}, {"id": "s7", "label": "🔍 Scouting Pests Before Spraying", "cat": "Biological & IPM"}, {"id": "s8", "label": "⚠️ Pesticide Buildup in Hawks", "cat": "Ecosystem Risks"}];
+    const quizData = [{"level": 1, "levelLabel": "Level 1 • Foundation & Observation", "q": "1. What is 'selective breeding' in agriculture?", "choices": ["Choosing parent plants with desirable traits and breeding them together over generations to improve crops", "Spraying chemical herbicides on weeds", "Watering plants with saltwater", "Plowing fields in straight lines"], "ans": 0, "explain": "Correct! Selective breeding chooses parent plants with strong traits (like larger seeds or disease resistance) to pass those traits to offspring."}, {"level": 1, "levelLabel": "Level 1 • Foundation & Observation", "q": "2. How do legume crops like peas, clover, and alfalfa naturally enrich the soil?", "choices": ["They turn sand into clay", "Bacteria inside their root nodules convert nitrogen gas from the air into usable soil nitrogen", "Their leaves drip liquid phosphorus", "They freeze weed seeds underground"], "ans": 1, "explain": "Yes! Rhizobium bacteria in legume root nodules fix atmospheric nitrogen into natural plant fertilizer."}, {"level": 1, "levelLabel": "Level 1 • Foundation & Observation", "q": "3. Releasing ladybugs into a greenhouse to eat plant-damaging aphids is an example of which pest control method?", "choices": ["Chemical herbicide spraying", "Soil salinization", "Biological control", "Zero-till seeding"], "ans": 2, "explain": "Right! Biological control uses natural predators, parasites, or diseases to keep pest populations in check."}, {"level": 1, "levelLabel": "Level 1 • Foundation & Observation", "q": "4. What is a 'monoculture'?", "choices": ["Growing ten different vegetables in one backyard bed", "Rotating four crops over four years", "Leaving a forest completely untouched", "Growing a single, genetically uniform crop species across a large area of land"], "ans": 3, "explain": "Correct! Monoculture means planting one single crop variety over a large field."}, {"level": 2, "levelLabel": "Level 2 • Cause & Effect", "q": "5. Why does rotating crops (such as wheat → canola → peas → barley) reduce insect and fungal disease problems without extra pesticides?", "choices": ["Pests that specialize in eating one crop family starve and die out when a different plant family is grown the next year", "Rotating crops makes the sun shine longer", "Peas eat all the grasshoppers in the field", "Crop rotation turns topsoil into bedrock"], "ans": 0, "explain": "Spot on! Changing crop families each year breaks the life cycle of crop-specific insects and soil fungi."}, {"level": 2, "levelLabel": "Level 2 • Cause & Effect", "q": "6. What happens if a farmer sprays the exact same chemical insecticide repeatedly every month for several years?", "choices": ["Every single insect disappears forever", "A few insects with natural resistance survive and reproduce, creating a population of pesticide-resistant 'super-pests'", "The insecticide turns into organic compost", "Earthworms turn into honeybees"], "ans": 1, "explain": "Great explanation! Repeated use of one chemical selects for resistant individuals, making the spray ineffective over time."}, {"level": 2, "levelLabel": "Level 2 • Cause & Effect", "q": "7. Why is a huge monoculture field far more vulnerable to a sudden disease outbreak than a diverse ecosystem?", "choices": ["Monoculture plants have no roots", "Diseases only infect plants grown in straight rows", "Because all plants share nearly identical genetics, a single fungus or virus adapted to that variety can infect every plant rapidly", "Biodiverse fields have no soil bacteria"], "ans": 2, "explain": "Right! Genetic uniformity means no individual plants have natural resistance to stop the pathogen from spreading."}, {"level": 2, "levelLabel": "Level 2 • Cause & Effect", "q": "8. How does Bt corn (a genetically modified crop) reduce the need for spraying liquid insecticides?", "choices": ["Bt corn grows invisible shields around the farm", "Bt corn kills all weeds with its roots", "Bt corn grows without any sunlight", "Bt corn contains a bacterial gene that produces a protein toxic only to leaf-eating caterpillars when they bite the plant"], "ans": 3, "explain": "Exactly! Because the protection is inside the plant tissues, farmers do not need to broadcast-spray insecticides across the field."}, {"level": 3, "levelLabel": "Level 3 • Comparison & Classification", "q": "9. Compare organic fertilizers (compost and manure) with synthetic chemical fertilizers. What is a major advantage of organic fertilizers?", "choices": ["Organic fertilizers add dark humus that improves soil structure, water retention, and earthworm life, whereas synthetic fertilizers only supply pure minerals", "Organic fertilizers work in 30 seconds, while synthetic fertilizers take 10 years", "Synthetic fertilizers contain living earthworms", "Organic fertilizers contain zero nitrogen"], "ans": 0, "explain": "Well compared! Synthetic fertilizers feed the plant immediately, while organic fertilizers feed both the plant and the soil ecosystem."}, {"level": 3, "levelLabel": "Level 3 • Comparison & Classification", "q": "10. Compare traditional selective breeding with modern genetic modification (GM).", "choices": ["Selective breeding takes one afternoon, while genetic modification takes 500 years", "Selective breeding crosses whole parent plants over many generations, whereas genetic modification inserts one specific desired gene directly into a plant's DNA", "Selective breeding works only on animals", "Genetic modification uses no DNA"], "ans": 1, "explain": "Spot on! Both change plant traits, but genetic engineering moves targeted genes directly—even across different species."}, {"level": 3, "levelLabel": "Level 3 • Comparison & Classification", "q": "11. Compare Integrated Pest Management (IPM) with calendar-based chemical spraying.", "choices": ["IPM sprays maximum poison every Monday regardless of pests", "Calendar spraying uses only ladybugs", "IPM monitors pest levels first and combines crop rotation, resistant varieties, and biological predators—using targeted chemicals only when strictly needed", "Neither method protects crops from insects"], "ans": 2, "explain": "Correct! IPM is a smart, multi-tool strategy that minimizes environmental harm and chemical costs."}, {"level": 3, "levelLabel": "Level 3 • Comparison & Classification", "q": "12. Compare herbicides and insecticides. What distinguishes these two agricultural chemicals?", "choices": ["Herbicides kill fungal mold, while insecticides add nitrogen", "Herbicides feed honeybees, while insecticides water roots", "Both are natural organic composts", "Herbicides target unwanted weeds competing with crops, whereas insecticides target insects that eat crops"], "ans": 3, "explain": "Clear distinction! 'Herb-' refers to plants/weeds, while 'insect-' refers to insect pests."}, {"level": 4, "levelLabel": "Level 4 • Real-World Problem Solving", "q": "13. An Alberta canola farmer wants to kill weeds in spring without plowing the soil (which would cause wind erosion). How do herbicide-tolerant canola varieties help solve this dilemma?", "choices": ["The farmer can direct-seed into standing stubble and use one targeted herbicide pass to control weeds without tilling the fragile topsoil", "The canola eats weeds with its flowers", "Herbicide-tolerant canola needs no water or nutrients", "The farmer floods the field with saltwater"], "ans": 0, "explain": "Great real-world connection! Herbicide-tolerant crops enabled widespread zero-till farming across Alberta, dramatically cutting soil erosion."}, {"level": 4, "levelLabel": "Level 4 • Real-World Problem Solving", "q": "14. A greenhouse tomato grower discovers aphids sucking sap from leaves, but she cannot spray harsh insecticides because she uses bumblebees inside the greenhouse to pollinate flowers. What is her best solution?", "choices": ["Close all vents and heat the greenhouse to 50°C", "Introduce biological control predators such as ladybugs or lacewing larvae that eat aphids without harming bumblebees", "Spray heavy DDT across the tomato flowers", "Stop watering the tomatoes for two weeks"], "ans": 1, "explain": "Smart IPM choice! Beneficial predatory insects eliminate aphids while keeping pollinating bumblebees safe."}, {"level": 4, "levelLabel": "Level 4 • Real-World Problem Solving", "q": "15. A grain farmer notices fertilizer bills rising every year while soil organic matter drops. How can changing his crop rotation lower chemical nitrogen costs naturally?", "choices": ["Plant wheat every single year without a break", "Burn all crop residue after harvest", "Include field peas or clover in the rotation every third year so root-nodule bacteria add natural nitrogen to the soil", "Remove all topsoil with a bulldozer"], "ans": 2, "explain": "Spot on! Rotating with nitrogen-fixing legumes naturally replenishes soil nitrogen for the next year's grain crop."}, {"level": 4, "levelLabel": "Level 4 • Real-World Problem Solving", "q": "16. Why do environmental guidelines require farmers to leave un-sprayed grass 'buffer strips' along creeks and wetlands?", "choices": ["Buffer strips trap fertilizer and pesticide runoff and provide habitat for pollinators and pest-eating birds", "Grass strips block sunlight from hitting the crops", "Creeks need chemical fertilizer to grow algae", "Buffer strips freeze water in July"], "ans": 0, "explain": "Well reasoned! Vegetated buffer zones filter runoff before it enters waterways and boost farm biodiversity."}, {"level": 5, "levelLabel": "Level 5 • Systems Thinking & Synthesis", "q": "17. In the 1950s and 1960s, the persistent insecticide DDT was sprayed widely to kill mosquitoes and crop pests. Years later, bald eagles and peregrine falcons nearly went extinct because their eggshells became too thin to hatch. Explain how a spray meant for insects harmed top predatory birds.", "choices": ["Eagles drank straight from pesticide barrels", "DDT did not break down; it accumulated in small organisms and magnified up the food chain into fish and fish-eating birds (biomagnification)", "DDT turned all insects into rocks", "Eagles stopped building nests in trees"], "ans": 1, "explain": "Master-level environmental science! Persistent toxins concentrate at higher trophic levels through biomagnification."}, {"level": 5, "levelLabel": "Level 5 • Systems Thinking & Synthesis", "q": "18. Before releasing a foreign beetle into Canada to eat an invasive thistle weed, scientists spend years testing the beetle in quarantine labs. Why is this step essential?", "choices": ["To teach the beetle how to fly in snow", "To make sure the introduced predator will not switch to eating native Canadian plants or crops and become a new invasive pest itself", "To turn the beetle into a pollinator", "To remove the beetle's DNA"], "ans": 1, "explain": "Excellent ecological foresight! Unchecked biological control agents can become destructive invasive species if not strictly host-specific."}, {"level": 5, "levelLabel": "Level 5 • Systems Thinking & Synthesis", "q": "19. Why do global agricultural organizations maintain frozen seed banks (like the Svalbard Global Seed Vault) storing thousands of wild and heirloom crop varieties?", "choices": ["To sell expensive garden flowers", "To preserve genetic diversity so breeders can find natural resistance genes if a new disease or climate shift threatens modern monoculture crops", "To keep seeds frozen forever without ever planting them", "To replace all soil with ice"], "ans": 1, "explain": "Spot on! Genetic diversity in wild relatives and heirloom seeds is our insurance policy against future crop blights and droughts."}, {"level": 5, "levelLabel": "Level 5 • Systems Thinking & Synthesis", "q": "20. Design a sustainable high-yield strategy for a modern Alberta farm that maximizes harvest while protecting soil, pollinators, and waterways:", "choices": ["Grow continuous monoculture wheat, plow deeply every fall, and spray broad-spectrum insecticides weekly", "Select disease-resistant varieties, use zero-till seeding with legume crop rotation, apply GPS-guided 4R nutrients, and follow IPM with pollinator buffer strips", "Clear all wetlands and double chemical fertilizer rates every season", "Rely solely on flood irrigation and bare summer fallow"], "ans": 1, "explain": "Outstanding synthesis! Integrating genetics, legume rotations, precision nutrients, and IPM achieves strong yields while sustaining the ecosystem."}];
+
+    const STORAGE_KEY = "sci7_ub_1_6_student_progress_v1";
+
+    let state = {
+      activeTab: "learn",
+      stepIdx: 0,
+      visitedSteps: [0],
+      sortedIds: [],
+      qIdx: 0,
+      quizAnswers: {},
+      autoVoice: true
+    };
+
+    let selectedChipId = null;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = {
+            activeTab: parsed.activeTab || "learn",
+            stepIdx: Number.isInteger(parsed.stepIdx) ? parsed.stepIdx : 0,
+            visitedSteps: Array.isArray(parsed.visitedSteps) ? parsed.visitedSteps : [0],
+            sortedIds: Array.isArray(parsed.sortedIds) ? parsed.sortedIds : [],
+            qIdx: Number.isInteger(parsed.qIdx) ? parsed.qIdx : 0,
+            quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {},
+            autoVoice: typeof parsed.autoVoice === "boolean" ? parsed.autoVoice : true
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress(noteText) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const statusEl = document.getElementById("saveStatus");
+        if (statusEl) {
+          const now = new Date();
+          const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          statusEl.textContent = `💾 ${noteText || "Saved"} (${timeStr})`;
+        }
+      } catch (e) {}
+      updateProgressSummary();
+    }
+
+    function getQuizScore() {
+      let correct = 0;
+      Object.keys(state.quizAnswers).forEach(k => {
+        const idx = Number(k);
+        if (quizData[idx] && state.quizAnswers[k] === quizData[idx].ans) {
+          correct++;
+        }
+      });
+      return correct;
+    }
+
+    function updateProgressSummary() {
+      const uniqueSteps = new Set(state.visitedSteps).size;
+      const sortedCount = state.sortedIds.length;
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      const correctCount = getQuizScore();
+
+      document.getElementById("progLessons").textContent = `📖 Lessons Viewed: ${uniqueSteps} / ${lessons.length}`;
+      document.getElementById("progSort").textContent = `🎯 Picture Sort: ${sortedCount} / ${sortItems.length}`;
+      document.getElementById("progQuiz").textContent = `⭐ Thinking Quiz: ${correctCount} / ${quizData.length} (${answeredCount} answered)`;
+    }
+
+    function resetAllSavedProgress() {
+      if (!confirm("Reset all saved lessons, sorting, and quiz answers for a new student?")) return;
+      state = {
+        activeTab: "learn",
+        stepIdx: 0,
+        visitedSteps: [0],
+        sortedIds: [],
+        qIdx: 0,
+        quizAnswers: {},
+        autoVoice: state.autoVoice
+      };
+      selectedChipId = null;
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("sortMsg").className = "banner-msg";
+      goStep(0, false);
+      renderSortGame();
+      renderQuiz();
+      openTab("learn", document.getElementById("nav-learn"), false);
+      saveProgress("Progress cleared");
+    }
+
+    function initDots() {
+      const box = document.getElementById("dotsContainer");
+      box.innerHTML = "";
+      const visitedSet = new Set(state.visitedSteps);
+
+      lessons.forEach((_, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        let cls = "dot";
+        if (visitedSet.has(idx)) cls += " done";
+        if (idx === state.stepIdx) cls += " active";
+        b.className = cls;
+        b.textContent = idx + 1;
+        b.title = `Part ${idx + 1}`;
+        b.onclick = () => goStep(idx, true);
+        box.appendChild(b);
+      });
+    }
+
+    function goStep(idx, shouldSpeak = true) {
+      state.stepIdx = idx;
+      if (!state.visitedSteps.includes(idx)) {
+        state.visitedSteps.push(idx);
+      }
+
+      const item = lessons[state.stepIdx];
+
+      document.getElementById("stepCounter").textContent = item.tag;
+      document.getElementById("stepHeading").textContent = item.heading;
+      document.getElementById("stepShortText").textContent = item.shortText;
+      document.getElementById("tapInstruction").textContent = item.prompt;
+      document.getElementById("svgStage").innerHTML = item.svg;
+
+      document.getElementById("prevBtn").disabled = state.stepIdx === 0;
+      document.getElementById("nextBtn").disabled = state.stepIdx === lessons.length - 1;
+
+      initDots();
+      pickPart(0, null, false);
+
+      const grid = document.getElementById("picCardsGrid");
+      grid.innerHTML = "";
+      item.cards.forEach(c => {
+        const card = document.createElement("div");
+        card.className = "pic-card";
+        card.innerHTML = `
+          <div class="pic-icon">${c.icon}</div>
+          <h3>${c.title}</h3>
+          <p>${c.text}</p>
+          <button class="mini-listen" type="button">🔊 Listen</button>
+        `;
+        card.onclick = () => speakText(c.title + ". " + c.text);
+        grid.appendChild(card);
+      });
+
+      saveProgress("Lesson progress saved");
+
+      if (shouldSpeak && state.autoVoice) {
+        readCurrentStep();
+      }
+    }
+
+    function moveStep(delta) {
+      const next = state.stepIdx + delta;
+      if (next >= 0 && next < lessons.length) {
+        goStep(next, true);
+      }
+    }
+
+    function pickPart(partIndex, el, shouldSpeak = true) {
+      const item = lessons[state.stepIdx];
+      const part = item.parts[partIndex];
+      if (!part) return;
+
+      document.querySelectorAll("#svgStage .tap-target").forEach(g => g.classList.remove("selected"));
+      if (el) {
+        el.classList.add("selected");
+      } else {
+        const first = document.querySelector("#svgStage .tap-target");
+        if (first) first.classList.add("selected");
+      }
+
+      document.getElementById("callEmoji").textContent = part.emoji;
+      document.getElementById("callTitle").textContent = part.title;
+      document.getElementById("callText").textContent = part.text;
+
+      if (shouldSpeak) {
+        readCallout();
+      }
+    }
+
+    function readCurrentStep() {
+      const item = lessons[state.stepIdx];
+      speakText(item.heading + ". " + item.shortText);
+    }
+
+    function readCallout() {
+      const title = document.getElementById("callTitle").textContent;
+      const text = document.getElementById("callText").textContent;
+      speakText(title + ". " + text);
+    }
+
+    function applyAutoVoiceUI() {
+      const btn = document.getElementById("autoVoiceBtn");
+      btn.textContent = state.autoVoice ? "🔊 Auto-Read: ON" : "🔇 Auto-Read: OFF";
+      btn.classList.toggle("on", state.autoVoice);
+    }
+
+    function toggleAutoVoice() {
+      state.autoVoice = !state.autoVoice;
+      applyAutoVoiceUI();
+      saveProgress("Voice setting saved");
+      if (!state.autoVoice && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function openTab(tabName, btn, shouldSave = true) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("panel-" + tabName).classList.add("active");
+      if (btn) btn.classList.add("active");
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (shouldSave) {
+        saveProgress("Tab saved");
+      }
+      if (tabName === "quiz" && state.autoVoice) {
+        readQuiz();
+      }
+    }
+
+    function renderSortGame() {
+      const tray = document.getElementById("chipTray");
+      tray.innerHTML = "";
+      sortCategories.forEach(cat => {
+        const binEl = document.getElementById("bin-" + cat);
+        if (binEl) binEl.innerHTML = "";
+      });
+
+      const sortedSet = new Set(state.sortedIds);
+
+      sortItems.forEach(item => {
+        if (sortedSet.has(item.id)) {
+          const tag = document.createElement("div");
+          tag.className = "sorted-tag";
+          tag.textContent = item.label;
+          const targetBin = document.getElementById("bin-" + item.cat);
+          if (targetBin) targetBin.appendChild(tag);
+        } else {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "pic-chip" + (selectedChipId === item.id ? " picked" : "");
+          chip.textContent = item.label;
+          chip.onclick = () => {
+            selectedChipId = item.id;
+            speakText(item.label);
+            renderSortGame();
+          };
+          tray.appendChild(chip);
+        }
+      });
+
+      if (sortedSet.size === sortItems.length) {
+        tray.innerHTML = `<div style="font-weight:800; color:var(--green); padding:10px;">🎉 All 8 concepts sorted and saved!</div>`;
+      }
+    }
+
+    function dropInto(targetCat) {
+      if (!selectedChipId) {
+        showSortMsg("👆 First tap a picture card at the top!", false);
+        return;
+      }
+      const item = sortItems.find(i => i.id === selectedChipId);
+      if (!item) return;
+
+      if (item.cat === targetCat) {
+        if (!state.sortedIds.includes(item.id)) {
+          state.sortedIds.push(item.id);
+        }
+        selectedChipId = null;
+        saveProgress("Sort progress saved");
+
+        if (state.sortedIds.length === sortItems.length) {
+          showSortMsg("🎉 Awesome! You sorted every single concept!", true);
+          if (state.autoVoice) speakText("Awesome! You sorted every single concept!");
+        } else {
+          showSortMsg("✅ Great job! " + item.label + " belongs in " + targetCat + ".", true);
+          if (state.autoVoice) speakText("Great job! " + item.label + " belongs in " + targetCat);
+        }
+        renderSortGame();
+      } else {
+        showSortMsg("❌ Try again! Think carefully about " + item.label + ".", false);
+        if (state.autoVoice) speakText("Try again! Think carefully about " + item.label + ".");
+      }
+    }
+
+    function showSortMsg(msg, ok) {
+      const box = document.getElementById("sortMsg");
+      box.textContent = msg;
+      box.className = "banner-msg show " + (ok ? "ok" : "no");
+    }
+
+    function resetGame() {
+      selectedChipId = null;
+      state.sortedIds = [];
+      document.getElementById("sortMsg").className = "banner-msg";
+      saveProgress("Sort reset");
+      renderSortGame();
+    }
+
+    function renderQuizNavStrip() {
+      const strip = document.getElementById("qNavStrip");
+      strip.innerHTML = "";
+      quizData.forEach((item, idx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        let cls = "q-pill";
+        if (idx === state.qIdx) cls += " current";
+        if (state.quizAnswers.hasOwnProperty(idx)) {
+          cls += state.quizAnswers[idx] === item.ans ? " correct" : " incorrect";
+        }
+        pill.className = cls;
+        pill.textContent = idx + 1;
+        pill.title = `Question ${idx + 1} (${item.levelLabel})`;
+        pill.onclick = () => {
+          state.qIdx = idx;
+          saveProgress("Question position saved");
+          renderQuiz();
+          if (state.autoVoice) readQuiz();
+        };
+        strip.appendChild(pill);
+      });
+    }
+
+    function renderQuiz() {
+      const qIdx = state.qIdx;
+      const item = quizData[qIdx];
+      const alreadyAnswered = state.quizAnswers.hasOwnProperty(qIdx);
+      const savedChoice = alreadyAnswered ? state.quizAnswers[qIdx] : null;
+      const score = getQuizScore();
+
+      document.getElementById("qCount").textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+      document.getElementById("qScore").textContent = `Score: ${score} / ${quizData.length}`;
+
+      const badge = document.getElementById("qLevelBadge");
+      badge.textContent = item.levelLabel;
+      badge.className = `level-pill lvl-${item.level}`;
+
+      document.getElementById("qText").textContent = item.q;
+      document.getElementById("qPrevBtn").disabled = qIdx === 0;
+
+      renderQuizNavStrip();
+
+      const grid = document.getElementById("qChoices");
+      grid.innerHTML = "";
+      item.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-choice";
+        btn.textContent = choiceText;
+
+        if (alreadyAnswered) {
+          btn.disabled = true;
+          if (idx === item.ans) btn.classList.add("right");
+          if (idx === savedChoice && savedChoice !== item.ans) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => checkAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById("qFeedback");
+      const nextBtn = document.getElementById("qNextBtn");
+
+      if (alreadyAnswered) {
+        const isRight = savedChoice === item.ans;
+        fb.textContent = (isRight ? "✅ " : "❌ ") + item.explain;
+        fb.className = "banner-msg show " + (isRight ? "ok" : "no");
+      } else {
+        fb.className = "banner-msg";
+      }
+
+      nextBtn.textContent = qIdx < quizData.length - 1 ? "Next Level Question ➡" : "Back to Question 1 ↺";
+    }
+
+    function checkAnswer(chosenIdx) {
+      const qIdx = state.qIdx;
+      if (state.quizAnswers.hasOwnProperty(qIdx)) return;
+
+      state.quizAnswers[qIdx] = chosenIdx;
+      saveProgress("Quiz answer saved");
+      renderQuiz();
+
+      const item = quizData[qIdx];
+      if (state.autoVoice) {
+        speakText(item.explain);
+      }
+    }
+
+    function prevQ() {
+      if (state.qIdx > 0) {
+        state.qIdx--;
+        saveProgress("Question position saved");
+        renderQuiz();
+        if (state.autoVoice) readQuiz();
+      }
+    }
+
+    function nextQ() {
+      if (state.qIdx < quizData.length - 1) {
+        state.qIdx++;
+      } else {
+        state.qIdx = 0;
+      }
+      saveProgress("Question position saved");
+      renderQuiz();
+      if (state.autoVoice) readQuiz();
+    }
+
+    function resetQuizOnly() {
+      state.qIdx = 0;
+      state.quizAnswers = {};
+      saveProgress("Quiz reset");
+      renderQuiz();
+      if (state.autoVoice) readQuiz();
+    }
+
+    function readQuiz() {
+      const item = quizData[state.qIdx];
+      speakText(item.levelLabel + ". " + item.q + " " + item.choices.join(". "));
+    }
+
+    loadProgress();
+    applyAutoVoiceUI();
+    goStep(state.stepIdx, false);
+    renderSortGame();
+    renderQuiz();
+    openTab(state.activeTab, document.getElementById("nav-" + state.activeTab), false);
+    updateProgressSummary();
+  </script>
+</body>
+</html>
