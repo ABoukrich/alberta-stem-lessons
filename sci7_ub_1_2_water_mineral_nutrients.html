@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2 Water &amp; Mineral Nutrients • Visual Guide (Alberta Science 7)</title>
+  <style>
+    :root {
+      --bg: #f0f6f4;
+      --surface: #ffffff;
+      --soft: #f7faf9;
+      --border: #d5e2dd;
+      --text: #13241f;
+      --muted: #4b615a;
+      --green: #15803d;
+      --green-light: #dcfce7;
+      --blue: #1d4ed8;
+      --blue-light: #dbeafe;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #f3e8ff;
+      --rose: #be123c;
+      --rose-light: #ffe4e6;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(15, 35, 28, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+      font-size: 18px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      font-size: 32px;
+      background: var(--blue-light);
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 2px solid var(--border);
+      background: var(--soft);
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .auto-voice-btn {
+      border: 2px solid #93c5fd;
+      background: var(--blue-light);
+      color: #1e3a8a;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auto-voice-btn.on {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .reset-all-btn {
+      border: 2px solid #fecdd3;
+      background: var(--rose-light);
+      color: var(--rose);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reset-all-btn:hover {
+      background: #fecdd3;
+    }
+
+    /* Saved Progress Strip */
+    .progress-bar-wrap {
+      background: #ecfdf5;
+      border-bottom: 1.5px solid #a7f3d0;
+      padding: 8px 20px;
+    }
+
+    .progress-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .progress-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .p-badge {
+      background: #ffffff;
+      border: 1.5px solid #6ee7b7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .save-status {
+      color: var(--green);
+      font-size: 0.82rem;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* Big Step Controls */
+    .step-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .big-nav-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .big-nav-btn.primary {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .big-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .dot.done {
+      background: var(--green-light);
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .dot.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* Topic Banner */
+    .topic-banner {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topic-tag {
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .topic-banner h2 {
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .topic-banner p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .speak-big {
+      background: var(--amber-light);
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .speak-big:hover {
+      background: #fde68a;
+    }
+
+    /* Interactive Picture Scene */
+    .visual-stage {
+      background: var(--surface);
+      border: 3px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .tap-prompt {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 8px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .svg-box {
+      background: #f8fbfa;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .tap-target {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .tap-target:hover {
+      transform: scale(1.04);
+    }
+
+    .tap-target.selected {
+      filter: drop-shadow(0 0 10px rgba(29, 78, 216, 0.75));
+    }
+
+    /* Big Picture Result Card */
+    .callout-card {
+      background: var(--blue-light);
+      border: 3px solid #60a5fa;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 230px;
+    }
+
+    .callout-emoji {
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .callout-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .callout-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* 3 Visual Picture Cards */
+    .pic-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .pic-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .pic-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--green);
+    }
+
+    .pic-icon {
+      font-size: 48px;
+    }
+
+    .pic-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .pic-card p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mini-listen {
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Picture Matching Game */
+    .game-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .chip-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 16px;
+      background: var(--soft);
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      margin: 16px 0;
+      min-height: 76px;
+    }
+
+    .pic-chip {
+      background: var(--surface);
+      border: 3px solid var(--green);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pic-chip.picked {
+      background: var(--green);
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .bins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .bin {
+      border: 3px solid var(--border);
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      min-height: 170px;
+      cursor: pointer;
+    }
+
+    .bin:hover {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .bin-emoji {
+      font-size: 38px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .bin-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .bin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sorted-tag {
+      background: #fff;
+      border: 2px solid #86efac;
+      color: #14532d;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* Thinking Quiz & Progressive Difficulty Badges */
+    .quiz-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .q-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 12px 0 16px;
+      padding: 10px;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .q-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .q-pill.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .q-pill.incorrect {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .q-pill.current {
+      outline: 3px solid var(--blue);
+      outline-offset: 1px;
+    }
+
+    .level-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .lvl-1 { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+    .lvl-2 { background: #dbeafe; color: #1e40af; border: 1.5px solid #93c5fd; }
+    .lvl-3 { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; }
+    .lvl-4 { background: #f3e8ff; color: #5b21b6; border: 1.5px solid #d8b4fe; }
+    .lvl-5 { background: #ffe4e6; color: #9f1239; border: 1.5px solid #fda4af; }
+
+    .quiz-prompt {
+      font-size: 1.24rem;
+      font-weight: 800;
+      max-width: 780px;
+      margin: 0 auto 16px;
+      line-height: 1.45;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .q-choice {
+      background: var(--soft);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .q-choice:hover:not(:disabled) {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .q-choice.right {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .q-choice.wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .quiz-footer-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .banner-msg {
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: none;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .banner-msg.show {
+      display: block;
+    }
+
+    .banner-msg.ok {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .banner-msg.no {
+      background: #ffe4e6;
+      color: #881337;
+    }
+
+    @media (max-width: 780px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">💧</div>
+        <div>
+          <h1>1.2 Water &amp; Mineral Nutrients</h1>
+          <p>Alberta Science 7 • Unit B: Plants for Food &amp; Fibre</p>
+        </div>
+      </div>
+
+      <div class="nav-pills">
+        <button class="nav-btn active" id="nav-learn" onclick="openTab('learn', this)">1. Picture Lessons</button>
+        <button class="nav-btn" id="nav-sort" onclick="openTab('sort', this)">2. Picture Sort</button>
+        <button class="nav-btn" id="nav-quiz" onclick="openTab('quiz', this)">3. Thinking Ladder (20)</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="auto-voice-btn on" id="autoVoiceBtn" onclick="toggleAutoVoice()">🔊 Auto-Read: ON</button>
+        <button class="reset-all-btn" onclick="resetAllSavedProgress()" title="Clear saved progress for a new student">↺ Reset Progress</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SAVED PROGRESS TRACKER BAR -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-inner">
+      <div class="progress-badges">
+        <span class="p-badge" id="progLessons">📖 Lessons Viewed: 1 / 8</span>
+        <span class="p-badge" id="progSort">🎯 Picture Sort: 0 / 8</span>
+        <span class="p-badge" id="progQuiz">⭐ Thinking Quiz: 0 / 20</span>
+      </div>
+      <span class="save-status" id="saveStatus">💾 Progress saved on this Chromebook</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- TAB 1: PICTURE LESSONS -->
+    <section id="panel-learn" class="panel active">
+      <div class="step-bar">
+        <button class="big-nav-btn" id="prevBtn" onclick="moveStep(-1)">⬅ Back</button>
+        <div class="dots" id="dotsContainer"></div>
+        <button class="big-nav-btn primary" id="nextBtn" onclick="moveStep(1)">Next ➡</button>
+      </div>
+
+      <div class="topic-banner">
+        <div>
+          <span class="topic-tag" id="stepCounter">PART 1 OF 8</span>
+          <h2 id="stepHeading">Loading...</h2>
+          <p id="stepShortText"></p>
+        </div>
+        <button class="speak-big" onclick="readCurrentStep()">🔊 Read Out Loud</button>
+      </div>
+
+      <!-- INTERACTIVE SVG PICTURE STAGE -->
+      <div class="visual-stage">
+        <div class="tap-prompt" id="tapInstruction">👆 Tap any picture part below to hear and see what it does!</div>
+        <div class="stage-grid">
+          <div class="svg-box" id="svgStage"></div>
+          <div class="callout-card" id="calloutCard">
+            <div class="callout-emoji" id="callEmoji">💧</div>
+            <div class="callout-title" id="callTitle">Tap a Picture Part</div>
+            <div class="callout-text" id="callText">Click on the picture to learn more.</div>
+            <button class="mini-listen" onclick="readCallout()">🔊 Listen Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 SIMPLE PICTURE CARDS -->
+      <div class="pic-cards" id="picCardsGrid"></div>
+    </section>
+
+    <!-- TAB 2: PICTURE SORTING GAME -->
+    <section id="panel-sort" class="panel">
+      <div class="game-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2>🎯 Tap &amp; Sort Water, Transport &amp; Nutrients</h2>
+            <p style="color:var(--muted); font-weight:600;">1. Tap a picture card. 2. Tap the matching science category below.</p>
+          </div>
+          <button class="big-nav-btn" onclick="resetGame()">↺ Reset Sort</button>
+        </div>
+
+        <div class="chip-tray" id="chipTray"></div>
+        <div class="banner-msg" id="sortMsg"></div>
+
+        <div class="bins-grid">
+          <div class="bin" onclick="dropInto('Cell Transport')">
+            <span class="bin-emoji">🔬</span>
+            <div class="bin-title">Cell Transport</div>
+            <div class="bin-list" id="bin-Cell Transport"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Plant Vascular Tubes')">
+            <span class="bin-emoji">🌿</span>
+            <div class="bin-title">Vascular Tubes</div>
+            <div class="bin-list" id="bin-Plant Vascular Tubes"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Root Adaptations')">
+            <span class="bin-emoji">🥕</span>
+            <div class="bin-title">Root Adaptations</div>
+            <div class="bin-list" id="bin-Root Adaptations"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Soil Nutrients')">
+            <span class="bin-emoji">🧪</span>
+            <div class="bin-title">Soil Nutrients (N-P-K)</div>
+            <div class="bin-list" id="bin-Soil Nutrients"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 20-QUESTION PROGRESSIVE THINKING LADDER (NO IMAGES IN QUESTIONS) -->
+    <section id="panel-quiz" class="panel">
+      <div class="quiz-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <span style="font-weight:800; color:var(--muted);" id="qCount">Question 1 of 20</span>
+          <span style="font-weight:800; color:var(--green);" id="qScore">Score: 0 / 20</span>
+        </div>
+
+        <!-- Question Jump Strip (shows saved green/red answers) -->
+        <div class="q-nav-strip" id="qNavStrip"></div>
+
+        <div>
+          <span class="level-pill lvl-1" id="qLevelBadge">Level 1 • Foundation</span>
+        </div>
+
+        <div class="quiz-prompt" id="qText">Question text</div>
+        <button class="speak-big" style="margin-bottom:18px;" onclick="readQuiz()">🔊 Listen to Question</button>
+
+        <div class="quiz-grid" id="qChoices"></div>
+        <div class="banner-msg" id="qFeedback"></div>
+
+        <div class="quiz-footer-btns">
+          <button class="big-nav-btn" id="qPrevBtn" onclick="prevQ()">⬅ Previous</button>
+          <button class="big-nav-btn primary" id="qNextBtn" onclick="nextQ()">Next Question ➡</button>
+          <button class="big-nav-btn" onclick="resetQuizOnly()">↺ Retake Quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       GOOGLE UK ENGLISH MALE VOICE ENGINE (WEB SPEECH API)
+       ===================================================================== */
+    let preferredVoice = null;
+
+    function loadPreferredVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      preferredVoice =
+        voices.find(v => v.name === 'Google UK English Male') ||
+        voices.find(v => v.lang === 'en-GB' && v.name.toLowerCase().includes('male')) ||
+        voices.find(v => v.lang === 'en-GB') ||
+        voices.find(v => v.lang.startsWith('en')) ||
+        voices[0];
+    }
+
+    loadPreferredVoice();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadPreferredVoice;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!preferredVoice) loadPreferredVoice();
+
+      const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+      if (!cleanText) return;
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.95;
+      utterance.pitch = 1.0;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /* =====================================================================
+       LESSON DATA (1.2 WATER AND MINERAL NUTRIENTS — ALBERTA SCIENCE 7 POS)
+       ===================================================================== */
+    const lessons = [
+      {
+        tag: "PART 1 OF 8 • WHY PLANTS NEED WATER",
+        heading: "4 Jobs Water Does Inside a Plant",
+        shortText: "Plants are up to 90% water. Water keeps cells firm, makes food, and moves nutrients.",
+        prompt: "👆 Tap Photosynthesis, Turgor Pressure, Solvent, or Cooling!",
+        parts: [
+          {
+            emoji: "☀️",
+            title: "1. Photosynthesis Ingredient",
+            text: "Leaves combine water from the soil with carbon dioxide and sunlight to make sugar food."
+          },
+          {
+            emoji: "🎈",
+            title: "2. Turgor Pressure (Stands Tall)",
+            text: "Water fills plant cells like air in a balloon. Without water, stems droop and wilt."
+          },
+          {
+            emoji: "🧪",
+            title: "3. Dissolves Minerals",
+            text: "Water dissolves soil minerals into a liquid so roots can drink them up."
+          },
+          {
+            emoji: "❄️",
+            title: "4. Cools Hot Leaves",
+            text: "Water evaporating from tiny leaf pores cools the plant on hot summer days."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#eff6ff" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="18" y="22" width="220" height="105" rx="14" fill="#fff" stroke="#eab308" stroke-width="3"/>
+              <text x="58" y="82" text-anchor="middle" font-size="38">☀️</text>
+              <text x="155" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="#854d0e">1. Photosynthesis</text>
+              <text x="155" y="88" text-anchor="middle" font-size="12" fill="#475569">Makes Sugar Food</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="262" y="22" width="220" height="105" rx="14" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+              <text x="302" y="82" text-anchor="middle" font-size="38">🎈</text>
+              <text x="398" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">2. Turgor Pressure</text>
+              <text x="398" y="88" text-anchor="middle" font-size="12" fill="#475569">Keeps Stems Firm</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2, this)">
+              <rect x="18" y="145" width="220" height="105" rx="14" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+              <text x="58" y="205" text-anchor="middle" font-size="38">🧪</text>
+              <text x="155" y="189" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">3. Dissolves Minerals</text>
+              <text x="155" y="211" text-anchor="middle" font-size="12" fill="#475569">Carries Nutrients</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(3, this)">
+              <rect x="262" y="145" width="220" height="105" rx="14" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+              <text x="302" y="205" text-anchor="middle" font-size="38">❄️</text>
+              <text x="398" y="189" text-anchor="middle" font-size="14" font-weight="bold" fill="#0369a1">4. Leaf Cooling</text>
+              <text x="398" y="211" text-anchor="middle" font-size="12" fill="#475569">Stops Overheating</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🥀", title: "Wilting Sign", text: "Droopy leaves mean low water pressure inside cells." },
+          { icon: "💧", title: "90% Water", text: "Most of a green plant's fresh weight is pure water." },
+          { icon: "🌱", title: "Seed Sprouting", text: "Dry seeds need water to wake up and germinate." }
+        ]
+      },
+      {
+        tag: "PART 2 OF 8 • DIFFUSION & OSMOSIS",
+        heading: "How Water & Minerals Enter Cells",
+        shortText: "Particles move from crowded areas to less crowded areas across cell membranes.",
+        prompt: "👆 Tap Selectively Permeable Membrane, Diffusion, or Osmosis!",
+        parts: [
+          {
+            emoji: "🚧",
+            title: "Selectively Permeable Membrane",
+            text: "A thin skin around each root cell with tiny holes—water passes easily, while large particles stay out."
+          },
+          {
+            emoji: "💨",
+            title: "Diffusion (Particles Spread Out)",
+            text: "Particles naturally move from where they are crowded (high concentration) to where they are spread out (low concentration)."
+          },
+          {
+            emoji: "💧",
+            title: "Osmosis (Water Diffusion)",
+            text: "Osmosis is the diffusion of WATER through a selectively permeable membrane into root hair cells."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#f0fdf4" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="236" y="20" width="28" height="230" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="3" stroke-dasharray="10 6"/>
+              <text x="250" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">CELL MEMBRANE</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="24" y="42" width="190" height="186" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+              <text x="119" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">SOIL WATER (Crowded)</text>
+              <circle cx="70" cy="110" r="10" fill="#2563eb"/><circle cx="105" cy="105" r="10" fill="#2563eb"/>
+              <circle cx="145" cy="115" r="10" fill="#2563eb"/><circle cx="175" cy="100" r="10" fill="#2563eb"/>
+              <circle cx="65" cy="150" r="10" fill="#2563eb"/><circle cx="100" cy="145" r="10" fill="#2563eb"/>
+              <circle cx="140" cy="155" r="10" fill="#2563eb"/><circle cx="170" cy="148" r="10" fill="#2563eb"/>
+              <text x="119" y="205" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">High Water Concentration ➡</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2, this)">
+              <rect x="286" y="42" width="190" height="186" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+              <text x="381" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">ROOT CELL (Less Water)</text>
+              <circle cx="340" cy="120" r="10" fill="#2563eb"/><circle cx="420" cy="145" r="10" fill="#2563eb"/>
+              <text x="381" y="185" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">OSMOSIS</text>
+              <text x="381" y="206" text-anchor="middle" font-size="12" fill="#166534">Water Moves In!</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🔋", title: "No Energy Needed", text: "Diffusion and osmosis happen naturally without plant energy." },
+          { icon: "🧂", title: "Too Much Salt!", text: "Salty soil pulls water OUT of roots by osmosis, drying the plant." },
+          { icon: "⚡", title: "Active Transport", text: "Roots use extra energy to pump rare minerals inside." }
+        ]
+      },
+      {
+        tag: "PART 3 OF 8 • ROOT SYSTEMS & ROOT HAIRS",
+        heading: "Taproots, Fibrous Roots & Root Hairs",
+        shortText: "Plants use two main root designs plus microscopic root hairs to absorb water.",
+        prompt: "👆 Tap Taproot, Fibrous Roots, or Root Hairs!",
+        parts: [
+          {
+            emoji: "🥕",
+            title: "Taproot System",
+            text: "One thick main root grows deep down to reach underground water (examples: dandelions, carrots, oak trees)."
+          },
+          {
+            emoji: "🌾",
+            title: "Fibrous Root System",
+            text: "Hundreds of thin, branching roots spread near the surface to catch rain fast (examples: prairie grass, wheat)."
+          },
+          {
+            emoji: "🔍",
+            title: "Microscopic Root Hairs",
+            text: "Tiny hair-like extensions on roots multiply surface area so the plant can absorb huge amounts of water."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="90" fill="#e0f2fe" rx="12"/>
+            <rect y="90" width="500" height="180" fill="#78350f" rx="6"/>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="20" y="102" width="140" height="154" rx="12" fill="#451a03" stroke="#f97316" stroke-width="3"/>
+              <polygon points="75,112 105,112 90,225" fill="#f97316"/>
+              <text x="90" y="246" text-anchor="middle" font-size="13" font-weight="bold" fill="#fed7aa">1. Taproot (Deep)</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="180" y="102" width="140" height="154" rx="12" fill="#451a03" stroke="#facc15" stroke-width="3"/>
+              <path d="M250 112 L205 180 M250 112 L225 195 M250 112 L250 200 M250 112 L275 195 M250 112 L295 180" stroke="#fde047" stroke-width="4"/>
+              <text x="250" y="246" text-anchor="middle" font-size="13" font-weight="bold" fill="#fef08a">2. Fibrous (Wide)</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2, this)">
+              <rect x="340" y="102" width="140" height="154" rx="12" fill="#451a03" stroke="#38bdf8" stroke-width="3"/>
+              <line x1="410" y1="115" x2="410" y2="215" stroke="#fde68a" stroke-width="8"/>
+              <path d="M406 130 L375 125 M414 145 L445 140 M406 165 L372 162 M414 185 L448 182" stroke="#7dd3fc" stroke-width="3"/>
+              <text x="410" y="246" text-anchor="middle" font-size="13" font-weight="bold" fill="#bae6fd">3. Root Hairs</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🌵", title: "Dry Climate", text: "Deep taproots find hidden water during droughts." },
+          { icon: "🌪️", title: "Prairie Sod", text: "Fibrous grass roots weave together to stop wind erosion." },
+          { icon: "🧤", title: "Gentle Transplanting", text: "Pulling plants roughly rips off delicate root hairs." }
+        ]
+      },
+      {
+        tag: "PART 4 OF 8 • XYLEM & PHLOEM TUBES",
+        heading: "Plant Plumbing: Xylem & Phloem",
+        shortText: "Stems contain two sets of vascular tubes that move water up and sugar everywhere.",
+        prompt: "👆 Tap Xylem Tubes (Blue) or Phloem Tubes (Orange)!",
+        parts: [
+          {
+            emoji: "⬆️",
+            title: "Xylem = Water Up",
+            text: "Xylem tubes carry water and dissolved minerals ONE WAY—upward from roots to leaves."
+          },
+          {
+            emoji: "↕️",
+            title: "Phloem = Sugar Food",
+            text: "Phloem tubes carry sugar made in the leaves UP and DOWN to feed flowers, stems, and roots."
+          },
+          {
+            emoji: "🪵",
+            title: "Tree Rings Are Old Xylem",
+            text: "Each year a tree grows a new layer of xylem tubes, forming the rings inside a tree trunk."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#f8fafc" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="30" y="30" width="205" height="210" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+              <rect x="115" y="65" width="35" height="115" rx="8" fill="#2563eb"/>
+              <text x="132" y="115" text-anchor="middle" font-size="22" fill="#fff">⬆️</text>
+              <text x="132" y="150" text-anchor="middle" font-size="22" fill="#fff">⬆️</text>
+              <text x="132" y="205" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">XYLEM TUBES</text>
+              <text x="132" y="226" text-anchor="middle" font-size="12" fill="#1d4ed8">Water &amp; Minerals UP</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="265" y="30" width="205" height="210" rx="16" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>
+              <rect x="350" y="65" width="35" height="115" rx="8" fill="#ea580c"/>
+              <text x="367" y="115" text-anchor="middle" font-size="22" fill="#fff">⬆️</text>
+              <text x="367" y="150" text-anchor="middle" font-size="22" fill="#fff">⬇️</text>
+              <text x="367" y="205" text-anchor="middle" font-size="16" font-weight="bold" fill="#9a3412">PHLOEM TUBES</text>
+              <text x="367" y="226" text-anchor="middle" font-size="12" fill="#c2410c">Sugar Food UP &amp; DOWN</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🥬", title: "Celery Experiment", text: "Red food coloring travels up celery xylem tubes in hours." },
+          { icon: "🍁", title: "Maple Syrup", text: "Sweet sap tapped from maple trees comes from phloem sap." },
+          { icon: "🦌", title: "Bark Damage", text: "If deer strip bark all around a trunk, phloem is cut and roots starve." }
+        ]
+      },
+      {
+        tag: "PART 5 OF 8 • TRANSPIRATION & STOMATA",
+        heading: "How Water Climbs Tall Trees",
+        shortText: "Transpiration pulls water up xylem like drinking through a straw.",
+        prompt: "👆 Tap Roots Pushing, Capillary Attraction, or Leaf Stomata!",
+        parts: [
+          {
+            emoji: "🌱",
+            title: "1. Root Pressure",
+            text: "Water entering roots by osmosis creates gentle pressure pushing water upward."
+          },
+          {
+            emoji: "🧲",
+            title: "2. Capillary Action",
+            text: "Water molecules stick to each other and cling to narrow xylem walls, climbing upward."
+          },
+          {
+            emoji: "🌬️",
+            title: "3. Transpiration Pull & Stomata",
+            text: "Water evaporates out of tiny leaf pores called stomata, pulling a continuous chain of water up the tree."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#ecfeff" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="20" y="185" width="460" height="65" rx="12" fill="#78350f"/>
+              <text x="250" y="216" text-anchor="middle" font-size="15" font-weight="bold" fill="#fef08a">1. Root Pressure (Osmosis pushes water in)</text>
+              <text x="250" y="236" text-anchor="middle" font-size="12" fill="#fde68a">⬆ Water enters root hairs from soil ⬆</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="175" y="102" width="150" height="75" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+              <text x="250" y="134" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">2. Capillary Action</text>
+              <text x="250" y="156" text-anchor="middle" font-size="12" fill="#1d4ed8">Water sticks &amp; climbs</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2, this)">
+              <rect x="20" y="18" width="460" height="74" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+              <text x="250" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">3. Transpiration Pull (Leaf Stomata Open)</text>
+              <text x="250" y="70" text-anchor="middle" font-size="12" fill="#166534">💨 Water vapor exits leaves, pulling water up like a straw! 💨</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "👄", title: "Guard Cells", text: "Two guard cells open and close each stoma pore like tiny lips." },
+          { icon: "🌵", title: "Hot Dry Days", text: "Guard cells close stomata at noon so the plant does not dry out." },
+          { icon: "🌳", title: "Giant Trees", text: "Transpiration pulls water over 30 metres high without a mechanical pump." }
+        ]
+      },
+      {
+        tag: "PART 6 OF 8 • ESSENTIAL MINERAL NUTRIENTS",
+        heading: "What Minerals Do Plants Need?",
+        shortText: "Water alone is not enough—plants need dissolved soil minerals to build cells.",
+        prompt: "👆 Tap Nitrogen (N), Phosphorus (P), or Potassium (K)!",
+        parts: [
+          {
+            emoji: "🍃",
+            title: "Nitrogen (N) = Green Leaves",
+            text: "Nitrogen builds chlorophyll and proteins for fast, dark-green leaf and stem growth."
+          },
+          {
+            emoji: "🌸",
+            title: "Phosphorus (P) = Roots & Flowers",
+            text: "Phosphorus helps young seedlings grow strong roots, bright flowers, and healthy seeds."
+          },
+          {
+            emoji: "🛡️",
+            title: "Potassium (K) = Strong Immunity",
+            text: "Potassium helps plants fight disease, survive cold winters, and control stomata pores."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#f0fdf4" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="20" y="32" width="140" height="206" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+              <circle cx="90" cy="84" r="30" fill="#dcfce7"/>
+              <text x="90" y="94" text-anchor="middle" font-size="26" font-weight="bold" fill="#15803d">N</text>
+              <text x="90" y="142" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Nitrogen</text>
+              <text x="90" y="168" text-anchor="middle" font-size="12" fill="#475569">Green Leaves</text>
+              <text x="90" y="188" text-anchor="middle" font-size="12" fill="#475569">&amp; Tall Stems</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="180" y="32" width="140" height="206" rx="16" fill="#fff" stroke="#d97706" stroke-width="3"/>
+              <circle cx="250" cy="84" r="30" fill="#fef3c7"/>
+              <text x="250" y="94" text-anchor="middle" font-size="26" font-weight="bold" fill="#b45309">P</text>
+              <text x="250" y="142" text-anchor="middle" font-size="15" font-weight="bold" fill="#78350f">Phosphorus</text>
+              <text x="250" y="168" text-anchor="middle" font-size="12" fill="#475569">Strong Roots</text>
+              <text x="250" y="188" text-anchor="middle" font-size="12" fill="#475569">&amp; Flowers</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2, this)">
+              <rect x="340" y="32" width="140" height="206" rx="16" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+              <circle cx="410" cy="84" r="30" fill="#f3e8ff"/>
+              <text x="410" y="94" text-anchor="middle" font-size="26" font-weight="bold" fill="#6d28d9">K</text>
+              <text x="410" y="142" text-anchor="middle" font-size="15" font-weight="bold" fill="#4c1d95">Potassium</text>
+              <text x="410" y="168" text-anchor="middle" font-size="12" fill="#475569">Disease Defense</text>
+              <text x="410" y="188" text-anchor="middle" font-size="12" fill="#475569">&amp; Hardiness</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "💛", title: "Yellow Leaves", text: "Pale yellow lower leaves often mean the soil needs Nitrogen." },
+          { icon: "🏷️", title: "Fertilizer Numbers", text: "Bag labels like 10-10-10 show N-P-K mineral percentages." },
+          { icon: "💧", title: "Must Dissolve", text: "Roots can only absorb minerals after water dissolves them." }
+        ]
+      },
+      {
+        tag: "PART 7 OF 8 • SOIL TYPES & HUMUS",
+        heading: "How Soil Holds Water & Nutrients",
+        shortText: "Different soils hold different amounts of water and air for plant roots.",
+        prompt: "👆 Tap Sandy Soil, Clay Soil, or Loam Soil!",
+        parts: [
+          {
+            emoji: "🏖️",
+            title: "Sandy Soil (Drains Too Fast)",
+            text: "Large sand grains have big gaps—water and minerals wash right through before roots can drink."
+          },
+          {
+            emoji: "🧱",
+            title: "Clay Soil (Holds Too Tight)",
+            text: "Tiny clay particles pack tightly—water gets trapped with almost no air pockets, drowning roots."
+          },
+          {
+            emoji: "🌱",
+            title: "Loam Soil (Best for Farming)",
+            text: "Loam mixes sand, silt, clay, and dark decayed organic matter (humus) to hold both water and air."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#fffbeb" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="20" y="32" width="140" height="206" rx="16" fill="#fff" stroke="#eab308" stroke-width="3"/>
+              <text x="90" y="96" text-anchor="middle" font-size="42">🏖️</text>
+              <text x="90" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#854d0e">Sandy Soil</text>
+              <text x="90" y="172" text-anchor="middle" font-size="12" fill="#475569">Big Gaps</text>
+              <text x="90" y="192" text-anchor="middle" font-size="12" fill="#475569">Dries Out Fast</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="180" y="32" width="140" height="206" rx="16" fill="#fff" stroke="#dc2626" stroke-width="3"/>
+              <text x="250" y="96" text-anchor="middle" font-size="42">🧱</text>
+              <text x="250" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#991b1b">Clay Soil</text>
+              <text x="250" y="172" text-anchor="middle" font-size="12" fill="#475569">Tiny Particles</text>
+              <text x="250" y="192" text-anchor="middle" font-size="12" fill="#475569">Too Wet &amp; Heavy</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2, this)">
+              <rect x="340" y="32" width="140" height="206" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+              <text x="410" y="96" text-anchor="middle" font-size="42">🌱</text>
+              <text x="410" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Loam + Humus</text>
+              <text x="410" y="172" text-anchor="middle" font-size="12" fill="#475569">Balanced Water</text>
+              <text x="410" y="192" text-anchor="middle" font-size="12" fill="#475569">&amp; Air Pockets</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🍂", title: "What Is Humus?", text: "Dark sponge-like soil made from rotted leaves and compost." },
+          { icon: "🪱", title: "Earthworms", text: "Worms dig tunnels that let oxygen and rain reach deep roots." },
+          { icon: "🌾", title: "Alberta Black Soil", text: "Rich prairie loam makes Alberta great for wheat and canola." }
+        ]
+      },
+      {
+        tag: "PART 8 OF 8 • FARM WATER & FERTILIZER ISSUES",
+        heading: "Managing Water & Nutrients Sustainably",
+        shortText: "Too much irrigation or fertilizer can harm soil and nearby rivers.",
+        prompt: "👆 Tap Soil Salinization, Fertilizer Runoff, or Hydroponics!",
+        parts: [
+          {
+            emoji: "🧂",
+            title: "Soil Salinization",
+            text: "Heavy irrigation in dry Southern Alberta brings dissolved salts to the surface; when water evaporates, white salt crusts kill crops."
+          },
+          {
+            emoji: "🌊",
+            title: "Fertilizer Runoff & Algae",
+            text: "Rain washes extra fertilizer into lakes, causing thick green algae blooms that use up oxygen needed by fish."
+          },
+          {
+            emoji: "🥬",
+            title: "Hydroponics & Drip Watering",
+            text: "Hydroponics grows plants in mineral-rich water without soil, recycling water with zero runoff."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#fef2f2" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="20" y="32" width="140" height="206" rx="16" fill="#fff" stroke="#d97706" stroke-width="3"/>
+              <text x="90" y="96" text-anchor="middle" font-size="42">🧂</text>
+              <text x="90" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">Salinization</text>
+              <text x="90" y="172" text-anchor="middle" font-size="12" fill="#475569">Salt Left Behind</text>
+              <text x="90" y="192" text-anchor="middle" font-size="12" fill="#475569">After Evaporation</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="180" y="32" width="140" height="206" rx="16" fill="#fff" stroke="#dc2626" stroke-width="3"/>
+              <text x="250" y="96" text-anchor="middle" font-size="42">🌊</text>
+              <text x="250" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#991b1b">Algae Blooms</text>
+              <text x="250" y="172" text-anchor="middle" font-size="12" fill="#475569">Extra Fertilizer</text>
+              <text x="250" y="192" text-anchor="middle" font-size="12" fill="#475569">Washes to Lakes</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2, this)">
+              <rect x="340" y="32" width="140" height="206" rx="16" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+              <text x="410" y="96" text-anchor="middle" font-size="42">🥬</text>
+              <text x="410" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#0369a1">Hydroponics</text>
+              <text x="410" y="172" text-anchor="middle" font-size="12" fill="#475569">Water + Minerals</text>
+              <text x="410" y="192" text-anchor="middle" font-size="12" fill="#475569">No Soil Needed</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "💧", title: "Drip Irrigation", text: "Delivers drops straight to roots so water does not evaporate." },
+          { icon: "🌱", title: "Legume Crops", text: "Peas and clover add natural nitrogen without chemical fertilizer." },
+          { icon: "🧪", title: "Soil Testing", text: "Farmers test dirt first so they add only needed minerals." }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       SORTING ITEMS & 20-QUESTION PROGRESSIVE THINKING LADDER (NO IMAGES, SHUFFLED ANSWERS)
+       ===================================================================== */
+    const sortItems = [
+      { id: "s1", label: "💧 Osmosis into Roots", cat: "Cell Transport" },
+      { id: "s2", label: "⬆️ Xylem Water Tubes", cat: "Plant Vascular Tubes" },
+      { id: "s3", label: "🥕 Deep Taproot", cat: "Root Adaptations" },
+      { id: "s4", label: "🍃 Nitrogen (Green Leaves)", cat: "Soil Nutrients" },
+      { id: "s5", label: "💨 Particle Diffusion", cat: "Cell Transport" },
+      { id: "s6", label: "↕️ Phloem Sugar Tubes", cat: "Plant Vascular Tubes" },
+      { id: "s7", label: "🔍 Microscopic Root Hairs", cat: "Root Adaptations" },
+      { id: "s8", label: "🌸 Phosphorus (Roots & Blooms)", cat: "Soil Nutrients" }
+    ];
+
+    const quizData = [
+      /* --- LEVEL 1: FOUNDATION & OBSERVATION (Q1–Q4) --- */
+      {
+        level: 1,
+        levelLabel: "Level 1 • Foundation & Observation",
+        q: "1. Which plant vascular tube carries water and dissolved minerals upward from the roots to the leaves?",
+        choices: [
+          "Phloem tubes",
+          "Leaf stomata",
+          "Xylem tubes",
+          "Seed coats"
+        ],
+        ans: 2,
+        explain: "Correct! Xylem tubes transport water and dissolved minerals one way—upward from roots to leaves."
+      },
+      {
+        level: 1,
+        levelLabel: "Level 1 • Foundation & Observation",
+        q: "2. What is the specific name for the diffusion of water molecules across a selectively permeable membrane into a root cell?",
+        choices: [
+          "Photosynthesis",
+          "Osmosis",
+          "Germination",
+          "Pollination"
+        ],
+        ans: 1,
+        explain: "Yes! Osmosis is the movement of water from high water concentration in the soil to lower water concentration inside root cells."
+      },
+      {
+        level: 1,
+        levelLabel: "Level 1 • Foundation & Observation",
+        q: "3. Which major soil mineral nutrient helps plants build chlorophyll for lush, dark-green leaves and tall stems?",
+        choices: [
+          "Calcium carbonate",
+          "Sodium chloride",
+          "Iron oxide",
+          "Nitrogen"
+        ],
+        ans: 3,
+        explain: "Right! Nitrogen (N) is essential for green leaf growth and chlorophyll production."
+      },
+      {
+        level: 1,
+        levelLabel: "Level 1 • Foundation & Observation",
+        q: "4. What do we call the tiny hair-like extensions on plant roots that dramatically increase surface area for absorbing water?",
+        choices: [
+          "Root hairs",
+          "Guard cells",
+          "Flower petals",
+          "Wood rings"
+        ],
+        ans: 0,
+        explain: "Correct! Millions of microscopic root hairs increase surface area so roots can absorb water and dissolved minerals rapidly."
+      },
+
+      /* --- LEVEL 2: CAUSE & EFFECT (Q5–Q8) --- */
+      {
+        level: 2,
+        levelLabel: "Level 2 • Cause & Effect",
+        q: "5. A student forgets to water a potted bean plant for four days, and its leaves droop limply. What happened inside the plant's cells?",
+        choices: [
+          "The xylem tubes turned into solid wood",
+          "The cells lost turgor pressure because water left their central vacuoles",
+          "The roots absorbed too much nitrogen",
+          "The leaves made too much sugar"
+        ],
+        ans: 1,
+        explain: "Great thinking! Without water pushing outward against cell walls (turgor pressure), soft stems and leaves lose stiffness and wilt."
+      },
+      {
+        level: 2,
+        levelLabel: "Level 2 • Cause & Effect",
+        q: "6. On a scorching, windy summer afternoon, a corn plant closes the tiny stomata pores on its leaves. How does this help the plant survive?",
+        choices: [
+          "It stops the roots from growing deeper",
+          "It forces minerals out through the bark",
+          "It increases soil temperature around the stem",
+          "It slows down transpiration so the plant does not lose too much water vapor"
+        ],
+        ans: 3,
+        explain: "Spot on! Guard cells close stomata during extreme heat and wind to prevent excessive water loss through transpiration."
+      },
+      {
+        level: 2,
+        levelLabel: "Level 2 • Cause & Effect",
+        q: "7. Suppose a hungry rabbit chews a complete ring of bark off the trunk of a young apple tree, cutting all the phloem tubes. What will happen to the tree's roots?",
+        choices: [
+          "The roots will absorb twice as much water",
+          "The roots will turn into green leaves",
+          "The roots will eventually starve because sugar made in the leaves can no longer travel down through the phloem",
+          "The roots will pump sugar upward into the sky"
+        ],
+        ans: 2,
+        explain: "Excellent reasoning! Phloem carries sugar food from leaves down to the roots; cutting the phloem cuts off the roots' food supply."
+      },
+      {
+        level: 2,
+        levelLabel: "Level 2 • Cause & Effect",
+        q: "8. Why must solid mineral fertilizers dissolve in soil water before a plant's roots can use them?",
+        choices: [
+          "Root cell membranes can only absorb minerals when they are dissolved as tiny particles in liquid water",
+          "Dry mineral grains are too hot for roots to touch",
+          "Leaves eat dry fertilizer directly from the wind",
+          "Water turns minerals into sunlight"
+        ],
+        ans: 0,
+        explain: "Right! Roots cannot swallow dry rocks or powder—minerals must dissolve in water to pass through root hair membranes."
+      },
+
+      /* --- LEVEL 3: COMPARISON & CLASSIFICATION (Q9–Q12) --- */
+      {
+        level: 3,
+        levelLabel: "Level 3 • Comparison & Classification",
+        q: "9. How does a dandelion's taproot system differ from a prairie wheat plant's fibrous root system?",
+        choices: [
+          "A taproot grows only above ground, while fibrous roots grow in tree bark",
+          "A taproot sends one thick main root deep down for hidden moisture, while fibrous roots spread wide near the surface to catch rain fast",
+          "A taproot carries sugar, while fibrous roots carry sunlight",
+          "A taproot has no root hairs, while fibrous roots have leaves"
+        ],
+        ans: 1,
+        explain: "Great comparison! Taproots reach deep water tables, whereas dense fibrous roots quickly capture surface rainfall and hold topsoil."
+      },
+      {
+        level: 3,
+        levelLabel: "Level 3 • Comparison & Classification",
+        q: "10. Compare passive osmosis with active transport in plant roots. What is the key difference between these two processes?",
+        choices: [
+          "Osmosis happens only at night, while active transport happens only in winter",
+          "Osmosis moves soil rocks, while active transport moves air bubbles",
+          "Osmosis happens in leaves, while active transport happens in flowers",
+          "Osmosis moves water naturally without energy, while active transport uses plant energy to pump scarce minerals inside"
+        ],
+        ans: 3,
+        explain: "Correct! When mineral concentrations are already higher inside the root than in the soil, roots spend cellular energy (active transport) to pull more minerals in."
+      },
+      {
+        level: 3,
+        levelLabel: "Level 3 • Comparison & Classification",
+        q: "11. A gardener tests two soils: Soil A is pure sand that dries out in an hour, while Soil B is heavy clay that stays waterlogged with no air spaces. Why is loam soil better than both?",
+        choices: [
+          "Loam contains zero water and zero air",
+          "Loam is made entirely of crushed gravel",
+          "Loam balances sand, silt, clay, and humus so it holds moisture while still leaving air pockets for roots to breathe",
+          "Loam prevents all bacteria and earthworms from living in it"
+        ],
+        ans: 2,
+        explain: "Yes! Roots need both water and oxygen; loam with organic humus holds moisture without drowning roots."
+      },
+      {
+        level: 3,
+        levelLabel: "Level 3 • Comparison & Classification",
+        q: "12. Compare the roles of Phosphorus (P) and Potassium (K) in a growing crop. Which statement matches each nutrient to its main job?",
+        choices: [
+          "Phosphorus builds strong roots, flowers, and seeds, while Potassium strengthens disease resistance and winter hardiness",
+          "Phosphorus makes leaves green, while Potassium turns roots into bark",
+          "Phosphorus blocks sunlight, while Potassium stops water from entering roots",
+          "Phosphorus replaces water, while Potassium replaces carbon dioxide"
+        ],
+        ans: 0,
+        explain: "Spot on! Remember N-P-K: Nitrogen for green leaves, Phosphorus for roots/flowers/seeds, and Potassium for overall plant health and hardiness."
+      },
+
+      /* --- LEVEL 4: REAL-WORLD PROBLEM SOLVING (Q13–Q16) --- */
+      {
+        level: 4,
+        levelLabel: "Level 4 • Real-World Problem Solving",
+        q: "13. A student places a white carnation stem into a cup of blue-dyed water. Two hours later, blue streaks appear in the flower petals. Which combination of processes pulled the blue water up the stem?",
+        choices: [
+          "Photosynthesis and seed germination",
+          "Transpiration evaporation from petals/leaves pulling water up xylem tubes via capillary action",
+          "Downward sugar flow through phloem tubes",
+          "Root hairs pushing dirt out of the cup"
+        ],
+        ans: 1,
+        explain: "Brilliant! As water evaporates from upper plant surfaces (transpiration), cohesion and capillary action pull the column of water upward through xylem vessels."
+      },
+      {
+        level: 4,
+        levelLabel: "Level 4 • Real-World Problem Solving",
+        q: "14. A student accidentally pours concentrated salt water onto a classroom fern. Within hours, the fern shrivels and dies. Using osmosis, explain why this happened.",
+        choices: [
+          "Saltwater made the leaves grow too heavy",
+          "Saltwater blocked all sunlight from hitting the pot",
+          "Saltwater froze the xylem tubes at room temperature",
+          "Because water concentration was lower outside in the salty soil, osmosis pulled water OUT of the root cells"
+        ],
+        ans: 3,
+        explain: "Correct! Water moves toward higher solute (salt) concentration—so salty soil draws water out of root cells, dehydrating the plant."
+      },
+      {
+        level: 4,
+        levelLabel: "Level 4 • Real-World Problem Solving",
+        q: "15. A farmer notices that the lower leaves on her wheat crop are turning pale yellow, even though the field receives plenty of rain and sunshine. Which soil solution directly fixes this problem?",
+        choices: [
+          "Covering the wheat with black plastic sheets",
+          "Flooding the field with saltwater",
+          "Adding a nitrogen-rich fertilizer or compost so the plants can build green chlorophyll",
+          "Removing all earthworms from the topsoil"
+        ],
+        ans: 2,
+        explain: "Yes! Yellowing older leaves (chlorosis) is a classic sign of nitrogen deficiency because nitrogen is required to make green chlorophyll."
+      },
+      {
+        level: 4,
+        levelLabel: "Level 4 • Real-World Problem Solving",
+        q: "16. How does an indoor hydroponic greenhouse grow lettuce faster and with less water than an outdoor field?",
+        choices: [
+          "Roots sit directly in oxygenated, mineral-balanced water that is recirculated with almost no evaporation or runoff",
+          "Hydroponic plants do not need light or minerals to grow",
+          "Hydroponic lettuce uses solid clay bricks instead of water",
+          "Hydroponic fans freeze the leaves every night"
+        ],
+        ans: 0,
+        explain: "Well reasoned! Hydroponics delivers dissolved nutrients straight to roots in a closed water loop, saving up to 90% of water compared to open fields."
+      },
+
+      /* --- LEVEL 5: SYSTEMS THINKING & ALBERTA SCENARIOS (Q17–Q20) --- */
+      {
+        level: 5,
+        levelLabel: "Level 5 • Systems Thinking & Synthesis",
+        q: "17. In dry regions of Southern Alberta, heavy flood irrigation over many years can raise underground water tables. When that water reaches the surface and evaporates in the hot sun, white crusts form and crops fail. What is this process?",
+        choices: [
+          "Crop rotation, which adds extra humus to sandy soil",
+          "Soil salinization, where dissolved mineral salts are left behind on the surface after water evaporates",
+          "Transpiration pull, where leaves release pure oxygen",
+          "Active transport, where earthworms eat clay"
+        ],
+        ans: 1,
+        explain: "Master-level Alberta science! Over-irrigation dissolves underground salts and brings them upward; evaporation leaves toxic salt crusts behind (salinization)."
+      },
+      {
+        level: 5,
+        levelLabel: "Level 5 • Systems Thinking & Synthesis",
+        q: "18. After a heavy spring rainstorm, excess chemical fertilizer washes off a farm field into a nearby Alberta lake. Weeks later, thick green algae cover the water and fish begin dying. Why did fertilizer cause fish to suffocate?",
+        choices: [
+          "The fertilizer froze the bottom of the lake",
+          "Fish ate the fertilizer and grew too large to swim",
+          "Algae turned all the lake water into solid soil",
+          "Fertilizer triggered an algae bloom; when the algae died and decomposed, bacteria used up the dissolved oxygen fish need"
+        ],
+        ans: 3,
+        explain: "Excellent systems thinking! Nutrient runoff causes rapid algae overgrowth; decomposing bacteria then consume the lake's oxygen supply."
+      },
+      {
+        level: 5,
+        levelLabel: "Level 5 • Systems Thinking & Synthesis",
+        q: "19. When transplanting a young tomato seedling from a small pot into a garden, a gardener keeps a ball of damp soil around the roots instead of shaking the roots bare. Why is this step critical?",
+        choices: [
+          "Shaking the soil tears off microscopic root hairs, temporarily stopping osmosis until new root hairs grow back",
+          "Garden soil cannot touch clean plant roots",
+          "Root hairs only work when sealed inside plastic pots",
+          "Shaking the roots turns xylem into phloem"
+        ],
+        ans: 0,
+        explain: "Spot on! Delicate root hairs do almost all water absorption; keeping the root ball intact protects them from transplant shock."
+      },
+      {
+        level: 5,
+        levelLabel: "Level 5 • Systems Thinking & Synthesis",
+        q: "20. Design the most sustainable water and nutrient plan for an Alberta vegetable farm facing dry summers and rising fertilizer costs:",
+        choices: [
+          "Flood the fields daily with deep well water and double chemical fertilizer every week",
+          "Remove all organic humus from the soil and plant only wheat every single year",
+          "Test soil N-P-K levels first, rotate crops with nitrogen-fixing peas, add compost humus, and use drip irrigation at the roots",
+          "Spray saltwater on the leaves to keep stomata open all afternoon"
+        ],
+        ans: 2,
+        explain: "Outstanding synthesis! Soil testing, legume crop rotation, organic humus, and drip irrigation maximize moisture and nutrients while preventing salinization and runoff."
+      }
+    ];
+
+    /* =====================================================================
+       LOCAL STORAGE PROGRESS STATE (SAVES AUTOMATICALLY ON CHROMEBOOK)
+       ===================================================================== */
+    const STORAGE_KEY = "sci7_ub_1_2_student_progress_v1";
+
+    let state = {
+      activeTab: "learn",
+      stepIdx: 0,
+      visitedSteps: [0],
+      sortedIds: [],
+      qIdx: 0,
+      quizAnswers: {},
+      autoVoice: true
+    };
+
+    let selectedChipId = null;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = {
+            activeTab: parsed.activeTab || "learn",
+            stepIdx: Number.isInteger(parsed.stepIdx) ? parsed.stepIdx : 0,
+            visitedSteps: Array.isArray(parsed.visitedSteps) ? parsed.visitedSteps : [0],
+            sortedIds: Array.isArray(parsed.sortedIds) ? parsed.sortedIds : [],
+            qIdx: Number.isInteger(parsed.qIdx) ? parsed.qIdx : 0,
+            quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {},
+            autoVoice: typeof parsed.autoVoice === "boolean" ? parsed.autoVoice : true
+          };
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted modes
+      }
+    }
+
+    function saveProgress(noteText) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const statusEl = document.getElementById("saveStatus");
+        if (statusEl) {
+          const now = new Date();
+          const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          statusEl.textContent = `💾 ${noteText || "Saved"} (${timeStr})`;
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+      updateProgressSummary();
+    }
+
+    function getQuizScore() {
+      let correct = 0;
+      Object.keys(state.quizAnswers).forEach(k => {
+        const idx = Number(k);
+        if (quizData[idx] && state.quizAnswers[k] === quizData[idx].ans) {
+          correct++;
+        }
+      });
+      return correct;
+    }
+
+    function updateProgressSummary() {
+      const uniqueSteps = new Set(state.visitedSteps).size;
+      const sortedCount = state.sortedIds.length;
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      const correctCount = getQuizScore();
+
+      document.getElementById("progLessons").textContent = `📖 Lessons Viewed: ${uniqueSteps} / ${lessons.length}`;
+      document.getElementById("progSort").textContent = `🎯 Picture Sort: ${sortedCount} / ${sortItems.length}`;
+      document.getElementById("progQuiz").textContent = `⭐ Thinking Quiz: ${correctCount} / ${quizData.length} (${answeredCount} answered)`;
+    }
+
+    function resetAllSavedProgress() {
+      if (!confirm("Reset all saved lessons, sorting, and quiz answers for a new student?")) return;
+      state = {
+        activeTab: "learn",
+        stepIdx: 0,
+        visitedSteps: [0],
+        sortedIds: [],
+        qIdx: 0,
+        quizAnswers: {},
+        autoVoice: state.autoVoice
+      };
+      selectedChipId = null;
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("sortMsg").className = "banner-msg";
+      goStep(0, false);
+      renderSortGame();
+      renderQuiz();
+      openTab("learn", document.getElementById("nav-learn"), false);
+      saveProgress("Progress cleared");
+    }
+
+    /* =====================================================================
+       TAB 1 LOGIC: PICTURE LESSONS
+       ===================================================================== */
+    function initDots() {
+      const box = document.getElementById("dotsContainer");
+      box.innerHTML = "";
+      const visitedSet = new Set(state.visitedSteps);
+
+      lessons.forEach((_, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        let cls = "dot";
+        if (visitedSet.has(idx)) cls += " done";
+        if (idx === state.stepIdx) cls += " active";
+        b.className = cls;
+        b.textContent = idx + 1;
+        b.title = `Part ${idx + 1}`;
+        b.onclick = () => goStep(idx, true);
+        box.appendChild(b);
+      });
+    }
+
+    function goStep(idx, shouldSpeak = true) {
+      state.stepIdx = idx;
+      if (!state.visitedSteps.includes(idx)) {
+        state.visitedSteps.push(idx);
+      }
+
+      const item = lessons[state.stepIdx];
+
+      document.getElementById("stepCounter").textContent = item.tag;
+      document.getElementById("stepHeading").textContent = item.heading;
+      document.getElementById("stepShortText").textContent = item.shortText;
+      document.getElementById("tapInstruction").textContent = item.prompt;
+      document.getElementById("svgStage").innerHTML = item.svg;
+
+      document.getElementById("prevBtn").disabled = state.stepIdx === 0;
+      document.getElementById("nextBtn").disabled = state.stepIdx === lessons.length - 1;
+
+      initDots();
+      pickPart(0, null, false);
+
+      const grid = document.getElementById("picCardsGrid");
+      grid.innerHTML = "";
+      item.cards.forEach(c => {
+        const card = document.createElement("div");
+        card.className = "pic-card";
+        card.innerHTML = `
+          <div class="pic-icon">${c.icon}</div>
+          <h3>${c.title}</h3>
+          <p>${c.text}</p>
+          <button class="mini-listen" type="button">🔊 Listen</button>
+        `;
+        card.onclick = () => speakText(c.title + ". " + c.text);
+        grid.appendChild(card);
+      });
+
+      saveProgress("Lesson progress saved");
+
+      if (shouldSpeak && state.autoVoice) {
+        readCurrentStep();
+      }
+    }
+
+    function moveStep(delta) {
+      const next = state.stepIdx + delta;
+      if (next >= 0 && next < lessons.length) {
+        goStep(next, true);
+      }
+    }
+
+    function pickPart(partIndex, el, shouldSpeak = true) {
+      const item = lessons[state.stepIdx];
+      const part = item.parts[partIndex];
+      if (!part) return;
+
+      document.querySelectorAll("#svgStage .tap-target").forEach(g => g.classList.remove("selected"));
+      if (el) {
+        el.classList.add("selected");
+      } else {
+        const first = document.querySelector("#svgStage .tap-target");
+        if (first) first.classList.add("selected");
+      }
+
+      document.getElementById("callEmoji").textContent = part.emoji;
+      document.getElementById("callTitle").textContent = part.title;
+      document.getElementById("callText").textContent = part.text;
+
+      if (shouldSpeak) {
+        readCallout();
+      }
+    }
+
+    function readCurrentStep() {
+      const item = lessons[state.stepIdx];
+      speakText(item.heading + ". " + item.shortText);
+    }
+
+    function readCallout() {
+      const title = document.getElementById("callTitle").textContent;
+      const text = document.getElementById("callText").textContent;
+      speakText(title + ". " + text);
+    }
+
+    function applyAutoVoiceUI() {
+      const btn = document.getElementById("autoVoiceBtn");
+      btn.textContent = state.autoVoice ? "🔊 Auto-Read: ON" : "🔇 Auto-Read: OFF";
+      btn.classList.toggle("on", state.autoVoice);
+    }
+
+    function toggleAutoVoice() {
+      state.autoVoice = !state.autoVoice;
+      applyAutoVoiceUI();
+      saveProgress("Voice setting saved");
+      if (!state.autoVoice && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function openTab(tabName, btn, shouldSave = true) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("panel-" + tabName).classList.add("active");
+      if (btn) btn.classList.add("active");
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (shouldSave) {
+        saveProgress("Tab saved");
+      }
+      if (tabName === "quiz" && state.autoVoice) {
+        readQuiz();
+      }
+    }
+
+    /* =====================================================================
+       TAB 2 LOGIC: PICTURE SORT GAME
+       ===================================================================== */
+    function renderSortGame() {
+      const tray = document.getElementById("chipTray");
+      tray.innerHTML = "";
+      ["Cell Transport", "Plant Vascular Tubes", "Root Adaptations", "Soil Nutrients"].forEach(cat => {
+        document.getElementById("bin-" + cat).innerHTML = "";
+      });
+
+      const sortedSet = new Set(state.sortedIds);
+
+      sortItems.forEach(item => {
+        if (sortedSet.has(item.id)) {
+          const tag = document.createElement("div");
+          tag.className = "sorted-tag";
+          tag.textContent = item.label;
+          document.getElementById("bin-" + item.cat).appendChild(tag);
+        } else {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "pic-chip" + (selectedChipId === item.id ? " picked" : "");
+          chip.textContent = item.label;
+          chip.onclick = () => {
+            selectedChipId = item.id;
+            speakText(item.label);
+            renderSortGame();
+          };
+          tray.appendChild(chip);
+        }
+      });
+
+      if (sortedSet.size === sortItems.length) {
+        tray.innerHTML = `<div style="font-weight:800; color:var(--green); padding:10px;">🎉 All 8 water and nutrient concepts sorted and saved!</div>`;
+      }
+    }
+
+    function dropInto(targetCat) {
+      if (!selectedChipId) {
+        showSortMsg("👆 First tap a picture card at the top!", false);
+        return;
+      }
+      const item = sortItems.find(i => i.id === selectedChipId);
+      if (!item) return;
+
+      if (item.cat === targetCat) {
+        if (!state.sortedIds.includes(item.id)) {
+          state.sortedIds.push(item.id);
+        }
+        selectedChipId = null;
+        saveProgress("Sort progress saved");
+
+        if (state.sortedIds.length === sortItems.length) {
+          showSortMsg("🎉 Awesome! You sorted every single concept!", true);
+          if (state.autoVoice) speakText("Awesome! You sorted every single concept!");
+        } else {
+          showSortMsg("✅ Great job! " + item.label + " belongs in " + targetCat + ".", true);
+          if (state.autoVoice) speakText("Great job! " + item.label + " belongs in " + targetCat);
+        }
+        renderSortGame();
+      } else {
+        showSortMsg("❌ Try again! Think about how " + item.label + " works inside a plant.", false);
+        if (state.autoVoice) speakText("Try again! Think about how " + item.label + " works inside a plant.");
+      }
+    }
+
+    function showSortMsg(msg, ok) {
+      const box = document.getElementById("sortMsg");
+      box.textContent = msg;
+      box.className = "banner-msg show " + (ok ? "ok" : "no");
+    }
+
+    function resetGame() {
+      selectedChipId = null;
+      state.sortedIds = [];
+      document.getElementById("sortMsg").className = "banner-msg";
+      saveProgress("Sort reset");
+      renderSortGame();
+    }
+
+    /* =====================================================================
+       TAB 3 LOGIC: 20-QUESTION PROGRESSIVE THINKING LADDER
+       ===================================================================== */
+    function renderQuizNavStrip() {
+      const strip = document.getElementById("qNavStrip");
+      strip.innerHTML = "";
+      quizData.forEach((item, idx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        let cls = "q-pill";
+        if (idx === state.qIdx) cls += " current";
+        if (state.quizAnswers.hasOwnProperty(idx)) {
+          cls += state.quizAnswers[idx] === item.ans ? " correct" : " incorrect";
+        }
+        pill.className = cls;
+        pill.textContent = idx + 1;
+        pill.title = `Question ${idx + 1} (${item.levelLabel})`;
+        pill.onclick = () => {
+          state.qIdx = idx;
+          saveProgress("Question position saved");
+          renderQuiz();
+          if (state.autoVoice) readQuiz();
+        };
+        strip.appendChild(pill);
+      });
+    }
+
+    function renderQuiz() {
+      const qIdx = state.qIdx;
+      const item = quizData[qIdx];
+      const alreadyAnswered = state.quizAnswers.hasOwnProperty(qIdx);
+      const savedChoice = alreadyAnswered ? state.quizAnswers[qIdx] : null;
+      const score = getQuizScore();
+
+      document.getElementById("qCount").textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+      document.getElementById("qScore").textContent = `Score: ${score} / ${quizData.length}`;
+
+      const badge = document.getElementById("qLevelBadge");
+      badge.textContent = item.levelLabel;
+      badge.className = `level-pill lvl-${item.level}`;
+
+      document.getElementById("qText").textContent = item.q;
+      document.getElementById("qPrevBtn").disabled = qIdx === 0;
+
+      renderQuizNavStrip();
+
+      const grid = document.getElementById("qChoices");
+      grid.innerHTML = "";
+      item.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-choice";
+        btn.textContent = choiceText;
+
+        if (alreadyAnswered) {
+          btn.disabled = true;
+          if (idx === item.ans) btn.classList.add("right");
+          if (idx === savedChoice && savedChoice !== item.ans) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => checkAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById("qFeedback");
+      const nextBtn = document.getElementById("qNextBtn");
+
+      if (alreadyAnswered) {
+        const isRight = savedChoice === item.ans;
+        fb.textContent = (isRight ? "✅ " : "❌ ") + item.explain;
+        fb.className = "banner-msg show " + (isRight ? "ok" : "no");
+      } else {
+        fb.className = "banner-msg";
+      }
+
+      nextBtn.textContent = qIdx < quizData.length - 1 ? "Next Level Question ➡" : "Back to Question 1 ↺";
+    }
+
+    function checkAnswer(chosenIdx) {
+      const qIdx = state.qIdx;
+      if (state.quizAnswers.hasOwnProperty(qIdx)) return;
+
+      state.quizAnswers[qIdx] = chosenIdx;
+      saveProgress("Quiz answer saved");
+      renderQuiz();
+
+      const item = quizData[qIdx];
+      if (state.autoVoice) {
+        speakText(item.explain);
+      }
+    }
+
+    function prevQ() {
+      if (state.qIdx > 0) {
+        state.qIdx--;
+        saveProgress("Question position saved");
+        renderQuiz();
+        if (state.autoVoice) readQuiz();
+      }
+    }
+
+    function nextQ() {
+      if (state.qIdx < quizData.length - 1) {
+        state.qIdx++;
+      } else {
+        state.qIdx = 0;
+      }
+      saveProgress("Question position saved");
+      renderQuiz();
+      if (state.autoVoice) readQuiz();
+    }
+
+    function resetQuizOnly() {
+      state.qIdx = 0;
+      state.quizAnswers = {};
+      saveProgress("Quiz reset");
+      renderQuiz();
+      if (state.autoVoice) readQuiz();
+    }
+
+    function readQuiz() {
+      const item = quizData[state.qIdx];
+      speakText(item.levelLabel + ". " + item.q + " " + item.choices.join(". "));
+    }
+
+    /* =====================================================================
+       INITIALIZE PAGE FROM SAVED STATE
+       ===================================================================== */
+    loadProgress();
+    applyAutoVoiceUI();
+    goStep(state.stepIdx, false);
+    renderSortGame();
+    renderQuiz();
+    openTab(state.activeTab, document.getElementById("nav-" + state.activeTab), false);
+    updateProgressSummary();
+  </script>
+</body>
+</html>
