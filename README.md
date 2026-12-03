@@ -1,7 +1,6 @@
-# alberta-stem-lessons
-# alberta-stem-lessons
+# Alberta STEM Lessons — Master HTML Filename Checklist
 
-## Grade 8 Math — Exact Lesson Filenames
+## Grade 8 Mathematics (Units 4–10)
 
 ### Unit 4 – Algebra Foundations & Polynomials
 - **Lesson 1 (Uploaded):** `polynomial_terms_elements_step_by_step_guide_tts_practice_lab.html`
@@ -47,3 +46,60 @@
 - **Lesson 3:** `math8_u10_l3_mean_median_mode.html`
 - **Lesson 4:** `math8_u10_l4_compound_probability.html`
 - **Lesson 5:** `math8_u10_l5_applications_review.html`
+
+---
+
+## Grade 8 Science — Unit B (Cells and Systems)
+
+### 1. Cells (B.STS-K.2)
+- **1.1 Introduction to Living Things:** `sci8_ub_1_1_intro_living_things.html`
+- **1.2 The Cell: Basic Unit of Life:** `sci8_ub_1_2_cell_basic_unit.html`
+- **1.3 Animal Cells:** `sci8_ub_1_3_animal_cells.html`
+- **1.4 Plant Cells:** `sci8_ub_1_4_plant_cells.html`
+- **1.5 Comparing Plant and Animal Cells:** `sci8_ub_1_5_comparing_plant_animal_cells.html`
+- **1.6 Specialized Cells:** `sci8_ub_1_6_specialized_cells.html`
+- **1.7 Movement Across Cell Membranes:** `sci8_ub_1_7_movement_across_membranes.html`
+- **1.8 Unicellular and Multicellular Organisms:** `sci8_ub_1_8_unicellular_multicellular.html`
+
+### 2. Microscopy (Investigation & Observation)
+- **2.1 Introduction to Microscopes:** `sci8_ub_2_1_intro_microscopes.html`
+- **2.2 Parts of a Compound Microscope:** `sci8_ub_2_2_parts_compound_microscope.html`
+- **2.3 Microscope Safety and Handling:** `sci8_ub_2_3_microscope_safety_handling.html`
+- **2.4 Magnification:** `sci8_ub_2_4_magnification.html`
+- **2.5 Focusing a Microscope:** `sci8_ub_2_5_focusing_microscope.html`
+- **2.6 Preparing and Observing Slides:** `sci8_ub_2_6_preparing_observing_slides.html`
+- **2.7 Scientific Drawings:** `sci8_ub_2_7_scientific_drawings.html`
+- **2.8 Field of View:** `sci8_ub_2_8_field_of_view.html`
+
+### 3. Tissues and Organs (B.STS-K.2.e)
+- **3.1 Levels of Organization:** `sci8_ub_3_1_levels_of_organization.html`
+- **3.2 What Are Tissues?:** `sci8_ub_3_2_what_are_tissues.html`
+- **3.3 Types of Human Tissues:** `sci8_ub_3_3_types_human_tissues.html`
+- **3.4 What Are Organs?:** `sci8_ub_3_4_what_are_organs.html`
+- **3.5 The Heart as an Organ:** `sci8_ub_3_5_heart_as_organ.html`
+- **3.6 Plant Tissues and Organs:** `sci8_ub_3_6_plant_tissues_organs.html`
+- **3.7 Structure and Function:** `sci8_ub_3_7_structure_and_function.html`
+
+### 4. Body Systems (B.STS-K.3)
+- **4.1 Introduction to Body Systems:** `sci8_ub_4_1_intro_body_systems.html`
+- **4.2 Digestive System:** `sci8_ub_4_2_digestive_system.html`
+- **4.3 Respiratory System:** `sci8_ub_4_3_respiratory_system.html`
+- **4.4 Circulatory System:** `sci8_ub_4_4_circulatory_system.html`
+- **4.5 Excretory System:** `sci8_ub_4_5_excretory_system.html`
+- **4.6 Nervous System and Sensory Awareness:** `sci8_ub_4_6_nervous_system_sensory.html`
+- **4.7 Muscular and Skeletal Systems:** `sci8_ub_4_7_muscular_skeletal_systems.html`
+- **4.8 Systems Working Together:** `sci8_ub_4_8_systems_working_together.html`
+- **4.9 Responses to Changing Conditions:** `sci8_ub_4_9_responses_changing_conditions.html`
+- **4.10 Maintaining Healthy Body Systems:** `sci8_ub_4_10_maintaining_healthy_systems.html`
+
+### 5. Scientific Investigation (Foundation 3 – Skills)
+- **5.1 Asking Scientific Questions:** `sci8_ub_5_1_asking_scientific_questions.html`
+- **5.2 Testable Questions and Hypotheses:** `sci8_ub_5_2_testable_questions_hypotheses.html`
+- **5.3 Variables in an Investigation:** `sci8_ub_5_3_variables_investigation.html`
+- **5.4 Planning an Investigation:** `sci8_ub_5_4_planning_investigation.html`
+- **5.5 Collecting Scientific Data:** `sci8_ub_5_5_collecting_scientific_data.html`
+- **5.6 Analyzing Results:** `sci8_ub_5_6_analyzing_results.html`
+- **5.7 Drawing Conclusions:** `sci8_ub_5_7_drawing_conclusions.html`
+- **5.8 Scientific Communication:** `sci8_ub_5_8_scientific_communication.html`
+- **5.9 Evaluating Investigations:** `sci8_ub_5_9_evaluating_investigations.html`
+- **5.10 Science, Technology and Medicine:** `sci8_ub_5_10_science_technology_medicine.html`
