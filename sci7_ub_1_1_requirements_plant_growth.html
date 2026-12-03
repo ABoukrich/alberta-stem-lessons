@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People & Plants • Easy Visual Guide (Alberta Science 7)</title>
+  <style>
+    :root {
+      --bg: #f0f6f4;
+      --surface: #ffffff;
+      --soft: #f7faf9;
+      --border: #d5e2dd;
+      --text: #13241f;
+      --muted: #4b615a;
+      --green: #15803d;
+      --green-light: #dcfce7;
+      --blue: #1d4ed8;
+      --blue-light: #dbeafe;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #f3e8ff;
+      --rose: #be123c;
+      --rose-light: #ffe4e6;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(15, 35, 28, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+      font-size: 18px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      font-size: 32px;
+      background: var(--green-light);
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 2px solid var(--border);
+      background: var(--soft);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .auto-voice-btn {
+      border: 2px solid #93c5fd;
+      background: var(--blue-light);
+      color: #1e3a8a;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auto-voice-btn.on {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* Big Step Controls */
+    .step-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .big-nav-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .big-nav-btn.primary {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .big-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* Topic Banner */
+    .topic-banner {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topic-tag {
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .topic-banner h2 {
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .topic-banner p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .speak-big {
+      background: var(--amber-light);
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .speak-big:hover {
+      background: #fde68a;
+    }
+
+    /* Interactive Picture Scene */
+    .visual-stage {
+      background: var(--surface);
+      border: 3px solid #86efac;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .tap-prompt {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--green);
+      background: var(--green-light);
+      padding: 8px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .svg-box {
+      background: #f8fbfa;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .tap-target {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .tap-target:hover {
+      transform: scale(1.04);
+    }
+
+    .tap-target.selected {
+      filter: drop-shadow(0 0 10px rgba(29, 78, 216, 0.75));
+    }
+
+    /* Big Picture Result Card */
+    .callout-card {
+      background: var(--blue-light);
+      border: 3px solid #60a5fa;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 230px;
+    }
+
+    .callout-emoji {
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .callout-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .callout-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* 3 Visual Picture Cards */
+    .pic-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .pic-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .pic-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--green);
+    }
+
+    .pic-icon {
+      font-size: 48px;
+    }
+
+    .pic-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .pic-card p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mini-listen {
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Picture Matching Game */
+    .game-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .chip-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 16px;
+      background: var(--soft);
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      margin: 16px 0;
+      min-height: 76px;
+    }
+
+    .pic-chip {
+      background: var(--surface);
+      border: 3px solid var(--green);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pic-chip.picked {
+      background: var(--green);
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .bins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .bin {
+      border: 3px solid var(--border);
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      min-height: 170px;
+      cursor: pointer;
+    }
+
+    .bin:hover {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .bin-emoji {
+      font-size: 38px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .bin-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .bin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sorted-tag {
+      background: #fff;
+      border: 2px solid #86efac;
+      color: #14532d;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* Picture Quiz */
+    .quiz-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .quiz-emoji-banner {
+      font-size: 62px;
+      margin: 10px 0;
+    }
+
+    .quiz-prompt {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .q-choice {
+      background: var(--soft);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-choice:hover:not(:disabled) {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .q-choice.right {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .q-choice.wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .banner-msg {
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .banner-msg.show {
+      display: block;
+    }
+
+    .banner-msg.ok {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .banner-msg.no {
+      background: #ffe4e6;
+      color: #881337;
+    }
+
+    @media (max-width: 780px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">🌱</div>
+        <div>
+          <h1>People &amp; Plants (Visual Guide)</h1>
+          <p>Alberta Science 7 • Tap Pictures &amp; Listen</p>
+        </div>
+      </div>
+
+      <div class="nav-pills">
+        <button class="nav-btn active" onclick="openTab('learn', this)">1. Picture Lessons</button>
+        <button class="nav-btn" onclick="openTab('sort', this)">2. Picture Sort</button>
+        <button class="nav-btn" onclick="openTab('quiz', this)">3. Picture Quiz</button>
+      </div>
+
+      <button class="auto-voice-btn on" id="autoVoiceBtn" onclick="toggleAutoVoice()">🔊 Auto-Read: ON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: PICTURE LESSONS -->
+    <section id="panel-learn" class="panel active">
+      <div class="step-bar">
+        <button class="big-nav-btn" id="prevBtn" onclick="moveStep(-1)">⬅ Back</button>
+        <div class="dots" id="dotsContainer"></div>
+        <button class="big-nav-btn primary" id="nextBtn" onclick="moveStep(1)">Next ➡</button>
+      </div>
+
+      <div class="topic-banner">
+        <div>
+          <span class="topic-tag" id="stepCounter">PART 1 OF 8</span>
+          <h2 id="stepHeading">Loading...</h2>
+          <p id="stepShortText"></p>
+        </div>
+        <button class="speak-big" onclick="readCurrentStep()">🔊 Read Out Loud</button>
+      </div>
+
+      <!-- INTERACTIVE SVG PICTURE STAGE -->
+      <div class="visual-stage">
+        <div class="tap-prompt" id="tapInstruction">👆 Tap any picture part below to hear and see what it does!</div>
+        <div class="stage-grid">
+          <div class="svg-box" id="svgStage"></div>
+          <div class="callout-card" id="calloutCard">
+            <div class="callout-emoji" id="callEmoji">☀️</div>
+            <div class="callout-title" id="callTitle">Tap a Picture Part</div>
+            <div class="callout-text" id="callText">Click on the picture to learn more.</div>
+            <button class="mini-listen" onclick="readCallout()">🔊 Listen Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 SIMPLE PICTURE CARDS -->
+      <div class="pic-cards" id="picCardsGrid"></div>
+    </section>
+
+    <!-- TAB 2: PICTURE SORTING GAME -->
+    <section id="panel-sort" class="panel">
+      <div class="game-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2>🎯 Tap &amp; Sort Plant Products</h2>
+            <p style="color:var(--muted); font-weight:600;">1. Tap a picture card. 2. Tap the matching box below.</p>
+          </div>
+          <button class="big-nav-btn" onclick="resetGame()">↺ Start Over</button>
+        </div>
+
+        <div class="chip-tray" id="chipTray"></div>
+        <div class="banner-msg" id="sortMsg"></div>
+
+        <div class="bins-grid">
+          <div class="bin" onclick="dropInto('Food')">
+            <span class="bin-emoji">🍎</span>
+            <div class="bin-title">Food to Eat</div>
+            <div class="bin-list" id="bin-Food"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Fibre')">
+            <span class="bin-emoji">👕</span>
+            <div class="bin-title">Cloth &amp; Paper</div>
+            <div class="bin-list" id="bin-Fibre"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Medicine')">
+            <span class="bin-emoji">💊</span>
+            <div class="bin-title">Medicine</div>
+            <div class="bin-list" id="bin-Medicine"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Fuel & Building')">
+            <span class="bin-emoji">🏠</span>
+            <div class="bin-title">Fuel &amp; Building</div>
+            <div class="bin-list" id="bin-Fuel & Building"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PICTURE QUIZ -->
+    <section id="panel-quiz" class="panel">
+      <div class="quiz-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-weight:800; color:var(--muted);" id="qCount">Question 1 of 12</span>
+          <span style="font-weight:800; color:var(--green);" id="qScore">Score: 0 / 12</span>
+        </div>
+
+        <div class="quiz-emoji-banner" id="qEmoji">🌱</div>
+        <div class="quiz-prompt" id="qText">Question text</div>
+        <button class="speak-big" style="margin-bottom:18px;" onclick="readQuiz()">🔊 Listen to Question</button>
+
+        <div class="quiz-grid" id="qChoices"></div>
+        <div class="banner-msg" id="qFeedback"></div>
+
+        <button class="big-nav-btn primary" id="qNextBtn" style="display:none; margin:0 auto;" onclick="nextQ()">Next Question ➡</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let autoVoice = true;
+    let stepIdx = 0;
+
+    const lessons = [
+      {
+        tag: "PART 1 OF 8 • PLANTS & NATURE",
+        heading: "How Plants Help the Earth",
+        shortText: "Plants clean our air, hold the soil, and give animals a home.",
+        prompt: "👆 Tap the Sun, Tree Leaves, Roots, or Pond!",
+        parts: [
+          {
+            emoji: "☀️",
+            title: "Sun = Plant Energy",
+            text: "Green leaves catch sunlight to make plant food."
+          },
+          {
+            emoji: "🍃",
+            title: "Leaves Make Oxygen",
+            text: "Trees take in bad gas (CO₂) and make fresh oxygen for us to breathe."
+          },
+          {
+            emoji: "🌱",
+            title: "Roots Hold the Dirt",
+            text: "Strong roots grab the soil so wind and rain do not wash it away."
+          },
+          {
+            emoji: "🦆",
+            title: "Wetlands Clean Water",
+            text: "Marsh plants trap mud and keep river water clean for fish and ducks."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="190" fill="#e0f2fe" rx="12"/>
+            <rect y="190" width="500" height="80" fill="#78350f" rx="6"/>
+            <!-- Sun -->
+            <g class="tap-target" onclick="pickPart(0)">
+              <circle cx="70" cy="60" r="36" fill="#facc15" stroke="#ca8a04" stroke-width="4"/>
+              <text x="70" y="67" text-anchor="middle" font-size="24">☀️</text>
+            </g>
+            <!-- Tree -->
+            <g class="tap-target" onclick="pickPart(1)">
+              <rect x="195" y="110" width="24" height="82" fill="#92400e"/>
+              <circle cx="207" cy="85" r="55" fill="#16a34a"/>
+              <text x="207" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">LEAVES</text>
+              <text x="207" y="100" text-anchor="middle" font-size="12" fill="#dcfce7">Make Oxygen</text>
+            </g>
+            <!-- Roots -->
+            <g class="tap-target" onclick="pickPart(2)">
+              <path d="M200 190 L165 250 M207 190 L207 255 M214 190 L250 250" stroke="#fde68a" stroke-width="6"/>
+              <rect x="145" y="215" width="124" height="32" rx="8" fill="#451a03" stroke="#facc15" stroke-width="2"/>
+              <text x="207" y="236" text-anchor="middle" font-size="13" font-weight="bold" fill="#fef08a">ROOTS Hold Soil</text>
+            </g>
+            <!-- Pond -->
+            <g class="tap-target" onclick="pickPart(3)">
+              <rect x="320" y="175" width="165" height="95" rx="12" fill="#0284c7"/>
+              <text x="402" y="218" text-anchor="middle" font-size="28">🦆</text>
+              <text x="402" y="246" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Clean Water</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🌬️", title: "Fresh Air", text: "Plants make the oxygen we breathe." },
+          { icon: "🦌", title: "Animal Homes", text: "Birds, deer, and bees live in plants." },
+          { icon: "🌍", title: "Stops Mudslides", text: "Roots keep dirt from washing away." }
+        ]
+      },
+      {
+        tag: "PART 2 OF 8 • PLANTS FOR FOOD",
+        heading: "Which Plant Parts Do We Eat?",
+        shortText: "We eat seeds, leaves, stems, and roots from different plants.",
+        prompt: "👆 Tap the Seeds, Leaves, Potato Stem, or Carrot Root!",
+        parts: [
+          {
+            emoji: "🌾",
+            title: "Seeds & Grains",
+            text: "Wheat, oats, peas, and canola are seeds we eat every day."
+          },
+          {
+            emoji: "🥬",
+            title: "Green Leaves",
+            text: "Lettuce and spinach are healthy leaves packed with vitamins."
+          },
+          {
+            emoji: "🥔",
+            title: "Stems & Potatoes",
+            text: "Celery is a stem. Potatoes grow underground as thick stems!"
+          },
+          {
+            emoji: "🥕",
+            title: "Sweet Roots",
+            text: "Carrots and Alberta sugar beets are roots that store sugar."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="180" fill="#f0fdf4" rx="12"/>
+            <rect y="180" width="500" height="90" fill="#78350f" rx="6"/>
+            <!-- Seeds -->
+            <g class="tap-target" onclick="pickPart(0)">
+              <circle cx="140" cy="48" r="30" fill="#f59e0b"/>
+              <text x="140" y="56" text-anchor="middle" font-size="26">🌾</text>
+              <rect x="220" y="26" width="240" height="38" rx="10" fill="#fff" stroke="#d97706" stroke-width="2.5"/>
+              <text x="340" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">1. Seeds (Wheat &amp; Peas)</text>
+            </g>
+            <!-- Leaves -->
+            <g class="tap-target" onclick="pickPart(1)">
+              <ellipse cx="95" cy="100" rx="34" ry="18" fill="#16a34a"/>
+              <ellipse cx="185" cy="100" rx="34" ry="18" fill="#16a34a"/>
+              <rect x="220" y="78" width="240" height="38" rx="10" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+              <text x="340" y="102" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">2. Leaves (Lettuce)</text>
+            </g>
+            <!-- Stem -->
+            <g class="tap-target" onclick="pickPart(2)">
+              <rect x="132" y="75" width="16" height="105" fill="#22c55e"/>
+              <rect x="220" y="130" width="240" height="38" rx="10" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+              <text x="340" y="154" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">3. Stems (Celery &amp; Potato)</text>
+            </g>
+            <!-- Root -->
+            <g class="tap-target" onclick="pickPart(3)">
+              <polygon points="120,180 160,180 140,258" fill="#f97316"/>
+              <rect x="220" y="202" width="240" height="38" rx="10" fill="#fff" stroke="#ea580c" stroke-width="2.5"/>
+              <text x="340" y="226" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412">4. Roots (Carrot &amp; Beet)</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🍞", title: "Alberta Wheat", text: "Ground into flour for bread and pasta." },
+          { icon: "🌼", title: "Alberta Canola", text: "Yellow flowers make seeds for cooking oil." },
+          { icon: "🍬", title: "Sugar Beets", text: "Grown in Alberta to make white sugar." }
+        ]
+      },
+      {
+        tag: "PART 3 OF 8 • PLANT TO PRODUCT",
+        heading: "How Wheat Becomes Bread",
+        shortText: "Crops go through 4 easy steps from the farm to your lunchbox.",
+        prompt: "👆 Tap Step 1, Step 2, Step 3, or Step 4!",
+        parts: [
+          {
+            emoji: "🚜",
+            title: "Step 1: Farm Harvest",
+            text: "A combine machine cuts ripe wheat in the field."
+          },
+          {
+            emoji: "⚙️",
+            title: "Step 2: Mill into Flour",
+            text: "Machines crush the wheat seeds into soft white flour."
+          },
+          {
+            emoji: "🍞",
+            title: "Step 3: Bakery",
+            text: "Bakers mix flour, water, and yeast to bake fresh bread."
+          },
+          {
+            emoji: "🛒",
+            title: "Step 4: Grocery Store",
+            text: "Trucks bring sliced bread to stores for families to buy."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#f8fafc" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0)">
+              <rect x="16" y="65" width="105" height="140" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+              <text x="68" y="120" text-anchor="middle" font-size="36">🚜</text>
+              <text x="68" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">1. Farm</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1)">
+              <rect x="137" y="65" width="105" height="140" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+              <text x="189" y="120" text-anchor="middle" font-size="36">⚙️</text>
+              <text x="189" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">2. Mill</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2)">
+              <rect x="258" y="65" width="105" height="140" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+              <text x="310" y="120" text-anchor="middle" font-size="36">🍞</text>
+              <text x="310" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350f">3. Bake</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(3)">
+              <rect x="379" y="65" width="105" height="140" rx="14" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/>
+              <text x="431" y="120" text-anchor="middle" font-size="36">🛒</text>
+              <text x="431" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">4. Store</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🌻", title: "Canola Oil", text: "Seeds are pressed to squeeze out liquid cooking oil." },
+          { icon: "🐄", title: "Zero Waste", text: "Leftover seed meal feeds farm cows and chickens." },
+          { icon: "📦", title: "Wood to Paper", text: "Tree chips are mashed into pulp to make cardboard." }
+        ]
+      },
+      {
+        tag: "PART 4 OF 8 • PLANTS FOR FIBRE",
+        heading: "Plants Make Cloth, Rope & Paper",
+        shortText: "Fibre is strong plant thread used to weave clothes and press paper.",
+        prompt: "👆 Tap Cotton, Flax, or Spruce Trees!",
+        parts: [
+          {
+            emoji: "👕",
+            title: "Cotton Makes T-Shirts",
+            text: "Soft fluffy cotton grows around seeds. It makes jeans and shirts."
+          },
+          {
+            emoji: "🧵",
+            title: "Flax & Hemp Make Rope",
+            text: "Strong fibres from flax and hemp stems make linen cloth and tough rope."
+          },
+          {
+            emoji: "📓",
+            title: "Trees Make Paper",
+            text: "Spruce and pine wood fibres are pressed flat into notebooks and boxes."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#f0fdf4" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0)">
+              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+              <text x="90" y="105" text-anchor="middle" font-size="44">👕</text>
+              <text x="90" y="155" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">Cotton</text>
+              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#475569">Shirts &amp; Jeans</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1)">
+              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+              <text x="250" y="105" text-anchor="middle" font-size="44">🧵</text>
+              <text x="250" y="155" text-anchor="middle" font-size="16" font-weight="bold" fill="#14532d">Flax &amp; Hemp</text>
+              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#475569">Linen &amp; Rope</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2)">
+              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#d97706" stroke-width="3"/>
+              <text x="410" y="105" text-anchor="middle" font-size="44">📓</text>
+              <text x="410" y="155" text-anchor="middle" font-size="16" font-weight="bold" fill="#78350f">Wood Pulp</text>
+              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#475569">Paper &amp; Boxes</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "☁️", title: "Cotton", text: "Soft, cool, and absorbs water." },
+          { icon: "🌾", title: "Prairie Flax", text: "Grows in Alberta for linen and linseed oil." },
+          { icon: "♻️", title: "Paper Recycling", text: "Wood fibres can be recycled 5 to 7 times." }
+        ]
+      },
+      {
+        tag: "PART 5 OF 8 • PLANTS FOR MEDICINE",
+        heading: "Plants Help Heal Sick People",
+        shortText: "Many medicines come from tree bark, leaves, and traditional Indigenous knowledge.",
+        prompt: "👆 Tap Willow Bark, Spruce Tea, or Aloe Vera!",
+        parts: [
+          {
+            emoji: "🌿",
+            title: "Willow Bark → Aspirin",
+            text: "First Nations peoples used willow bark for headaches. Today we make Aspirin from it."
+          },
+          {
+            emoji: "🌲",
+            title: "Spruce Tea → Vitamin C",
+            text: "Indigenous peoples brewed spruce needles into tea to keep people healthy in winter."
+          },
+          {
+            emoji: "🌵",
+            title: "Aloe Vera → Burn Gel",
+            text: "Cool green gel inside aloe leaves helps heal sunburns and cuts."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#faf5ff" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0)">
+              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+              <text x="90" y="105" text-anchor="middle" font-size="44">🌿</text>
+              <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#4c1d95">Willow Bark</text>
+              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#6d28d9">Stops Pain</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1)">
+              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+              <text x="250" y="105" text-anchor="middle" font-size="44">🌲</text>
+              <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Spruce Tea</text>
+              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#16a34a">Vitamin C</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2)">
+              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+              <text x="410" y="105" text-anchor="middle" font-size="44">🌵</text>
+              <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#0369a1">Aloe Vera</text>
+              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#0284c7">Heals Burns</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "💊", title: "1 in 4 Medicines", text: "Over 25% of drugstore medicines come from plants." },
+          { icon: "🍵", title: "Mint & Ginger", text: "Calm an upset stomach naturally." },
+          { icon: "⚠️", title: "Safety First!", text: "Never eat wild plants—some can make you sick." }
+        ]
+      },
+      {
+        tag: "PART 6 OF 8 • BUILDING & TRAVEL",
+        heading: "Plants Build Houses, Tires & Canoes",
+        shortText: "Wood and tree rubber are strong materials for homes and vehicles.",
+        prompt: "👆 Tap the House, Rubber Tire, or Birchbark Canoe!",
+        parts: [
+          {
+            emoji: "🏠",
+            title: "Wood Builds Houses",
+            text: "Spruce and pine logs are cut into boards to build house walls and roofs."
+          },
+          {
+            emoji: "🛞",
+            title: "Tree Sap Makes Rubber",
+            text: "White liquid sap from rubber trees is made into tough bus and airplane tires."
+          },
+          {
+            emoji: "🛶",
+            title: "Birchbark Canoes",
+            text: "Indigenous builders used light, waterproof birch bark and cedar wood to make fast river canoes."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#e0f2fe" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0)">
+              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#b45309" stroke-width="3"/>
+              <text x="90" y="105" text-anchor="middle" font-size="44">🏠</text>
+              <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#78350f">Wood Lumber</text>
+              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#92400e">Homes &amp; Roofs</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1)">
+              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#1e293b" stroke-width="3"/>
+              <text x="250" y="105" text-anchor="middle" font-size="44">🛞</text>
+              <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Tree Rubber</text>
+              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#334155">Bus &amp; Jet Tires</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2)">
+              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#d97706" stroke-width="3"/>
+              <text x="410" y="105" text-anchor="middle" font-size="44">🛶</text>
+              <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#78350f">Birch Canoe</text>
+              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#b45309">Water Travel</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🌲", title: "Alberta Lumber", text: "Spruce and pine build strong wooden frames." },
+          { icon: "🪑", title: "Hardwood Furniture", text: "Oak and maple trees make sturdy desks and floors." },
+          { icon: "🖌️", title: "Linseed Paint Oil", text: "Flaxseed oil protects wood decks from rain." }
+        ]
+      },
+      {
+        tag: "PART 7 OF 8 • PLANTS FOR FUEL",
+        heading: "Plants Give Us Heat & Fuel",
+        shortText: "Plants store energy from the Sun. We burn wood, biofuels, and ancient coal.",
+        prompt: "👆 Tap Firewood, Biofuel Gas Pump, or Ancient Coal!",
+        parts: [
+          {
+            emoji: "🪵",
+            title: "Firewood & Wood Pellets",
+            text: "Burning wood heats homes and campfires. New trees can be planted to replace them."
+          },
+          {
+            emoji: "⛽",
+            title: "Biofuels (Corn & Canola)",
+            text: "Corn makes ethanol fuel, and canola oil makes biodiesel for trucks and tractors."
+          },
+          {
+            emoji: "🪨",
+            title: "Coal & Oil (Ancient Plants)",
+            text: "Coal formed from dead swamp plants buried underground for millions of years."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#fffbeb" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0)">
+              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#d97706" stroke-width="3"/>
+              <text x="90" y="105" text-anchor="middle" font-size="44">🪵</text>
+              <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#78350f">Firewood</text>
+              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#16a34a">Renewable</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1)">
+              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+              <text x="250" y="105" text-anchor="middle" font-size="44">⛽</text>
+              <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Biofuel</text>
+              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#16a34a">From Crops</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2)">
+              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#6d28d9" stroke-width="3"/>
+              <text x="410" y="105" text-anchor="middle" font-size="44">🪨</text>
+              <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#4c1d95">Coal &amp; Oil</text>
+              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#be123c">Non-Renewable</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🌽", title: "Ethanol", text: "Clean fuel made from corn or wheat." },
+          { icon: "🌻", title: "Biodiesel", text: "Diesel fuel made from canola oil." },
+          { icon: "⏳", title: "Fossil Fuels", text: "Take millions of years to form, so they can run out." }
+        ]
+      },
+      {
+        tag: "PART 8 OF 8 • CARING FOR PLANTS",
+        heading: "What Plants Need & How We Help",
+        shortText: "Plants need 4 things to live. Farmers and foresters protect the land so plants grow back.",
+        prompt: "👆 Tap the 4 Plant Needs, Crop Rotation, or Tree Planting!",
+        parts: [
+          {
+            emoji: "☀️",
+            title: "4 Things Plants Need",
+            text: "Every plant needs: 1. Sunlight, 2. Water, 3. Air gases, and 4. Healthy soil."
+          },
+          {
+            emoji: "🔄",
+            title: "Crop Rotation",
+            text: "Farmers switch crops each year (like wheat then peas) to keep soil rich and healthy."
+          },
+          {
+            emoji: "🌲",
+            title: "Replanting Trees",
+            text: "In Alberta, workers plant millions of baby trees every year after cutting lumber."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#f0fdf4" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0)">
+              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+              <text x="90" y="105" text-anchor="middle" font-size="44">💧</text>
+              <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">4 Plant Needs</text>
+              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#16a34a">Sun, Water, Air, Soil</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1)">
+              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+              <text x="250" y="105" text-anchor="middle" font-size="44">🔄</text>
+              <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">Crop Rotation</text>
+              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#2563eb">Healthy Farm Soil</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2)">
+              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#0d9488" stroke-width="3"/>
+              <text x="410" y="105" text-anchor="middle" font-size="44">🌲</text>
+              <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#115e59">Planting Trees</text>
+              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#0d9488">New Forests Grow</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🌾", title: "Zero-Till Farming", text: "Leaving old stalks on fields stops wind from blowing dirt away." },
+          { icon: "🌱", title: "Reforestation", text: "Planting new seedlings replaces cut trees." },
+          { icon: "🤝", title: "Sustainability", text: "Using plants wisely so they last forever." }
+        ]
+      }
+    ];
+
+    /* ================= VOICE HELPER ================= */
+    function say(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.92; // slightly slower, clearer pace for developing readers
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleAutoVoice() {
+      autoVoice = !autoVoice;
+      const btn = document.getElementById("autoVoiceBtn");
+      btn.textContent = autoVoice ? "🔊 Auto-Read: ON" : "🔇 Auto-Read: OFF";
+      btn.classList.toggle("on", autoVoice);
+    }
+
+    /* ================= RENDER LESSON ================= */
+    function init() {
+      const dots = document.getElementById("dotsContainer");
+      dots.innerHTML = "";
+      lessons.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.className = "dot" + (i === 0 ? " active" : "");
+        b.textContent = i + 1;
+        b.onclick = () => {
+          stepIdx = i;
+          renderLesson();
+        };
+        dots.appendChild(b);
+      });
+      renderLesson();
+    }
+
+    function renderLesson() {
+      const item = lessons[stepIdx];
+      document.getElementById("stepCounter").textContent = item.tag;
+      document.getElementById("stepHeading").textContent = item.heading;
+      document.getElementById("stepShortText").textContent = item.shortText;
+      document.getElementById("tapInstruction").textContent = item.prompt;
+      document.getElementById("svgStage").innerHTML = item.svg;
+
+      document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === stepIdx));
+      document.getElementById("prevBtn").disabled = stepIdx === 0;
+      document.getElementById("nextBtn").disabled = stepIdx === lessons.length - 1;
+
+      pickPart(0, false);
+
+      const grid = document.getElementById("picCardsGrid");
+      grid.innerHTML = item.cards.map((c, idx) => `
+        <div class="pic-card" onclick="say('${c.title}. ${c.text}')">
+          <div class="pic-icon">${c.icon}</div>
+          <h3>${c.title}</h3>
+          <p>${c.text}</p>
+          <button class="mini-listen">🔊 Listen</button>
+        </div>
+      `).join("");
+
+      if (autoVoice) {
+        say(`${item.heading}. ${item.shortText}`);
+      }
+    }
+
+    function pickPart(pIdx, speakNow = true) {
+      const p = lessons[stepIdx].parts[pIdx];
+      if (!p) return;
+      document.getElementById("callEmoji").textContent = p.emoji;
+      document.getElementById("callTitle").textContent = p.title;
+      document.getElementById("callText").textContent = p.text;
+
+      document.querySelectorAll("#svgStage .tap-target").forEach((el, i) => {
+        el.classList.toggle("selected", i === pIdx);
+      });
+
+      if (speakNow) {
+        say(`${p.title}. ${p.text}`);
+      }
+    }
+
+    function moveStep(dir) {
+      const next = stepIdx + dir;
+      if (next >= 0 && next < lessons.length) {
+        stepIdx = next;
+        renderLesson();
+      }
+    }
+
+    function readCurrentStep() {
+      const item = lessons[stepIdx];
+      say(`${item.heading}. ${item.shortText}`);
+    }
+
+    function readCallout() {
+      const t = document.getElementById("callTitle").textContent;
+      const d = document.getElementById("callText").textContent;
+      say(`${t}. ${d}`);
+    }
+
+    /* ================= TABS ================= */
+    function openTab(name, btn) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`panel-${name}`).classList.add("active");
+    }
+
+    /* ================= PICTURE SORT GAME ================= */
+    const sortCards = [
+      { id: 1, icon: "🍞", label: "Bread", cat: "Food" },
+      { id: 2, icon: "👕", label: "Cotton Shirt", cat: "Fibre" },
+      { id: 3, icon: "💊", label: "Aspirin Pill", cat: "Medicine" },
+      { id: 4, icon: "🪵", label: "Firewood", cat: "Fuel & Building" },
+      { id: 5, icon: "🥕", label: "Carrots", cat: "Food" },
+      { id: 6, icon: "📓", label: "Paper Book", cat: "Fibre" },
+      { id: 7, icon: "🌵", label: "Aloe Burn Gel", cat: "Medicine" },
+      { id: 8, icon: "🏠", label: "Wood House", cat: "Fuel & Building" }
+    ];
+
+    let pickedId = null;
+    let doneIds = new Set();
+
+    function resetGame() {
+      pickedId = null;
+      doneIds.clear();
+      ["Food", "Fibre", "Medicine", "Fuel & Building"].forEach(c => {
+        document.getElementById(`bin-${c}`).innerHTML = "";
+      });
+      const msg = document.getElementById("sortMsg");
+      msg.className = "banner-msg";
+      renderTray();
+    }
+
+    function renderTray() {
+      const tray = document.getElementById("chipTray");
+      tray.innerHTML = "";
+      const left = sortCards.filter(c => !doneIds.has(c.id));
+      if (left.length === 0) {
+        tray.innerHTML = "<span style='font-size:1.2rem; font-weight:800; color:var(--green);'>🎉 Awesome job! You sorted every picture!</span>";
+        say("Awesome job! You sorted every picture!");
+        return;
+      }
+      left.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "pic-chip" + (pickedId === c.id ? " picked" : "");
+        btn.innerHTML = `<span>${c.icon}</span> <span>${c.label}</span>`;
+        btn.onclick = () => {
+          pickedId = c.id;
+          say(c.label);
+          renderTray();
+        };
+        tray.appendChild(btn);
+      });
+    }
+
+    function dropInto(cat) {
+      const msg = document.getElementById("sortMsg");
+      if (pickedId === null) {
+        msg.className = "banner-msg show no";
+        msg.textContent = "👆 First tap a picture card above!";
+        say("First tap a picture card above!");
+        return;
+      }
+      const card = sortCards.find(c => c.id === pickedId);
+      if (card.cat === cat) {
+        doneIds.add(card.id);
+        pickedId = null;
+        const tag = document.createElement("div");
+        tag.className = "sorted-tag";
+        tag.textContent = `✓ ${card.icon} ${card.label}`;
+        document.getElementById(`bin-${cat}`).appendChild(tag);
+
+        msg.className = "banner-msg show ok";
+        msg.textContent = `🎉 Great job! ${card.label} goes in ${cat}!`;
+        say(`Great job! ${card.label} goes in ${cat}!`);
+        renderTray();
+      } else {
+        msg.className = "banner-msg show no";
+        msg.textContent = `🤔 Try again! Where do we use ${card.label}?`;
+        say(`Try again! Where do we use ${card.label}?`);
+      }
+    }
+
+    /* ================= PICTURE QUIZ (12 QUESTIONS) ================= */
+    const easyQuiz = [
+      {
+        emoji: "🌬️",
+        q: "What gas do green plants make that humans need to breathe?",
+        choices: [
+          { icon: "💨", text: "Oxygen" },
+          { icon: "🪨", text: "Sand" },
+          { icon: "🛢️", text: "Plastic" }
+        ],
+        ans: 0
+      },
+      {
+        emoji: "🌱",
+        q: "Which part of a plant holds the dirt so rain cannot wash it away?",
+        choices: [
+          { icon: "🌸", text: "Flower" },
+          { icon: "🌱", text: "Roots" },
+          { icon: "🍎", text: "Apple" }
+        ],
+        ans: 1
+      },
+      {
+        emoji: "🥕",
+        q: "When you eat a carrot, which plant part are you eating?",
+        choices: [
+          { icon: "🍃", text: "Leaf" },
+          { icon: "🥕", text: "Root" },
+          { icon: "🌸", text: "Flower" }
+        ],
+        ans: 1
+      },
+      {
+        emoji: "🌼",
+        q: "Which Alberta crop has bright yellow flowers and makes cooking oil?",
+        choices: [
+          { icon: "🌼", text: "Canola" },
+          { icon: "🌵", text: "Cactus" },
+          { icon: "🍌", text: "Banana" }
+        ],
+        ans: 0
+      },
+      {
+        emoji: "👕",
+        q: "Which plant makes soft fluffy fibres for T-shirts and jeans?",
+        choices: [
+          { icon: "☁️", text: "Cotton" },
+          { icon: "🌲", text: "Pine Tree" },
+          { icon: "🥔", text: "Potato" }
+        ],
+        ans: 0
+      },
+      {
+        emoji: "📓",
+        q: "What are paper notebooks and cardboard boxes made from?",
+        choices: [
+          { icon: "🪵", text: "Wood Fibres" },
+          { icon: "🥕", text: "Carrots" },
+          { icon: "🌾", text: "Peas" }
+        ],
+        ans: 0
+      },
+      {
+        emoji: "🌿",
+        q: "Which tree bark helped scientists make Aspirin pain medicine?",
+        choices: [
+          { icon: "🌿", text: "Willow Bark" },
+          { icon: "🍎", text: "Apple Seeds" },
+          { icon: "🌽", text: "Corn Cob" }
+        ],
+        ans: 0
+      },
+      {
+        emoji: "🌵",
+        q: "Which plant has cool green gel inside its leaves to heal skin burns?",
+        choices: [
+          { icon: "🌵", text: "Aloe Vera" },
+          { icon: "🌾", text: "Wheat" },
+          { icon: "🌲", text: "Spruce" }
+        ],
+        ans: 0
+      },
+      {
+        emoji: "🛞",
+        q: "Where does natural rubber for bus and airplane tires come from?",
+        choices: [
+          { icon: "🌳", text: "Rubber Tree Sap" },
+          { icon: "🥬", text: "Lettuce Leaves" },
+          { icon: "🥔", text: "Potatoes" }
+        ],
+        ans: 0
+      },
+      {
+        emoji: "⛽",
+        q: "Which crop is used to make ethanol biofuel for cars and trucks?",
+        choices: [
+          { icon: "🌽", text: "Corn & Wheat" },
+          { icon: "🪨", text: "Rocks" },
+          { icon: "🌵", text: "Aloe" }
+        ],
+        ans: 0
+      },
+      {
+        emoji: "🪨",
+        q: "What is coal made from?",
+        choices: [
+          { icon: "🌿", text: "Ancient buried swamp plants" },
+          { icon: "❄️", text: "Frozen snow" },
+          { icon: "☁️", text: "Cotton balls" }
+        ],
+        ans: 0
+      },
+      {
+        emoji: "🌲",
+        q: "How do Alberta foresters care for forests after cutting down trees?",
+        choices: [
+          { icon: "🌱", text: "Plant new baby trees" },
+          { icon: "🏗️", text: "Cover dirt with concrete" },
+          { icon: "🔥", text: "Burn the whole forest" }
+        ],
+        ans: 0
+      }
+    ];
+
+    let curQ = 0;
+    let qPoints = 0;
+    let locked = false;
+
+    function renderQ() {
+      locked = false;
+      const item = easyQuiz[curQ];
+      document.getElementById("qCount").textContent = `Question ${curQ + 1} of ${easyQuiz.length}`;
+      document.getElementById("qScore").textContent = `Score: ${qPoints} / ${easyQuiz.length}`;
+      document.getElementById("qEmoji").textContent = item.emoji;
+      document.getElementById("qText").textContent = item.q;
+      document.getElementById("qNextBtn").style.display = "none";
+
+      const fb = document.getElementById("qFeedback");
+      fb.className = "banner-msg";
+
+      const box = document.getElementById("qChoices");
+      box.innerHTML = "";
+      item.choices.forEach((c, idx) => {
+        const b = document.createElement("button");
+        b.className = "q-choice";
+        b.innerHTML = `<span style="font-size:36px;">${c.icon}</span><span>${c.text}</span>`;
+        b.onclick = () => pickAnswer(idx, b);
+        box.appendChild(b);
+      });
+    }
+
+    function pickAnswer(idx, btn) {
+      if (locked) return;
+      locked = true;
+
+      const item = easyQuiz[curQ];
+      const all = document.querySelectorAll(".q-choice");
+      all.forEach(b => (b.disabled = true));
+
+      const fb = document.getElementById("qFeedback");
+      if (idx === item.ans) {
+        btn.classList.add("right");
+        qPoints++;
+        fb.className = "banner-msg show ok";
+        fb.textContent = "🎉 Correct! Awesome job!";
+        say("Correct! Awesome job!");
+      } else {
+        btn.classList.add("wrong");
+        all[item.ans].classList.add("right");
+        fb.className = "banner-msg show no";
+        fb.textContent = `Good try! The answer is ${item.choices[item.ans].text}.`;
+        say(`Good try! The answer is ${item.choices[item.ans].text}.`);
+      }
+
+      document.getElementById("qScore").textContent = `Score: ${qPoints} / ${easyQuiz.length}`;
+      const nextB = document.getElementById("qNextBtn");
+      nextB.style.display = "inline-block";
+      nextB.textContent = curQ === easyQuiz.length - 1 ? "Finish Quiz 🏆" : "Next Question ➡";
+    }
+
+    function nextQ() {
+      if (curQ < easyQuiz.length - 1) {
+        curQ++;
+        renderQ();
+        if (autoVoice) readQuiz();
+      } else {
+        document.getElementById("qEmoji").textContent = "🏆";
+        document.getElementById("qText").textContent = `You Finished! You got ${qPoints} out of ${easyQuiz.length}!`;
+        document.getElementById("qChoices").innerHTML = "";
+        const fb = document.getElementById("qFeedback");
+        fb.className = "banner-msg show ok";
+        fb.textContent = "Way to go! You learned all about People and Plants!";
+        say(`You finished! You got ${qPoints} out of ${easyQuiz.length}!`);
+        const nextB = document.getElementById("qNextBtn");
+        nextB.textContent = "↺ Play Again";
+        nextB.onclick = () => {
+          curQ = 0;
+          qPoints = 0;
+          nextB.onclick = nextQ;
+          renderQ();
+        };
+      }
+    }
+
+    function readQuiz() {
+      const item = easyQuiz[curQ];
+      const opts = item.choices.map(c => c.text).join(", or ");
+      say(`${item.q} Is it: ${opts}?`);
+    }
+
+    init();
+    resetGame();
+    renderQ();
+  </script>
+</body>
+</html>
