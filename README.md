@@ -1,4 +1,72 @@
-# Alberta STEM Lessons — Master HTML Filename Checklist
+# alberta-stem-lessons
+
+Master checklist of exact `.html` filenames pre-linked in `index.html`. Save each new lesson with its matching filename below before uploading to GitHub.
+
+---
+
+## Grade 7 Science — Unit B: Plants for Food and Fibre
+
+### 1. What do plants need to grow?
+- **1.1 Requirements for Plant Growth:** `sci7_ub_1_1_requirements_plant_growth.html`
+- **1.2 Water and Mineral Nutrients:** `sci7_ub_1_2_water_mineral_nutrients.html`
+- **1.3 Soil Types and Characteristics:** `sci7_ub_1_3_soil_types_characteristics.html`
+- **1.4 Plant Needs and Growing Conditions:** `sci7_ub_1_4_plant_needs_growing_conditions.html`
+- **1.5 Plant Tolerance: Drought, Salinity and Short Growing Seasons:** `sci7_ub_1_5_plant_tolerance.html`
+- **1.6 Improving Plant Growth and Yield:** `sci7_ub_1_6_improving_plant_growth_yield.html`
+- **1.7 Artificial Growing Environments and Hydroponics:** `sci7_ub_1_7_artificial_growing_hydroponics.html`
+
+### 2. How do plants make food?
+- **2.1 Introduction to Photosynthesis:** `sci7_ub_2_1_intro_photosynthesis.html`
+- **2.2 Photosynthesis and Energy Transformation:** `sci7_ub_2_2_photosynthesis_energy_transformation.html`
+- **2.3 Diffusion in Plants:** `sci7_ub_2_3_diffusion_in_plants.html`
+- **2.4 Osmosis in Plants:** `sci7_ub_2_4_osmosis_in_plants.html`
+- **2.5 Conduction of Fluids in Plants:** `sci7_ub_2_5_conduction_of_fluids.html`
+- **2.6 Transpiration:** `sci7_ub_2_6_transpiration.html`
+- **2.7 Gas Exchange in Plants:** `sci7_ub_2_7_gas_exchange_in_plants.html`
+- **2.8 How Plant Processes Work Together:** `sci7_ub_2_8_plant_processes_working_together.html`
+
+### 3. How are plant structures related to their functions?
+- **3.1 General Structure of Seed Plants:** `sci7_ub_3_1_general_structure_seed_plants.html`
+- **3.2 Roots: Structure and Function:** `sci7_ub_3_2_roots_structure_function.html`
+- **3.3 Stems: Structure and Function:** `sci7_ub_3_3_stems_structure_function.html`
+- **3.4 Leaves: Structure and Function:** `sci7_ub_3_4_leaves_structure_function.html`
+- **3.5 Flowers: Structure and Function:** `sci7_ub_3_5_flowers_structure_function.html`
+- **3.6 Variations in Plant Structures:** `sci7_ub_3_6_variations_plant_structures.html`
+- **3.7 Plant Structural Adaptations:** `sci7_ub_3_7_plant_structural_adaptations.html`
+
+### 4. How do plants reproduce?
+- **4.1 Plant Reproduction:** `sci7_ub_4_1_plant_reproduction.html`
+- **4.2 Life Cycles of Seed Plants:** `sci7_ub_4_2_life_cycles_seed_plants.html`
+- **4.3 Angiosperms (Flowering Plants):** `sci7_ub_4_3_angiosperms_flowering_plants.html`
+- **4.4 Conifers:** `sci7_ub_4_4_conifers.html`
+- **4.5 Pollination and Seed Formation:** `sci7_ub_4_5_pollination_seed_formation.html`
+- **4.6 Seed Germination:** `sci7_ub_4_6_seed_germination.html`
+- **4.7 Growing Plants from Seeds:** `sci7_ub_4_7_growing_plants_from_seeds.html`
+- **4.8 Vegetative Reproduction and Plant Cuttings:** `sci7_ub_4_8_vegetative_reproduction_cuttings.html`
+- **4.9 Supporting Plant Reproduction Through Pollination:** `sci7_ub_4_9_supporting_plant_reproduction_pollination.html`
+
+### 5. How are plants adapted to their environments?
+- **5.1 Plant Adaptations:** `sci7_ub_5_1_plant_adaptations.html`
+- **5.2 Root Adaptations:** `sci7_ub_5_2_root_adaptations.html`
+- **5.3 Leaf Adaptations:** `sci7_ub_5_3_leaf_adaptations.html`
+- **5.4 Flower Variations and Adaptations:** `sci7_ub_5_4_flower_variations_adaptations.html`
+- **5.5 Adaptations to Different Growing Conditions:** `sci7_ub_5_5_adaptations_growing_conditions.html`
+- **5.6 Plant Adaptations to Local Environments:** `sci7_ub_5_6_plant_adaptations_local_environments.html`
+
+### 6. How do humans use plants?
+- **6.1 Plants as Sources of Food:** `sci7_ub_6_1_plants_sources_food.html`
+- **6.2 Plants as Sources of Fibre and Raw Materials:** `sci7_ub_6_2_plants_fibre_raw_materials.html`
+- **6.3 Medicinal and Other Uses of Plants:** `sci7_ub_6_3_medicinal_other_uses.html`
+- **6.4 Plants in Natural Environments: Forests and Grasslands:** `sci7_ub_6_4_plants_natural_environments.html`
+- **6.5 Plants in Managed Environments: Farms, Gardens and Greenhouses:** `sci7_ub_6_5_plants_managed_environments.html`
+- **6.6 Improving Plant Production:** `sci7_ub_6_6_improving_plant_production.html`
+- **6.7 Fertilizers and Soil Management:** `sci7_ub_6_7_fertilizers_soil_management.html`
+- **6.8 Herbicides and Pesticides:** `sci7_ub_6_8_herbicides_pesticides.html`
+- **6.9 Biological Controls in Agriculture and Forestry:** `sci7_ub_6_9_biological_controls.html`
+- **6.10 Sustainable Plant Production:** `sci7_ub_6_10_sustainable_plant_production.html`
+- **6.11 Human Impacts on Plant Environments:** `sci7_ub_6_11_human_impacts_plant_environments.html`
+
+---
 
 ## Grade 8 Mathematics (Units 4–10)
 
@@ -49,7 +117,7 @@
 
 ---
 
-## Grade 8 Science — Unit B (Cells and Systems)
+## Grade 8 Science — Unit B: Cells and Systems
 
 ### 1. Cells (B.STS-K.2)
 - **1.1 Introduction to Living Things:** `sci8_ub_1_1_intro_living_things.html`
