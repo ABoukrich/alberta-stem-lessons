@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 Human Respiratory System Explorer (sci8_ub_4_3 • Alberta POS Unit B)</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: #eef2f6;
+    color: #1e293b;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f172a, #0369a1);
+    color: #ffffff;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .header h1 { margin: 0; font-size: 1.35rem; }
+  .header p { margin: 4px 0 0; font-size: 0.88rem; color: #bae6fd; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 24px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: center;
+  }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+  }
+  button:active { transform: scale(0.97); }
+  #btnPrev, #btnNext { background: #0f172a; color: #fff; }
+  #btnPrev:hover, #btnNext:hover { background: #334155; }
+  #btnVoice { background: #2563eb; color: #fff; }
+  #btnVoice.off { background: #64748b; }
+  #btnReplayAudio { background: #e0f2fe; color: #0369a1; }
+  #btnReplayAudio:hover { background: #bae6fd; }
+  #btnBreathe { background: #0d9488; color: #fff; }
+  #btnBreathe:hover { background: #0f766e; }
+  select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 0.88rem;
+    max-width: 230px;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 520px 1fr;
+    gap: 0;
+  }
+  @media (max-width: 940px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .canvas-panel {
+    padding: 16px;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  canvas {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+  }
+  .info-panel {
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .step-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .step-btn {
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 0.81rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+    text-align: center;
+    border: 2px solid transparent;
+  }
+  .step-btn:hover { background: #cbd5e1; }
+  .step-btn.active {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0369a1;
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+  }
+  .job-banner {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border-left: 6px solid #38bdf8;
+  }
+  .job-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .job-banner h2 { margin: 0 0 6px; font-size: 1.3rem; color: #f8fafc; }
+  .job-banner p { margin: 0; font-size: 0.96rem; line-height: 1.52; color: #e2e8f0; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px;
+  }
+  .stat-label { font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+  .stat-val { font-size: 0.89rem; font-weight: 700; color: #0f172a; margin-top: 3px; }
+
+  .gas-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .gas-box h3 { margin: 0 0 8px; font-size: 0.92rem; color: #334155; }
+  .bar-row { margin-bottom: 7px; }
+  .bar-header { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; }
+  .bar-bg { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+  .mechanics-strip {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-size: 0.85rem;
+    line-height: 1.46;
+    color: #0c4a6e;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Human Respiratory System Explorer (Unit B • 4.3)</h1>
+      <p>Grade 8 Science • Alberta Program of Studies (Unit B: Cells &amp; Systems — Airway Structures, Alveoli Gas Exchange &amp; Breathing Mechanics)</p>
+    </div>
+    <div style="background:#1e293b;padding:7px 13px;border-radius:8px;font-size:0.84rem;color:#7dd3fc;">
+      Click any Step or Structure to trace oxygen &amp; carbon dioxide
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btnPrev">&larr; Previous Step</button>
+    <button id="btnNext">Next Step &rarr;</button>
+    <button id="btnBreathe">&#127788;&#65039; Trigger Breath Cycle</button>
+    <button id="btnVoice">&#128266; Voice: ON</button>
+    <button id="btnReplayAudio">&#128257; Read Step Again</button>
+    <select id="voiceSelect" title="Choose Narrator Voice">
+      <option value="">Google UK English Male</option>
+    </select>
+  </div>
+
+  <div class="main-grid">
+    <div class="canvas-panel">
+      <canvas id="respCanvas" width="480" height="650"></canvas>
+      <div style="font-size:0.8rem;color:#64748b;margin-top:8px;">
+        Click any step button or click directly on a respiratory structure in the diagram.
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="step-grid" id="stepButtons"></div>
+
+      <div class="job-banner">
+        <div class="job-tag" id="jobTag">STEP 1 OF 8 • AIR INTAKE &amp; CONDITIONING</div>
+        <h2 id="organTitle">1. Nasal Cavity &amp; Mouth (Air Conditioning)</h2>
+        <p id="organJob">
+          Air enters primarily through the nostrils into the nasal cavity. Tiny hairs (cilia) and sticky mucus trap dust, pollen, and bacteria, while a rich network of blood capillaries warms and moistens incoming air before it reaches delicate lung tissue.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Key Structures</div>
+          <div class="stat-val" id="statStruct">Nasal Cavity, Cilia, Mucus</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Primary Role</div>
+          <div class="stat-val" id="statRole">Filter, Warm &amp; Moisten Air</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Air / Gas State</div>
+          <div class="stat-val" id="statGas">21% O2 • 0.04% CO2 (Inhaled)</div>
+        </div>
+      </div>
+
+      <div class="gas-box">
+        <h3>Gas Concentration &amp; Exchange Progress at Current Step</h3>
+        <div class="bar-row">
+          <div class="bar-header"><span>Oxygen (O2) Concentration Available</span><span id="valO2">100%</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="barO2" style="width:100%;background:#0284c7;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span>Carbon Dioxide (CO2) Waste Level</span><span id="valCO2">5%</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="barCO2" style="width:5%;background:#ef4444;"></div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom:0;">
+          <div class="bar-header"><span>Air Filtration &amp; Humidity Conditioning</span><span id="valCond">85%</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="barCond" style="width:85%;background:#10b981;"></div></div>
+        </div>
+      </div>
+
+      <div class="mechanics-strip">
+        <strong>&#128279; Breathing Mechanics &amp; System Connection (Alberta Grade 8):</strong>
+        <span id="mechText">
+          <strong>Integumentary &amp; Immune Defense:</strong> Ciliated epithelial cells sweep trapped mucus upward toward the throat so pathogens never reach the alveoli.
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STAGES = [
+    {
+      id: "nasal",
+      short: "1. Nasal Cavity",
+      tag: "STEP 1 OF 8 • AIR INTAKE & CONDITIONING",
+      title: "1. Nasal Cavity & Mouth (Air Conditioning)",
+      job: "Air enters through the nostrils into the nasal cavity. Microscopic hairs (cilia) and sticky mucus trap dust, pollen, and bacteria, while warm blood vessels near the surface heat and humidify the air to protect delicate lung membranes.",
+      struct: "Nasal Cavity, Cilia, Mucus",
+      role: "Filter, Warm & Moisten Air",
+      gas: "21% O2 • 0.04% CO2 (Inhaled)",
+      targetT: 0.00,
+      hitBox: { x: 165, y: 96, r: 34 },
+      bars: [100, 5, 85],
+      mech: "<strong>Ciliated Epithelial Tissue:</strong> Millions of microscopic hair-like cilia beat in waves to sweep dust-filled mucus out of the airways."
+    },
+    {
+      id: "pharynx",
+      short: "2. Pharynx/Larynx",
+      tag: "STEP 2 OF 8 • SHARED PATHWAY & VOICE BOX",
+      title: "2. Pharynx, Epiglottis & Larynx (Voice Box)",
+      job: "Warmed air passes down the pharynx (throat) and through the larynx (voice box), where vocal cords vibrate to produce speech. During swallowing, a cartilage flap called the epiglottis folds down to seal the windpipe so food goes only into the esophagus.",
+      struct: "Pharynx, Epiglottis, Vocal Cords",
+      role: "Air Routing & Sound Production",
+      gas: "21% O2 • 0.04% CO2 (Warmed)",
+      targetT: 0.16,
+      hitBox: { x: 228, y: 136, r: 30 },
+      bars: [100, 5, 95],
+      mech: "<strong>Digestive System Coordination:</strong> The epiglottis prevents choking by blocking food and liquids from entering the larynx."
+    },
+    {
+      id: "trachea",
+      short: "3. Trachea",
+      tag: "STEP 3 OF 8 • REINFORCED WINDPIPE",
+      title: "3. Trachea (Windpipe)",
+      job: "The trachea is a 10-to-12-centimetre tube leading down into the chest. C-shaped rings of tough, flexible cartilage keep the windpipe propped open at all times so air pressure changes never collapse the airway.",
+      struct: "Trachea & C-Shaped Cartilage Rings",
+      role: "Non-Collapsing Main Airway",
+      gas: "21% O2 • 0.04% CO2 (100% Humid)",
+      targetT: 0.32,
+      hitBox: { x: 236, y: 185, r: 30 },
+      bars: [100, 5, 100],
+      mech: "<strong>Skeletal Connective Tissue:</strong> C-shaped cartilage rings hold the trachea open while allowing the esophagus behind it to expand when swallowing food."
+    },
+    {
+      id: "bronchi",
+      short: "4. Bronchi",
+      tag: "STEP 4 OF 8 • LEFT & RIGHT AIRWAY BRANCHES",
+      title: "4. Left & Right Bronchi",
+      job: "At the bottom of the trachea, the airway splits into two main tubes—the left and right primary bronchi—leading into each lung. Like the trachea, bronchi contain cartilage rings, cilia, and mucus to keep air clean and flowing freely.",
+      struct: "Left & Right Primary Bronchi",
+      role: "Direct Air into Both Lungs",
+      gas: "21% O2 • 0.04% CO2 (Conducting)",
+      targetT: 0.48,
+      hitBox: { x: 214, y: 226, r: 32 },
+      bars: [98, 8, 100],
+      mech: "<strong>Bilateral Lung Supply:</strong> The right lung has three lobes and the slightly smaller left lung has two lobes to make room for the heart."
+    },
+    {
+      id: "bronchioles",
+      short: "5. Bronchioles",
+      tag: "STEP 5 OF 8 • MICROSCOPIC AIRWAY TREE",
+      title: "5. Bronchioles (Smooth Muscle Airways)",
+      job: "Inside the lungs, bronchi branch repeatedly like an upside-down tree into thousands of hair-thin tubes called bronchioles. Instead of cartilage, bronchioles are wrapped in smooth muscle that widens during exercise or narrows during asthma attacks.",
+      struct: "Bronchioles & Smooth Muscle",
+      role: "Regulate Airflow Resistance",
+      gas: "16% O2 • 3% CO2 (Mixed Air)",
+      targetT: 0.66,
+      hitBox: { x: 184, y: 256, r: 34 },
+      bars: [85, 25, 100],
+      mech: "<strong>Muscular & Hormonal Link:</strong> Adrenaline relaxes bronchiole smooth muscle during exercise to let more oxygen rush into the lungs."
+    },
+    {
+      id: "alveoli",
+      short: "6. Alveoli (Gas Exch.)",
+      tag: "STEP 6 OF 8 • ALVEOLI & CAPILLARY DIFFUSION",
+      title: "6. Alveoli (Microscopic Air Sacs)",
+      job: "Bronchioles end in over 300 million tiny, grape-like air sacs called alveoli wrapped in blood capillaries. Because alveolar walls are only one cell thick, oxygen diffuses into red blood cells while carbon dioxide waste diffuses out of blood to be exhaled.",
+      struct: "300 Million Alveoli & Capillaries",
+      role: "O2 & CO2 Diffusion with Blood",
+      gas: "O2 Enters Blood • CO2 Exits Blood",
+      targetT: 0.84,
+      hitBox: { x: 174, y: 286, r: 36 },
+      bars: [78, 65, 100],
+      mech: "<strong>Circulatory System Partnership:</strong> Unfolded flat, your alveoli would cover half a tennis court—maximizing surface area for fast diffusion."
+    },
+    {
+      id: "diaphragm",
+      short: "7. Diaphragm",
+      tag: "STEP 7 OF 8 • INHALATION & EXHALATION PUMP",
+      title: "7. Diaphragm & Intercostal Rib Muscles",
+      job: "Lungs have no muscles of their own. When the dome-shaped diaphragm contracts and flattens downward while rib muscles lift the rib cage, chest volume increases, air pressure drops inside the lungs, and outside air rushes in (inhalation).",
+      struct: "Diaphragm & Intercostal Muscles",
+      role: "Create Pressure Differences",
+      gas: "16% O2 • 4% CO2 (Exhaled Air)",
+      targetT: 1.00,
+      hitBox: { x: 240, y: 316, r: 42 },
+      bars: [75, 85, 100],
+      mech: "<strong>Boyle's Law in Action:</strong> Larger chest volume = lower internal air pressure (air flows in); relaxing the diaphragm shrinks volume and pushes CO2 out."
+    },
+    {
+      id: "cellular",
+      short: "8. Cellular Resp.",
+      tag: "STEP 8 OF 8 • WHY WE BREATHE (ATP ENERGY)",
+      title: "8. Cellular Respiration in Body Cells",
+      job: "Hemoglobin in red blood cells carries oxygen from the alveoli to every cell in your body. Inside cell mitochondria, oxygen reacts with digested glucose to release ATP energy, producing carbon dioxide and water as waste products.",
+      struct: "Red Blood Cells & Mitochondria",
+      role: "Glucose + O2 → ATP + CO2 + H2O",
+      gas: "Deoxygenated Blood Returns CO2",
+      targetT: 0.84,
+      hitBox: { x: 286, y: 266, r: 36 },
+      bars: [35, 100, 100],
+      mech: "<strong>Digestive + Circulatory + Respiratory:</strong> Breathing exists to supply oxygen for cellular respiration and remove toxic CO2 gas."
+    }
+  ];
+
+  // Pathway coordinates from nostrils down to alveoli & diaphragm
+  var PATH_POINTS = [
+    { x: 156, y: 98 },  // 0.00 Nostril / Nasal cavity
+    { x: 192, y: 96 },
+    { x: 224, y: 112 },
+    { x: 232, y: 138 }, // 0.16 Pharynx / Larynx
+    { x: 236, y: 168 },
+    { x: 236, y: 192 }, // 0.32 Trachea
+    { x: 236, y: 214 },
+    { x: 212, y: 228 }, // 0.48 Left Primary Bronchus
+    { x: 194, y: 244 },
+    { x: 182, y: 260 }, // 0.66 Bronchioles
+    { x: 174, y: 284 }, // 0.84 Alveoli clusters
+    { x: 205, y: 304 },
+    { x: 240, y: 314 }  // 1.00 Diaphragm dome
+  ];
+
+  var canvas = document.getElementById("respCanvas");
+  var ctx = canvas.getContext("2d");
+  var btnPrev = document.getElementById("btnPrev");
+  var btnNext = document.getElementById("btnNext");
+  var btnBreathe = document.getElementById("btnBreathe");
+  var btnVoice = document.getElementById("btnVoice");
+  var btnReplayAudio = document.getElementById("btnReplayAudio");
+  var voiceSelect = document.getElementById("voiceSelect");
+  var stepButtonsWrap = document.getElementById("stepButtons");
+
+  var currentStageIndex = 0;
+  var currentT = STAGES[0].targetT;
+  var targetT = STAGES[0].targetT;
+  var isTransitioning = false;
+  var breathTimer = 2.4;
+  var voiceEnabled = true;
+  var selectedVoice = null;
+  var lastTime = 0;
+  var animClock = 0;
+
+  // Build 8 Step Buttons
+  STAGES.forEach(function(st, idx) {
+    var btn = document.createElement("button");
+    btn.className = "step-btn" + (idx === 0 ? " active" : "");
+    btn.textContent = st.short;
+    btn.onclick = function() {
+      selectStep(idx, true);
+    };
+    stepButtonsWrap.appendChild(btn);
+  });
+
+  // Load Google UK English Male by default
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    var voices = window.speechSynthesis.getVoices();
+    if (!voices || voices.length === 0) return;
+
+    voiceSelect.innerHTML = "";
+    var bestIdx = 0;
+
+    voices.forEach(function(v, idx) {
+      var opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = v.name + " (" + v.lang + ")";
+      voiceSelect.appendChild(opt);
+
+      if (v.name.toLowerCase().indexOf("google uk english male") !== -1) {
+        bestIdx = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIdx;
+    selectedVoice = voices[bestIdx] || null;
+  }
+
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  voiceSelect.onchange = function() {
+    if (!("speechSynthesis" in window)) return;
+    var voices = window.speechSynthesis.getVoices();
+    selectedVoice = voices[parseInt(voiceSelect.value, 10)] || null;
+    speakStage(currentStageIndex);
+  };
+
+  function speakStage(idx) {
+    if (!voiceEnabled || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var st = STAGES[idx];
+      var utter = new SpeechSynthesisUtterance(st.title + ". " + st.job);
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.pitch = 1.0;
+      utter.rate = 1.12;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function selectStep(idx, allowSpeech) {
+    if (idx < 0) idx = 0;
+    if (idx >= STAGES.length) idx = STAGES.length - 1;
+
+    currentStageIndex = idx;
+    targetT = STAGES[idx].targetT;
+    isTransitioning = true;
+    breathTimer = 2.6;
+
+    var st = STAGES[idx];
+    document.getElementById("jobTag").textContent = st.tag;
+    document.getElementById("organTitle").textContent = st.title;
+    document.getElementById("organJob").textContent = st.job;
+    document.getElementById("statStruct").textContent = st.struct;
+    document.getElementById("statRole").textContent = st.role;
+    document.getElementById("statGas").textContent = st.gas;
+
+    document.getElementById("valO2").textContent = st.bars[0] + "%";
+    document.getElementById("barO2").style.width = st.bars[0] + "%";
+    document.getElementById("valCO2").textContent = st.bars[1] + "%";
+    document.getElementById("barCO2").style.width = st.bars[1] + "%";
+    document.getElementById("valCond").textContent = st.bars[2] + "%";
+    document.getElementById("barCond").style.width = st.bars[2] + "%";
+    document.getElementById("mechText").innerHTML = st.mech;
+
+    var btns = stepButtonsWrap.children;
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = "step-btn" + (i === idx ? " active" : "");
+    }
+
+    if (allowSpeech) {
+      speakStage(idx);
+    }
+  }
+
+  btnPrev.onclick = function() { selectStep(currentStageIndex - 1, true); };
+  btnNext.onclick = function() { selectStep(currentStageIndex + 1, true); };
+  btnBreathe.onclick = function() { breathTimer = 3.2; };
+  btnReplayAudio.onclick = function() {
+    breathTimer = 2.2;
+    speakStage(currentStageIndex);
+  };
+
+  btnVoice.onclick = function() {
+    voiceEnabled = !voiceEnabled;
+    if (voiceEnabled) {
+      btnVoice.innerHTML = "&#128266; Voice: ON";
+      btnVoice.classList.remove("off");
+      speakStage(currentStageIndex);
+    } else {
+      btnVoice.innerHTML = "&#128263; Voice: OFF";
+      btnVoice.classList.add("off");
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+  };
+
+  canvas.onclick = function(e) {
+    var rect = canvas.getBoundingClientRect();
+    var scaleX = canvas.width / rect.width;
+    var scaleY = canvas.height / rect.height;
+    var mx = (e.clientX - rect.left) * scaleX;
+    var my = (e.clientY - rect.top) * scaleY;
+
+    var bestIdx = -1;
+    var bestDist = 9999;
+    STAGES.forEach(function(st, idx) {
+      var dx = mx - st.hitBox.x;
+      var dy = my - st.hitBox.y;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist <= st.hitBox.r && dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+
+    if (bestIdx !== -1) {
+      selectStep(bestIdx, true);
+    }
+  };
+
+  function getPointAlongPath(t) {
+    var clamped = Math.max(0, Math.min(1, t));
+    var maxIdx = PATH_POINTS.length - 1;
+    var exact = clamped * maxIdx;
+    var idx = Math.floor(exact);
+    var frac = exact - idx;
+    if (idx >= maxIdx) return PATH_POINTS[maxIdx];
+    var p1 = PATH_POINTS[idx];
+    var p2 = PATH_POINTS[idx + 1];
+    return {
+      x: p1.x + (p2.x - p1.x) * frac,
+      y: p1.y + (p2.y - p1.y) * frac
+    };
+  }
+
+  function drawRespiratoryAnatomy(timeSec) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Breathing expansion wave (active when user clicks a step or Trigger Breath Cycle)
+    var inhaleWave = breathTimer > 0 ? Math.sin(timeSec * 4.5) : 0;
+    var lungExpand = inhaleWave * 5.5;
+    var diaphragmDrop = inhaleWave * 8.0;
+
+    // 1. Human Head, Neck & Chest Silhouette
+    ctx.save();
+    var bodyGrad = ctx.createLinearGradient(110, 24, 370, 420);
+    bodyGrad.addColorStop(0, "#f8d8c4");
+    bodyGrad.addColorStop(0.5, "#f3c6ac");
+    bodyGrad.addColorStop(1, "#eab698");
+    ctx.fillStyle = bodyGrad;
+    ctx.strokeStyle = "#c29278";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    ctx.moveTo(212, 20);
+    ctx.bezierCurveTo(168, 20, 152, 48, 150, 72);
+    ctx.lineTo(148, 80);
+    ctx.lineTo(134, 96); // Nose tip
+    ctx.quadraticCurveTo(133, 101, 144, 102);
+    ctx.lineTo(148, 107);
+    ctx.lineTo(144, 112);
+    ctx.lineTo(148, 118);
+    ctx.quadraticCurveTo(143, 130, 156, 135);
+    ctx.quadraticCurveTo(176, 141, 198, 140);
+    ctx.lineTo(200, 174);
+    ctx.bezierCurveTo(136 - lungExpand * 0.4, 186, 112 - lungExpand * 0.4, 218, 110 - lungExpand * 0.4, 275);
+    ctx.lineTo(116, 415);
+    ctx.quadraticCurveTo(240, 430, 364, 415);
+    ctx.lineTo(370 + lungExpand * 0.4, 275);
+    ctx.bezierCurveTo(368 + lungExpand * 0.4, 218, 344 + lungExpand * 0.4, 186, 280, 174);
+    ctx.lineTo(278, 131);
+    ctx.bezierCurveTo(298, 101, 294, 38, 248, 22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Eye & Ear details
+    ctx.strokeStyle = "#b07d62";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(156, 78);
+    ctx.quadraticCurveTo(164, 75, 171, 79);
+    ctx.stroke();
+    ctx.fillStyle = "#5c3d2e";
+    ctx.beginPath();
+    ctx.arc(161, 79, 2.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(246, 94, 11, -1.2, 1.4);
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. Nasal Cavity, Oral Cavity, Pharynx & Larynx (Steps 1 & 2)
+    ctx.save();
+    // Nasal passage chamber
+    ctx.fillStyle = currentStageIndex === 0 ? "#7dd3fc" : "#fda4af";
+    ctx.strokeStyle = "#be123c";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(142, 98);
+    ctx.quadraticCurveTo(175, 82, 224, 96);
+    ctx.lineTo(234, 148);
+    ctx.lineTo(222, 148);
+    ctx.lineTo(212, 112);
+    ctx.quadraticCurveTo(175, 104, 142, 101);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Larynx (Voice Box cartilage shield)
+    ctx.fillStyle = currentStageIndex === 1 ? "#38bdf8" : "#e2e8f0";
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.roundRect(226, 134, 20, 18, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. Left & Right Lungs (Expanding with inhalation)
+    ctx.save();
+    // Left Lung (Viewer's left = anatomical right lung, 3 lobes)
+    var lGrad = ctx.createRadialGradient(184, 246, 10, 184, 250, 68 + lungExpand);
+    lGrad.addColorStop(0, "#fecdd3");
+    lGrad.addColorStop(0.7, "#fb7185");
+    lGrad.addColorStop(1, "#e11d48");
+
+    ctx.fillStyle = lGrad;
+    ctx.strokeStyle = "#9f1239";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(222, 204);
+    ctx.bezierCurveTo(182 - lungExpand, 202, 142 - lungExpand, 242, 144 - lungExpand, 304);
+    ctx.quadraticCurveTo(184, 314 + diaphragmDrop * 0.4, 222, 302);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Right Lung (Viewer's right = anatomical left lung, 2 lobes + cardiac notch)
+    ctx.beginPath();
+    ctx.moveTo(250, 204);
+    ctx.bezierCurveTo(290 + lungExpand, 202, 330 + lungExpand, 242, 328 + lungExpand, 304);
+    ctx.quadraticCurveTo(288, 314 + diaphragmDrop * 0.4, 250, 302);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. Trachea (with C-shaped Cartilage Rings), Bronchi & Bronchioles (Steps 3, 4, 5)
+    ctx.save();
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 13;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(236, 152);
+    ctx.lineTo(236, 214);
+    ctx.stroke();
+
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 1.6;
+    // Cartilage rings along trachea
+    for (var c = 0; c < 7; c++) {
+      var ry = 158 + c * 8;
+      ctx.beginPath();
+      ctx.moveTo(230, ry);
+      ctx.lineTo(242, ry);
+      ctx.stroke();
+    }
+
+    // Primary Bronchi
+    ctx.strokeStyle = currentStageIndex === 3 ? "#0284c7" : "#f1f5f9";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(236, 212); ctx.lineTo(202, 236);
+    ctx.moveTo(236, 212); ctx.lineTo(270, 236);
+    ctx.stroke();
+
+    // Bronchiole tree branches
+    ctx.strokeStyle = currentStageIndex === 4 ? "#0284c7" : "#ffe4e6";
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    // Left lung branches
+    ctx.moveTo(202, 236); ctx.lineTo(176, 256);
+    ctx.moveTo(202, 236); ctx.lineTo(192, 278);
+    ctx.moveTo(176, 256); ctx.lineTo(164, 282);
+    // Right lung branches
+    ctx.moveTo(270, 236); ctx.lineTo(296, 256);
+    ctx.moveTo(270, 236); ctx.lineTo(280, 278);
+    ctx.moveTo(296, 256); ctx.lineTo(308, 282);
+    ctx.stroke();
+
+    // Tiny Alveoli grape clusters at tips
+    ctx.fillStyle = (currentStageIndex === 5 || currentStageIndex === 7) ? "#38bdf8" : "#ffffff";
+    var tips = [
+      { x: 164, y: 284 }, { x: 192, y: 280 }, { x: 174, y: 262 },
+      { x: 308, y: 284 }, { x: 280, y: 280 }, { x: 298, y: 262 }
+    ];
+    tips.forEach(function(tp) {
+      ctx.beginPath();
+      ctx.arc(tp.x, tp.y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+
+    // 5. Diaphragm Muscle Dome (Step 7)
+    ctx.save();
+    ctx.strokeStyle = currentStageIndex === 6 ? "#0d9488" : "#9f1239";
+    ctx.lineWidth = 7;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(144 - lungExpand, 316);
+    ctx.quadraticCurveTo(236, 294 + diaphragmDrop, 328 + lungExpand, 316);
+    ctx.stroke();
+    ctx.restore();
+
+    // 6. Microscopic Alveolus & Capillary Gas Exchange Inset (Bottom Box)
+    ctx.save();
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = (currentStageIndex === 5 || currentStageIndex === 7) ? "#0284c7" : "#cbd5e1";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(18, 442, 444, 190, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.font = "700 11px Segoe UI, sans-serif";
+    ctx.fillStyle = "#0f172a";
+    ctx.fillText("ZOOM IN: ALVEOLUS & CAPILLARY GAS EXCHANGE (ONE CELL THICK)", 32, 464);
+
+    // Alveolus Air Sac Dome
+    ctx.fillStyle = "#e0f2fe";
+    ctx.strokeStyle = "#0284c7";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(165, 536, 48, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.font = "700 10.5px Segoe UI, sans-serif";
+    ctx.fillStyle = "#0369a1";
+    ctx.fillText("Alveolus Air Sac", 125, 526);
+    ctx.font = "600 9.5px Segoe UI, sans-serif";
+    ctx.fillText("(High O2 / Low CO2)", 118, 540);
+
+    // Blood Capillary Wrapping Around Alveolus
+    ctx.lineWidth = 14;
+    ctx.lineCap = "round";
+    // Deoxygenated side (Blue -> Purple -> Red)
+    var capGrad = ctx.createLinearGradient(75, 594, 265, 594);
+    capGrad.addColorStop(0, "#2563eb");
+    capGrad.addColorStop(0.5, "#7c3aed");
+    capGrad.addColorStop(1, "#dc2626");
+    ctx.strokeStyle = capGrad;
+    ctx.beginPath();
+    ctx.moveTo(75, 594);
+    ctx.lineTo(265, 594);
+    ctx.stroke();
+
+    // Animated O2 (Blue) diffusing down into capillary & CO2 (Red/Yellow) diffusing up into alveolus
+    var diffShift = (timeSec * 14) % 18;
+    // O2 arrow down
+    ctx.fillStyle = "#0284c7";
+    ctx.beginPath();
+    ctx.arc(146, 566 + diffShift, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillText("O2 In", 108, 576);
+
+    // CO2 arrow up
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath();
+    ctx.arc(188, 586 - diffShift, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillText("CO2 Out", 198, 576);
+
+    ctx.fillStyle = "#1e293b";
+    ctx.fillText("Deoxygenated Blood In", 46, 618);
+    ctx.fillText("Oxygenated Blood to Heart", 215, 618);
+
+    // Right side summary inside inset: Cellular Respiration Formula
+    ctx.fillStyle = "#f8fafc";
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(292, 482, 156, 134, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "700 10px Segoe UI, sans-serif";
+    ctx.fillText("CELLULAR RESPIRATION:", 302, 502);
+    ctx.font = "600 10px Segoe UI, sans-serif";
+    ctx.fillStyle = "#0369a1";
+    ctx.fillText("Glucose + Oxygen (O2)", 302, 524);
+    ctx.fillStyle = "#475569";
+    ctx.fillText("        ↓  (Mitochondria)", 302, 542);
+    ctx.fillStyle = "#15803d";
+    ctx.fillText("ATP Energy + CO2 + H2O", 302, 560);
+    ctx.fillStyle = "#64748b";
+    ctx.font = "600 9px Segoe UI, sans-serif";
+    ctx.fillText("CO2 travels back to alveoli", 302, 588);
+    ctx.fillText("to be exhaled out!", 302, 602);
+    ctx.restore();
+
+    // 7. Anatomical Labels & Leader Lines
+    ctx.save();
+    ctx.font = "600 10.5px Segoe UI, sans-serif";
+    ctx.fillStyle = "#1e293b";
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 1;
+
+    function labelWithLine(text, lx, ly, px, py) {
+      ctx.beginPath();
+      ctx.moveTo(lx + (lx < px ? ctx.measureText(text).width + 4 : -4), ly - 4);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+      ctx.fillText(text, lx, ly);
+    }
+
+    labelWithLine("1. Nasal Cavity", 28, 96, 146, 98);
+    labelWithLine("2. Pharynx & Larynx", 296, 136, 248, 140);
+    labelWithLine("3. Trachea (Cartilage)", 296, 182, 244, 182);
+    labelWithLine("4. Primary Bronchi", 26, 224, 208, 228);
+    labelWithLine("5. Bronchioles", 26, 258, 178, 258);
+    labelWithLine("6. Alveoli (Air Sacs)", 26, 290, 162, 286);
+    labelWithLine("7. Diaphragm", 334, 326, 304, 316);
+    labelWithLine("8. Gas Exchange to Blood", 316, 266, 296, 266);
+    ctx.restore();
+
+    // 8. Glowing Oxygen / Airflow Molecule Marker
+    var pos = getPointAlongPath(currentT);
+    ctx.save();
+    ctx.shadowColor = "#0284c7";
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = "#0284c7";
+    ctx.beginPath();
+    var r = breathTimer > 0 ? 8.5 + Math.sin(timeSec * 12) * 1.5 : 8.5;
+    ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function loop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    var dt = (timestamp - lastTime) / 1000;
+    lastTime = timestamp;
+    animClock += dt;
+
+    if (breathTimer > 0) {
+      breathTimer = Math.max(0, breathTimer - dt);
+    }
+
+    if (isTransitioning) {
+      var diff = targetT - currentT;
+      if (Math.abs(diff) < 0.004) {
+        currentT = targetT;
+        isTransitioning = false;
+      } else {
+        currentT += diff * Math.min(1, dt * 6.5);
+      }
+    }
+
+    drawRespiratoryAnatomy(animClock);
+    requestAnimationFrame(loop);
+  }
+
+  selectStep(0, false);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
