@@ -52,13 +52,13 @@
     }
 
     .header-inner {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -78,12 +78,12 @@
     }
 
     .brand h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
     }
 
     .brand p {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -96,9 +96,9 @@
     .nav-btn {
       border: 2px solid var(--border);
       background: var(--soft);
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 14px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--text);
       cursor: pointer;
@@ -111,13 +111,20 @@
       border-color: var(--green);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .auto-voice-btn {
       border: 2px solid #93c5fd;
       background: var(--blue-light);
       color: #1e3a8a;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -126,6 +133,60 @@
       background: var(--blue);
       color: #fff;
       border-color: var(--blue);
+    }
+
+    .reset-all-btn {
+      border: 2px solid #fecdd3;
+      background: var(--rose-light);
+      color: var(--rose);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reset-all-btn:hover {
+      background: #fecdd3;
+    }
+
+    /* Saved Progress Strip */
+    .progress-bar-wrap {
+      background: #ecfdf5;
+      border-bottom: 1.5px solid #a7f3d0;
+      padding: 8px 20px;
+    }
+
+    .progress-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .progress-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .p-badge {
+      background: #ffffff;
+      border: 1.5px solid #6ee7b7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .save-status {
+      color: var(--green);
+      font-size: 0.82rem;
     }
 
     main {
@@ -189,6 +250,13 @@
       font-weight: 800;
       font-size: 1rem;
       cursor: pointer;
+      position: relative;
+    }
+
+    .dot.done {
+      background: var(--green-light);
+      border-color: #86efac;
+      color: #14532d;
     }
 
     .dot.active {
@@ -481,7 +549,7 @@
       font-weight: 800;
     }
 
-    /* Picture Quiz */
+    /* Picture Quiz & Question Navigator */
     .quiz-box {
       background: var(--surface);
       border: 2px solid var(--border);
@@ -491,15 +559,56 @@
       text-align: center;
     }
 
+    .q-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 12px 0 16px;
+      padding: 10px;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .q-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .q-pill.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .q-pill.incorrect {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .q-pill.current {
+      outline: 3px solid var(--blue);
+      outline-offset: 1px;
+    }
+
     .quiz-emoji-banner {
-      font-size: 62px;
-      margin: 10px 0;
+      font-size: 60px;
+      margin: 8px 0;
     }
 
     .quiz-prompt {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .quiz-grid {
@@ -514,7 +623,7 @@
       border: 3px solid var(--border);
       border-radius: 16px;
       padding: 16px;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -540,10 +649,18 @@
       color: #881337;
     }
 
+    .quiz-footer-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
     .banner-msg {
       padding: 14px;
       border-radius: 12px;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       margin-bottom: 14px;
       display: none;
@@ -578,19 +695,34 @@
         <div class="brand-logo">🌱</div>
         <div>
           <h1>People &amp; Plants (Visual Guide)</h1>
-          <p>Alberta Science 7 • Tap Pictures &amp; Listen</p>
+          <p>Alberta Science 7 • Tap Pictures, Practice &amp; Save Progress</p>
         </div>
       </div>
 
       <div class="nav-pills">
-        <button class="nav-btn active" onclick="openTab('learn', this)">1. Picture Lessons</button>
-        <button class="nav-btn" onclick="openTab('sort', this)">2. Picture Sort</button>
-        <button class="nav-btn" onclick="openTab('quiz', this)">3. Picture Quiz</button>
+        <button class="nav-btn active" id="nav-learn" onclick="openTab('learn', this)">1. Picture Lessons</button>
+        <button class="nav-btn" id="nav-sort" onclick="openTab('sort', this)">2. Picture Sort</button>
+        <button class="nav-btn" id="nav-quiz" onclick="openTab('quiz', this)">3. Practice Quiz (20)</button>
       </div>
 
-      <button class="auto-voice-btn on" id="autoVoiceBtn" onclick="toggleAutoVoice()">🔊 Auto-Read: ON</button>
+      <div class="header-actions">
+        <button class="auto-voice-btn on" id="autoVoiceBtn" onclick="toggleAutoVoice()">🔊 Auto-Read: ON</button>
+        <button class="reset-all-btn" onclick="resetAllSavedProgress()" title="Clear saved progress for a new student">↺ Reset Progress</button>
+      </div>
     </div>
   </header>
+
+  <!-- SAVED PROGRESS TRACKER BAR -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-inner">
+      <div class="progress-badges">
+        <span class="p-badge" id="progLessons">📖 Lessons Viewed: 1 / 8</span>
+        <span class="p-badge" id="progSort">🎯 Picture Sort: 0 / 8</span>
+        <span class="p-badge" id="progQuiz">⭐ Practice Quiz: 0 / 20</span>
+      </div>
+      <span class="save-status" id="saveStatus">💾 Progress saved on this Chromebook</span>
+    </div>
+  </div>
 
   <main>
     <!-- TAB 1: PICTURE LESSONS -->
@@ -636,7 +768,7 @@
             <h2>🎯 Tap &amp; Sort Plant Products</h2>
             <p style="color:var(--muted); font-weight:600;">1. Tap a picture card. 2. Tap the matching box below.</p>
           </div>
-          <button class="big-nav-btn" onclick="resetGame()">↺ Start Over</button>
+          <button class="big-nav-btn" onclick="resetGame()">↺ Reset Sort</button>
         </div>
 
         <div class="chip-tray" id="chipTray"></div>
@@ -667,13 +799,16 @@
       </div>
     </section>
 
-    <!-- TAB 3: PICTURE QUIZ -->
+    <!-- TAB 3: 20-QUESTION PRACTICE QUIZ -->
     <section id="panel-quiz" class="panel">
       <div class="quiz-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span style="font-weight:800; color:var(--muted);" id="qCount">Question 1 of 12</span>
-          <span style="font-weight:800; color:var(--green);" id="qScore">Score: 0 / 12</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <span style="font-weight:800; color:var(--muted);" id="qCount">Question 1 of 20</span>
+          <span style="font-weight:800; color:var(--green);" id="qScore">Score: 0 / 20</span>
         </div>
+
+        <!-- Question Jump Strip (shows saved green/red answers) -->
+        <div class="q-nav-strip" id="qNavStrip"></div>
 
         <div class="quiz-emoji-banner" id="qEmoji">🌱</div>
         <div class="quiz-prompt" id="qText">Question text</div>
@@ -682,7 +817,11 @@
         <div class="quiz-grid" id="qChoices"></div>
         <div class="banner-msg" id="qFeedback"></div>
 
-        <button class="big-nav-btn primary" id="qNextBtn" style="display:none; margin:0 auto;" onclick="nextQ()">Next Question ➡</button>
+        <div class="quiz-footer-btns">
+          <button class="big-nav-btn" id="qPrevBtn" onclick="prevQ()">⬅ Previous</button>
+          <button class="big-nav-btn primary" id="qNextBtn" onclick="nextQ()">Next Question ➡</button>
+          <button class="big-nav-btn" onclick="resetQuizOnly()">↺ Retake Quiz</button>
+        </div>
       </div>
     </section>
   </main>
@@ -731,11 +870,8 @@
     }
 
     /* =====================================================================
-       LESSON DATA & STATE
+       LESSON DATA
        ===================================================================== */
-    let autoVoice = true;
-    let stepIdx = 0;
-
     const lessons = [
       {
         tag: "PART 1 OF 8 • PLANTS & NATURE",
@@ -1173,23 +1309,287 @@
     ];
 
     /* =====================================================================
+       SORTING ITEMS & 20 PRACTICE QUIZ QUESTIONS
+       ===================================================================== */
+    const sortItems = [
+      { id: "s1", label: "🍞 Wheat Bread", cat: "Food" },
+      { id: "s2", label: "👕 Cotton Shirt", cat: "Fibre" },
+      { id: "s3", label: "🌿 Willow Aspirin", cat: "Medicine" },
+      { id: "s4", label: "🏠 Pine Lumber", cat: "Fuel & Building" },
+      { id: "s5", label: "🥕 Sweet Carrot", cat: "Food" },
+      { id: "s6", label: "📓 Wood Paper", cat: "Fibre" },
+      { id: "s7", label: "🌵 Aloe Burn Gel", cat: "Medicine" },
+      { id: "s8", label: "🌽 Corn Ethanol", cat: "Fuel & Building" }
+    ];
+
+    const quizData = [
+      {
+        emoji: "🍃",
+        q: "1. What gas do green plant leaves make that humans need to breathe?",
+        choices: ["🌬️ Oxygen", "💨 Smoke", "🪨 Dust", "🛢️ Oil"],
+        ans: 0,
+        explain: "Correct! Leaves take in carbon dioxide and release fresh oxygen."
+      },
+      {
+        emoji: "🌱",
+        q: "2. Which plant part holds the soil so rain does not wash it away?",
+        choices: ["🌸 Flower", "🌱 Roots", "🍎 Fruit", "🍃 Leaf"],
+        ans: 1,
+        explain: "Yes! Strong roots anchor the plant and hold soil in place."
+      },
+      {
+        emoji: "🦆",
+        q: "3. How do marsh and wetland plants help rivers and lakes?",
+        choices: ["🔥 They heat water", "🦆 They trap mud and clean water", "🧂 They add salt", "🧊 They freeze ponds"],
+        ans: 1,
+        explain: "Right! Wetland plants filter out mud and keep river water clean for fish and ducks."
+      },
+      {
+        emoji: "🥕",
+        q: "4. Which vegetable we eat is a sweet plant root?",
+        choices: ["🥬 Lettuce", "🥕 Carrot", "🌾 Wheat", "🌿 Celery"],
+        ans: 1,
+        explain: "Correct! Carrots and sugar beets are thick roots that store food."
+      },
+      {
+        emoji: "🥔",
+        q: "5. A potato grows underground, but which plant part is it?",
+        choices: ["🌸 Flower", "🥔 Thick Stem", "🍃 Leaf", "🌾 Seed"],
+        ans: 1,
+        explain: "Great job! A potato is an underground stem called a tuber."
+      },
+      {
+        emoji: "🥬",
+        q: "6. When you eat a salad made of spinach and lettuce, which plant part are you eating?",
+        choices: ["🌱 Roots", "🍃 Leaves", "🪵 Bark", "🌾 Seeds"],
+        ans: 1,
+        explain: "Yes! Spinach and lettuce are nutrient-rich green leaves."
+      },
+      {
+        emoji: "🌼",
+        q: "7. Which yellow-flowered Alberta crop is pressed to make cooking oil?",
+        choices: ["🌼 Canola", "🌵 Cactus", "🌲 Spruce", "🍎 Apple"],
+        ans: 0,
+        explain: "Correct! Alberta farmers grow fields of yellow canola for cooking oil."
+      },
+      {
+        emoji: "⚙️",
+        q: "8. In turning wheat into bread, what happens at the mill?",
+        choices: ["🚜 Wheat is planted", "⚙️ Wheat seeds are crushed into flour", "🍞 Bread is sliced", "🛒 Boxes are recycled"],
+        ans: 1,
+        explain: "Right! A flour mill grinds harvested wheat seeds into soft flour."
+      },
+      {
+        emoji: "👕",
+        q: "9. Which plant fibre is soft, fluffy, and woven into T-shirts and jeans?",
+        choices: ["🪨 Gravel", "☁️ Cotton", "🪵 Bark", "🥕 Carrot"],
+        ans: 1,
+        explain: "Yes! Cotton fibres grow around cotton seeds and make soft cloth."
+      },
+      {
+        emoji: "🧵",
+        q: "10. Strong fibres from flax and hemp stems are used to make what products?",
+        choices: ["🧵 Linen cloth and tough rope", "🍬 White sugar", "⛽ Diesel fuel", "💊 Burn gel"],
+        ans: 0,
+        explain: "Correct! Flax and hemp stems have long, strong fibres for linen and rope."
+      },
+      {
+        emoji: "📓",
+        q: "11. What material are notebooks and cardboard boxes made from?",
+        choices: ["🌲 Wood Pulp Fibre", "🌽 Corn Juice", "🌵 Aloe Gel", "🪨 Sand"],
+        ans: 0,
+        explain: "Right! Trees are chipped and mashed into wood pulp to press paper."
+      },
+      {
+        emoji: "🌿",
+        q: "12. First Nations peoples used willow bark for headaches. Which medicine comes from it?",
+        choices: ["💊 Aspirin", "🧴 Sunscreen", "🍬 Cough Drop", "🩹 Bandage"],
+        ans: 0,
+        explain: "Correct! Willow bark contains the natural ingredient used in Aspirin."
+      },
+      {
+        emoji: "🌲",
+        q: "13. Why did Indigenous peoples brew spruce needles into tea during winter?",
+        choices: ["🌲 For Vitamin C to stay healthy", "😴 To fall asleep", "🎨 To paint canoes", "🔥 To start fires"],
+        ans: 0,
+        explain: "Yes! Spruce needle tea is rich in Vitamin C and prevented scurvy in winter."
+      },
+      {
+        emoji: "🌵",
+        q: "14. Which plant has cool green gel inside its leaves to soothe sunburns?",
+        choices: ["🌾 Wheat", "🌵 Aloe Vera", "🥔 Potato", "🌲 Pine"],
+        ans: 1,
+        explain: "Right! Aloe vera gel cools and heals burned skin."
+      },
+      {
+        emoji: "🛞",
+        q: "15. Natural rubber for bike and car tires comes from which part of a rubber tree?",
+        choices: ["🌸 Petals", "💧 Milky Latex Sap", "🍂 Dead Leaves", "🌰 Acorns"],
+        ans: 1,
+        explain: "Great job! Workers tap rubber trees to collect milky white latex sap."
+      },
+      {
+        emoji: "🛶",
+        q: "16. Why did Indigenous builders use birch bark to make river canoes?",
+        choices: ["🛶 It is light and waterproof", "🪨 It is heavy like stone", "🍬 It tastes sweet", "🔥 It never burns"],
+        ans: 0,
+        explain: "Correct! Birch bark peels in large sheets that are light, flexible, and waterproof."
+      },
+      {
+        emoji: "🌽",
+        q: "17. What clean liquid fuel is made from corn and wheat seeds and blended into gasoline?",
+        choices: ["⛽ Ethanol", "🧊 Ice", "🥛 Milk", "🌊 Saltwater"],
+        ans: 0,
+        explain: "Right! Ethanol is a plant biofuel blended into gasoline."
+      },
+      {
+        emoji: "♻️",
+        q: "18. Why are biofuels made from canola and corn called renewable energy?",
+        choices: ["♻️ Farmers can plant new crops every spring", "🪨 They come from deep rocks", "🔋 They use batteries", "❄️ They only work in winter"],
+        ans: 0,
+        explain: "Yes! Because we can regrow crops every year, plant biofuels are renewable."
+      },
+      {
+        emoji: "🔄",
+        q: "19. What is it called when a farmer plants wheat one year and peas the next to keep soil healthy?",
+        choices: ["🔄 Crop Rotation", "🌲 Clear-Cutting", "🏗️ Paving", "🧂 Salting"],
+        ans: 0,
+        explain: "Correct! Crop rotation puts nutrients back into the soil and prevents pests."
+      },
+      {
+        emoji: "🌲",
+        q: "20. How do Alberta forestry workers make sure forests grow back after logging?",
+        choices: ["🔥 Burn the dirt", "🌲 Plant millions of baby seedlings", "🏗️ Pave with concrete", "🧂 Pour salt"],
+        ans: 1,
+        explain: "Awesome! Planting baby tree seedlings keeps Alberta forests healthy for the future."
+      }
+    ];
+
+    /* =====================================================================
+       LOCAL STORAGE PROGRESS STATE (SAVES AUTOMATICALLY ON CHROMEBOOK)
+       ===================================================================== */
+    const STORAGE_KEY = "sci7_ub_6_1_student_progress_v1";
+
+    let state = {
+      activeTab: "learn",
+      stepIdx: 0,
+      visitedSteps: [0],
+      sortedIds: [],
+      qIdx: 0,
+      quizAnswers: {}, // { questionIndex: chosenOptionIndex }
+      autoVoice: true
+    };
+
+    let selectedChipId = null;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = {
+            activeTab: parsed.activeTab || "learn",
+            stepIdx: Number.isInteger(parsed.stepIdx) ? parsed.stepIdx : 0,
+            visitedSteps: Array.isArray(parsed.visitedSteps) ? parsed.visitedSteps : [0],
+            sortedIds: Array.isArray(parsed.sortedIds) ? parsed.sortedIds : [],
+            qIdx: Number.isInteger(parsed.qIdx) ? parsed.qIdx : 0,
+            quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {},
+            autoVoice: typeof parsed.autoVoice === "boolean" ? parsed.autoVoice : true
+          };
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted incognito modes
+      }
+    }
+
+    function saveProgress(noteText) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const statusEl = document.getElementById("saveStatus");
+        if (statusEl) {
+          const now = new Date();
+          const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          statusEl.textContent = `💾 ${noteText || "Saved"} (${timeStr})`;
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+      updateProgressSummary();
+    }
+
+    function getQuizScore() {
+      let correct = 0;
+      Object.keys(state.quizAnswers).forEach(k => {
+        const idx = Number(k);
+        if (quizData[idx] && state.quizAnswers[k] === quizData[idx].ans) {
+          correct++;
+        }
+      });
+      return correct;
+    }
+
+    function updateProgressSummary() {
+      const uniqueSteps = new Set(state.visitedSteps).size;
+      const sortedCount = state.sortedIds.length;
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      const correctCount = getQuizScore();
+
+      document.getElementById("progLessons").textContent = `📖 Lessons Viewed: ${uniqueSteps} / ${lessons.length}`;
+      document.getElementById("progSort").textContent = `🎯 Picture Sort: ${sortedCount} / ${sortItems.length}`;
+      document.getElementById("progQuiz").textContent = `⭐ Quiz Score: ${correctCount} / ${quizData.length} (${answeredCount} answered)`;
+    }
+
+    function resetAllSavedProgress() {
+      if (!confirm("Reset all saved lessons, sorting, and quiz answers for a new student?")) return;
+      state = {
+        activeTab: "learn",
+        stepIdx: 0,
+        visitedSteps: [0],
+        sortedIds: [],
+        qIdx: 0,
+        quizAnswers: {},
+        autoVoice: state.autoVoice
+      };
+      selectedChipId = null;
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("sortMsg").className = "banner-msg";
+      goStep(0, false);
+      renderSortGame();
+      renderQuiz();
+      openTab("learn", document.getElementById("nav-learn"), false);
+      saveProgress("Progress cleared");
+    }
+
+    /* =====================================================================
        TAB 1 LOGIC: PICTURE LESSONS
        ===================================================================== */
     function initDots() {
       const box = document.getElementById("dotsContainer");
       box.innerHTML = "";
+      const visitedSet = new Set(state.visitedSteps);
+
       lessons.forEach((_, idx) => {
         const b = document.createElement("button");
-        b.className = "dot" + (idx === stepIdx ? " active" : "");
+        b.type = "button";
+        let cls = "dot";
+        if (visitedSet.has(idx)) cls += " done";
+        if (idx === state.stepIdx) cls += " active";
+        b.className = cls;
         b.textContent = idx + 1;
-        b.onclick = () => goStep(idx);
+        b.title = `Part ${idx + 1}`;
+        b.onclick = () => goStep(idx, true);
         box.appendChild(b);
       });
     }
 
-    function goStep(idx) {
-      stepIdx = idx;
-      const item = lessons[stepIdx];
+    function goStep(idx, shouldSpeak = true) {
+      state.stepIdx = idx;
+      if (!state.visitedSteps.includes(idx)) {
+        state.visitedSteps.push(idx);
+      }
+
+      const item = lessons[state.stepIdx];
 
       document.getElementById("stepCounter").textContent = item.tag;
       document.getElementById("stepHeading").textContent = item.heading;
@@ -1197,8 +1597,8 @@
       document.getElementById("tapInstruction").textContent = item.prompt;
       document.getElementById("svgStage").innerHTML = item.svg;
 
-      document.getElementById("prevBtn").disabled = stepIdx === 0;
-      document.getElementById("nextBtn").disabled = stepIdx === lessons.length - 1;
+      document.getElementById("prevBtn").disabled = state.stepIdx === 0;
+      document.getElementById("nextBtn").disabled = state.stepIdx === lessons.length - 1;
 
       initDots();
       pickPart(0, null, false);
@@ -1218,20 +1618,22 @@
         grid.appendChild(card);
       });
 
-      if (autoVoice) {
+      saveProgress("Lesson progress saved");
+
+      if (shouldSpeak && state.autoVoice) {
         readCurrentStep();
       }
     }
 
     function moveStep(delta) {
-      const next = stepIdx + delta;
+      const next = state.stepIdx + delta;
       if (next >= 0 && next < lessons.length) {
-        goStep(next);
+        goStep(next, true);
       }
     }
 
     function pickPart(partIndex, el, shouldSpeak = true) {
-      const item = lessons[stepIdx];
+      const item = lessons[state.stepIdx];
       const part = item.parts[partIndex];
       if (!part) return;
 
@@ -1253,7 +1655,7 @@
     }
 
     function readCurrentStep() {
-      const item = lessons[stepIdx];
+      const item = lessons[state.stepIdx];
       speakText(item.heading + ". " + item.shortText);
     }
 
@@ -1263,25 +1665,35 @@
       speakText(title + ". " + text);
     }
 
-    function toggleAutoVoice() {
-      autoVoice = !autoVoice;
+    function applyAutoVoiceUI() {
       const btn = document.getElementById("autoVoiceBtn");
-      btn.textContent = autoVoice ? "🔊 Auto-Read: ON" : "🔇 Auto-Read: OFF";
-      btn.classList.toggle("on", autoVoice);
-      if (!autoVoice && "speechSynthesis" in window) {
+      btn.textContent = state.autoVoice ? "🔊 Auto-Read: ON" : "🔇 Auto-Read: OFF";
+      btn.classList.toggle("on", state.autoVoice);
+    }
+
+    function toggleAutoVoice() {
+      state.autoVoice = !state.autoVoice;
+      applyAutoVoiceUI();
+      saveProgress("Voice setting saved");
+      if (!state.autoVoice && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
     }
 
-    function openTab(tabName, btn) {
+    function openTab(tabName, btn, shouldSave = true) {
+      state.activeTab = tabName;
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("panel-" + tabName).classList.add("active");
-      btn.classList.add("active");
+      if (btn) btn.classList.add("active");
+
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
-      if (tabName === "quiz" && autoVoice) {
+      if (shouldSave) {
+        saveProgress("Tab saved");
+      }
+      if (tabName === "quiz" && state.autoVoice) {
         readQuiz();
       }
     }
@@ -1289,20 +1701,6 @@
     /* =====================================================================
        TAB 2 LOGIC: PICTURE SORT GAME
        ===================================================================== */
-    const sortItems = [
-      { id: "s1", label: "🍞 Wheat Bread", cat: "Food" },
-      { id: "s2", label: "👕 Cotton Shirt", cat: "Fibre" },
-      { id: "s3", label: "🌿 Willow Aspirin", cat: "Medicine" },
-      { id: "s4", label: "🏠 Pine Lumber", cat: "Fuel & Building" },
-      { id: "s5", label: "🥕 Sweet Carrot", cat: "Food" },
-      { id: "s6", label: "📓 Wood Paper", cat: "Fibre" },
-      { id: "s7", label: "🌵 Aloe Burn Gel", cat: "Medicine" },
-      { id: "s8", label: "🌽 Corn Ethanol", cat: "Fuel & Building" }
-    ];
-
-    let selectedChipId = null;
-    let sortedIds = new Set();
-
     function renderSortGame() {
       const tray = document.getElementById("chipTray");
       tray.innerHTML = "";
@@ -1310,8 +1708,10 @@
         document.getElementById("bin-" + cat).innerHTML = "";
       });
 
+      const sortedSet = new Set(state.sortedIds);
+
       sortItems.forEach(item => {
-        if (sortedIds.has(item.id)) {
+        if (sortedSet.has(item.id)) {
           const tag = document.createElement("div");
           tag.className = "sorted-tag";
           tag.textContent = item.label;
@@ -1330,9 +1730,8 @@
         }
       });
 
-      if (sortedIds.size === sortItems.length) {
-        showSortMsg("🎉 Awesome! You sorted every single plant product!", true);
-        if (autoVoice) speakText("Awesome! You sorted every single plant product!");
+      if (sortedSet.size === sortItems.length) {
+        tray.innerHTML = `<div style="font-weight:800; color:var(--green); padding:10px;">🎉 All 8 plant products sorted and saved!</div>`;
       }
     }
 
@@ -1345,14 +1744,23 @@
       if (!item) return;
 
       if (item.cat === targetCat) {
-        sortedIds.add(item.id);
+        if (!state.sortedIds.includes(item.id)) {
+          state.sortedIds.push(item.id);
+        }
         selectedChipId = null;
-        showSortMsg("✅ Great job! " + item.label + " belongs in " + targetCat + ".", true);
-        if (autoVoice) speakText("Great job! " + item.label + " belongs in " + targetCat);
+        saveProgress("Sort progress saved");
+
+        if (state.sortedIds.length === sortItems.length) {
+          showSortMsg("🎉 Awesome! You sorted every single plant product!", true);
+          if (state.autoVoice) speakText("Awesome! You sorted every single plant product!");
+        } else {
+          showSortMsg("✅ Great job! " + item.label + " belongs in " + targetCat + ".", true);
+          if (state.autoVoice) speakText("Great job! " + item.label + " belongs in " + targetCat);
+        }
         renderSortGame();
       } else {
         showSortMsg("❌ Try again! Think about how people use " + item.label + ".", false);
-        if (autoVoice) speakText("Try again! Think about how people use " + item.label);
+        if (state.autoVoice) speakText("Try again! Think about how people use " + item.label);
       }
     }
 
@@ -1364,114 +1772,53 @@
 
     function resetGame() {
       selectedChipId = null;
-      sortedIds.clear();
+      state.sortedIds = [];
       document.getElementById("sortMsg").className = "banner-msg";
+      saveProgress("Sort reset");
       renderSortGame();
     }
 
     /* =====================================================================
-       TAB 3 LOGIC: PICTURE QUIZ
+       TAB 3 LOGIC: 20-QUESTION PRACTICE QUIZ WITH SAVED ANSWERS
        ===================================================================== */
-    const quizData = [
-      {
-        emoji: "🍃",
-        q: "What gas do green plant leaves make that humans need to breathe?",
-        choices: ["🌬️ Oxygen", "💨 Smoke", "🪨 Dust", "🛢️ Oil"],
-        ans: 0,
-        explain: "Correct! Leaves take in carbon dioxide and release fresh oxygen."
-      },
-      {
-        emoji: "🌱",
-        q: "Which plant part holds the soil so rain does not wash it away?",
-        choices: ["🌸 Flower", "🌱 Roots", "🍎 Fruit", "🍃 Leaf"],
-        ans: 1,
-        explain: "Yes! Strong roots anchor the plant and hold soil in place."
-      },
-      {
-        emoji: "🥕",
-        q: "Which vegetable we eat is a sweet plant root?",
-        choices: ["🥬 Lettuce", "🥕 Carrot", "🌾 Wheat", "🌿 Celery"],
-        ans: 1,
-        explain: "Right! Carrots and sugar beets are thick roots that store food."
-      },
-      {
-        emoji: "🥔",
-        q: "A potato grows underground, but which plant part is it?",
-        choices: ["🌸 Flower", "🥔 Thick Stem", "🍃 Leaf", "🌾 Seed"],
-        ans: 1,
-        explain: "Great job! A potato is an underground stem called a tuber."
-      },
-      {
-        emoji: "🌼",
-        q: "Which yellow-flowered Alberta crop is pressed to make cooking oil?",
-        choices: ["🌼 Canola", "🌵 Cactus", "🌲 Spruce", "🍎 Apple"],
-        ans: 0,
-        explain: "Correct! Alberta farmers grow fields of yellow canola for cooking oil."
-      },
-      {
-        emoji: "👕",
-        q: "Which plant fibre is soft, fluffy, and woven into T-shirts and jeans?",
-        choices: ["🪨 Gravel", "☁️ Cotton", "🪵 Bark", "🥕 Carrot"],
-        ans: 1,
-        explain: "Yes! Cotton fibres grow around cotton seeds and make soft cloth."
-      },
-      {
-        emoji: "📓",
-        q: "What material are notebooks and cardboard boxes made from?",
-        choices: ["🌲 Wood Pulp Fibre", "🌽 Corn Juice", "🌵 Aloe Gel", "🪨 Sand"],
-        ans: 0,
-        explain: "Right! Trees are chipped and mashed into wood pulp to press paper."
-      },
-      {
-        emoji: "🌿",
-        q: "First Nations peoples used willow bark for headaches. Which medicine comes from it?",
-        choices: ["💊 Aspirin", "🧴 Sunscreen", "🍬 Cough Drop", "🩹 Bandage"],
-        ans: 0,
-        explain: "Correct! Willow bark contains the natural ingredient used in Aspirin."
-      },
-      {
-        emoji: "🌵",
-        q: "Which plant has cool green gel inside its leaves to soothe sunburns?",
-        choices: ["🌾 Wheat", "🌵 Aloe Vera", "🥔 Potato", "🌲 Pine"],
-        ans: 1,
-        explain: "Yes! Aloe vera gel cools and heals burned skin."
-      },
-      {
-        emoji: "🛞",
-        q: "Natural rubber for bike and car tires comes from which part of a rubber tree?",
-        choices: ["🌸 Petals", "💧 Milky Latex Sap", "🍂 Dead Leaves", "🌰 Acorns"],
-        ans: 1,
-        explain: "Great job! Workers tap rubber trees to collect milky white latex sap."
-      },
-      {
-        emoji: "🌽",
-        q: "What clean liquid fuel is made from corn and wheat seeds?",
-        choices: ["⛽ Ethanol", "🧊 Ice", "🥛 Milk", "🌊 Saltwater"],
-        ans: 0,
-        explain: "Right! Ethanol is a plant biofuel blended into gasoline."
-      },
-      {
-        emoji: "🌲",
-        q: "How do Alberta forestry workers make sure forests grow back after logging?",
-        choices: ["🔥 Burn the dirt", "🌲 Plant millions of baby seedlings", "🏗️ Pave with concrete", "🧂 Pour salt"],
-        ans: 1,
-        explain: "Awesome! Planting baby tree seedlings keeps Alberta forests healthy for the future."
-      }
-    ];
-
-    let qIdx = 0;
-    let score = 0;
-    let answered = false;
+    function renderQuizNavStrip() {
+      const strip = document.getElementById("qNavStrip");
+      strip.innerHTML = "";
+      quizData.forEach((item, idx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        let cls = "q-pill";
+        if (idx === state.qIdx) cls += " current";
+        if (state.quizAnswers.hasOwnProperty(idx)) {
+          cls += state.quizAnswers[idx] === item.ans ? " correct" : " incorrect";
+        }
+        pill.className = cls;
+        pill.textContent = idx + 1;
+        pill.title = `Jump to Question ${idx + 1}`;
+        pill.onclick = () => {
+          state.qIdx = idx;
+          saveProgress("Question position saved");
+          renderQuiz();
+          if (state.autoVoice) readQuiz();
+        };
+        strip.appendChild(pill);
+      });
+    }
 
     function renderQuiz() {
+      const qIdx = state.qIdx;
       const item = quizData[qIdx];
-      answered = false;
+      const alreadyAnswered = state.quizAnswers.hasOwnProperty(qIdx);
+      const savedChoice = alreadyAnswered ? state.quizAnswers[qIdx] : null;
+      const score = getQuizScore();
+
       document.getElementById("qCount").textContent = `Question ${qIdx + 1} of ${quizData.length}`;
       document.getElementById("qScore").textContent = `Score: ${score} / ${quizData.length}`;
       document.getElementById("qEmoji").textContent = item.emoji;
       document.getElementById("qText").textContent = item.q;
-      document.getElementById("qFeedback").className = "banner-msg";
-      document.getElementById("qNextBtn").style.display = "none";
+      document.getElementById("qPrevBtn").disabled = qIdx === 0;
+
+      renderQuizNavStrip();
 
       const grid = document.getElementById("qChoices");
       grid.innerHTML = "";
@@ -1480,60 +1827,88 @@
         btn.type = "button";
         btn.className = "q-choice";
         btn.textContent = choiceText;
-        btn.onclick = () => checkAnswer(idx, btn);
+
+        if (alreadyAnswered) {
+          btn.disabled = true;
+          if (idx === item.ans) btn.classList.add("right");
+          if (idx === savedChoice && savedChoice !== item.ans) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => checkAnswer(idx);
+        }
         grid.appendChild(btn);
       });
-    }
-
-    function checkAnswer(chosenIdx, btn) {
-      if (answered) return;
-      answered = true;
-
-      const item = quizData[qIdx];
-      const buttons = document.querySelectorAll(".q-choice");
-      buttons.forEach(b => (b.disabled = true));
 
       const fb = document.getElementById("qFeedback");
-      if (chosenIdx === item.ans) {
-        score++;
-        btn.classList.add("right");
-        fb.textContent = "✅ " + item.explain;
-        fb.className = "banner-msg show ok";
+      const nextBtn = document.getElementById("qNextBtn");
+
+      if (alreadyAnswered) {
+        const isRight = savedChoice === item.ans;
+        fb.textContent = (isRight ? "✅ " : "❌ ") + item.explain;
+        fb.className = "banner-msg show " + (isRight ? "ok" : "no");
       } else {
-        btn.classList.add("wrong");
-        buttons[item.ans].classList.add("right");
-        fb.textContent = "❌ " + item.explain;
-        fb.className = "banner-msg show no";
+        fb.className = "banner-msg";
       }
 
-      document.getElementById("qScore").textContent = `Score: ${score} / ${quizData.length}`;
-      if (autoVoice) speakText(item.explain);
+      nextBtn.textContent = qIdx < quizData.length - 1 ? "Next Question ➡" : "Back to Question 1 ↺";
+    }
 
-      const nextBtn = document.getElementById("qNextBtn");
-      nextBtn.style.display = "block";
-      nextBtn.textContent = qIdx < quizData.length - 1 ? "Next Question ➡" : "↺ Play Quiz Again";
+    function checkAnswer(chosenIdx) {
+      const qIdx = state.qIdx;
+      if (state.quizAnswers.hasOwnProperty(qIdx)) return;
+
+      state.quizAnswers[qIdx] = chosenIdx;
+      saveProgress("Quiz answer saved");
+      renderQuiz();
+
+      const item = quizData[qIdx];
+      if (state.autoVoice) {
+        speakText(item.explain);
+      }
+    }
+
+    function prevQ() {
+      if (state.qIdx > 0) {
+        state.qIdx--;
+        saveProgress("Question position saved");
+        renderQuiz();
+        if (state.autoVoice) readQuiz();
+      }
     }
 
     function nextQ() {
-      if (qIdx < quizData.length - 1) {
-        qIdx++;
+      if (state.qIdx < quizData.length - 1) {
+        state.qIdx++;
       } else {
-        qIdx = 0;
-        score = 0;
+        state.qIdx = 0;
       }
+      saveProgress("Question position saved");
       renderQuiz();
-      if (autoVoice) readQuiz();
+      if (state.autoVoice) readQuiz();
+    }
+
+    function resetQuizOnly() {
+      state.qIdx = 0;
+      state.quizAnswers = {};
+      saveProgress("Quiz reset");
+      renderQuiz();
+      if (state.autoVoice) readQuiz();
     }
 
     function readQuiz() {
-      const item = quizData[qIdx];
+      const item = quizData[state.qIdx];
       speakText(item.q + " " + item.choices.join(", "));
     }
 
-    /* Start Page */
-    goStep(0);
+    /* =====================================================================
+       INITIALIZE PAGE FROM SAVED STATE
+       ===================================================================== */
+    loadProgress();
+    applyAutoVoiceUI();
+    goStep(state.stepIdx, false);
     renderSortGame();
     renderQuiz();
+    openTab(state.activeTab, document.getElementById("nav-" + state.activeTab), false);
+    updateProgressSummary();
   </script>
 </body>
 </html>
