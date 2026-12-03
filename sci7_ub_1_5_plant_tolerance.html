@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.5 Plant Tolerance: Drought, Salinity & Short Seasons • Visual Guide (Alberta Science 7)</title>
+  <style>
+    :root {
+      --bg: #f0f6f4;
+      --surface: #ffffff;
+      --soft: #f7faf9;
+      --border: #d5e2dd;
+      --text: #13241f;
+      --muted: #4b615a;
+      --green: #15803d;
+      --green-light: #dcfce7;
+      --blue: #1d4ed8;
+      --blue-light: #dbeafe;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #f3e8ff;
+      --rose: #be123c;
+      --rose-light: #ffe4e6;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(15, 35, 28, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+      font-size: 18px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      font-size: 32px;
+      background: var(--blue-light);
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 2px solid var(--border);
+      background: var(--soft);
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .auto-voice-btn {
+      border: 2px solid #93c5fd;
+      background: var(--blue-light);
+      color: #1e3a8a;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auto-voice-btn.on {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .reset-all-btn {
+      border: 2px solid #fecdd3;
+      background: var(--rose-light);
+      color: var(--rose);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reset-all-btn:hover {
+      background: #fecdd3;
+    }
+
+    .progress-bar-wrap {
+      background: #ecfdf5;
+      border-bottom: 1.5px solid #a7f3d0;
+      padding: 8px 20px;
+    }
+
+    .progress-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .progress-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .p-badge {
+      background: #ffffff;
+      border: 1.5px solid #6ee7b7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .save-status {
+      color: var(--green);
+      font-size: 0.82rem;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .step-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .big-nav-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .big-nav-btn.primary {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .big-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .dot.done {
+      background: var(--green-light);
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .dot.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .topic-banner {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topic-tag {
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .topic-banner h2 {
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .topic-banner p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .speak-big {
+      background: var(--amber-light);
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .speak-big:hover {
+      background: #fde68a;
+    }
+
+    .visual-stage {
+      background: var(--surface);
+      border: 3px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .tap-prompt {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 8px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .svg-box {
+      background: #f8fbfa;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .tap-target {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .tap-target:hover {
+      transform: scale(1.04);
+    }
+
+    .tap-target.selected {
+      filter: drop-shadow(0 0 10px rgba(29, 78, 216, 0.75));
+    }
+
+    .callout-card {
+      background: var(--blue-light);
+      border: 3px solid #60a5fa;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 230px;
+    }
+
+    .callout-emoji {
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .callout-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .callout-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .pic-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .pic-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .pic-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--green);
+    }
+
+    .pic-icon {
+      font-size: 48px;
+    }
+
+    .pic-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .pic-card p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mini-listen {
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .game-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .chip-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 16px;
+      background: var(--soft);
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      margin: 16px 0;
+      min-height: 76px;
+    }
+
+    .pic-chip {
+      background: var(--surface);
+      border: 3px solid var(--green);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pic-chip.picked {
+      background: var(--green);
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .bins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .bin {
+      border: 3px solid var(--border);
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      min-height: 170px;
+      cursor: pointer;
+    }
+
+    .bin:hover {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .bin-emoji {
+      font-size: 38px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .bin-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .bin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sorted-tag {
+      background: #fff;
+      border: 2px solid #86efac;
+      color: #14532d;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .quiz-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .q-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 12px 0 16px;
+      padding: 10px;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .q-pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .q-pill.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .q-pill.incorrect {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .q-pill.current {
+      outline: 3px solid var(--blue);
+      outline-offset: 1px;
+    }
+
+    .level-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .lvl-1 { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+    .lvl-2 { background: #dbeafe; color: #1e40af; border: 1.5px solid #93c5fd; }
+    .lvl-3 { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; }
+    .lvl-4 { background: #f3e8ff; color: #5b21b6; border: 1.5px solid #d8b4fe; }
+    .lvl-5 { background: #ffe4e6; color: #9f1239; border: 1.5px solid #fda4af; }
+
+    .quiz-prompt {
+      font-size: 1.24rem;
+      font-weight: 800;
+      max-width: 780px;
+      margin: 0 auto 16px;
+      line-height: 1.45;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .q-choice {
+      background: var(--soft);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .q-choice:hover:not(:disabled) {
+      border-color: var(--green);
+      background: var(--green-light);
+    }
+
+    .q-choice.right {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .q-choice.wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .quiz-footer-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .banner-msg {
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: none;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .banner-msg.show {
+      display: block;
+    }
+
+    .banner-msg.ok {
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .banner-msg.no {
+      background: #ffe4e6;
+      color: #881337;
+    }
+
+    @media (max-width: 780px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">🌵</div>
+        <div>
+          <h1>1.5 Plant Tolerance: Drought, Salinity & Short Seasons</h1>
+          <p>Alberta Science 7 • Unit B: Plants for Food &amp; Fibre</p>
+        </div>
+      </div>
+
+      <div class="nav-pills">
+        <button class="nav-btn active" id="nav-learn" onclick="openTab('learn', this)">1. Picture Lessons</button>
+        <button class="nav-btn" id="nav-sort" onclick="openTab('sort', this)">2. Picture Sort</button>
+        <button class="nav-btn" id="nav-quiz" onclick="openTab('quiz', this)">3. Thinking Ladder (20)</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="auto-voice-btn on" id="autoVoiceBtn" onclick="toggleAutoVoice()">🔊 Auto-Read: ON</button>
+        <button class="reset-all-btn" onclick="resetAllSavedProgress()" title="Clear saved progress for a new student">↺ Reset Progress</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-inner">
+      <div class="progress-badges">
+        <span class="p-badge" id="progLessons">📖 Lessons Viewed: 1 / 8</span>
+        <span class="p-badge" id="progSort">🎯 Picture Sort: 0 / 8</span>
+        <span class="p-badge" id="progQuiz">⭐ Thinking Quiz: 0 / 20</span>
+      </div>
+      <span class="save-status" id="saveStatus">💾 Progress saved on this Chromebook</span>
+    </div>
+  </div>
+
+  <main>
+    <section id="panel-learn" class="panel active">
+      <div class="step-bar">
+        <button class="big-nav-btn" id="prevBtn" onclick="moveStep(-1)">⬅ Back</button>
+        <div class="dots" id="dotsContainer"></div>
+        <button class="big-nav-btn primary" id="nextBtn" onclick="moveStep(1)">Next ➡</button>
+      </div>
+
+      <div class="topic-banner">
+        <div>
+          <span class="topic-tag" id="stepCounter">PART 1 OF 8</span>
+          <h2 id="stepHeading">Loading...</h2>
+          <p id="stepShortText"></p>
+        </div>
+        <button class="speak-big" onclick="readCurrentStep()">🔊 Read Out Loud</button>
+      </div>
+
+      <div class="visual-stage">
+        <div class="tap-prompt" id="tapInstruction">👆 Tap any picture part below to hear and see what it does!</div>
+        <div class="stage-grid">
+          <div class="svg-box" id="svgStage"></div>
+          <div class="callout-card" id="calloutCard">
+            <div class="callout-emoji" id="callEmoji">🌵</div>
+            <div class="callout-title" id="callTitle">Tap a Picture Part</div>
+            <div class="callout-text" id="callText">Click on the picture to learn more.</div>
+            <button class="mini-listen" onclick="readCallout()">🔊 Listen Again</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pic-cards" id="picCardsGrid"></div>
+    </section>
+
+    <section id="panel-sort" class="panel">
+      <div class="game-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2>🎯 Tap & Sort Plant Tolerance Adaptations</h2>
+            <p style="color:var(--muted); font-weight:600;">1. Tap a picture card. 2. Tap the matching science category below.</p>
+          </div>
+          <button class="big-nav-btn" onclick="resetGame()">↺ Reset Sort</button>
+        </div>
+
+        <div class="chip-tray" id="chipTray"></div>
+        <div class="banner-msg" id="sortMsg"></div>
+
+        <div class="bins-grid" id="binsGrid">
+          
+          <div class="bin" onclick="dropInto('Drought Tolerance')">
+            <span class="bin-emoji">🌵</span>
+            <div class="bin-title">Drought Tolerance</div>
+            <div class="bin-list" id="bin-Drought Tolerance"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Salinity Tolerance')">
+            <span class="bin-emoji">🧂</span>
+            <div class="bin-title">Salinity Tolerance</div>
+            <div class="bin-list" id="bin-Salinity Tolerance"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Cold & Frost Tolerance')">
+            <span class="bin-emoji">❄️</span>
+            <div class="bin-title">Cold & Frost Tolerance</div>
+            <div class="bin-list" id="bin-Cold & Frost Tolerance"></div>
+          </div>
+          <div class="bin" onclick="dropInto('Short Season Escape')">
+            <span class="bin-emoji">⏱️</span>
+            <div class="bin-title">Short Season Escape</div>
+            <div class="bin-list" id="bin-Short Season Escape"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-quiz" class="panel">
+      <div class="quiz-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <span style="font-weight:800; color:var(--muted);" id="qCount">Question 1 of 20</span>
+          <span style="font-weight:800; color:var(--green);" id="qScore">Score: 0 / 20</span>
+        </div>
+
+        <div class="q-nav-strip" id="qNavStrip"></div>
+
+        <div>
+          <span class="level-pill lvl-1" id="qLevelBadge">Level 1 • Foundation</span>
+        </div>
+
+        <div class="quiz-prompt" id="qText">Question text</div>
+        <button class="speak-big" style="margin-bottom:18px;" onclick="readQuiz()">🔊 Listen to Question</button>
+
+        <div class="quiz-grid" id="qChoices"></div>
+        <div class="banner-msg" id="qFeedback"></div>
+
+        <div class="quiz-footer-btns">
+          <button class="big-nav-btn" id="qPrevBtn" onclick="prevQ()">⬅ Previous</button>
+          <button class="big-nav-btn primary" id="qNextBtn" onclick="nextQ()">Next Question ➡</button>
+          <button class="big-nav-btn" onclick="resetQuizOnly()">↺ Retake Quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let preferredVoice = null;
+
+    function loadPreferredVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      preferredVoice =
+        voices.find(v => v.name === 'Google UK English Male') ||
+        voices.find(v => v.lang === 'en-GB' && v.name.toLowerCase().includes('male')) ||
+        voices.find(v => v.lang === 'en-GB') ||
+        voices.find(v => v.lang.startsWith('en')) ||
+        voices[0];
+    }
+
+    loadPreferredVoice();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadPreferredVoice;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!preferredVoice) loadPreferredVoice();
+
+      const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+      if (!cleanText) return;
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.95;
+      utterance.pitch = 1.0;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    const lessons = [{"tag": "PART 1 OF 8 • WHAT IS PLANT TOLERANCE?", "heading": "Optimum Range vs. Stress & Tolerance Limits", "shortText": "Every plant species thrives within an optimum range of moisture, salt, and temperature.", "prompt": "👆 Tap Optimum Zone, Stress Zone, or Limit of Tolerance!", "parts": [{"emoji": "🌟", "title": "Optimum Range (Best Growth)", "text": "Water, salt, and warmth are ideal—the plant grows fast, flowers, and produces high yields."}, {"emoji": "⚠️", "title": "Zone of Physiological Stress", "text": "Conditions get too dry, salty, or cold; the plant survives but grows slowly and makes fewer seeds."}, {"emoji": "🚫", "title": "Beyond Tolerance Limit", "text": "Conditions are too extreme for that species' adaptations, causing cells to fail and the plant to die."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#f0fdf4\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌟</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Optimum Zone</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Ideal Water & Warmth</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Fastest Growth</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#eab308\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">⚠️</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Stress Zone</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Survives Slowly</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Fewer Flowers/Seeds</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🚫</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Tolerance Limit</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Too Dry, Salty or Cold</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Plant Cannot Survive</text>\n        </g></svg>", "cards": [{"icon": "🌵", "title": "Different Limits", "text": "A cactus tolerates severe drought, while a fern dies in days without mist."}, {"icon": "🌾", "title": "Alberta Climate", "text": "Prairie crops must handle dry summers, salty patches, and early frosts."}, {"icon": "🧬", "title": "Special Adaptations", "text": "Root shapes, waxy leaves, and fast life cycles expand a plant's tolerance."}]}, {"tag": "PART 2 OF 8 • DROUGHT TOLERANCE: ROOTS", "heading": "How Roots Help Plants Survive Drought", "shortText": "Drought-tolerant plants use deep taproots, wide surface mats, or water-storing roots.", "prompt": "👆 Tap Deep Taproots, Wide Shallow Mats, or Fleshy Water-Storing Roots!", "parts": [{"emoji": "🥕", "title": "Deep Taproots", "text": "Alfalfa and prairie sage send roots 3–6 metres deep to tap hidden underground water tables."}, {"emoji": "🕸️", "title": "Wide Shallow Root Mats", "text": "Cacti and prairie grasses spread wide nets just below the surface to drink brief rain showers fast."}, {"emoji": "🥔", "title": "Fleshy Water-Storing Roots", "text": "Some desert plants store water inside thick, swollen underground roots during dry months."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#fffbeb\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#b45309\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🥕</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Deep Taproots</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Reach 3–6 m Down</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Tap Underground Water</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#eab308\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🕸️</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Shallow Nets</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Spread Wide at Top</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Catch Brief Rain Fast</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🥔</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Storage Roots</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Swollen Water Tanks</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Save Moisture Inside</text>\n        </g></svg>", "cards": [{"icon": "🌾", "title": "Alfalfa Champion", "text": "Alberta alfalfa sends deep taproots far below wheat roots to stay green in dry July."}, {"icon": "🌵", "title": "Quick Drinkers", "text": "Desert cacti grow new fine rain-roots within hours of a thunderstorm."}, {"icon": "💧", "title": "High Root-to-Shoot Ratio", "text": "Dry-land plants grow huge root systems compared to small tops."}]}, {"tag": "PART 3 OF 8 • DROUGHT TOLERANCE: LEAVES & STEMS", "heading": "Leaf & Stem Adaptations That Save Water", "shortText": "Plants reduce water loss by shrinking leaves, adding wax, or storing water in stems.", "prompt": "👆 Tap Waxy Cuticle, Tiny Leaves / Spines, or Succulent Water Stems!", "parts": [{"emoji": "🕯️", "title": "Thick Waxy Cuticle", "text": "A waterproof waxy coating on needles and leaves seals moisture inside against hot winds."}, {"emoji": "🌲", "title": "Small Leaves, Needles, or Spines", "text": "Pine needles and cactus spines have tiny surface areas so very little water evaporates."}, {"emoji": "🌵", "title": "Succulent Water-Storing Stems", "text": "Thick, spongy stems store water like a canteen and perform photosynthesis without leaves."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#ecfeff\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🕯️</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Waxy Cuticle</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Waterproof Leaf Coat</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Blocks Evaporation</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#15803d\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌲</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Needles & Spines</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Tiny Surface Area</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Loses Minimal Water</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌵</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Succulent Stems</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Thick Water Storage</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Green Stems Make Food</text>\n        </g></svg>", "cards": [{"icon": "🌬️", "title": "Hairy Silver Leaves", "text": "Prairie sagebrush has fuzzy silver hairs that reflect sunlight and block drying wind."}, {"icon": "🌀", "title": "Leaf Rolling", "text": "Corn and prairie grasses roll their leaves into tubes during drought to hide stomata."}, {"icon": "🌙", "title": "Night Stomata", "text": "Cacti open stomata only at cool night temperatures to take in CO2 safely."}]}, {"tag": "PART 4 OF 8 • SALINITY TOLERANCE (HALOPHYTES)", "heading": "Surviving Salty Soil (Salinity Tolerance)", "shortText": "High soil salt normally pulls water out of roots by osmosis—special salt-tolerant plants fight back.", "prompt": "👆 Tap Salt Exclusion at Roots, Salt Storage in Vacuoles, or Salt Glands on Leaves!", "parts": [{"emoji": "🚧", "title": "1. Root Salt Exclusion", "text": "Special root membranes filter out most sodium ions while still absorbing needed water."}, {"emoji": "📦", "title": "2. Locking Salt in Cell Vacuoles", "text": "Salt-tolerant plants (halophytes) pump salt safely into central vacuoles so it cannot harm cell enzymes."}, {"emoji": "🧂", "title": "3. Salt Glands on Leaves", "text": "Plants like saltgrass and tamarisk push excess salt out through leaf glands, leaving tiny white crystals."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#f8fafc\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🚧</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Salt Filter Roots</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Blocks Excess Sodium</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Lets Water Enter</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#7c3aed\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">📦</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Vacuole Storage</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Locks Salt Away</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Protects Cell Chemistry</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🧂</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Leaf Salt Glands</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Pumps Salt Out</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Leaves White Crystals</text>\n        </g></svg>", "cards": [{"icon": "🌾", "title": "Barley vs. Beans", "text": "Barley tolerates moderate soil salinity much better than beans or carrots."}, {"icon": "🗺️", "title": "Alberta Saline Seeps", "text": "White alkali patches in Southern Alberta grow salt-tolerant kochia and foxtail barley."}, {"icon": "💧", "title": "Osmotic Balance", "text": "Halophytes build extra sugars inside roots so soil salt cannot suck water out."}]}, {"tag": "PART 5 OF 8 • SHORT GROWING SEASONS IN ALBERTA", "heading": "Why Alberta Has a Short Frost-Free Season", "shortText": "Northern latitude means late spring frosts and early autumn frosts—often only 90–120 frost-free days.", "prompt": "👆 Tap Spring Frost Risk, Long Summer Daylight, or Early Autumn Freeze!", "parts": [{"emoji": "❄️", "title": "Late Spring Frosts (May)", "text": "Seeds planted too early can freeze if temperatures drop below 0°C in May."}, {"emoji": "☀️", "title": "Long Summer Days (16–17 Hours)", "text": "High northern latitude brings extra hours of June and July sunlight, fueling rapid daytime photosynthesis."}, {"emoji": "🍂", "title": "Early Fall Frosts (September)", "text": "Crops must ripen their seeds before the first September frost kills green leaves."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#eff6ff\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">❄️</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">May Frost</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">90–120 Frost-Free Days</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Limits Planting Date</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#eab308\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">☀️</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">17-Hour Sunlight</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Fast Summer Growth</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Boosts Photosynthesis</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🍂</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">September Freeze</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Early Harvest Needed</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Before Grain Freezes</text>\n        </g></svg>", "cards": [{"icon": "🌡️", "title": "Growing Degree Days", "text": "Farmers track daily heat units to predict when wheat or canola will ripen."}, {"icon": "🏔️", "title": "Elevation Effect", "text": "Areas near the Rocky Mountain foothills have even shorter frost-free seasons."}, {"icon": "🌾", "title": "Fast-Maturing Varieties", "text": "Canadian plant breeders created wheat that ripens in under 100 days."}]}, {"tag": "PART 6 OF 8 • COLD & FROST TOLERANCE", "heading": "How Northern Plants Survive Cold & Freezing", "shortText": "Northern trees, perennials, and winter wheat use natural antifreeze and dormancy.", "prompt": "👆 Tap Sugar Antifreeze, Autumn Dormancy, or Snow Blanket Insulation!", "parts": [{"emoji": "🍯", "title": "Natural Sugar Antifreeze", "text": "Cold-hardy plants convert starch into concentrated sugars inside cells, lowering the freezing point."}, {"emoji": "🍁", "title": "Autumn Hardening & Leaf Drop", "text": "Deciduous trees pull nutrients into roots and shed broad leaves so snow cannot snap branches."}, {"emoji": "❄️", "title": "Snow Blanket Insulation", "text": "A layer of winter snow traps ground warmth and shields perennial crowns and winter wheat from -35°C wind."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#f3e8ff\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#7c3aed\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🍯</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Sugar Antifreeze</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Lowers Freezing Point</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Stops Ice Inside Cells</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🍁</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Autumn Dormancy</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Sheds Broad Leaves</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Rests Until Spring</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">❄️</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Snow Insulation</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Protects Root Crowns</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Blocks -35°C Wind</text>\n        </g></svg>", "cards": [{"icon": "🥕", "title": "Sweeter Fall Carrots", "text": "Light autumn frosts make carrots and parsnips taste sweeter due to antifreeze sugars."}, {"icon": "🌾", "title": "Winter Wheat", "text": "Seeded in fall, sprouts into a tiny green mat, sleeps under snow, and harvests early next summer."}, {"icon": "🌲", "title": "Conifer Resin", "text": "Spruce and pine needles contain thick resin and antifreeze proteins all winter."}]}, {"tag": "PART 7 OF 8 • FAST LIFE CYCLES (DROUGHT & FROST ESCAPE)", "heading": "Escaping Stress: Ephemerals & Early-Maturing Crops", "shortText": "Some plants avoid drought or frost completely by racing from seed to seed in a few weeks.", "prompt": "👆 Tap Desert Ephemerals, Early-Maturing Canola, or Seed Dormancy!", "parts": [{"emoji": "🌼", "title": "Desert Ephemerals (Rain Racers)", "text": "Wildflowers sprout after a spring rain, bloom, and drop new seeds in just 3–4 weeks before soil dries."}, {"emoji": "🌾", "title": "Early-Maturing Prairie Varieties", "text": "Scientists bred fast-ripening barley and canola that finish producing seeds before September frost."}, {"emoji": "🌰", "title": "Tough Dormant Seeds", "text": "Hard seed coats protect plant embryos for years until moisture and warmth are safe for sprouting."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#fefce8\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#eab308\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌼</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Rain Racers</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Bloom in 3–4 Weeks</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Beat Summer Drought</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌾</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Fast Canola/Barley</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Ripen in ~95 Days</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Beat Early Fall Frost</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#78350f\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🌰</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Dormant Seeds</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Hard Protective Coat</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Wait Years for Rain</text>\n        </g></svg>", "cards": [{"icon": "⏱️", "title": "Escape vs. Endure", "text": "Cacti endure drought all year; annual wildflowers escape drought as dormant seeds."}, {"icon": "🧪", "title": "Marquis Wheat", "text": "Historic Canadian Marquis wheat ripened 7–10 days earlier, opening the prairies to farming."}, {"icon": "🌱", "title": "Cold Stratification", "text": "Many Alberta native seeds will not sprout until they experience a cold winter first."}]}, {"tag": "PART 8 OF 8 • MATCHING CROPS TO ALBERTA REGIONS", "heading": "Choosing the Right Plant for Each Challenge", "shortText": "Successful growers match plant tolerances to local soil salinity, rainfall, and frost dates.", "prompt": "👆 Tap Dry Southern Chinooks, Salty Soil Patches, or Northern Peace Region!", "parts": [{"emoji": "🏜️", "title": "Dry Southern Alberta", "text": "Grow drought-tolerant durum wheat, chickpeas, and deep-rooted alfalfa, or use drip irrigation."}, {"emoji": "🧂", "title": "Saline Soil Patches", "text": "Plant salt-tolerant barley, tall wheatgrass, or kochia instead of salt-sensitive beans or potatoes."}, {"emoji": "🧭", "title": "Northern Alberta (Short Season)", "text": "Choose fast-maturing barley, canola, and cool-season vegetables that thrive in 17-hour summer sun."}], "svg": "<svg viewBox=\"0 0 500 270\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"500\" height=\"270\" fill=\"#f0fdf4\" rx=\"12\"/><g class=\"tap-target\" onclick=\"pickPart(0, this)\">\n          <rect x=\"20\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"3\"/>\n          <text x=\"90\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🏜️</text>\n          <text x=\"90\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Dry South</text>\n          <text x=\"90\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Durum Wheat & Chickpeas</text>\n          <text x=\"90\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Deep Roots & Low Water</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(1, this)\">\n          <rect x=\"180\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n          <text x=\"250\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🧂</text>\n          <text x=\"250\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Saline Patches</text>\n          <text x=\"250\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Barley & Tall Wheatgrass</text>\n          <text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Tolerate Soil Salts</text>\n        </g><g class=\"tap-target\" onclick=\"pickPart(2, this)\">\n          <rect x=\"340\" y=\"30\" width=\"140\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#15803d\" stroke-width=\"3\"/>\n          <text x=\"410\" y=\"94\" text-anchor=\"middle\" font-size=\"40\">🧭</text>\n          <text x=\"410\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e293b\">Short-Season North</text>\n          <text x=\"410\" y=\"168\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Early Barley & Canola</text>\n          <text x=\"410\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#475569\">Fast 90-Day Harvest</text>\n        </g></svg>", "cards": [{"icon": "📋", "title": "Seed Catalogues", "text": "Seed packets list 'Days to Maturity' (e.g., 65 days) so gardeners pick fast crops."}, {"icon": "🌾", "title": "Forage Grasses", "text": "Planting salt-tolerant grasses on saline ground lowers water tables and slowly heals the soil."}, {"icon": "🔬", "title": "Selective Breeding", "text": "Plant scientists continue developing crops with stronger drought, salt, and frost tolerance."}]}];
+    const sortCategories = ["Drought Tolerance", "Salinity Tolerance", "Cold & Frost Tolerance", "Short Season Escape"];
+    const sortItems = [{"id": "s1", "label": "🕯️ Thick Waxy Leaf Cuticle", "cat": "Drought Tolerance"}, {"id": "s2", "label": "🧂 Leaf Salt Glands", "cat": "Salinity Tolerance"}, {"id": "s3", "label": "🍯 Cell Sugar Antifreeze", "cat": "Cold & Frost Tolerance"}, {"id": "s4", "label": "🌾 90-Day Early Canola", "cat": "Short Season Escape"}, {"id": "s5", "label": "🥕 5-Metre Deep Alfalfa Taproot", "cat": "Drought Tolerance"}, {"id": "s6", "label": "📦 Locking Sodium in Vacuoles", "cat": "Salinity Tolerance"}, {"id": "s7", "label": "❄️ Winter Dormancy Under Snow", "cat": "Cold & Frost Tolerance"}, {"id": "s8", "label": "🌼 Wildflowers Blooming in 3 Weeks", "cat": "Short Season Escape"}];
+    const quizData = [{"level": 1, "levelLabel": "Level 1 • Foundation & Observation", "q": "1. What does 'plant tolerance' mean in science?", "choices": ["The ability of a plant species to survive and grow within a specific range of environmental conditions like drought, salt, or cold", "The speed at which a tractor plows a field", "The color of a fertilizer bag", "The weight of a harvested pumpkin"], "ans": 0, "explain": "Correct! Plant tolerance describes the range of environmental conditions (water, temperature, salinity) a plant can withstand."}, {"level": 1, "levelLabel": "Level 1 • Foundation & Observation", "q": "2. How does a thick, waxy cuticle on pine needles or desert leaves help a plant survive drought?", "choices": ["It absorbs salt from the air", "It acts as a waterproof barrier that slows down water evaporation from the leaf", "It attracts freezing frost", "It turns leaves into roots"], "ans": 1, "explain": "Yes! A waxy cuticle seals moisture inside the leaf even in dry, windy weather."}, {"level": 1, "levelLabel": "Level 1 • Foundation & Observation", "q": "3. What are salt-tolerant plants that can grow in salty soils or coastal marshes called?", "choices": ["Epiphytes", "Annuals", "Halophytes", "Bryophytes"], "ans": 2, "explain": "Right! Halophytes are specialized plants adapted to survive high soil salinity."}, {"level": 1, "levelLabel": "Level 1 • Foundation & Observation", "q": "4. Approximately how many frost-free growing days do many agricultural regions of Alberta have each year?", "choices": ["365 days", "300 days", "15 days", "90 to 120 days"], "ans": 3, "explain": "Correct! Alberta has a relatively short frost-free season of roughly 90 to 120 days between late spring and early fall frosts."}, {"level": 2, "levelLabel": "Level 2 • Cause & Effect", "q": "5. Why do prairie grasses and corn plants roll their leaves into tight tubes during a hot, dry afternoon?", "choices": ["Rolling hides stomata pores from dry wind and sun, reducing water loss through transpiration", "Rolling makes the leaves heavier so they touch the ground", "Rolling helps leaves absorb sand grains", "Rolling turns chlorophyll into salt"], "ans": 0, "explain": "Spot on! Curling leaves traps humid air inside and shields stomata from drying winds."}, {"level": 2, "levelLabel": "Level 2 • Cause & Effect", "q": "6. How does converting stored starch into dissolved sugars inside plant cells help cold-hardy plants survive freezing autumn nights?", "choices": ["Sugar heats the soil to 30°C", "Dissolved sugar acts like natural antifreeze, lowering the freezing temperature of cell fluid so sharp ice crystals do not form inside cells", "Sugar makes leaves fall off faster", "Sugar blocks all oxygen from entering roots"], "ans": 1, "explain": "Great explanation! Higher sugar concentration lowers the freezing point of water inside plant cells."}, {"level": 2, "levelLabel": "Level 2 • Cause & Effect", "q": "7. Why do non-tolerant crops like beans wilt and die in salty soil even when the ground feels wet?", "choices": ["Salty water turns into solid clay", "Roots drink too much nitrogen", "High salt outside the roots creates lower water concentration in the soil, pulling water OUT of root cells by osmosis", "Salt blocks sunlight from reaching the leaves"], "ans": 2, "explain": "Right! Osmosis pulls water toward higher salt concentration, dehydrating ordinary roots in salty soil."}, {"level": 2, "levelLabel": "Level 2 • Cause & Effect", "q": "8. Why do deciduous trees in Alberta drop all their broad leaves every autumn before winter snow arrives?", "choices": ["Broad leaves would lose water all winter while soil is frozen and trap heavy snow that could snap branches", "Trees do not need leaves in summer either", "Falling leaves turn into sand", "Trees drop leaves to absorb more sunlight in January"], "ans": 0, "explain": "Exactly! Shedding broad leaves prevents winter water loss and snow-load branch breakage."}, {"level": 3, "levelLabel": "Level 3 • Comparison & Classification", "q": "9. Compare how alfalfa and a desert cactus each survive drought. How do their root strategies differ?", "choices": ["Alfalfa has no roots, while cacti have 10-metre taproots", "Alfalfa sends a deep taproot metres down to reach underground moisture, whereas a cactus spreads a wide, shallow root net near the surface to capture brief rain showers", "Both grow only underwater", "Alfalfa stores water in spines, while cacti store water in flowers"], "ans": 1, "explain": "Well compared! Deep taproots tap permanent groundwater, while shallow wide roots capture fleeting desert rain."}, {"level": 3, "levelLabel": "Level 3 • Comparison & Classification", "q": "10. Compare 'drought endurance' (like a cactus) with 'drought escape' (like a desert annual wildflower).", "choices": ["Drought endurers die every week, while drought escapers live 500 years", "Both strategies require daily flood irrigation", "Drought endurers survive dry months using stored water and waxy skins, whereas drought escapers race from seed to seed in a few wet weeks and survive drought as dormant seeds", "Drought escapers grow in snowbanks"], "ans": 2, "explain": "Spot on! Escapers avoid the stress period entirely by resting as tough, dormant seeds."}, {"level": 3, "levelLabel": "Level 3 • Comparison & Classification", "q": "11. Compare two ways halophytes handle excess salt that enters their plant body: vacuole compartmentalization vs. salt glands.", "choices": ["Vacuole storage pumps salt into the soil, while salt glands turn salt into sugar", "Vacuole storage locks salt safely inside large cell storage sacs, whereas salt glands excrete salt crystals out onto the leaf surface", "Both methods kill the plant within two hours", "Vacuole storage happens only in dead wood"], "ans": 1, "explain": "Correct! Both strategies keep toxic sodium ions away from delicate cell machinery."}, {"level": 3, "levelLabel": "Level 3 • Comparison & Classification", "q": "12. Compare spring wheat (seeded in May) with winter wheat (seeded in September) in Alberta.", "choices": ["Spring wheat survives -40°C winter snow, while winter wheat dies in October", "Neither wheat variety produces seeds", "Winter wheat is a tall evergreen tree", "Winter wheat sprouts in fall, survives winter dormant beneath an insulating snow blanket, and ripens earlier the next summer than spring wheat"], "ans": 3, "explain": "Great comparison! Winter wheat uses snow cover for insulation and gets a head start on spring moisture."}, {"level": 4, "levelLabel": "Level 4 • Real-World Problem Solving", "q": "13. A southern Alberta farmer has a low-lying field patch where white alkali salt crusts appear every summer, killing standard wheat and peas. What is the best crop choice for this saline patch?", "choices": ["Salt-tolerant barley or tall wheatgrass", "Salt-sensitive garden beans", "Tropical banana trees", "Water-loving swamp ferns"], "ans": 0, "explain": "Yes! Barley and tall wheatgrass have high salinity tolerance and can establish cover on moderately saline soil."}, {"level": 4, "levelLabel": "Level 4 • Real-World Problem Solving", "q": "14. A gardener in northern Alberta wants to grow ripe tomatoes outdoors, where the frost-free season is only 95 days. Which seed packet should she choose?", "choices": ["Giant Heirloom Tomato — 130 Days to Maturity", "Sub-Arctic Early Tomato — 55 Days to Maturity", "Tropical Jungle Vine — 180 Days to Maturity", "Late Autumn Pumpkin — 145 Days to Maturity"], "ans": 1, "explain": "Great practical choice! A 55-day variety easily flowers and ripens fruit inside a 95-day frost-free window."}, {"level": 4, "levelLabel": "Level 4 • Real-World Problem Solving", "q": "15. Why do carrots and parsnips left in the garden until after the first light autumn frost taste noticeably sweeter than carrots harvested in August?", "choices": ["Frost turns soil clay into cane sugar", "Earthworms inject honey into the roots", "The plants convert stored starch into dissolved sugars as natural antifreeze to protect their root cells from freezing", "Cold air removes all water from the carrot"], "ans": 2, "explain": "Well reasoned! Cold-induced sugar conversion protects root cells from frost while making vegetables sweeter."}, {"level": 4, "levelLabel": "Level 4 • Real-World Problem Solving", "q": "16. A city wants to landscape sunny roadside medians in Calgary without spending millions of dollars watering grass every summer. Which xeriscaping (low-water) plant traits should they select?", "choices": ["Broad, thin tropical leaves with shallow roots", "Plants with deep taproots, small or fuzzy silver leaves, and thick waxy cuticles", "Plants that require flooded clay mud", "Plants that drop all leaves in July"], "ans": 1, "explain": "Spot on! Xeriscaping uses drought-adapted plants that thrive on natural rainfall."}, {"level": 5, "levelLabel": "Level 5 • Systems Thinking & Synthesis", "q": "17. During an unusually warm winter with almost no snow cover followed by a sudden -30°C cold snap, many Alberta perennial gardens and winter wheat fields suffer 'winterkill.' Why was the missing snow so harmful?", "choices": ["Snow provides essential nitrogen fertilizer in January", "Without a fluffy snow blanket trapping heat from the ground, sub-zero winds froze the soil deeply and killed dormant root crowns", "Plants perform photosynthesis under thick snow", "Missing snow caused soil salinization in January"], "ans": 1, "explain": "Master-level Alberta ecology! Trapped air inside snow makes it a great insulator that protects dormant roots from extreme air temperatures."}, {"level": 5, "levelLabel": "Level 5 • Systems Thinking & Synthesis", "q": "18. If climate patterns bring hotter, drier July weather to the Canadian prairies, how could plant breeders combine drought-tolerance and short-season traits into new wheat varieties?", "choices": ["Breed wheat that takes 180 days to mature and has no root hairs", "Breed wheat with deeper roots, efficient stomata control, and rapid early maturation so grain fills before peak late-summer heat and drought", "Breed wheat that grows only in salt lakes", "Remove the waxy cuticle from all wheat leaves"], "ans": 1, "explain": "Excellent synthesis! Combining deep moisture access with early ripening allows crops to beat late-summer drought stress."}, {"level": 5, "levelLabel": "Level 5 • Systems Thinking & Synthesis", "q": "19. When halophytes excrete salt crystals onto their leaves and those leaves eventually drop onto the soil surface, what happens if there is no rain to wash the salt away?", "choices": ["Surface soil salinity stays high, making it difficult for non-tolerant seedlings to germinate nearby", "The dropped leaves turn into fresh rainwater", "The salt crystals turn into earthworms", "Soil pH drops to 1.0"], "ans": 0, "explain": "Sharp ecological insight! Halophytes survive salty ground, but their salty leaf litter can keep surface salinity elevated."}, {"level": 5, "levelLabel": "Level 5 • Systems Thinking & Synthesis", "q": "20. Evaluate a farm management plan for a southern Alberta field that faces both dry summers and moderate soil salinity:", "choices": ["Plant salt-sensitive beans using heavy flood irrigation every day", "Clear all shelterbelts and leave soil bare all winter", "Plant deep-rooted, salt-tolerant forage like alfalfa or barley, maintain stubble to trap insulating winter snow, and use targeted drip irrigation", "Spread road salt on the field to kill weeds"], "ans": 2, "explain": "Outstanding synthesis! Salt- and drought-tolerant crops paired with snow-trapping stubble and precise irrigation work with Alberta's climate."}];
+
+    const STORAGE_KEY = "sci7_ub_1_5_student_progress_v1";
+
+    let state = {
+      activeTab: "learn",
+      stepIdx: 0,
+      visitedSteps: [0],
+      sortedIds: [],
+      qIdx: 0,
+      quizAnswers: {},
+      autoVoice: true
+    };
+
+    let selectedChipId = null;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = {
+            activeTab: parsed.activeTab || "learn",
+            stepIdx: Number.isInteger(parsed.stepIdx) ? parsed.stepIdx : 0,
+            visitedSteps: Array.isArray(parsed.visitedSteps) ? parsed.visitedSteps : [0],
+            sortedIds: Array.isArray(parsed.sortedIds) ? parsed.sortedIds : [],
+            qIdx: Number.isInteger(parsed.qIdx) ? parsed.qIdx : 0,
+            quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {},
+            autoVoice: typeof parsed.autoVoice === "boolean" ? parsed.autoVoice : true
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress(noteText) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const statusEl = document.getElementById("saveStatus");
+        if (statusEl) {
+          const now = new Date();
+          const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          statusEl.textContent = `💾 ${noteText || "Saved"} (${timeStr})`;
+        }
+      } catch (e) {}
+      updateProgressSummary();
+    }
+
+    function getQuizScore() {
+      let correct = 0;
+      Object.keys(state.quizAnswers).forEach(k => {
+        const idx = Number(k);
+        if (quizData[idx] && state.quizAnswers[k] === quizData[idx].ans) {
+          correct++;
+        }
+      });
+      return correct;
+    }
+
+    function updateProgressSummary() {
+      const uniqueSteps = new Set(state.visitedSteps).size;
+      const sortedCount = state.sortedIds.length;
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      const correctCount = getQuizScore();
+
+      document.getElementById("progLessons").textContent = `📖 Lessons Viewed: ${uniqueSteps} / ${lessons.length}`;
+      document.getElementById("progSort").textContent = `🎯 Picture Sort: ${sortedCount} / ${sortItems.length}`;
+      document.getElementById("progQuiz").textContent = `⭐ Thinking Quiz: ${correctCount} / ${quizData.length} (${answeredCount} answered)`;
+    }
+
+    function resetAllSavedProgress() {
+      if (!confirm("Reset all saved lessons, sorting, and quiz answers for a new student?")) return;
+      state = {
+        activeTab: "learn",
+        stepIdx: 0,
+        visitedSteps: [0],
+        sortedIds: [],
+        qIdx: 0,
+        quizAnswers: {},
+        autoVoice: state.autoVoice
+      };
+      selectedChipId = null;
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("sortMsg").className = "banner-msg";
+      goStep(0, false);
+      renderSortGame();
+      renderQuiz();
+      openTab("learn", document.getElementById("nav-learn"), false);
+      saveProgress("Progress cleared");
+    }
+
+    function initDots() {
+      const box = document.getElementById("dotsContainer");
+      box.innerHTML = "";
+      const visitedSet = new Set(state.visitedSteps);
+
+      lessons.forEach((_, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        let cls = "dot";
+        if (visitedSet.has(idx)) cls += " done";
+        if (idx === state.stepIdx) cls += " active";
+        b.className = cls;
+        b.textContent = idx + 1;
+        b.title = `Part ${idx + 1}`;
+        b.onclick = () => goStep(idx, true);
+        box.appendChild(b);
+      });
+    }
+
+    function goStep(idx, shouldSpeak = true) {
+      state.stepIdx = idx;
+      if (!state.visitedSteps.includes(idx)) {
+        state.visitedSteps.push(idx);
+      }
+
+      const item = lessons[state.stepIdx];
+
+      document.getElementById("stepCounter").textContent = item.tag;
+      document.getElementById("stepHeading").textContent = item.heading;
+      document.getElementById("stepShortText").textContent = item.shortText;
+      document.getElementById("tapInstruction").textContent = item.prompt;
+      document.getElementById("svgStage").innerHTML = item.svg;
+
+      document.getElementById("prevBtn").disabled = state.stepIdx === 0;
+      document.getElementById("nextBtn").disabled = state.stepIdx === lessons.length - 1;
+
+      initDots();
+      pickPart(0, null, false);
+
+      const grid = document.getElementById("picCardsGrid");
+      grid.innerHTML = "";
+      item.cards.forEach(c => {
+        const card = document.createElement("div");
+        card.className = "pic-card";
+        card.innerHTML = `
+          <div class="pic-icon">${c.icon}</div>
+          <h3>${c.title}</h3>
+          <p>${c.text}</p>
+          <button class="mini-listen" type="button">🔊 Listen</button>
+        `;
+        card.onclick = () => speakText(c.title + ". " + c.text);
+        grid.appendChild(card);
+      });
+
+      saveProgress("Lesson progress saved");
+
+      if (shouldSpeak && state.autoVoice) {
+        readCurrentStep();
+      }
+    }
+
+    function moveStep(delta) {
+      const next = state.stepIdx + delta;
+      if (next >= 0 && next < lessons.length) {
+        goStep(next, true);
+      }
+    }
+
+    function pickPart(partIndex, el, shouldSpeak = true) {
+      const item = lessons[state.stepIdx];
+      const part = item.parts[partIndex];
+      if (!part) return;
+
+      document.querySelectorAll("#svgStage .tap-target").forEach(g => g.classList.remove("selected"));
+      if (el) {
+        el.classList.add("selected");
+      } else {
+        const first = document.querySelector("#svgStage .tap-target");
+        if (first) first.classList.add("selected");
+      }
+
+      document.getElementById("callEmoji").textContent = part.emoji;
+      document.getElementById("callTitle").textContent = part.title;
+      document.getElementById("callText").textContent = part.text;
+
+      if (shouldSpeak) {
+        readCallout();
+      }
+    }
+
+    function readCurrentStep() {
+      const item = lessons[state.stepIdx];
+      speakText(item.heading + ". " + item.shortText);
+    }
+
+    function readCallout() {
+      const title = document.getElementById("callTitle").textContent;
+      const text = document.getElementById("callText").textContent;
+      speakText(title + ". " + text);
+    }
+
+    function applyAutoVoiceUI() {
+      const btn = document.getElementById("autoVoiceBtn");
+      btn.textContent = state.autoVoice ? "🔊 Auto-Read: ON" : "🔇 Auto-Read: OFF";
+      btn.classList.toggle("on", state.autoVoice);
+    }
+
+    function toggleAutoVoice() {
+      state.autoVoice = !state.autoVoice;
+      applyAutoVoiceUI();
+      saveProgress("Voice setting saved");
+      if (!state.autoVoice && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function openTab(tabName, btn, shouldSave = true) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("panel-" + tabName).classList.add("active");
+      if (btn) btn.classList.add("active");
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (shouldSave) {
+        saveProgress("Tab saved");
+      }
+      if (tabName === "quiz" && state.autoVoice) {
+        readQuiz();
+      }
+    }
+
+    function renderSortGame() {
+      const tray = document.getElementById("chipTray");
+      tray.innerHTML = "";
+      sortCategories.forEach(cat => {
+        const binEl = document.getElementById("bin-" + cat);
+        if (binEl) binEl.innerHTML = "";
+      });
+
+      const sortedSet = new Set(state.sortedIds);
+
+      sortItems.forEach(item => {
+        if (sortedSet.has(item.id)) {
+          const tag = document.createElement("div");
+          tag.className = "sorted-tag";
+          tag.textContent = item.label;
+          const targetBin = document.getElementById("bin-" + item.cat);
+          if (targetBin) targetBin.appendChild(tag);
+        } else {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "pic-chip" + (selectedChipId === item.id ? " picked" : "");
+          chip.textContent = item.label;
+          chip.onclick = () => {
+            selectedChipId = item.id;
+            speakText(item.label);
+            renderSortGame();
+          };
+          tray.appendChild(chip);
+        }
+      });
+
+      if (sortedSet.size === sortItems.length) {
+        tray.innerHTML = `<div style="font-weight:800; color:var(--green); padding:10px;">🎉 All 8 concepts sorted and saved!</div>`;
+      }
+    }
+
+    function dropInto(targetCat) {
+      if (!selectedChipId) {
+        showSortMsg("👆 First tap a picture card at the top!", false);
+        return;
+      }
+      const item = sortItems.find(i => i.id === selectedChipId);
+      if (!item) return;
+
+      if (item.cat === targetCat) {
+        if (!state.sortedIds.includes(item.id)) {
+          state.sortedIds.push(item.id);
+        }
+        selectedChipId = null;
+        saveProgress("Sort progress saved");
+
+        if (state.sortedIds.length === sortItems.length) {
+          showSortMsg("🎉 Awesome! You sorted every single concept!", true);
+          if (state.autoVoice) speakText("Awesome! You sorted every single concept!");
+        } else {
+          showSortMsg("✅ Great job! " + item.label + " belongs in " + targetCat + ".", true);
+          if (state.autoVoice) speakText("Great job! " + item.label + " belongs in " + targetCat);
+        }
+        renderSortGame();
+      } else {
+        showSortMsg("❌ Try again! Think carefully about " + item.label + ".", false);
+        if (state.autoVoice) speakText("Try again! Think carefully about " + item.label + ".");
+      }
+    }
+
+    function showSortMsg(msg, ok) {
+      const box = document.getElementById("sortMsg");
+      box.textContent = msg;
+      box.className = "banner-msg show " + (ok ? "ok" : "no");
+    }
+
+    function resetGame() {
+      selectedChipId = null;
+      state.sortedIds = [];
+      document.getElementById("sortMsg").className = "banner-msg";
+      saveProgress("Sort reset");
+      renderSortGame();
+    }
+
+    function renderQuizNavStrip() {
+      const strip = document.getElementById("qNavStrip");
+      strip.innerHTML = "";
+      quizData.forEach((item, idx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        let cls = "q-pill";
+        if (idx === state.qIdx) cls += " current";
+        if (state.quizAnswers.hasOwnProperty(idx)) {
+          cls += state.quizAnswers[idx] === item.ans ? " correct" : " incorrect";
+        }
+        pill.className = cls;
+        pill.textContent = idx + 1;
+        pill.title = `Question ${idx + 1} (${item.levelLabel})`;
+        pill.onclick = () => {
+          state.qIdx = idx;
+          saveProgress("Question position saved");
+          renderQuiz();
+          if (state.autoVoice) readQuiz();
+        };
+        strip.appendChild(pill);
+      });
+    }
+
+    function renderQuiz() {
+      const qIdx = state.qIdx;
+      const item = quizData[qIdx];
+      const alreadyAnswered = state.quizAnswers.hasOwnProperty(qIdx);
+      const savedChoice = alreadyAnswered ? state.quizAnswers[qIdx] : null;
+      const score = getQuizScore();
+
+      document.getElementById("qCount").textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+      document.getElementById("qScore").textContent = `Score: ${score} / ${quizData.length}`;
+
+      const badge = document.getElementById("qLevelBadge");
+      badge.textContent = item.levelLabel;
+      badge.className = `level-pill lvl-${item.level}`;
+
+      document.getElementById("qText").textContent = item.q;
+      document.getElementById("qPrevBtn").disabled = qIdx === 0;
+
+      renderQuizNavStrip();
+
+      const grid = document.getElementById("qChoices");
+      grid.innerHTML = "";
+      item.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-choice";
+        btn.textContent = choiceText;
+
+        if (alreadyAnswered) {
+          btn.disabled = true;
+          if (idx === item.ans) btn.classList.add("right");
+          if (idx === savedChoice && savedChoice !== item.ans) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => checkAnswer(idx);
+        }
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById("qFeedback");
+      const nextBtn = document.getElementById("qNextBtn");
+
+      if (alreadyAnswered) {
+        const isRight = savedChoice === item.ans;
+        fb.textContent = (isRight ? "✅ " : "❌ ") + item.explain;
+        fb.className = "banner-msg show " + (isRight ? "ok" : "no");
+      } else {
+        fb.className = "banner-msg";
+      }
+
+      nextBtn.textContent = qIdx < quizData.length - 1 ? "Next Level Question ➡" : "Back to Question 1 ↺";
+    }
+
+    function checkAnswer(chosenIdx) {
+      const qIdx = state.qIdx;
+      if (state.quizAnswers.hasOwnProperty(qIdx)) return;
+
+      state.quizAnswers[qIdx] = chosenIdx;
+      saveProgress("Quiz answer saved");
+      renderQuiz();
+
+      const item = quizData[qIdx];
+      if (state.autoVoice) {
+        speakText(item.explain);
+      }
+    }
+
+    function prevQ() {
+      if (state.qIdx > 0) {
+        state.qIdx--;
+        saveProgress("Question position saved");
+        renderQuiz();
+        if (state.autoVoice) readQuiz();
+      }
+    }
+
+    function nextQ() {
+      if (state.qIdx < quizData.length - 1) {
+        state.qIdx++;
+      } else {
+        state.qIdx = 0;
+      }
+      saveProgress("Question position saved");
+      renderQuiz();
+      if (state.autoVoice) readQuiz();
+    }
+
+    function resetQuizOnly() {
+      state.qIdx = 0;
+      state.quizAnswers = {};
+      saveProgress("Quiz reset");
+      renderQuiz();
+      if (state.autoVoice) readQuiz();
+    }
+
+    function readQuiz() {
+      const item = quizData[state.qIdx];
+      speakText(item.levelLabel + ". " + item.q + " " + item.choices.join(". "));
+    }
+
+    loadProgress();
+    applyAutoVoiceUI();
+    goStep(state.stepIdx, false);
+    renderSortGame();
+    renderQuiz();
+    openTab(state.activeTab, document.getElementById("nav-" + state.activeTab), false);
+    updateProgressSummary();
+  </script>
+</body>
+</html>
