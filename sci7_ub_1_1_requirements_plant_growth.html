@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>People & Plants • Easy Visual Guide (Alberta Science 7)</title>
+  <title>People &amp; Plants • Easy Visual Guide (Alberta Science 7)</title>
   <style>
     :root {
       --bg: #f0f6f4;
@@ -688,6 +688,51 @@
   </main>
 
   <script>
+    /* =====================================================================
+       GOOGLE UK ENGLISH MALE VOICE ENGINE (WEB SPEECH API)
+       ===================================================================== */
+    let preferredVoice = null;
+
+    function loadPreferredVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      preferredVoice =
+        voices.find(v => v.name === 'Google UK English Male') ||
+        voices.find(v => v.lang === 'en-GB' && v.name.toLowerCase().includes('male')) ||
+        voices.find(v => v.lang === 'en-GB') ||
+        voices.find(v => v.lang.startsWith('en')) ||
+        voices[0];
+    }
+
+    loadPreferredVoice();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadPreferredVoice;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!preferredVoice) loadPreferredVoice();
+
+      const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+      if (!cleanText) return;
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.95;
+      utterance.pitch = 1.0;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /* =====================================================================
+       LESSON DATA & STATE
+       ===================================================================== */
     let autoVoice = true;
     let stepIdx = 0;
 
@@ -706,7 +751,7 @@
           {
             emoji: "🍃",
             title: "Leaves Make Oxygen",
-            text: "Trees take in bad gas (CO₂) and make fresh oxygen for us to breathe."
+            text: "Trees take in carbon dioxide and make fresh oxygen for us to breathe."
           },
           {
             emoji: "🌱",
@@ -723,26 +768,22 @@
           <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
             <rect width="500" height="190" fill="#e0f2fe" rx="12"/>
             <rect y="190" width="500" height="80" fill="#78350f" rx="6"/>
-            <!-- Sun -->
-            <g class="tap-target" onclick="pickPart(0)">
+            <g class="tap-target" onclick="pickPart(0, this)">
               <circle cx="70" cy="60" r="36" fill="#facc15" stroke="#ca8a04" stroke-width="4"/>
               <text x="70" y="67" text-anchor="middle" font-size="24">☀️</text>
             </g>
-            <!-- Tree -->
-            <g class="tap-target" onclick="pickPart(1)">
+            <g class="tap-target" onclick="pickPart(1, this)">
               <rect x="195" y="110" width="24" height="82" fill="#92400e"/>
               <circle cx="207" cy="85" r="55" fill="#16a34a"/>
               <text x="207" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">LEAVES</text>
               <text x="207" y="100" text-anchor="middle" font-size="12" fill="#dcfce7">Make Oxygen</text>
             </g>
-            <!-- Roots -->
-            <g class="tap-target" onclick="pickPart(2)">
+            <g class="tap-target" onclick="pickPart(2, this)">
               <path d="M200 190 L165 250 M207 190 L207 255 M214 190 L250 250" stroke="#fde68a" stroke-width="6"/>
               <rect x="145" y="215" width="124" height="32" rx="8" fill="#451a03" stroke="#facc15" stroke-width="2"/>
               <text x="207" y="236" text-anchor="middle" font-size="13" font-weight="bold" fill="#fef08a">ROOTS Hold Soil</text>
             </g>
-            <!-- Pond -->
-            <g class="tap-target" onclick="pickPart(3)">
+            <g class="tap-target" onclick="pickPart(3, this)">
               <rect x="320" y="175" width="165" height="95" rx="12" fill="#0284c7"/>
               <text x="402" y="218" text-anchor="middle" font-size="28">🦆</text>
               <text x="402" y="246" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Clean Water</text>
@@ -786,28 +827,24 @@
           <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
             <rect width="500" height="180" fill="#f0fdf4" rx="12"/>
             <rect y="180" width="500" height="90" fill="#78350f" rx="6"/>
-            <!-- Seeds -->
-            <g class="tap-target" onclick="pickPart(0)">
+            <g class="tap-target" onclick="pickPart(0, this)">
               <circle cx="140" cy="48" r="30" fill="#f59e0b"/>
               <text x="140" y="56" text-anchor="middle" font-size="26">🌾</text>
               <rect x="220" y="26" width="240" height="38" rx="10" fill="#fff" stroke="#d97706" stroke-width="2.5"/>
               <text x="340" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">1. Seeds (Wheat &amp; Peas)</text>
             </g>
-            <!-- Leaves -->
-            <g class="tap-target" onclick="pickPart(1)">
+            <g class="tap-target" onclick="pickPart(1, this)">
               <ellipse cx="95" cy="100" rx="34" ry="18" fill="#16a34a"/>
               <ellipse cx="185" cy="100" rx="34" ry="18" fill="#16a34a"/>
               <rect x="220" y="78" width="240" height="38" rx="10" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
               <text x="340" y="102" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">2. Leaves (Lettuce)</text>
             </g>
-            <!-- Stem -->
-            <g class="tap-target" onclick="pickPart(2)">
+            <g class="tap-target" onclick="pickPart(2, this)">
               <rect x="132" y="75" width="16" height="105" fill="#22c55e"/>
               <rect x="220" y="130" width="240" height="38" rx="10" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
               <text x="340" y="154" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">3. Stems (Celery &amp; Potato)</text>
             </g>
-            <!-- Root -->
-            <g class="tap-target" onclick="pickPart(3)">
+            <g class="tap-target" onclick="pickPart(3, this)">
               <polygon points="120,180 160,180 140,258" fill="#f97316"/>
               <rect x="220" y="202" width="240" height="38" rx="10" fill="#fff" stroke="#ea580c" stroke-width="2.5"/>
               <text x="340" y="226" text-anchor="middle" font-size="14" font-weight="bold" fill="#9a3412">4. Roots (Carrot &amp; Beet)</text>
@@ -850,22 +887,22 @@
         svg: `
           <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
             <rect width="500" height="270" fill="#f8fafc" rx="12"/>
-            <g class="tap-target" onclick="pickPart(0)">
+            <g class="tap-target" onclick="pickPart(0, this)">
               <rect x="16" y="65" width="105" height="140" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
               <text x="68" y="120" text-anchor="middle" font-size="36">🚜</text>
               <text x="68" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">1. Farm</text>
             </g>
-            <g class="tap-target" onclick="pickPart(1)">
+            <g class="tap-target" onclick="pickPart(1, this)">
               <rect x="137" y="65" width="105" height="140" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
               <text x="189" y="120" text-anchor="middle" font-size="36">⚙️</text>
               <text x="189" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">2. Mill</text>
             </g>
-            <g class="tap-target" onclick="pickPart(2)">
+            <g class="tap-target" onclick="pickPart(2, this)">
               <rect x="258" y="65" width="105" height="140" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
               <text x="310" y="120" text-anchor="middle" font-size="36">🍞</text>
               <text x="310" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350f">3. Bake</text>
             </g>
-            <g class="tap-target" onclick="pickPart(3)">
+            <g class="tap-target" onclick="pickPart(3, this)">
               <rect x="379" y="65" width="105" height="140" rx="14" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/>
               <text x="431" y="120" text-anchor="middle" font-size="36">🛒</text>
               <text x="431" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">4. Store</text>
@@ -903,19 +940,19 @@
         svg: `
           <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
             <rect width="500" height="270" fill="#f0fdf4" rx="12"/>
-            <g class="tap-target" onclick="pickPart(0)">
+            <g class="tap-target" onclick="pickPart(0, this)">
               <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#2563eb" stroke-width="3"/>
               <text x="90" y="105" text-anchor="middle" font-size="44">👕</text>
               <text x="90" y="155" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">Cotton</text>
               <text x="90" y="180" text-anchor="middle" font-size="13" fill="#475569">Shirts &amp; Jeans</text>
             </g>
-            <g class="tap-target" onclick="pickPart(1)">
+            <g class="tap-target" onclick="pickPart(1, this)">
               <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
               <text x="250" y="105" text-anchor="middle" font-size="44">🧵</text>
               <text x="250" y="155" text-anchor="middle" font-size="16" font-weight="bold" fill="#14532d">Flax &amp; Hemp</text>
               <text x="250" y="180" text-anchor="middle" font-size="13" fill="#475569">Linen &amp; Rope</text>
             </g>
-            <g class="tap-target" onclick="pickPart(2)">
+            <g class="tap-target" onclick="pickPart(2, this)">
               <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#d97706" stroke-width="3"/>
               <text x="410" y="105" text-anchor="middle" font-size="44">📓</text>
               <text x="410" y="155" text-anchor="middle" font-size="16" font-weight="bold" fill="#78350f">Wood Pulp</text>
@@ -954,19 +991,19 @@
         svg: `
           <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
             <rect width="500" height="270" fill="#faf5ff" rx="12"/>
-            <g class="tap-target" onclick="pickPart(0)">
+            <g class="tap-target" onclick="pickPart(0, this)">
               <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
               <text x="90" y="105" text-anchor="middle" font-size="44">🌿</text>
               <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#4c1d95">Willow Bark</text>
               <text x="90" y="180" text-anchor="middle" font-size="13" fill="#6d28d9">Stops Pain</text>
             </g>
-            <g class="tap-target" onclick="pickPart(1)">
+            <g class="tap-target" onclick="pickPart(1, this)">
               <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
               <text x="250" y="105" text-anchor="middle" font-size="44">🌲</text>
               <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Spruce Tea</text>
               <text x="250" y="180" text-anchor="middle" font-size="13" fill="#16a34a">Vitamin C</text>
             </g>
-            <g class="tap-target" onclick="pickPart(2)">
+            <g class="tap-target" onclick="pickPart(2, this)">
               <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#0284c7" stroke-width="3"/>
               <text x="410" y="105" text-anchor="middle" font-size="44">🌵</text>
               <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#0369a1">Aloe Vera</text>
@@ -975,7 +1012,7 @@
           </svg>
         `,
         cards: [
-          { icon: "💊", title: "1 in 4 Medicines", text: "Over 25% of drugstore medicines come from plants." },
+          { icon: "💊", title: "1 in 4 Medicines", text: "Over 25 percent of drugstore medicines come from plants." },
           { icon: "🍵", title: "Mint & Ginger", text: "Calm an upset stomach naturally." },
           { icon: "⚠️", title: "Safety First!", text: "Never eat wild plants—some can make you sick." }
         ]
@@ -984,164 +1021,246 @@
         tag: "PART 6 OF 8 • BUILDING & TRAVEL",
         heading: "Plants Build Houses, Tires & Canoes",
         shortText: "Wood and tree rubber are strong materials for homes and vehicles.",
-        prompt: "👆 Tap the House, Rubber Tire, or Birchbark Canoe!",
+        prompt: "👆 Tap Lumber House, Rubber Tire, or Birch Canoe!",
         parts: [
           {
             emoji: "🏠",
-            title: "Wood Builds Houses",
-            text: "Spruce and pine logs are cut into boards to build house walls and roofs."
+            title: "Lumber Builds Homes",
+            text: "Alberta pine and spruce trees are cut into boards to frame houses and furniture."
           },
           {
             emoji: "🛞",
-            title: "Tree Sap Makes Rubber",
-            text: "White liquid sap from rubber trees is made into tough bus and airplane tires."
+            title: "Natural Rubber Tires",
+            text: "Milky sap called latex from rubber trees is used to make stretchy bike and car tires."
           },
           {
             emoji: "🛶",
             title: "Birchbark Canoes",
-            text: "Indigenous builders used light, waterproof birch bark and cedar wood to make fast river canoes."
-          }
-        ],
-        svg: `
-          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
-            <rect width="500" height="270" fill="#e0f2fe" rx="12"/>
-            <g class="tap-target" onclick="pickPart(0)">
-              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#b45309" stroke-width="3"/>
-              <text x="90" y="105" text-anchor="middle" font-size="44">🏠</text>
-              <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#78350f">Wood Lumber</text>
-              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#92400e">Homes &amp; Roofs</text>
-            </g>
-            <g class="tap-target" onclick="pickPart(1)">
-              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#1e293b" stroke-width="3"/>
-              <text x="250" y="105" text-anchor="middle" font-size="44">🛞</text>
-              <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Tree Rubber</text>
-              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#334155">Bus &amp; Jet Tires</text>
-            </g>
-            <g class="tap-target" onclick="pickPart(2)">
-              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#d97706" stroke-width="3"/>
-              <text x="410" y="105" text-anchor="middle" font-size="44">🛶</text>
-              <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#78350f">Birch Canoe</text>
-              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#b45309">Water Travel</text>
-            </g>
-          </svg>
-        `,
-        cards: [
-          { icon: "🌲", title: "Alberta Lumber", text: "Spruce and pine build strong wooden frames." },
-          { icon: "🪑", title: "Hardwood Furniture", text: "Oak and maple trees make sturdy desks and floors." },
-          { icon: "🖌️", title: "Linseed Paint Oil", text: "Flaxseed oil protects wood decks from rain." }
-        ]
-      },
-      {
-        tag: "PART 7 OF 8 • PLANTS FOR FUEL",
-        heading: "Plants Give Us Heat & Fuel",
-        shortText: "Plants store energy from the Sun. We burn wood, biofuels, and ancient coal.",
-        prompt: "👆 Tap Firewood, Biofuel Gas Pump, or Ancient Coal!",
-        parts: [
-          {
-            emoji: "🪵",
-            title: "Firewood & Wood Pellets",
-            text: "Burning wood heats homes and campfires. New trees can be planted to replace them."
-          },
-          {
-            emoji: "⛽",
-            title: "Biofuels (Corn & Canola)",
-            text: "Corn makes ethanol fuel, and canola oil makes biodiesel for trucks and tractors."
-          },
-          {
-            emoji: "🪨",
-            title: "Coal & Oil (Ancient Plants)",
-            text: "Coal formed from dead swamp plants buried underground for millions of years."
+            text: "Indigenous builders shaped light, waterproof birch bark into fast river canoes."
           }
         ],
         svg: `
           <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
             <rect width="500" height="270" fill="#fffbeb" rx="12"/>
-            <g class="tap-target" onclick="pickPart(0)">
-              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#d97706" stroke-width="3"/>
-              <text x="90" y="105" text-anchor="middle" font-size="44">🪵</text>
-              <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#78350f">Firewood</text>
-              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#16a34a">Renewable</text>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#b45309" stroke-width="3"/>
+              <text x="90" y="105" text-anchor="middle" font-size="44">🏠</text>
+              <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#78350f">Lumber</text>
+              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#92400e">Houses &amp; Desks</text>
             </g>
-            <g class="tap-target" onclick="pickPart(1)">
-              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
-              <text x="250" y="105" text-anchor="middle" font-size="44">⛽</text>
-              <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Biofuel</text>
-              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#16a34a">From Crops</text>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#334155" stroke-width="3"/>
+              <text x="250" y="105" text-anchor="middle" font-size="44">🛞</text>
+              <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Tree Rubber</text>
+              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#475569">Tires &amp; Boots</text>
             </g>
-            <g class="tap-target" onclick="pickPart(2)">
-              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#6d28d9" stroke-width="3"/>
-              <text x="410" y="105" text-anchor="middle" font-size="44">🪨</text>
-              <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#4c1d95">Coal &amp; Oil</text>
-              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#be123c">Non-Renewable</text>
+            <g class="tap-target" onclick="pickPart(2, this)">
+              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+              <text x="410" y="105" text-anchor="middle" font-size="44">🛶</text>
+              <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#0369a1">Birch Bark</text>
+              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#0284c7">Light Canoes</text>
             </g>
           </svg>
         `,
         cards: [
-          { icon: "🌽", title: "Ethanol", text: "Clean fuel made from corn or wheat." },
-          { icon: "🌻", title: "Biodiesel", text: "Diesel fuel made from canola oil." },
-          { icon: "⏳", title: "Fossil Fuels", text: "Take millions of years to form, so they can run out." }
+          { icon: "🪵", title: "Strong Timber", text: "Spruce, pine, and fir build roofs, floors, and walls." },
+          { icon: "👟", title: "Latex Sap", text: "Rubber trees drip white sap that turns into elastic rubber." },
+          { icon: "🌲", title: "Tree Resin", text: "Sticky pine pitch seals wooden boats so water stays out." }
         ]
       },
       {
-        tag: "PART 8 OF 8 • CARING FOR PLANTS",
-        heading: "What Plants Need & How We Help",
-        shortText: "Plants need 4 things to live. Farmers and foresters protect the land so plants grow back.",
-        prompt: "👆 Tap the 4 Plant Needs, Crop Rotation, or Tree Planting!",
+        tag: "PART 7 OF 8 • PLANTS FOR FUEL",
+        heading: "Plants Give Us Heat & Clean Fuel",
+        shortText: "We burn wood for campfires and turn corn or canola into vehicle fuel.",
+        prompt: "👆 Tap Firewood, Ethanol Corn, or Biodiesel Canola!",
         parts: [
           {
-            emoji: "☀️",
-            title: "4 Things Plants Need",
-            text: "Every plant needs: 1. Sunlight, 2. Water, 3. Air gases, and 4. Healthy soil."
+            emoji: "🔥",
+            title: "Firewood & Wood Pellets",
+            text: "Dry logs and compressed sawdust pellets burn to warm homes and cabins."
           },
           {
-            emoji: "🔄",
-            title: "Crop Rotation",
-            text: "Farmers switch crops each year (like wheat then peas) to keep soil rich and healthy."
+            emoji: "🌽",
+            title: "Corn & Wheat Ethanol",
+            text: "Sugar from corn and wheat is made into ethanol alcohol and blended into gasoline."
           },
           {
-            emoji: "🌲",
-            title: "Replanting Trees",
-            text: "In Alberta, workers plant millions of baby trees every year after cutting lumber."
+            emoji: "⛽",
+            title: "Canola Biodiesel",
+            text: "Vegetable oil from Alberta canola seeds can be turned into clean diesel fuel for trucks."
           }
         ],
         svg: `
           <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
-            <rect width="500" height="270" fill="#f0fdf4" rx="12"/>
-            <g class="tap-target" onclick="pickPart(0)">
-              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
-              <text x="90" y="105" text-anchor="middle" font-size="44">💧</text>
-              <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">4 Plant Needs</text>
-              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#16a34a">Sun, Water, Air, Soil</text>
+            <rect width="500" height="270" fill="#fef2f2" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#dc2626" stroke-width="3"/>
+              <text x="90" y="105" text-anchor="middle" font-size="44">🔥</text>
+              <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#991b1b">Firewood</text>
+              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#b91c1c">Campfires &amp; Heat</text>
             </g>
-            <g class="tap-target" onclick="pickPart(1)">
-              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#2563eb" stroke-width="3"/>
-              <text x="250" y="105" text-anchor="middle" font-size="44">🔄</text>
-              <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">Crop Rotation</text>
-              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#2563eb">Healthy Farm Soil</text>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#d97706" stroke-width="3"/>
+              <text x="250" y="105" text-anchor="middle" font-size="44">🌽</text>
+              <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">Ethanol</text>
+              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#b45309">Corn &amp; Wheat Fuel</text>
             </g>
-            <g class="tap-target" onclick="pickPart(2)">
-              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#0d9488" stroke-width="3"/>
-              <text x="410" y="105" text-anchor="middle" font-size="44">🌲</text>
-              <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#115e59">Planting Trees</text>
-              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#0d9488">New Forests Grow</text>
+            <g class="tap-target" onclick="pickPart(2, this)">
+              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#16a34a" stroke-width="3"/>
+              <text x="410" y="105" text-anchor="middle" font-size="44">⛽</text>
+              <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Biodiesel</text>
+              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#15803d">Canola Oil Fuel</text>
             </g>
           </svg>
         `,
         cards: [
-          { icon: "🌾", title: "Zero-Till Farming", text: "Leaving old stalks on fields stops wind from blowing dirt away." },
-          { icon: "🌱", title: "Reforestation", text: "Planting new seedlings replaces cut trees." },
-          { icon: "🤝", title: "Sustainability", text: "Using plants wisely so they last forever." }
+          { icon: "♻️", title: "Renewable Energy", text: "We can plant new crops every spring to make more biofuel." },
+          { icon: "🏭", title: "Fossil Fuels", text: "Coal and oil formed from ancient plants buried millions of years ago." },
+          { icon: "🌱", title: "Cleaner Exhaust", text: "Plant biofuels release less soot than regular diesel." }
+        ]
+      },
+      {
+        tag: "PART 8 OF 8 • CARING FOR PLANTS",
+        heading: "Protecting Alberta Forests & Farms",
+        shortText: "We must replant trees and keep soil healthy so plants last forever.",
+        prompt: "👆 Tap Tree Planting, Crop Rotation, or Parks!",
+        parts: [
+          {
+            emoji: "🌲",
+            title: "Replanting Trees",
+            text: "After logging in Alberta, forestry workers plant millions of baby spruce and pine seedlings."
+          },
+          {
+            emoji: "🔄",
+            title: "Crop Rotation",
+            text: "Farmers switch crops each year—like wheat one year and peas the next—to keep soil rich."
+          },
+          {
+            emoji: "🏞️",
+            title: "Protected Parks",
+            text: "National and provincial parks protect wild prairie grasses and old forests."
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="270" fill="#ecfdf5" rx="12"/>
+            <g class="tap-target" onclick="pickPart(0, this)">
+              <rect x="20" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#15803d" stroke-width="3"/>
+              <text x="90" y="105" text-anchor="middle" font-size="44">🌲</text>
+              <text x="90" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Replanting</text>
+              <text x="90" y="180" text-anchor="middle" font-size="13" fill="#16a34a">New Seedlings</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(1, this)">
+              <rect x="180" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+              <text x="250" y="105" text-anchor="middle" font-size="44">🔄</text>
+              <text x="250" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#0369a1">Crop Rotation</text>
+              <text x="250" y="180" text-anchor="middle" font-size="13" fill="#0284c7">Healthy Soil</text>
+            </g>
+            <g class="tap-target" onclick="pickPart(2, this)">
+              <rect x="340" y="35" width="140" height="200" rx="16" fill="#fff" stroke="#7c3aed" stroke-width="3"/>
+              <text x="410" y="105" text-anchor="middle" font-size="44">🏞️</text>
+              <text x="410" y="155" text-anchor="middle" font-size="15" font-weight="bold" fill="#4c1d95">Parks</text>
+              <text x="410" y="180" text-anchor="middle" font-size="13" fill="#6d28d9">Safe Habitats</text>
+            </g>
+          </svg>
+        `,
+        cards: [
+          { icon: "🐝", title: "Save Pollinators", text: "Bees help flowers make seeds, apples, and canola." },
+          { icon: "💧", title: "Save Water", text: "Drip watering gives roots just the right amount of water." },
+          { icon: "♻️", title: "Compost Scraps", text: "Food scraps rot into rich soil for gardens." }
         ]
       }
     ];
 
-    /* ================= VOICE HELPER ================= */
-    function say(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.92; // slightly slower, clearer pace for developing readers
-      window.speechSynthesis.speak(u);
+    /* =====================================================================
+       TAB 1 LOGIC: PICTURE LESSONS
+       ===================================================================== */
+    function initDots() {
+      const box = document.getElementById("dotsContainer");
+      box.innerHTML = "";
+      lessons.forEach((_, idx) => {
+        const b = document.createElement("button");
+        b.className = "dot" + (idx === stepIdx ? " active" : "");
+        b.textContent = idx + 1;
+        b.onclick = () => goStep(idx);
+        box.appendChild(b);
+      });
+    }
+
+    function goStep(idx) {
+      stepIdx = idx;
+      const item = lessons[stepIdx];
+
+      document.getElementById("stepCounter").textContent = item.tag;
+      document.getElementById("stepHeading").textContent = item.heading;
+      document.getElementById("stepShortText").textContent = item.shortText;
+      document.getElementById("tapInstruction").textContent = item.prompt;
+      document.getElementById("svgStage").innerHTML = item.svg;
+
+      document.getElementById("prevBtn").disabled = stepIdx === 0;
+      document.getElementById("nextBtn").disabled = stepIdx === lessons.length - 1;
+
+      initDots();
+      pickPart(0, null, false);
+
+      const grid = document.getElementById("picCardsGrid");
+      grid.innerHTML = "";
+      item.cards.forEach(c => {
+        const card = document.createElement("div");
+        card.className = "pic-card";
+        card.innerHTML = `
+          <div class="pic-icon">${c.icon}</div>
+          <h3>${c.title}</h3>
+          <p>${c.text}</p>
+          <button class="mini-listen" type="button">🔊 Listen</button>
+        `;
+        card.onclick = () => speakText(c.title + ". " + c.text);
+        grid.appendChild(card);
+      });
+
+      if (autoVoice) {
+        readCurrentStep();
+      }
+    }
+
+    function moveStep(delta) {
+      const next = stepIdx + delta;
+      if (next >= 0 && next < lessons.length) {
+        goStep(next);
+      }
+    }
+
+    function pickPart(partIndex, el, shouldSpeak = true) {
+      const item = lessons[stepIdx];
+      const part = item.parts[partIndex];
+      if (!part) return;
+
+      document.querySelectorAll("#svgStage .tap-target").forEach(g => g.classList.remove("selected"));
+      if (el) {
+        el.classList.add("selected");
+      } else {
+        const first = document.querySelector("#svgStage .tap-target");
+        if (first) first.classList.add("selected");
+      }
+
+      document.getElementById("callEmoji").textContent = part.emoji;
+      document.getElementById("callTitle").textContent = part.title;
+      document.getElementById("callText").textContent = part.text;
+
+      if (shouldSpeak) {
+        readCallout();
+      }
+    }
+
+    function readCurrentStep() {
+      const item = lessons[stepIdx];
+      speakText(item.heading + ". " + item.shortText);
+    }
+
+    function readCallout() {
+      const title = document.getElementById("callTitle").textContent;
+      const text = document.getElementById("callText").textContent;
+      speakText(title + ". " + text);
     }
 
     function toggleAutoVoice() {
@@ -1149,386 +1268,272 @@
       const btn = document.getElementById("autoVoiceBtn");
       btn.textContent = autoVoice ? "🔊 Auto-Read: ON" : "🔇 Auto-Read: OFF";
       btn.classList.toggle("on", autoVoice);
-    }
-
-    /* ================= RENDER LESSON ================= */
-    function init() {
-      const dots = document.getElementById("dotsContainer");
-      dots.innerHTML = "";
-      lessons.forEach((_, i) => {
-        const b = document.createElement("button");
-        b.className = "dot" + (i === 0 ? " active" : "");
-        b.textContent = i + 1;
-        b.onclick = () => {
-          stepIdx = i;
-          renderLesson();
-        };
-        dots.appendChild(b);
-      });
-      renderLesson();
-    }
-
-    function renderLesson() {
-      const item = lessons[stepIdx];
-      document.getElementById("stepCounter").textContent = item.tag;
-      document.getElementById("stepHeading").textContent = item.heading;
-      document.getElementById("stepShortText").textContent = item.shortText;
-      document.getElementById("tapInstruction").textContent = item.prompt;
-      document.getElementById("svgStage").innerHTML = item.svg;
-
-      document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === stepIdx));
-      document.getElementById("prevBtn").disabled = stepIdx === 0;
-      document.getElementById("nextBtn").disabled = stepIdx === lessons.length - 1;
-
-      pickPart(0, false);
-
-      const grid = document.getElementById("picCardsGrid");
-      grid.innerHTML = item.cards.map((c, idx) => `
-        <div class="pic-card" onclick="say('${c.title}. ${c.text}')">
-          <div class="pic-icon">${c.icon}</div>
-          <h3>${c.title}</h3>
-          <p>${c.text}</p>
-          <button class="mini-listen">🔊 Listen</button>
-        </div>
-      `).join("");
-
-      if (autoVoice) {
-        say(`${item.heading}. ${item.shortText}`);
+      if (!autoVoice && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
     }
 
-    function pickPart(pIdx, speakNow = true) {
-      const p = lessons[stepIdx].parts[pIdx];
-      if (!p) return;
-      document.getElementById("callEmoji").textContent = p.emoji;
-      document.getElementById("callTitle").textContent = p.title;
-      document.getElementById("callText").textContent = p.text;
-
-      document.querySelectorAll("#svgStage .tap-target").forEach((el, i) => {
-        el.classList.toggle("selected", i === pIdx);
-      });
-
-      if (speakNow) {
-        say(`${p.title}. ${p.text}`);
-      }
-    }
-
-    function moveStep(dir) {
-      const next = stepIdx + dir;
-      if (next >= 0 && next < lessons.length) {
-        stepIdx = next;
-        renderLesson();
-      }
-    }
-
-    function readCurrentStep() {
-      const item = lessons[stepIdx];
-      say(`${item.heading}. ${item.shortText}`);
-    }
-
-    function readCallout() {
-      const t = document.getElementById("callTitle").textContent;
-      const d = document.getElementById("callText").textContent;
-      say(`${t}. ${d}`);
-    }
-
-    /* ================= TABS ================= */
-    function openTab(name, btn) {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+    function openTab(tabName, btn) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.getElementById(`panel-${name}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("panel-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (tabName === "quiz" && autoVoice) {
+        readQuiz();
+      }
     }
 
-    /* ================= PICTURE SORT GAME ================= */
-    const sortCards = [
-      { id: 1, icon: "🍞", label: "Bread", cat: "Food" },
-      { id: 2, icon: "👕", label: "Cotton Shirt", cat: "Fibre" },
-      { id: 3, icon: "💊", label: "Aspirin Pill", cat: "Medicine" },
-      { id: 4, icon: "🪵", label: "Firewood", cat: "Fuel & Building" },
-      { id: 5, icon: "🥕", label: "Carrots", cat: "Food" },
-      { id: 6, icon: "📓", label: "Paper Book", cat: "Fibre" },
-      { id: 7, icon: "🌵", label: "Aloe Burn Gel", cat: "Medicine" },
-      { id: 8, icon: "🏠", label: "Wood House", cat: "Fuel & Building" }
+    /* =====================================================================
+       TAB 2 LOGIC: PICTURE SORT GAME
+       ===================================================================== */
+    const sortItems = [
+      { id: "s1", label: "🍞 Wheat Bread", cat: "Food" },
+      { id: "s2", label: "👕 Cotton Shirt", cat: "Fibre" },
+      { id: "s3", label: "🌿 Willow Aspirin", cat: "Medicine" },
+      { id: "s4", label: "🏠 Pine Lumber", cat: "Fuel & Building" },
+      { id: "s5", label: "🥕 Sweet Carrot", cat: "Food" },
+      { id: "s6", label: "📓 Wood Paper", cat: "Fibre" },
+      { id: "s7", label: "🌵 Aloe Burn Gel", cat: "Medicine" },
+      { id: "s8", label: "🌽 Corn Ethanol", cat: "Fuel & Building" }
     ];
 
-    let pickedId = null;
-    let doneIds = new Set();
+    let selectedChipId = null;
+    let sortedIds = new Set();
 
-    function resetGame() {
-      pickedId = null;
-      doneIds.clear();
-      ["Food", "Fibre", "Medicine", "Fuel & Building"].forEach(c => {
-        document.getElementById(`bin-${c}`).innerHTML = "";
-      });
-      const msg = document.getElementById("sortMsg");
-      msg.className = "banner-msg";
-      renderTray();
-    }
-
-    function renderTray() {
+    function renderSortGame() {
       const tray = document.getElementById("chipTray");
       tray.innerHTML = "";
-      const left = sortCards.filter(c => !doneIds.has(c.id));
-      if (left.length === 0) {
-        tray.innerHTML = "<span style='font-size:1.2rem; font-weight:800; color:var(--green);'>🎉 Awesome job! You sorted every picture!</span>";
-        say("Awesome job! You sorted every picture!");
-        return;
-      }
-      left.forEach(c => {
-        const btn = document.createElement("button");
-        btn.className = "pic-chip" + (pickedId === c.id ? " picked" : "");
-        btn.innerHTML = `<span>${c.icon}</span> <span>${c.label}</span>`;
-        btn.onclick = () => {
-          pickedId = c.id;
-          say(c.label);
-          renderTray();
-        };
-        tray.appendChild(btn);
+      ["Food", "Fibre", "Medicine", "Fuel & Building"].forEach(cat => {
+        document.getElementById("bin-" + cat).innerHTML = "";
       });
+
+      sortItems.forEach(item => {
+        if (sortedIds.has(item.id)) {
+          const tag = document.createElement("div");
+          tag.className = "sorted-tag";
+          tag.textContent = item.label;
+          document.getElementById("bin-" + item.cat).appendChild(tag);
+        } else {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "pic-chip" + (selectedChipId === item.id ? " picked" : "");
+          chip.textContent = item.label;
+          chip.onclick = () => {
+            selectedChipId = item.id;
+            speakText(item.label);
+            renderSortGame();
+          };
+          tray.appendChild(chip);
+        }
+      });
+
+      if (sortedIds.size === sortItems.length) {
+        showSortMsg("🎉 Awesome! You sorted every single plant product!", true);
+        if (autoVoice) speakText("Awesome! You sorted every single plant product!");
+      }
     }
 
-    function dropInto(cat) {
-      const msg = document.getElementById("sortMsg");
-      if (pickedId === null) {
-        msg.className = "banner-msg show no";
-        msg.textContent = "👆 First tap a picture card above!";
-        say("First tap a picture card above!");
+    function dropInto(targetCat) {
+      if (!selectedChipId) {
+        showSortMsg("👆 First tap a picture card at the top!", false);
         return;
       }
-      const card = sortCards.find(c => c.id === pickedId);
-      if (card.cat === cat) {
-        doneIds.add(card.id);
-        pickedId = null;
-        const tag = document.createElement("div");
-        tag.className = "sorted-tag";
-        tag.textContent = `✓ ${card.icon} ${card.label}`;
-        document.getElementById(`bin-${cat}`).appendChild(tag);
+      const item = sortItems.find(i => i.id === selectedChipId);
+      if (!item) return;
 
-        msg.className = "banner-msg show ok";
-        msg.textContent = `🎉 Great job! ${card.label} goes in ${cat}!`;
-        say(`Great job! ${card.label} goes in ${cat}!`);
-        renderTray();
+      if (item.cat === targetCat) {
+        sortedIds.add(item.id);
+        selectedChipId = null;
+        showSortMsg("✅ Great job! " + item.label + " belongs in " + targetCat + ".", true);
+        if (autoVoice) speakText("Great job! " + item.label + " belongs in " + targetCat);
+        renderSortGame();
       } else {
-        msg.className = "banner-msg show no";
-        msg.textContent = `🤔 Try again! Where do we use ${card.label}?`;
-        say(`Try again! Where do we use ${card.label}?`);
+        showSortMsg("❌ Try again! Think about how people use " + item.label + ".", false);
+        if (autoVoice) speakText("Try again! Think about how people use " + item.label);
       }
     }
 
-    /* ================= PICTURE QUIZ (12 QUESTIONS) ================= */
-    const easyQuiz = [
+    function showSortMsg(msg, ok) {
+      const box = document.getElementById("sortMsg");
+      box.textContent = msg;
+      box.className = "banner-msg show " + (ok ? "ok" : "no");
+    }
+
+    function resetGame() {
+      selectedChipId = null;
+      sortedIds.clear();
+      document.getElementById("sortMsg").className = "banner-msg";
+      renderSortGame();
+    }
+
+    /* =====================================================================
+       TAB 3 LOGIC: PICTURE QUIZ
+       ===================================================================== */
+    const quizData = [
       {
-        emoji: "🌬️",
-        q: "What gas do green plants make that humans need to breathe?",
-        choices: [
-          { icon: "💨", text: "Oxygen" },
-          { icon: "🪨", text: "Sand" },
-          { icon: "🛢️", text: "Plastic" }
-        ],
-        ans: 0
+        emoji: "🍃",
+        q: "What gas do green plant leaves make that humans need to breathe?",
+        choices: ["🌬️ Oxygen", "💨 Smoke", "🪨 Dust", "🛢️ Oil"],
+        ans: 0,
+        explain: "Correct! Leaves take in carbon dioxide and release fresh oxygen."
       },
       {
         emoji: "🌱",
-        q: "Which part of a plant holds the dirt so rain cannot wash it away?",
-        choices: [
-          { icon: "🌸", text: "Flower" },
-          { icon: "🌱", text: "Roots" },
-          { icon: "🍎", text: "Apple" }
-        ],
-        ans: 1
+        q: "Which plant part holds the soil so rain does not wash it away?",
+        choices: ["🌸 Flower", "🌱 Roots", "🍎 Fruit", "🍃 Leaf"],
+        ans: 1,
+        explain: "Yes! Strong roots anchor the plant and hold soil in place."
       },
       {
         emoji: "🥕",
-        q: "When you eat a carrot, which plant part are you eating?",
-        choices: [
-          { icon: "🍃", text: "Leaf" },
-          { icon: "🥕", text: "Root" },
-          { icon: "🌸", text: "Flower" }
-        ],
-        ans: 1
+        q: "Which vegetable we eat is a sweet plant root?",
+        choices: ["🥬 Lettuce", "🥕 Carrot", "🌾 Wheat", "🌿 Celery"],
+        ans: 1,
+        explain: "Right! Carrots and sugar beets are thick roots that store food."
+      },
+      {
+        emoji: "🥔",
+        q: "A potato grows underground, but which plant part is it?",
+        choices: ["🌸 Flower", "🥔 Thick Stem", "🍃 Leaf", "🌾 Seed"],
+        ans: 1,
+        explain: "Great job! A potato is an underground stem called a tuber."
       },
       {
         emoji: "🌼",
-        q: "Which Alberta crop has bright yellow flowers and makes cooking oil?",
-        choices: [
-          { icon: "🌼", text: "Canola" },
-          { icon: "🌵", text: "Cactus" },
-          { icon: "🍌", text: "Banana" }
-        ],
-        ans: 0
+        q: "Which yellow-flowered Alberta crop is pressed to make cooking oil?",
+        choices: ["🌼 Canola", "🌵 Cactus", "🌲 Spruce", "🍎 Apple"],
+        ans: 0,
+        explain: "Correct! Alberta farmers grow fields of yellow canola for cooking oil."
       },
       {
         emoji: "👕",
-        q: "Which plant makes soft fluffy fibres for T-shirts and jeans?",
-        choices: [
-          { icon: "☁️", text: "Cotton" },
-          { icon: "🌲", text: "Pine Tree" },
-          { icon: "🥔", text: "Potato" }
-        ],
-        ans: 0
+        q: "Which plant fibre is soft, fluffy, and woven into T-shirts and jeans?",
+        choices: ["🪨 Gravel", "☁️ Cotton", "🪵 Bark", "🥕 Carrot"],
+        ans: 1,
+        explain: "Yes! Cotton fibres grow around cotton seeds and make soft cloth."
       },
       {
         emoji: "📓",
-        q: "What are paper notebooks and cardboard boxes made from?",
-        choices: [
-          { icon: "🪵", text: "Wood Fibres" },
-          { icon: "🥕", text: "Carrots" },
-          { icon: "🌾", text: "Peas" }
-        ],
-        ans: 0
+        q: "What material are notebooks and cardboard boxes made from?",
+        choices: ["🌲 Wood Pulp Fibre", "🌽 Corn Juice", "🌵 Aloe Gel", "🪨 Sand"],
+        ans: 0,
+        explain: "Right! Trees are chipped and mashed into wood pulp to press paper."
       },
       {
         emoji: "🌿",
-        q: "Which tree bark helped scientists make Aspirin pain medicine?",
-        choices: [
-          { icon: "🌿", text: "Willow Bark" },
-          { icon: "🍎", text: "Apple Seeds" },
-          { icon: "🌽", text: "Corn Cob" }
-        ],
-        ans: 0
+        q: "First Nations peoples used willow bark for headaches. Which medicine comes from it?",
+        choices: ["💊 Aspirin", "🧴 Sunscreen", "🍬 Cough Drop", "🩹 Bandage"],
+        ans: 0,
+        explain: "Correct! Willow bark contains the natural ingredient used in Aspirin."
       },
       {
         emoji: "🌵",
-        q: "Which plant has cool green gel inside its leaves to heal skin burns?",
-        choices: [
-          { icon: "🌵", text: "Aloe Vera" },
-          { icon: "🌾", text: "Wheat" },
-          { icon: "🌲", text: "Spruce" }
-        ],
-        ans: 0
+        q: "Which plant has cool green gel inside its leaves to soothe sunburns?",
+        choices: ["🌾 Wheat", "🌵 Aloe Vera", "🥔 Potato", "🌲 Pine"],
+        ans: 1,
+        explain: "Yes! Aloe vera gel cools and heals burned skin."
       },
       {
         emoji: "🛞",
-        q: "Where does natural rubber for bus and airplane tires come from?",
-        choices: [
-          { icon: "🌳", text: "Rubber Tree Sap" },
-          { icon: "🥬", text: "Lettuce Leaves" },
-          { icon: "🥔", text: "Potatoes" }
-        ],
-        ans: 0
+        q: "Natural rubber for bike and car tires comes from which part of a rubber tree?",
+        choices: ["🌸 Petals", "💧 Milky Latex Sap", "🍂 Dead Leaves", "🌰 Acorns"],
+        ans: 1,
+        explain: "Great job! Workers tap rubber trees to collect milky white latex sap."
       },
       {
-        emoji: "⛽",
-        q: "Which crop is used to make ethanol biofuel for cars and trucks?",
-        choices: [
-          { icon: "🌽", text: "Corn & Wheat" },
-          { icon: "🪨", text: "Rocks" },
-          { icon: "🌵", text: "Aloe" }
-        ],
-        ans: 0
-      },
-      {
-        emoji: "🪨",
-        q: "What is coal made from?",
-        choices: [
-          { icon: "🌿", text: "Ancient buried swamp plants" },
-          { icon: "❄️", text: "Frozen snow" },
-          { icon: "☁️", text: "Cotton balls" }
-        ],
-        ans: 0
+        emoji: "🌽",
+        q: "What clean liquid fuel is made from corn and wheat seeds?",
+        choices: ["⛽ Ethanol", "🧊 Ice", "🥛 Milk", "🌊 Saltwater"],
+        ans: 0,
+        explain: "Right! Ethanol is a plant biofuel blended into gasoline."
       },
       {
         emoji: "🌲",
-        q: "How do Alberta foresters care for forests after cutting down trees?",
-        choices: [
-          { icon: "🌱", text: "Plant new baby trees" },
-          { icon: "🏗️", text: "Cover dirt with concrete" },
-          { icon: "🔥", text: "Burn the whole forest" }
-        ],
-        ans: 0
+        q: "How do Alberta forestry workers make sure forests grow back after logging?",
+        choices: ["🔥 Burn the dirt", "🌲 Plant millions of baby seedlings", "🏗️ Pave with concrete", "🧂 Pour salt"],
+        ans: 1,
+        explain: "Awesome! Planting baby tree seedlings keeps Alberta forests healthy for the future."
       }
     ];
 
-    let curQ = 0;
-    let qPoints = 0;
-    let locked = false;
+    let qIdx = 0;
+    let score = 0;
+    let answered = false;
 
-    function renderQ() {
-      locked = false;
-      const item = easyQuiz[curQ];
-      document.getElementById("qCount").textContent = `Question ${curQ + 1} of ${easyQuiz.length}`;
-      document.getElementById("qScore").textContent = `Score: ${qPoints} / ${easyQuiz.length}`;
+    function renderQuiz() {
+      const item = quizData[qIdx];
+      answered = false;
+      document.getElementById("qCount").textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+      document.getElementById("qScore").textContent = `Score: ${score} / ${quizData.length}`;
       document.getElementById("qEmoji").textContent = item.emoji;
       document.getElementById("qText").textContent = item.q;
+      document.getElementById("qFeedback").className = "banner-msg";
       document.getElementById("qNextBtn").style.display = "none";
 
-      const fb = document.getElementById("qFeedback");
-      fb.className = "banner-msg";
-
-      const box = document.getElementById("qChoices");
-      box.innerHTML = "";
-      item.choices.forEach((c, idx) => {
-        const b = document.createElement("button");
-        b.className = "q-choice";
-        b.innerHTML = `<span style="font-size:36px;">${c.icon}</span><span>${c.text}</span>`;
-        b.onclick = () => pickAnswer(idx, b);
-        box.appendChild(b);
+      const grid = document.getElementById("qChoices");
+      grid.innerHTML = "";
+      item.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-choice";
+        btn.textContent = choiceText;
+        btn.onclick = () => checkAnswer(idx, btn);
+        grid.appendChild(btn);
       });
     }
 
-    function pickAnswer(idx, btn) {
-      if (locked) return;
-      locked = true;
+    function checkAnswer(chosenIdx, btn) {
+      if (answered) return;
+      answered = true;
 
-      const item = easyQuiz[curQ];
-      const all = document.querySelectorAll(".q-choice");
-      all.forEach(b => (b.disabled = true));
+      const item = quizData[qIdx];
+      const buttons = document.querySelectorAll(".q-choice");
+      buttons.forEach(b => (b.disabled = true));
 
       const fb = document.getElementById("qFeedback");
-      if (idx === item.ans) {
+      if (chosenIdx === item.ans) {
+        score++;
         btn.classList.add("right");
-        qPoints++;
+        fb.textContent = "✅ " + item.explain;
         fb.className = "banner-msg show ok";
-        fb.textContent = "🎉 Correct! Awesome job!";
-        say("Correct! Awesome job!");
       } else {
         btn.classList.add("wrong");
-        all[item.ans].classList.add("right");
+        buttons[item.ans].classList.add("right");
+        fb.textContent = "❌ " + item.explain;
         fb.className = "banner-msg show no";
-        fb.textContent = `Good try! The answer is ${item.choices[item.ans].text}.`;
-        say(`Good try! The answer is ${item.choices[item.ans].text}.`);
       }
 
-      document.getElementById("qScore").textContent = `Score: ${qPoints} / ${easyQuiz.length}`;
-      const nextB = document.getElementById("qNextBtn");
-      nextB.style.display = "inline-block";
-      nextB.textContent = curQ === easyQuiz.length - 1 ? "Finish Quiz 🏆" : "Next Question ➡";
+      document.getElementById("qScore").textContent = `Score: ${score} / ${quizData.length}`;
+      if (autoVoice) speakText(item.explain);
+
+      const nextBtn = document.getElementById("qNextBtn");
+      nextBtn.style.display = "block";
+      nextBtn.textContent = qIdx < quizData.length - 1 ? "Next Question ➡" : "↺ Play Quiz Again";
     }
 
     function nextQ() {
-      if (curQ < easyQuiz.length - 1) {
-        curQ++;
-        renderQ();
-        if (autoVoice) readQuiz();
+      if (qIdx < quizData.length - 1) {
+        qIdx++;
       } else {
-        document.getElementById("qEmoji").textContent = "🏆";
-        document.getElementById("qText").textContent = `You Finished! You got ${qPoints} out of ${easyQuiz.length}!`;
-        document.getElementById("qChoices").innerHTML = "";
-        const fb = document.getElementById("qFeedback");
-        fb.className = "banner-msg show ok";
-        fb.textContent = "Way to go! You learned all about People and Plants!";
-        say(`You finished! You got ${qPoints} out of ${easyQuiz.length}!`);
-        const nextB = document.getElementById("qNextBtn");
-        nextB.textContent = "↺ Play Again";
-        nextB.onclick = () => {
-          curQ = 0;
-          qPoints = 0;
-          nextB.onclick = nextQ;
-          renderQ();
-        };
+        qIdx = 0;
+        score = 0;
       }
+      renderQuiz();
+      if (autoVoice) readQuiz();
     }
 
     function readQuiz() {
-      const item = easyQuiz[curQ];
-      const opts = item.choices.map(c => c.text).join(", or ");
-      say(`${item.q} Is it: ${opts}?`);
+      const item = quizData[qIdx];
+      speakText(item.q + " " + item.choices.join(", "));
     }
 
-    init();
-    resetGame();
-    renderQ();
+    /* Start Page */
+    goStep(0);
+    renderSortGame();
+    renderQuiz();
   </script>
 </body>
 </html>
