@@ -30,7 +30,7 @@
     }
     header h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
     header p { color: #cbd5e1; max-width: 680px; margin: 0 auto; }
-    main { max-width: 1050px; margin: 2rem auto; padding: 0 1.25rem 4rem; }
+    main { max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 4rem; }
     h2 {
       font-size: 1.35rem;
       color: var(--navy);
@@ -40,8 +40,9 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 1.15rem;
+      align-items: start;
     }
     .card {
       background: var(--card);
@@ -66,20 +67,74 @@
       width: fit-content;
     }
     .badge.sci { background: #dcfce7; color: #15803d; }
-    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--navy); }
-    .lesson-list { list-style: none; margin: 0.5rem 0 0.75rem; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--navy); }
+    details.unit-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 0.65rem;
+      background: #fcfdfe;
+    }
+    details.unit-box[open] {
+      border-color: #99f6e4;
+      background: #ffffff;
+    }
+    details.unit-box summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--teal);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    details.unit-box summary::-webkit-details-marker { display: none; }
+    details.unit-box summary::after {
+      content: "▸";
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: transform 0.15s ease;
+    }
+    details.unit-box[open] summary::after {
+      transform: rotate(90deg);
+    }
+    .unit-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0.35rem 0 0.65rem;
+    }
+    .lesson-list { list-style: none; margin: 0.2rem 0 0; }
     .lesson-list li { margin-bottom: 0.45rem; }
     .lesson-link {
       display: block;
-      padding: 0.55rem 0.75rem;
-      background: #f1f5f9;
+      padding: 0.55rem 0.7rem;
+      background: #eff6ff;
       color: var(--blue);
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.86rem;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #bfdbfe;
     }
     .lesson-link:hover { background: #dbeafe; }
+    .lesson-date {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 0.1rem;
+    }
+    .lesson-pending {
+      display: block;
+      padding: 0.5rem 0.7rem;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+    }
     .coming-soon { font-size: 0.88rem; color: var(--muted); font-style: italic; }
   </style>
 </head>
@@ -104,16 +159,248 @@
         <div>
           <span class="badge">Mathematics 8</span>
           <h3>Grade 8 Math</h3>
-          <p style="font-size:0.85rem; font-weight:700; color:#0f766e; margin-bottom:0.4rem;">
-            Unit 4: Patterns &amp; Algebraic Expressions
-          </p>
-          <ul class="lesson-list">
-            <li>
-              <a class="lesson-link" href="polynomial_terms_elements_step_by_step_guide_tts_practice_lab.html">
-                Lesson 1: Polynomial Terms &amp; Elements Explorer
-              </a>
-            </li>
-          </ul>
+
+          <!-- UNIT 4 -->
+          <details class="unit-box" open>
+            <summary>Unit 4 – Algebra Foundations &amp; Polynomials</summary>
+            <p class="unit-meta">Nov. 25–Jan. 4 (17 days) • Symbolic &amp; Algebra-Tile Models</p>
+            <ul class="lesson-list">
+              <li>
+                <a class="lesson-link" href="polynomial_terms_elements_step_by_step_guide_tts_practice_lab.html">
+                  <span class="lesson-date">Nov. 25–27 • Active</span>
+                  Lesson 1: Variables, Constants, Coefficients, Terms, Exponents &amp; Degree
+                </a>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Nov. 30–Dec. 3 • Coming Soon</span>
+                  Lesson 2: Classifying Monomials, Binomials, Trinomials &amp; Polynomials
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Dec. 7–11 • Coming Soon</span>
+                  Lesson 3: Like Terms &amp; Combining Like Terms (Symbols &amp; Algebra Tiles)
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Dec. 14–17 • Coming Soon</span>
+                  Lesson 4: Adding and Subtracting Polynomials
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Jan. 4 • Coming Soon</span>
+                  Lesson 5: Re-entry Review &amp; Formative Check
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <!-- UNIT 5 -->
+          <details class="unit-box">
+            <summary>Unit 5 – Linear Equations &amp; Inequalities</summary>
+            <p class="unit-meta">Jan. 5–28 (17 days) • Rational Numbers &amp; Number Lines</p>
+            <ul class="lesson-list">
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Jan. 5–7 • Coming Soon</span>
+                  Lesson 1: One-Step and Two-Step Equations with Rational Numbers
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Jan. 11–15 • Coming Soon</span>
+                  Lesson 2: Multi-Step Equations and the Distributive Property
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Jan. 18–22 • Coming Soon</span>
+                  Lesson 3: Rational Coefficients, Variables on Both Sides &amp; Verification
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Jan. 25–28 • Coming Soon</span>
+                  Lesson 4: Inequality Symbols, Number-Line Graphs &amp; Semester 1 Review
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <!-- UNIT 6 -->
+          <details class="unit-box">
+            <summary>Unit 6 – Similarity, Dilations &amp; Scale Factor</summary>
+            <p class="unit-meta">Feb. 1–Mar. 1 (14 days) • Corresponding Measures &amp; Coordinates</p>
+            <ul class="lesson-list">
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Feb. 1–5 • Coming Soon</span>
+                  Lesson 1: Similar and Congruent Figures; Corresponding Sides &amp; Angles
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Feb. 8–11 • Coming Soon</span>
+                  Lesson 2: Scale Factor and Scale Drawings
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Feb. 16–19 • Coming Soon</span>
+                  Lesson 3: Effects of Scale Factor on Length &amp; Area; Dilations on Cartesian Plane
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Mar. 1 • Coming Soon</span>
+                  Lesson 4: Consolidation and Assessment
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <!-- UNIT 7 -->
+          <details class="unit-box">
+            <summary>Unit 7 – Triangle &amp; Pythagorean Theorems</summary>
+            <p class="unit-meta">Mar. 2–22 (14 days) • Angle-Sum, Right Triangles &amp; Converse</p>
+            <ul class="lesson-list">
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Mar. 2–5 • Coming Soon</span>
+                  Lesson 1: Triangle Angle-Sum and Triangle Inequality Theorems
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Mar. 8–11 • Coming Soon</span>
+                  Lesson 2: Right Triangles and the Pythagorean Theorem
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Mar. 15–19 • Coming Soon</span>
+                  Lesson 3: Converse of Pythagorean Theorem, Missing Lengths &amp; Classification
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Mar. 22 • Coming Soon</span>
+                  Lesson 4: Consolidation and Assessment
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <!-- UNIT 8 -->
+          <details class="unit-box">
+            <summary>Unit 8 – Surface Area &amp; 3-D Shapes</summary>
+            <p class="unit-meta">Mar. 23–Apr. 20 (14 days) • Nets, Prisms, Cylinders &amp; Drawings</p>
+            <ul class="lesson-list">
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Mar. 23–25 • Coming Soon</span>
+                  Lesson 1: Polyhedrons, Prisms, Pyramids, Cylinders &amp; Their Attributes
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Apr. 5–9 • Coming Soon</span>
+                  Lesson 2: Nets and Surface Area Using 2-D Models; Valid &amp; Invalid Cube Nets
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Apr. 12–15 • Coming Soon</span>
+                  Lesson 3: Orthographic and Isometric Drawings; 3-D Representations
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Apr. 19–20 • Coming Soon</span>
+                  Lesson 4: Applications, Review, and Assessment
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <!-- UNIT 9 -->
+          <details class="unit-box">
+            <summary>Unit 9 – Linear Functions, Graphs &amp; Slope</summary>
+            <p class="unit-meta">Apr. 21–May 19 (19 days) • y = mx + b, Domain &amp; Range</p>
+            <ul class="lesson-list">
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Apr. 21–23 • Coming Soon</span>
+                  Lesson 1: Cartesian Plane; Linear and Non-Linear Relations
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">Apr. 26–29 • Coming Soon</span>
+                  Lesson 2: Rate of Change and Slope from Graphs and Tables
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">May 3–6 • Coming Soon</span>
+                  Lesson 3: The Form y = mx + b; Slope and Intercepts
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">May 10–14 • Coming Soon</span>
+                  Lesson 4: Equations, Tables, Graphs &amp; Parallel / Perpendicular Lines
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">May 17–19 • Coming Soon</span>
+                  Lesson 5: Contextual Domain and Range; Applications, Review &amp; Assessment
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <!-- UNIT 10 -->
+          <details class="unit-box">
+            <summary>Unit 10 – Statistics and Probability</summary>
+            <p class="unit-meta">May 20–June 16 (17 days) • Distributions &amp; Compound Events</p>
+            <ul class="lesson-list">
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">May 20 • Coming Soon</span>
+                  Lesson 1: Statistical Questions, Samples, and Distributions
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">May 25–28 • Coming Soon</span>
+                  Lesson 2: Bar Graphs, Histograms, and the Shape of a Distribution
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">May 31–June 3 • Coming Soon</span>
+                  Lesson 3: Mean, Median, Mode, and Comparing Samples
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">June 7–11 • Coming Soon</span>
+                  Lesson 4: Sample Spaces; Compound, Independent &amp; Dependent Events
+                </div>
+              </li>
+              <li>
+                <div class="lesson-pending">
+                  <span class="lesson-date">June 14–16 • Coming Soon</span>
+                  Lesson 5: Applications, Review, and Assessment
+                </div>
+              </li>
+            </ul>
+          </details>
         </div>
       </div>
 
