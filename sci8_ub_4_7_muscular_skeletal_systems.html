@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 8 Human Skeletal & Muscular Systems Explorer (Alberta POS Unit B)</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: #eef2f6;
+    color: #1e293b;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #7f1d1d);
+    color: #ffffff;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .header h1 { margin: 0; font-size: 1.35rem; }
+  .header p { margin: 4px 0 0; font-size: 0.88rem; color: #e2e8f0; }
+
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 24px;
+    background: #1e293b;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mode-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mode-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    background: #334155;
+    color: #cbd5e1;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-btn:hover { background: #475569; color: #fff; }
+  .mode-btn.active-skel {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  }
+  .mode-btn.active-musc {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #fca5a5;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.45);
+  }
+  .mode-btn.active-comb {
+    background: #7c3aed;
+    color: #ffffff;
+    border-color: #ddd6fe;
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 24px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: center;
+  }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+  }
+  button:active { transform: scale(0.97); }
+  #btnPrev, #btnNext { background: #0f172a; color: #fff; }
+  #btnPrev:hover, #btnNext:hover { background: #334155; }
+  #btnVoice { background: #2563eb; color: #fff; }
+  #btnVoice.off { background: #64748b; }
+  #btnReplayAudio { background: #e0f2fe; color: #0369a1; }
+  #btnReplayAudio:hover { background: #bae6fd; }
+  select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 0.86rem;
+    max-width: 230px;
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 520px 1fr;
+    gap: 0;
+  }
+  @media (max-width: 960px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .canvas-panel {
+    padding: 16px;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  canvas {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+  }
+  .info-panel {
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  @media (max-width: 600px) {
+    .step-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .step-btn {
+    padding: 8px 9px;
+    border-radius: 8px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+    text-align: center;
+    border: 2px solid transparent;
+  }
+  .step-btn:hover { background: #cbd5e1; }
+  .step-btn.active {
+    background: #1d4ed8;
+    color: #ffffff;
+    border-color: #1e3a8a;
+    box-shadow: 0 3px 8px rgba(29, 78, 216, 0.25);
+  }
+  .step-btn.active-red {
+    background: #b91c1c;
+    color: #ffffff;
+    border-color: #7f1d1d;
+    box-shadow: 0 3px 8px rgba(185, 28, 28, 0.25);
+  }
+  .step-btn.active-purple {
+    background: #6d28d9;
+    color: #ffffff;
+    border-color: #4c1d95;
+    box-shadow: 0 3px 8px rgba(109, 40, 217, 0.25);
+  }
+
+  .job-banner {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border-left: 6px solid #38bdf8;
+    transition: border-color 0.25s;
+  }
+  .job-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .job-banner h2 { margin: 0 0 6px; font-size: 1.3rem; color: #f8fafc; }
+  .job-banner p { margin: 0; font-size: 0.96rem; line-height: 1.52; color: #e2e8f0; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px;
+  }
+  .stat-label { font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+  .stat-val { font-size: 0.89rem; font-weight: 700; color: #0f172a; margin-top: 3px; }
+
+  .metrics-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .metrics-box h3 { margin: 0 0 8px; font-size: 0.92rem; color: #334155; }
+  .bar-row { margin-bottom: 7px; }
+  .bar-header { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; }
+  .bar-bg { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+  .connection-strip {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-size: 0.85rem;
+    line-height: 1.46;
+    color: #0c4a6e;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Human Skeletal &amp; Muscular Systems Explorer</h1>
+      <p>Grade 8 Science • Alberta Program of Studies (Unit B: Cells &amp; Systems — Support, Protection, Movement &amp; Connective Tissues)</p>
+    </div>
+    <div style="background:rgba(15,23,42,0.75);padding:7px 13px;border-radius:8px;font-size:0.84rem;color:#bae6fd;">
+      Switch layers above or click any Bone / Muscle directly
+    </div>
+  </div>
+
+  <!-- Layer Mode Switcher -->
+  <div class="mode-bar">
+    <div class="mode-group">
+      <button class="mode-btn active-skel" id="modeSkel">&#129460; 1. Skeletal System (Bones)</button>
+      <button class="mode-btn" id="modeMusc">&#128170; 2. Muscular System (Muscles)</button>
+      <button class="mode-btn" id="modeComb">&#9881;&#65039; 3. Combined Musculoskeletal System</button>
+    </div>
+    <div style="font-size:0.8rem;color:#94a3b8;font-weight:600;" id="modeHint">
+      Viewing: 206-Bone Internal Framework
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btnPrev">&larr; Previous</button>
+    <button id="btnNext">Next &rarr;</button>
+    <button id="btnVoice">&#128266; Voice: ON</button>
+    <button id="btnReplayAudio">&#128257; Read Again</button>
+    <select id="voiceSelect" title="Choose Narrator Voice">
+      <option value="">Google UK English Male</option>
+    </select>
+  </div>
+
+  <div class="main-grid">
+    <div class="canvas-panel">
+      <canvas id="bodyCanvas" width="480" height="650"></canvas>
+      <div style="font-size:0.8rem;color:#64748b;margin-top:8px;">
+        Click any step button or click directly on a bone, joint, or muscle in the diagram.
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="step-grid" id="stepButtons"></div>
+
+      <div class="job-banner" id="jobBanner">
+        <div class="job-tag" id="jobTag">SKELETAL SYSTEM • STEP 1 OF 7</div>
+        <h2 id="organTitle">1. Cranium &amp; Facial Bones (Skull)</h2>
+        <p id="organJob">
+          The skull consists of 22 fused bones connected by immovable fibrous joints called sutures. It forms a rigid protective helmet around the delicate brain and houses sensory organs for sight, hearing, smell, and taste, while the hinged mandible (jawbone) enables chewing.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label" id="lblStat1">Key Structures</div>
+          <div class="stat-val" id="stat1">Cranium, Mandible, Sutures</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" id="lblStat2">Tissue / Control Type</div>
+          <div class="stat-val" id="stat2">Compact Bone • Immovable/Hinge</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" id="lblStat3">Primary Function</div>
+          <div class="stat-val" id="stat3">Brain Protection &amp; Chewing</div>
+        </div>
+      </div>
+
+      <div class="metrics-box">
+        <h3>Biomechanical Role Emphasis of Selected Structure</h3>
+        <div class="bar-row">
+          <div class="bar-header"><span>Structural Support &amp; Organ Protection</span><span id="valSupp">100%</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="barSupp" style="width:100%;background:#0284c7;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-header"><span>Active Contraction &amp; Lever Movement</span><span id="valMove">20%</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="barMove" style="width:20%;background:#dc2626;"></div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom:0;">
+          <div class="bar-header"><span>Mineral Storage &amp; Blood Cell Production</span><span id="valMarrow">45%</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="barMarrow" style="width:45%;background:#7c3aed;"></div></div>
+        </div>
+      </div>
+
+      <div class="connection-strip" id="connStrip">
+        <strong>&#128279; System-to-System Connection (Alberta Grade 8):</strong>
+        <span id="connText">
+          <strong>Nervous &amp; Digestive Systems:</strong> Shields the brain from impact while anchoring jaw muscles (masseter) for mechanical food breakdown.
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // =========================================================================
+  // DATA FOR ALL 3 MODES: SKELETAL, MUSCULAR, AND COMBINED MUSCULOSKELETAL
+  // =========================================================================
+  var DATASETS = {
+    skeletal: [
+      {
+        short: "1. Skull",
+        tag: "SKELETAL SYSTEM • STEP 1 OF 7",
+        title: "1. Cranium & Facial Bones (Skull)",
+        job: "The skull consists of 22 bones locked together by immovable joints called sutures. It forms a hard protective helmet around the brain and supports the eyes, ears, and nose, while the hinged mandible (lower jaw) moves to chew food.",
+        s1: "Cranium, Mandible, Sutures",
+        s2: "Compact Bone • Immovable & Hinge",
+        s3: "Brain Protection & Chewing",
+        pos: { x: 240, y: 66 },
+        hitBox: { x: 240, y: 66, r: 44 },
+        bars: [100, 20, 45],
+        conn: "<strong>Nervous & Digestive Systems:</strong> Shields the brain from injury while anchoring jaw muscles for mechanical digestion."
+      },
+      {
+        short: "2. Spine",
+        tag: "SKELETAL SYSTEM • STEP 2 OF 7",
+        title: "2. Vertebral Column (Spine)",
+        job: "Made of 33 stacked vertebrae separated by shock-absorbing cartilage discs, the S-curved spine supports the head and upper body, allows flexible bending and twisting, and encloses the delicate spinal cord inside a bony tunnel.",
+        s1: "33 Vertebrae & Cartilage Discs",
+        s2: "Irregular Bone • Gliding Joints",
+        s3: "Posture & Spinal Cord Shield",
+        pos: { x: 240, y: 215 },
+        hitBox: { x: 240, y: 215, r: 34 },
+        bars: [95, 55, 65],
+        conn: "<strong>Nervous System:</strong> Protects the main nerve highway carrying signals between the brain and every body organ."
+      },
+      {
+        short: "3. Rib Cage",
+        tag: "SKELETAL SYSTEM • STEP 3 OF 7",
+        title: "3. Rib Cage & Sternum (Thorax)",
+        job: "Twelve pairs of curved ribs attach to the spine in back and connect via flexible costal cartilage to the sternum (breastbone) in front. This flexible cage protects the heart and lungs while expanding outward every time you inhale.",
+        s1: "24 Ribs, Sternum, Costal Cartilage",
+        s2: "Flat Bones • Semi-Movable",
+        s3: "Heart/Lung Shield & Breathing",
+        pos: { x: 214, y: 185 },
+        hitBox: { x: 214, y: 185, r: 42 },
+        bars: [100, 40, 75],
+        conn: "<strong>Respiratory & Circulatory Systems:</strong> Protects the heart and lungs and expands with intercostal muscles to draw air into the lungs."
+      },
+      {
+        short: "4. Arm & Shoulder",
+        tag: "SKELETAL SYSTEM • STEP 4 OF 7",
+        title: "4. Shoulder Girdle & Arm Bones",
+        job: "The clavicle (collarbone) and scapula (shoulder blade) connect the upper limb to the axial skeleton. The humerus (upper arm) meets the radius and ulna (forearm) at the elbow hinge joint, ending in 27 flexible hand and wrist bones.",
+        s1: "Clavicle, Scapula, Humerus, Radius, Ulna",
+        s2: "Long Bones • Ball-and-Socket & Hinge",
+        s3: "Wide Reach & Precision Grip",
+        pos: { x: 152, y: 232 },
+        hitBox: { x: 152, y: 232, r: 44 },
+        bars: [65, 95, 60],
+        conn: "<strong>Muscular System:</strong> Acts as rigid levers pulled by biceps, triceps, and deltoid muscles to lift, throw, and write."
+      },
+      {
+        short: "5. Pelvis",
+        tag: "SKELETAL SYSTEM • STEP 5 OF 7",
+        title: "5. Pelvic Girdle (Hip Bones)",
+        job: "The basin-shaped pelvis connects the spine to the lower limbs, transferring the entire weight of the upper body onto the legs when standing or walking while cradling the urinary bladder and reproductive organs.",
+        s1: "Ilium, Ischium, Pubis, Sacrum",
+        s2: "Flat/Irregular Bone • Socket Joint",
+        s3: "Weight Transfer & Organ Cradle",
+        pos: { x: 240, y: 314 },
+        hitBox: { x: 240, y: 314, r: 44 },
+        bars: [95, 50, 85],
+        conn: "<strong>Excretory & Reproductive Systems:</strong> Forms a sturdy bony bowl protecting lower abdominal and pelvic organs."
+      },
+      {
+        short: "6. Femur & Leg",
+        tag: "SKELETAL SYSTEM • STEP 6 OF 7",
+        title: "6. Femur, Patella, Tibia & Fibula",
+        job: "The femur (thighbone) is the longest, strongest bone in the human body. At the knee, the patella (kneecap) shields the hinge joint leading to the weight-bearing tibia (shinbone) and slender fibula, anchored by 26 foot bones.",
+        s1: "Femur, Patella, Tibia, Fibula",
+        s2: "Long Bones • Red Bone Marrow",
+        s3: "Locomotion & Blood Cell Factory",
+        pos: { x: 206, y: 425 },
+        hitBox: { x: 206, y: 425, r: 46 },
+        bars: [90, 95, 100],
+        conn: "<strong>Circulatory System:</strong> Red marrow inside the femur produces millions of red blood cells, white blood cells, and platelets every second."
+      },
+      {
+        short: "7. Joints & Marrow",
+        tag: "SKELETAL SYSTEM • STEP 7 OF 7",
+        title: "7. Joint Types, Cartilage & Bone Marrow",
+        job: "Bones meet at specialized joints cushioned by smooth articular cartilage and lubricated by synovial fluid: Ball-and-Socket (shoulder/hip), Hinge (elbow/knee), and Pivot (neck). Inside bones, yellow marrow stores fat and red marrow builds blood cells.",
+        s1: "Hinge, Ball-and-Socket, Pivot, Marrow",
+        s2: "Living Connective Tissue",
+        s3: "Frictionless Motion & Mineral Bank",
+        pos: { x: 274, y: 472 },
+        hitBox: { x: 274, y: 472, r: 42 },
+        bars: [85, 90, 100],
+        conn: "<strong>Endocrine & Circulatory Systems:</strong> Stores 99% of the body's calcium and phosphorus, releasing minerals into blood when needed."
+      }
+    ],
+
+    muscular: [
+      {
+        short: "1. Head & Neck",
+        tag: "MUSCULAR SYSTEM • STEP 1 OF 7",
+        title: "1. Facial, Masseter & Neck Muscles",
+        job: "Over 40 facial muscles attach directly to skin to create expressions, while the powerful masseter muscle closes the jaw with high force to grind food. Sternocleidomastoid muscles on each side of the neck rotate and nod the head.",
+        s1: "Masseter, Orbicularis, Sternocleidomastoid",
+        s2: "Skeletal Muscle • Voluntary",
+        s3: "Chewing, Speech & Head Turning",
+        pos: { x: 240, y: 92 },
+        hitBox: { x: 240, y: 92, r: 38 },
+        bars: [40, 90, 10],
+        conn: "<strong>Digestive & Nervous Systems:</strong> Executes voluntary chewing and blinking directed by cranial nerves."
+      },
+      {
+        short: "2. Chest & Shoulder",
+        tag: "MUSCULAR SYSTEM • STEP 2 OF 7",
+        title: "2. Pectoralis Major & Deltoid Muscles",
+        job: "The fan-shaped pectoralis major pulls the arm forward across the chest (pushing motions), while the rounded deltoid caps the shoulder joint to lift and abduct the arm outward and overhead.",
+        s1: "Pectoralis Major, Deltoids, Trapezius",
+        s2: "Skeletal Muscle • Voluntary",
+        s3: "Arm Lifting, Pushing & Posture",
+        pos: { x: 196, y: 168 },
+        hitBox: { x: 196, y: 168, r: 40 },
+        bars: [55, 95, 10],
+        conn: "<strong>Skeletal System:</strong> Anchors across the clavicle, sternum, and humerus to stabilize and move the shoulder ball-and-socket joint."
+      },
+      {
+        short: "3. Biceps & Triceps",
+        tag: "MUSCULAR SYSTEM • STEP 3 OF 7",
+        title: "3. Biceps Brachii & Triceps (Antagonistic Pair)",
+        job: "Muscles can only pull—never push—so they work in opposing (antagonistic) pairs. When the biceps contracts and shortens, it bends (flexes) the elbow; when the triceps on the back of the arm contracts, it straightens (extends) the elbow.",
+        s1: "Biceps Brachii (Flexor) & Triceps (Extensor)",
+        s2: "Skeletal Muscle • Antagonistic Pair",
+        s3: "Elbow Flexion & Extension",
+        pos: { x: 152, y: 224 },
+        hitBox: { x: 152, y: 224, r: 42 },
+        bars: [35, 100, 10],
+        conn: "<strong>Skeletal System:</strong> Pulls on the radius and ulna forearm bones via tough white tendons to lift objects."
+      },
+      {
+        short: "4. Core & Abs",
+        tag: "MUSCULAR SYSTEM • STEP 4 OF 7",
+        title: "4. Rectus Abdominis, Obliques & Diaphragm",
+        job: "Layered abdominal muscles and obliques compress and protect internal organs, flex the torso, and stabilize the spine. Directly beneath the ribs, the dome-shaped diaphragm contracts downward to pull air into the lungs.",
+        s1: "Rectus Abdominis, Obliques, Diaphragm",
+        s2: "Skeletal Muscle • Core Stabilizers",
+        s3: "Trunk Support & Breathing Power",
+        pos: { x: 240, y: 256 },
+        hitBox: { x: 240, y: 256, r: 42 },
+        bars: [85, 85, 10],
+        conn: "<strong>Respiratory & Digestive Systems:</strong> Powers inhalation via the diaphragm and shields soft stomach and intestinal organs."
+      },
+      {
+        short: "5. Thigh & Calf",
+        tag: "MUSCULAR SYSTEM • STEP 5 OF 7",
+        title: "5. Quadriceps, Hamstrings & Gastrocnemius",
+        job: "In the lower body, the four-part quadriceps on the front of the thigh contract to straighten the knee, working opposite the hamstrings on the back of the thigh. Below the knee, the gastrocnemius (calf) pulls the heel via the Achilles tendon.",
+        s1: "Quadriceps, Hamstrings, Gastrocnemius",
+        s2: "Skeletal Muscle • High Endurance",
+        s3: "Walking, Running & Jumping",
+        pos: { x: 204, y: 405 },
+        hitBox: { x: 204, y: 405, r: 46 },
+        bars: [70, 100, 10],
+        conn: "<strong>Circulatory & Respiratory Systems:</strong> Large leg muscles demand high oxygen and glucose during exercise, increasing heart and breathing rates."
+      },
+      {
+        short: "6. Cardiac Muscle",
+        tag: "MUSCULAR SYSTEM • STEP 6 OF 7",
+        title: "6. Cardiac Muscle (The Heart)",
+        job: "Found exclusively in the walls of the heart, cardiac muscle is striated like skeletal muscle but works involuntarily 24/7 without tiring. Interconnected fibers pass electrical impulses rapidly so all heart chambers beat in rhythm.",
+        s1: "Myocardium (Heart Wall)",
+        s2: "Cardiac Muscle • Involuntary",
+        s3: "Continuous Blood Circulation",
+        pos: { x: 254, y: 184 },
+        hitBox: { x: 254, y: 184, r: 32 },
+        bars: [30, 100, 15],
+        conn: "<strong>Circulatory & Hormonal Systems:</strong> Pumps oxygen and nutrients to all muscles; speeds up instantly when adrenal glands release adrenaline."
+      },
+      {
+        short: "7. Smooth Muscle",
+        tag: "MUSCULAR SYSTEM • STEP 7 OF 7",
+        title: "7. Smooth Muscle (Internal Organs & Vessels)",
+        job: "Non-striated smooth muscle lines the walls of the esophagus, stomach, intestines, bladder, and blood vessels. Controlled automatically by the autonomic nervous system, it produces slow, wave-like peristalsis to move food and regulate blood pressure.",
+        s1: "GI Tract Wall, Bladder, Arteries",
+        s2: "Smooth Muscle • Involuntary",
+        s3: "Peristalsis & Blood Flow Control",
+        pos: { x: 240, y: 312 },
+        hitBox: { x: 240, y: 312, r: 36 },
+        bars: [50, 85, 10],
+        conn: "<strong>Digestive, Excretory & Circulatory Systems:</strong> Squeezes food through the digestive tract and widens or narrows blood vessels."
+      }
+    ],
+
+    combined: [
+      {
+        short: "1. Tendons",
+        tag: "COMBINED SYSTEM • STEP 1 OF 6",
+        title: "1. Tendons: Attaching Muscle to Bone",
+        job: "Tendons are tough, non-elastic cords of fibrous connective tissue that anchor skeletal muscles to bones. When a muscle belly shortens during contraction, its tendon pulls directly on the bone like a cable on a lever.",
+        s1: "Achilles Tendon, Biceps Tendons",
+        s2: "Dense Fibrous Connective Tissue",
+        s3: "Transfers Muscle Pull to Bone",
+        pos: { x: 146, y: 252 },
+        hitBox: { x: 146, y: 252, r: 42 },
+        bars: [80, 100, 20],
+        conn: "<strong>Musculoskeletal Link:</strong> Without tendons, muscle contractions would simply bunch up in place without moving the skeleton."
+      },
+      {
+        short: "2. Ligaments",
+        tag: "COMBINED SYSTEM • STEP 2 OF 6",
+        title: "2. Ligaments: Holding Bone to Bone",
+        job: "Ligaments are strong, slightly elastic bands of connective tissue that strap bones together across movable joints (such as the ACL and MCL in the knee), preventing joints from bending backward or dislocating.",
+        s1: "Knee Ligaments (ACL/MCL), Joint Capsules",
+        s2: "Elastic Fibrous Connective Tissue",
+        s3: "Joint Stability & Alignment",
+        pos: { x: 206, y: 472 },
+        hitBox: { x: 206, y: 472, r: 40 },
+        bars: [100, 65, 15],
+        conn: "<strong>Skeletal & Muscular Coordination:</strong> Keeps bones aligned at the hinge joint while quadriceps and hamstrings bend and straighten the leg."
+      },
+      {
+        short: "3. Cartilage",
+        tag: "COMBINED SYSTEM • STEP 3 OF 6",
+        title: "3. Articular Cartilage & Joint Cushioning",
+        job: "Articular cartilage coats the ends of bones inside joints with a smooth, rubbery cushion that absorbs shock and prevents bone-on-bone grinding when muscles pull bones through thousands of daily movements.",
+        s1: "Knee Meniscus, Spinal Discs, Rib Cartilage",
+        s2: "Flexible Cartilage Tissue",
+        s3: "Shock Absorption & Low Friction",
+        pos: { x: 274, y: 472 },
+        hitBox: { x: 274, y: 472, r: 40 },
+        bars: [95, 70, 20],
+        conn: "<strong>Skeletal Protection:</strong> Protects bone ends from wearing down under the high compressive forces generated by contracting muscles."
+      },
+      {
+        short: "4. Antagonistic Pairs",
+        tag: "COMBINED SYSTEM • STEP 4 OF 6",
+        title: "4. Antagonistic Muscle-Bone Levers",
+        job: "Because muscle fibers can only pull (contract) and relax—never push—every movable joint requires two opposing muscle groups: a flexor (such as the biceps) to bend the joint and an extensor (such as the triceps) to straighten it.",
+        s1: "Biceps/Triceps & Quads/Hamstrings",
+        s2: "First- & Third-Class Body Levers",
+        s3: "Two-Way Controlled Movement",
+        pos: { x: 328, y: 224 },
+        hitBox: { x: 328, y: 224, r: 44 },
+        bars: [65, 100, 15],
+        conn: "<strong>Nervous, Muscular & Skeletal Systems:</strong> The brain sends alternating signals—contracting one muscle while relaxing its partner."
+      },
+      {
+        short: "5. Posture & Core",
+        tag: "COMBINED SYSTEM • STEP 5 OF 6",
+        title: "5. Axial Skeleton & Core Muscle Balance",
+        job: "Standing upright against gravity requires continuous teamwork between the S-curved vertebral column (bones) and deep back and abdominal muscles (erector spinae and abs) making tiny automatic adjustments.",
+        s1: "Spine, Pelvis, Erector Spinae, Abs",
+        s2: "Postural Support System",
+        s3: "Balance & Upright Gravity Resistance",
+        pos: { x: 240, y: 235 },
+        hitBox: { x: 240, y: 235, r: 42 },
+        bars: [100, 85, 50],
+        conn: "<strong>Nervous System (Cerebellum):</strong> Inner ear balance sensors and the cerebellum coordinate spine and core muscles to keep you upright."
+      },
+      {
+        short: "6. Body Heat & Calcium",
+        tag: "COMBINED SYSTEM • STEP 6 OF 6",
+        title: "6. Calcium & Thermoregulation Partnership",
+        job: "Bones store 99% of the body's calcium—the exact mineral ion required to trigger muscle fiber contraction! In return, active skeletal muscles generate up to 85% of body heat (and shiver when cold) to keep internal organs at 37°C.",
+        s1: "Bone Calcium Bank & Muscle Fibers",
+        s2: "Metabolic & Mineral Homeostasis",
+        s3: "Muscle Contraction & 37°C Body Heat",
+        pos: { x: 274, y: 388 },
+        hitBox: { x: 274, y: 388, r: 44 },
+        bars: [85, 95, 100],
+        conn: "<strong>Endocrine & Circulatory Systems:</strong> Parathyroid hormone releases bone calcium into blood so muscles can fire, while blood distributes muscle heat."
+      }
+    ]
+  };
+
+  var currentMode = "skeletal";
+  var currentStageIndex = 0;
+  var markerPos = { x: 240, y: 66 };
+  var targetPos = { x: 240, y: 66 };
+  var isTransitioning = false;
+  var pulseTimer = 1.8;
+  var voiceEnabled = true;
+  var selectedVoice = null;
+  var lastTime = 0;
+  var animClock = 0;
+
+  var canvas = document.getElementById("bodyCanvas");
+  var ctx = canvas.getContext("2d");
+  var modeSkel = document.getElementById("modeSkel");
+  var modeMusc = document.getElementById("modeMusc");
+  var modeComb = document.getElementById("modeComb");
+  var modeHint = document.getElementById("modeHint");
+  var btnPrev = document.getElementById("btnPrev");
+  var btnNext = document.getElementById("btnNext");
+  var btnVoice = document.getElementById("btnVoice");
+  var btnReplayAudio = document.getElementById("btnReplayAudio");
+  var voiceSelect = document.getElementById("voiceSelect");
+  var stepButtonsWrap = document.getElementById("stepButtons");
+
+  // Load Google UK English Male by default
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    var voices = window.speechSynthesis.getVoices();
+    if (!voices || voices.length === 0) return;
+
+    voiceSelect.innerHTML = "";
+    var bestIdx = 0;
+
+    voices.forEach(function(v, idx) {
+      var opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = v.name + " (" + v.lang + ")";
+      voiceSelect.appendChild(opt);
+
+      if (v.name.toLowerCase().indexOf("google uk english male") !== -1) {
+        bestIdx = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIdx;
+    selectedVoice = voices[bestIdx] || null;
+  }
+
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  voiceSelect.onchange = function() {
+    if (!("speechSynthesis" in window)) return;
+    var voices = window.speechSynthesis.getVoices();
+    selectedVoice = voices[parseInt(voiceSelect.value, 10)] || null;
+    speakCurrent();
+  };
+
+  function speakCurrent() {
+    if (!voiceEnabled || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var st = DATASETS[currentMode][currentStageIndex];
+      var utter = new SpeechSynthesisUtterance(st.title + ". " + st.job);
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.pitch = 1.0;
+      utter.rate = 1.12;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function buildStepButtons() {
+    stepButtonsWrap.innerHTML = "";
+    var list = DATASETS[currentMode];
+    list.forEach(function(st, idx) {
+      var btn = document.createElement("button");
+      btn.className = "step-btn";
+      btn.textContent = st.short;
+      btn.onclick = function() {
+        selectStep(idx, true);
+      };
+      stepButtonsWrap.appendChild(btn);
+    });
+  }
+
+  function setMode(newMode, allowSpeech) {
+    currentMode = newMode;
+    modeSkel.className = "mode-btn" + (newMode === "skeletal" ? " active-skel" : "");
+    modeMusc.className = "mode-btn" + (newMode === "muscular" ? " active-musc" : "");
+    modeComb.className = "mode-btn" + (newMode === "combined" ? " active-comb" : "");
+
+    var banner = document.getElementById("jobBanner");
+    var tag = document.getElementById("jobTag");
+    var connStrip = document.getElementById("connStrip");
+
+    if (newMode === "skeletal") {
+      modeHint.textContent = "Viewing: 206-Bone Internal Framework";
+      banner.style.borderLeftColor = "#38bdf8";
+      tag.style.color = "#7dd3fc";
+      connStrip.style.background = "#f0f9ff";
+      connStrip.style.borderColor = "#bae6fd";
+      connStrip.style.color = "#0c4a6e";
+    } else if (newMode === "muscular") {
+      modeHint.textContent = "Viewing: Skeletal, Cardiac & Smooth Muscles";
+      banner.style.borderLeftColor = "#f87171";
+      tag.style.color = "#fca5a5";
+      connStrip.style.background = "#fef2f2";
+      connStrip.style.borderColor = "#fecaca";
+      connStrip.style.color = "#7f1d1d";
+    } else {
+      modeHint.textContent = "Viewing: Bones + Muscles + Tendons + Ligaments";
+      banner.style.borderLeftColor = "#c084fc";
+      tag.style.color = "#e9d5ff";
+      connStrip.style.background = "#faf5ff";
+      connStrip.style.borderColor = "#e9d5ff";
+      connStrip.style.color = "#581c87";
+    }
+
+    buildStepButtons();
+    selectStep(0, allowSpeech);
+  }
+
+  function selectStep(idx, allowSpeech) {
+    var list = DATASETS[currentMode];
+    if (idx < 0) idx = 0;
+    if (idx >= list.length) idx = list.length - 1;
+
+    currentStageIndex = idx;
+    var st = list[idx];
+    targetPos = { x: st.pos.x, y: st.pos.y };
+    isTransitioning = true;
+    pulseTimer = 2.2;
+
+    document.getElementById("jobTag").textContent = st.tag;
+    document.getElementById("organTitle").textContent = st.title;
+    document.getElementById("organJob").textContent = st.job;
+    document.getElementById("stat1").textContent = st.s1;
+    document.getElementById("stat2").textContent = st.s2;
+    document.getElementById("stat3").textContent = st.s3;
+
+    document.getElementById("valSupp").textContent = st.bars[0] + "%";
+    document.getElementById("barSupp").style.width = st.bars[0] + "%";
+    document.getElementById("valMove").textContent = st.bars[1] + "%";
+    document.getElementById("barMove").style.width = st.bars[1] + "%";
+    document.getElementById("valMarrow").textContent = st.bars[2] + "%";
+    document.getElementById("barMarrow").style.width = st.bars[2] + "%";
+    document.getElementById("connText").innerHTML = st.conn;
+
+    var activeClass = currentMode === "skeletal" ? "active" : (currentMode === "muscular" ? "active-red" : "active-purple");
+    var btns = stepButtonsWrap.children;
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = "step-btn" + (i === idx ? " " + activeClass : "");
+    }
+
+    if (allowSpeech) {
+      speakCurrent();
+    }
+  }
+
+  modeSkel.onclick = function() { setMode("skeletal", true); };
+  modeMusc.onclick = function() { setMode("muscular", true); };
+  modeComb.onclick = function() { setMode("combined", true); };
+
+  btnPrev.onclick = function() { selectStep(currentStageIndex - 1, true); };
+  btnNext.onclick = function() { selectStep(currentStageIndex + 1, true); };
+  btnReplayAudio.onclick = function() {
+    pulseTimer = 1.8;
+    speakCurrent();
+  };
+
+  btnVoice.onclick = function() {
+    voiceEnabled = !voiceEnabled;
+    if (voiceEnabled) {
+      btnVoice.innerHTML = "&#128266; Voice: ON";
+      btnVoice.classList.remove("off");
+      speakCurrent();
+    } else {
+      btnVoice.innerHTML = "&#128263; Voice: OFF";
+      btnVoice.classList.add("off");
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+  };
+
+  canvas.onclick = function(e) {
+    var rect = canvas.getBoundingClientRect();
+    var scaleX = canvas.width / rect.width;
+    var scaleY = canvas.height / rect.height;
+    var mx = (e.clientX - rect.left) * scaleX;
+    var my = (e.clientY - rect.top) * scaleY;
+
+    var list = DATASETS[currentMode];
+    var bestIdx = -1;
+    var bestDist = 9999;
+    list.forEach(function(st, idx) {
+      var dx = mx - st.hitBox.x;
+      var dy = my - st.hitBox.y;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist <= st.hitBox.r && dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+
+    if (bestIdx !== -1) {
+      selectStep(bestIdx, true);
+    }
+  };
+
+  // =========================================================================
+  // DRAWING FUNCTIONS FOR SKELETON, MUSCLES & COMBINED ANATOMY
+  // =========================================================================
+  function drawBodyOutline() {
+    ctx.save();
+    ctx.fillStyle = "rgba(226, 232, 240, 0.45)";
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1.8;
+
+    // Head
+    ctx.beginPath();
+    ctx.ellipse(240, 64, 34, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Neck, Shoulders, Torso, Arms & Legs silhouette
+    ctx.beginPath();
+    ctx.moveTo(222, 104);
+    ctx.lineTo(222, 128);
+    ctx.lineTo(164, 142); // Left shoulder
+    ctx.lineTo(132, 248); // Left elbow
+    ctx.lineTo(116, 336); // Left hand
+    ctx.lineTo(136, 342);
+    ctx.lineTo(156, 256);
+    ctx.lineTo(182, 185);
+    ctx.lineTo(186, 326); // Left hip
+    ctx.lineTo(184, 470); // Left knee
+    ctx.lineTo(188, 608); // Left ankle/foot
+    ctx.lineTo(214, 608);
+    ctx.lineTo(222, 472);
+    ctx.lineTo(234, 346);
+    ctx.lineTo(246, 346);
+    ctx.lineTo(258, 472);
+    ctx.lineTo(266, 608); // Right ankle/foot
+    ctx.lineTo(292, 608);
+    ctx.lineTo(296, 470); // Right knee
+    ctx.lineTo(294, 326); // Right hip
+    ctx.lineTo(298, 185);
+    ctx.lineTo(324, 256);
+    ctx.lineTo(344, 342); // Right hand
+    ctx.lineTo(364, 336);
+    ctx.lineTo(348, 248); // Right elbow
+    ctx.lineTo(316, 142); // Right shoulder
+    ctx.lineTo(258, 128);
+    ctx.lineTo(258, 104);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSkeletonLayer(alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    var boneFill = "#f8fafc";
+    var boneStroke = "#475569";
+
+    // 1. Skull (Cranium & Mandible)
+    ctx.fillStyle = (currentMode === "skeletal" && currentStageIndex === 0) ? "#e0f2fe" : boneFill;
+    ctx.strokeStyle = boneStroke;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(240, 56, 27, 31, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Eye sockets & nasal cavity
+    ctx.fillStyle = "#334155";
+    ctx.beginPath();
+    ctx.arc(229, 58, 5.5, 0, Math.PI * 2);
+    ctx.arc(251, 58, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(240, 63); ctx.lineTo(236, 72); ctx.lineTo(244, 72); ctx.closePath();
+    ctx.fill();
+
+    // Mandible (Jaw)
+    ctx.fillStyle = boneFill;
+    ctx.beginPath();
+    ctx.moveTo(222, 74);
+    ctx.lineTo(226, 94);
+    ctx.quadraticCurveTo(240, 101, 254, 94);
+    ctx.lineTo(258, 74);
+    ctx.stroke();
+
+    // 2. Vertebral Column (Spine)
+    for (var v = 0; v < 15; v++) {
+      var vy = 104 + v * 13.5;
+      ctx.fillStyle = (currentMode === "skeletal" && currentStageIndex === 1) ? "#bae6fd" : "#f1f5f9";
+      ctx.strokeStyle = boneStroke;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(233, vy, 14, 10, 3);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 3. Rib Cage & Sternum
+    ctx.strokeStyle = (currentMode === "skeletal" && currentStageIndex === 2) ? "#0284c7" : "#64748b";
+    ctx.lineWidth = 4.2;
+    for (var r = 0; r < 6; r++) {
+      var ry = 148 + r * 14;
+      var rw = 36 + Math.sin((r / 5) * Math.PI) * 14;
+      ctx.beginPath();
+      ctx.moveTo(235, ry);
+      ctx.quadraticCurveTo(235 - rw, ry - 4, 235 - rw * 0.7, ry + 11);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(245, ry);
+      ctx.quadraticCurveTo(245 + rw, ry - 4, 245 + rw * 0.7, ry + 11);
+      ctx.stroke();
+    }
+    // Sternum
+    ctx.fillStyle = "#e2e8f0";
+    ctx.strokeStyle = boneStroke;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(236, 144, 8, 66, 4);
+    ctx.fill();
+    ctx.stroke();
+
+    // 4. Clavicles & Shoulders
+    ctx.strokeStyle = boneStroke;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(234, 138); ctx.lineTo(174, 144);
+    ctx.moveTo(246, 138); ctx.lineTo(306, 144);
+    ctx.stroke();
+
+    // 5. Arms (Humerus, Radius, Ulna, Hands)
+    ctx.lineWidth = 6.5;
+    ctx.strokeStyle = "#94a3b8";
+    // Left Humerus
+    ctx.beginPath(); ctx.moveTo(172, 146); ctx.lineTo(148, 236); ctx.stroke();
+    // Left Radius & Ulna
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(146, 240); ctx.lineTo(126, 322); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(151, 240); ctx.lineTo(132, 322); ctx.stroke();
+
+    // Right Humerus
+    ctx.lineWidth = 6.5;
+    ctx.beginPath(); ctx.moveTo(308, 146); ctx.lineTo(332, 236); ctx.stroke();
+    // Right Radius & Ulna
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(329, 240); ctx.lineTo(348, 322); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(334, 240); ctx.lineTo(354, 322); ctx.stroke();
+
+    // 6. Pelvis
+    ctx.fillStyle = (currentMode === "skeletal" && currentStageIndex === 4) ? "#bae6fd" : "#f1f5f9";
+    ctx.strokeStyle = boneStroke;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(202, 296);
+    ctx.quadraticCurveTo(240, 312, 278, 296);
+    ctx.lineTo(284, 332);
+    ctx.quadraticCurveTo(240, 346, 196, 332);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 7. Legs (Femur, Patella, Tibia, Fibula)
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 8;
+    // Left & Right Femurs
+    ctx.beginPath(); ctx.moveTo(204, 334); ctx.lineTo(204, 466); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(276, 334); ctx.lineTo(276, 466); ctx.stroke();
+
+    // Patellas (Kneecaps)
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = boneStroke;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(204, 472, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(276, 472, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Tibia & Fibula
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 5.5;
+    ctx.beginPath(); ctx.moveTo(204, 480); ctx.lineTo(202, 594); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(276, 480); ctx.lineTo(278, 594); ctx.stroke();
+    ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.moveTo(196, 482); ctx.lineTo(195, 592); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(284, 482); ctx.lineTo(285, 592); ctx.stroke();
+
+    // Joint Cartilage Pads (Highlighted in Skeletal Step 7 or Combined Mode)
+    if ((currentMode === "skeletal" && currentStageIndex === 6) || currentMode === "combined") {
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.arc(172, 146, 5, 0, Math.PI * 2); // Shoulder joint
+      ctx.arc(148, 238, 4.5, 0, Math.PI * 2); // Elbow joint
+      ctx.arc(204, 472, 5, 0, Math.PI * 2); // Left knee cartilage
+      ctx.arc(276, 472, 5, 0, Math.PI * 2); // Right knee cartilage
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function drawMuscularLayer(alpha, timeSec) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Animated bicep flex when Biceps/Triceps step or Antagonistic Pairs is selected
+    var flex = 0;
+    if (((currentMode === "muscular" && currentStageIndex === 2) ||
+         (currentMode === "combined" && currentStageIndex === 3)) && pulseTimer > 0) {
+      flex = Math.abs(Math.sin(timeSec * 6)) * 4.5;
+    }
+
+    // 1. Neck & Masseter Muscles
+    ctx.fillStyle = "#dc2626";
+    ctx.strokeStyle = "#7f1d1d";
+    ctx.lineWidth = 1.4;
+    // Masseter jaw muscles
+    ctx.beginPath();
+    ctx.ellipse(219, 76, 4, 9, 0.1, 0, Math.PI * 2);
+    ctx.ellipse(261, 76, 4, 9, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+    // Neck Sternocleidomastoids
+    ctx.beginPath();
+    ctx.moveTo(222, 98); ctx.lineTo(234, 134); ctx.lineTo(226, 134); ctx.closePath();
+    ctx.moveTo(258, 98); ctx.lineTo(246, 134); ctx.lineTo(254, 134); ctx.closePath();
+    ctx.fill();
+
+    // 2. Deltoids (Shoulder Caps)
+    ctx.fillStyle = "#b91c1c";
+    ctx.beginPath();
+    ctx.ellipse(170, 152, 13, 18, 0.35, 0, Math.PI * 2);
+    ctx.ellipse(310, 152, 13, 18, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 3. Pectoralis Major (Chest)
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath();
+    ctx.roundRect(188, 144, 48, 36, 10);
+    ctx.roundRect(244, 144, 48, 36, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    // 4. Cardiac Muscle (Heart silhouette inside chest)
+    if (currentMode === "muscular" && currentStageIndex === 5) {
+      var beat = 1 + Math.sin(timeSec * 10) * 0.12;
+      ctx.save();
+      ctx.translate(254, 184);
+      ctx.scale(beat, beat);
+      ctx.fillStyle = "#fde047";
+      ctx.strokeStyle = "#7f1d1d";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5. Biceps & Triceps (Upper Arms)
+    ctx.fillStyle = "#ef4444";
+    // Left Biceps (bulges when flexing)
+    ctx.beginPath();
+    ctx.ellipse(158, 198, 9 + flex, 24, 0.25, 0, Math.PI * 2);
+    // Right Biceps
+    ctx.ellipse(322, 198, 9 + flex, 24, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // White Tendons in Combined Mode (Step 1)
+    if (currentMode === "combined") {
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(152, 220); ctx.lineTo(146, 248); // Left biceps tendon
+      ctx.moveTo(328, 220); ctx.lineTo(334, 248); // Right biceps tendon
+      ctx.moveTo(204, 452); ctx.lineTo(204, 484); // Left patellar tendon
+      ctx.moveTo(276, 452); ctx.lineTo(276, 484); // Right patellar tendon
+      ctx.stroke();
+    }
+
+    // 6. Rectus Abdominis & Obliques (Core)
+    ctx.fillStyle = "#dc2626";
+    for (var ab = 0; ab < 3; ab++) {
+      var ay = 192 + ab * 26;
+      ctx.beginPath();
+      ctx.roundRect(216, ay, 21, 21, 5);
+      ctx.roundRect(243, ay, 21, 21, 5);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Smooth Muscle Highlight (GI tract loop when Muscular Step 7 is active)
+    if (currentMode === "muscular" && currentStageIndex === 6) {
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(240, 272);
+      ctx.bezierCurveTo(268, 282, 268, 306, 214, 314);
+      ctx.bezierCurveTo(266, 322, 266, 342, 222, 348);
+      ctx.stroke();
+    }
+
+    // 7. Quadriceps (Thighs) & Gastrocnemius (Calves)
+    ctx.fillStyle = "#b91c1c";
+    // Left & Right Quadriceps
+    ctx.beginPath();
+    ctx.ellipse(202, 396, 17, 54, 0.04, 0, Math.PI * 2);
+    ctx.ellipse(278, 396, 17, 54, -0.04, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Left & Right Calves
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath();
+    ctx.ellipse(200, 526, 12, 38, 0.03, 0, Math.PI * 2);
+    ctx.ellipse(280, 526, 12, 38, -0.03, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Muscle Striation Fiber Lines
+    ctx.strokeStyle = "rgba(254, 202, 202, 0.45)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(202, 355); ctx.lineTo(202, 438);
+    ctx.moveTo(278, 355); ctx.lineTo(278, 438);
+    ctx.moveTo(196, 162); ctx.lineTo(230, 162);
+    ctx.moveTo(250, 162); ctx.lineTo(284, 162);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawLabelsAndMarker(timeSec) {
+    ctx.save();
+    ctx.font = "600 10.5px Segoe UI, sans-serif";
+    ctx.fillStyle = "#1e293b";
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 1;
+
+    function labelWithLine(text, lx, ly, px, py) {
+      ctx.beginPath();
+      ctx.moveTo(lx + (lx < px ? ctx.measureText(text).width + 4 : -4), ly - 4);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+      ctx.fillText(text, lx, ly);
+    }
+
+    if (currentMode === "skeletal") {
+      labelWithLine("1. Skull (Cranium)", 28, 56, 212, 56);
+      labelWithLine("2. Vertebral Spine", 326, 215, 248, 215);
+      labelWithLine("3. Rib Cage", 32, 185, 198, 185);
+      labelWithLine("4. Humerus & Radius", 18, 236, 148, 236);
+      labelWithLine("5. Pelvis", 336, 314, 282, 314);
+      labelWithLine("6. Femur & Tibia", 24, 425, 194, 425);
+      labelWithLine("7. Knee Hinge Joint", 326, 472, 282, 472);
+    } else if (currentMode === "muscular") {
+      labelWithLine("1. Masseter & Neck", 24, 88, 216, 88);
+      labelWithLine("2. Pectorals & Deltoid", 16, 164, 174, 164);
+      labelWithLine("3. Biceps & Triceps", 18, 224, 150, 224);
+      labelWithLine("4. Abdominals & Core", 326, 256, 264, 256);
+      labelWithLine("5. Quadriceps & Calf", 18, 405, 186, 405);
+      labelWithLine("6. Cardiac (Heart)", 326, 184, 266, 184);
+      labelWithLine("7. Smooth Muscle", 326, 312, 264, 312);
+    } else {
+      labelWithLine("1. Tendons (Muscle-Bone)", 12, 252, 146, 252);
+      labelWithLine("2. Ligaments (Bone-Bone)", 12, 472, 198, 472);
+      labelWithLine("3. Joint Cartilage", 326, 472, 282, 472);
+      labelWithLine("4. Antagonistic Pair", 326, 224, 326, 206);
+      labelWithLine("5. Spine + Core Balance", 12, 215, 232, 215);
+      labelWithLine("6. Calcium & Body Heat", 326, 388, 294, 388);
+    }
+    ctx.restore();
+
+    // Glowing Interactive Marker
+    var markerColor = currentMode === "skeletal" ? "#0284c7" : (currentMode === "muscular" ? "#dc2626" : "#7c3aed");
+    ctx.save();
+    ctx.shadowColor = markerColor;
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = markerColor;
+    ctx.beginPath();
+    var r = pulseTimer > 0 ? 8.5 + Math.sin(timeSec * 12) * 1.5 : 8.5;
+    ctx.arc(markerPos.x, markerPos.y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function loop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    var dt = (timestamp - lastTime) / 1000;
+    lastTime = timestamp;
+    animClock += dt;
+
+    if (pulseTimer > 0) {
+      pulseTimer = Math.max(0, pulseTimer - dt);
+    }
+
+    if (isTransitioning) {
+      var dx = targetPos.x - markerPos.x;
+      var dy = targetPos.y - markerPos.y;
+      if (Math.hypot(dx, dy) < 1) {
+        markerPos.x = targetPos.x;
+        markerPos.y = targetPos.y;
+        isTransitioning = false;
+      } else {
+        markerPos.x += dx * Math.min(1, dt * 8);
+        markerPos.y += dy * Math.min(1, dt * 8);
+      }
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawBodyOutline();
+
+    if (currentMode === "skeletal") {
+      drawSkeletonLayer(1.0);
+    } else if (currentMode === "muscular") {
+      drawSkeletonLayer(0.22); // Faint reference skeleton behind muscles
+      drawMuscularLayer(0.95, animClock);
+    } else {
+      // Combined Musculoskeletal View: Full skeleton + translucent muscles + tendons/ligaments
+      drawSkeletonLayer(1.0);
+      drawMuscularLayer(0.68, animClock);
+    }
+
+    drawLabelsAndMarker(animClock);
+    requestAnimationFrame(loop);
+  }
+
+  setMode("skeletal", false);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
