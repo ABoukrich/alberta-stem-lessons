@@ -549,7 +549,7 @@
       font-weight: 800;
     }
 
-    /* Picture Quiz & Question Navigator */
+    /* Picture Quiz & Progressive Difficulty Badges */
     .quiz-box {
       background: var(--surface);
       border: 2px solid var(--border);
@@ -600,20 +600,38 @@
       outline-offset: 1px;
     }
 
+    .level-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+    }
+
+    .lvl-1 { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+    .lvl-2 { background: #dbeafe; color: #1e40af; border: 1.5px solid #93c5fd; }
+    .lvl-3 { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; }
+    .lvl-4 { background: #f3e8ff; color: #5b21b6; border: 1.5px solid #d8b4fe; }
+    .lvl-5 { background: #ffe4e6; color: #9f1239; border: 1.5px solid #fda4af; }
+
     .quiz-emoji-banner {
-      font-size: 60px;
-      margin: 8px 0;
+      font-size: 56px;
+      margin: 6px 0;
     }
 
     .quiz-prompt {
-      font-size: 1.32rem;
+      font-size: 1.24rem;
       font-weight: 800;
-      margin-bottom: 16px;
+      max-width: 780px;
+      margin: 0 auto 16px;
+      line-height: 1.45;
     }
 
     .quiz-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -622,14 +640,16 @@
       background: var(--soft);
       border: 3px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
-      font-size: 1.08rem;
+      padding: 15px;
+      font-size: 1.02rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      line-height: 1.35;
     }
 
     .q-choice:hover:not(:disabled) {
@@ -658,12 +678,15 @@
     }
 
     .banner-msg {
-      padding: 14px;
+      padding: 14px 18px;
       border-radius: 12px;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       margin-bottom: 14px;
       display: none;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .banner-msg.show {
@@ -695,14 +718,14 @@
         <div class="brand-logo">🌱</div>
         <div>
           <h1>People &amp; Plants (Visual Guide)</h1>
-          <p>Alberta Science 7 • Tap Pictures, Practice &amp; Save Progress</p>
+          <p>Alberta Science 7 • Tap Pictures, Think Deeper &amp; Save Progress</p>
         </div>
       </div>
 
       <div class="nav-pills">
         <button class="nav-btn active" id="nav-learn" onclick="openTab('learn', this)">1. Picture Lessons</button>
         <button class="nav-btn" id="nav-sort" onclick="openTab('sort', this)">2. Picture Sort</button>
-        <button class="nav-btn" id="nav-quiz" onclick="openTab('quiz', this)">3. Practice Quiz (20)</button>
+        <button class="nav-btn" id="nav-quiz" onclick="openTab('quiz', this)">3. Thinking Ladder (20)</button>
       </div>
 
       <div class="header-actions">
@@ -718,7 +741,7 @@
       <div class="progress-badges">
         <span class="p-badge" id="progLessons">📖 Lessons Viewed: 1 / 8</span>
         <span class="p-badge" id="progSort">🎯 Picture Sort: 0 / 8</span>
-        <span class="p-badge" id="progQuiz">⭐ Practice Quiz: 0 / 20</span>
+        <span class="p-badge" id="progQuiz">⭐ Thinking Quiz: 0 / 20</span>
       </div>
       <span class="save-status" id="saveStatus">💾 Progress saved on this Chromebook</span>
     </div>
@@ -799,7 +822,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: 20-QUESTION PRACTICE QUIZ -->
+    <!-- TAB 3: 20-QUESTION PROGRESSIVE THINKING LADDER -->
     <section id="panel-quiz" class="panel">
       <div class="quiz-box">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
@@ -809,6 +832,10 @@
 
         <!-- Question Jump Strip (shows saved green/red answers) -->
         <div class="q-nav-strip" id="qNavStrip"></div>
+
+        <div>
+          <span class="level-pill lvl-1" id="qLevelBadge">Level 1 • Foundation</span>
+        </div>
 
         <div class="quiz-emoji-banner" id="qEmoji">🌱</div>
         <div class="quiz-prompt" id="qText">Question text</div>
@@ -870,7 +897,7 @@
     }
 
     /* =====================================================================
-       LESSON DATA
+       LESSON DATA (PARTS 1–8)
        ===================================================================== */
     const lessons = [
       {
@@ -1309,7 +1336,7 @@
     ];
 
     /* =====================================================================
-       SORTING ITEMS & 20 PRACTICE QUIZ QUESTIONS
+       SORTING ITEMS & 20-QUESTION PROGRESSIVE THINKING LADDER (Q1 → Q20)
        ===================================================================== */
     const sortItems = [
       { id: "s1", label: "🍞 Wheat Bread", cat: "Food" },
@@ -1323,152 +1350,281 @@
     ];
 
     const quizData = [
+      /* --- LEVEL 1: FOUNDATION & OBSERVATION (Q1–Q4) --- */
       {
+        level: 1,
+        levelLabel: "Level 1 • Foundation & Observation",
         emoji: "🍃",
-        q: "1. What gas do green plant leaves make that humans need to breathe?",
-        choices: ["🌬️ Oxygen", "💨 Smoke", "🪨 Dust", "🛢️ Oil"],
+        q: "1. During sunny days, green plant leaves take in carbon dioxide from the air. What essential gas do they release back out for animals and humans?",
+        choices: ["🌬️ Oxygen", "💨 Carbon monoxide", "🪨 Nitrogen dust", "🛢️ Natural gas"],
         ans: 0,
-        explain: "Correct! Leaves take in carbon dioxide and release fresh oxygen."
+        explain: "Correct! Using sunlight, green leaves convert carbon dioxide and water into food and release fresh oxygen."
       },
       {
-        emoji: "🌱",
-        q: "2. Which plant part holds the soil so rain does not wash it away?",
-        choices: ["🌸 Flower", "🌱 Roots", "🍎 Fruit", "🍃 Leaf"],
-        ans: 1,
-        explain: "Yes! Strong roots anchor the plant and hold soil in place."
-      },
-      {
-        emoji: "🦆",
-        q: "3. How do marsh and wetland plants help rivers and lakes?",
-        choices: ["🔥 They heat water", "🦆 They trap mud and clean water", "🧂 They add salt", "🧊 They freeze ponds"],
-        ans: 1,
-        explain: "Right! Wetland plants filter out mud and keep river water clean for fish and ducks."
-      },
-      {
+        level: 1,
+        levelLabel: "Level 1 • Foundation & Observation",
         emoji: "🥕",
-        q: "4. Which vegetable we eat is a sweet plant root?",
-        choices: ["🥬 Lettuce", "🥕 Carrot", "🌾 Wheat", "🌿 Celery"],
+        q: "2. Which food below comes from a plant's underground root that stores extra sugar for the plant?",
+        choices: ["🥬 Crisp spinach leaves", "🥕 Orange carrot", "🌾 Golden wheat grains", "🌿 Green celery stalk"],
         ans: 1,
-        explain: "Correct! Carrots and sugar beets are thick roots that store food."
+        explain: "Yes! Carrots and Alberta sugar beets are thick storage roots packed with natural sugars."
       },
       {
-        emoji: "🥔",
-        q: "5. A potato grows underground, but which plant part is it?",
-        choices: ["🌸 Flower", "🥔 Thick Stem", "🍃 Leaf", "🌾 Seed"],
-        ans: 1,
-        explain: "Great job! A potato is an underground stem called a tuber."
-      },
-      {
-        emoji: "🥬",
-        q: "6. When you eat a salad made of spinach and lettuce, which plant part are you eating?",
-        choices: ["🌱 Roots", "🍃 Leaves", "🪵 Bark", "🌾 Seeds"],
-        ans: 1,
-        explain: "Yes! Spinach and lettuce are nutrient-rich green leaves."
-      },
-      {
-        emoji: "🌼",
-        q: "7. Which yellow-flowered Alberta crop is pressed to make cooking oil?",
-        choices: ["🌼 Canola", "🌵 Cactus", "🌲 Spruce", "🍎 Apple"],
-        ans: 0,
-        explain: "Correct! Alberta farmers grow fields of yellow canola for cooking oil."
-      },
-      {
-        emoji: "⚙️",
-        q: "8. In turning wheat into bread, what happens at the mill?",
-        choices: ["🚜 Wheat is planted", "⚙️ Wheat seeds are crushed into flour", "🍞 Bread is sliced", "🛒 Boxes are recycled"],
-        ans: 1,
-        explain: "Right! A flour mill grinds harvested wheat seeds into soft flour."
-      },
-      {
+        level: 1,
+        levelLabel: "Level 1 • Foundation & Observation",
         emoji: "👕",
-        q: "9. Which plant fibre is soft, fluffy, and woven into T-shirts and jeans?",
-        choices: ["🪨 Gravel", "☁️ Cotton", "🪵 Bark", "🥕 Carrot"],
-        ans: 1,
-        explain: "Yes! Cotton fibres grow around cotton seeds and make soft cloth."
-      },
-      {
-        emoji: "🧵",
-        q: "10. Strong fibres from flax and hemp stems are used to make what products?",
-        choices: ["🧵 Linen cloth and tough rope", "🍬 White sugar", "⛽ Diesel fuel", "💊 Burn gel"],
+        q: "3. Which plant produces soft, fluffy seed fibres that are spun into thread for T-shirts and denim jeans?",
+        choices: ["☁️ Cotton", "🌲 Spruce bark", "🥔 Potato tuber", "🌵 Aloe leaf"],
         ans: 0,
-        explain: "Correct! Flax and hemp stems have long, strong fibres for linen and rope."
+        explain: "Right! Cotton fibres grow around cotton seeds and are spun into breathable fabric."
       },
       {
-        emoji: "📓",
-        q: "11. What material are notebooks and cardboard boxes made from?",
-        choices: ["🌲 Wood Pulp Fibre", "🌽 Corn Juice", "🌵 Aloe Gel", "🪨 Sand"],
-        ans: 0,
-        explain: "Right! Trees are chipped and mashed into wood pulp to press paper."
-      },
-      {
-        emoji: "🌿",
-        q: "12. First Nations peoples used willow bark for headaches. Which medicine comes from it?",
-        choices: ["💊 Aspirin", "🧴 Sunscreen", "🍬 Cough Drop", "🩹 Bandage"],
-        ans: 0,
-        explain: "Correct! Willow bark contains the natural ingredient used in Aspirin."
-      },
-      {
-        emoji: "🌲",
-        q: "13. Why did Indigenous peoples brew spruce needles into tea during winter?",
-        choices: ["🌲 For Vitamin C to stay healthy", "😴 To fall asleep", "🎨 To paint canoes", "🔥 To start fires"],
-        ans: 0,
-        explain: "Yes! Spruce needle tea is rich in Vitamin C and prevented scurvy in winter."
-      },
-      {
+        level: 1,
+        levelLabel: "Level 1 • Foundation & Observation",
         emoji: "🌵",
-        q: "14. Which plant has cool green gel inside its leaves to soothe sunburns?",
-        choices: ["🌾 Wheat", "🌵 Aloe Vera", "🥔 Potato", "🌲 Pine"],
-        ans: 1,
-        explain: "Right! Aloe vera gel cools and heals burned skin."
-      },
-      {
-        emoji: "🛞",
-        q: "15. Natural rubber for bike and car tires comes from which part of a rubber tree?",
-        choices: ["🌸 Petals", "💧 Milky Latex Sap", "🍂 Dead Leaves", "🌰 Acorns"],
-        ans: 1,
-        explain: "Great job! Workers tap rubber trees to collect milky white latex sap."
-      },
-      {
-        emoji: "🛶",
-        q: "16. Why did Indigenous builders use birch bark to make river canoes?",
-        choices: ["🛶 It is light and waterproof", "🪨 It is heavy like stone", "🍬 It tastes sweet", "🔥 It never burns"],
+        q: "4. If someone gets a mild kitchen burn or sunburn, which plant leaf contains a cooling gel used in soothing ointments?",
+        choices: ["🌵 Aloe vera", "🌾 Prairie wheat", "🌼 Yellow canola", "🌲 Pine needles"],
         ans: 0,
-        explain: "Correct! Birch bark peels in large sheets that are light, flexible, and waterproof."
+        explain: "Correct! The clear gel inside thick aloe vera leaves cools skin and helps minor burns heal."
       },
+
+      /* --- LEVEL 2: CAUSE & EFFECT (Q5–Q8) --- */
       {
-        emoji: "🌽",
-        q: "17. What clean liquid fuel is made from corn and wheat seeds and blended into gasoline?",
-        choices: ["⛽ Ethanol", "🧊 Ice", "🥛 Milk", "🌊 Saltwater"],
+        level: 2,
+        levelLabel: "Level 2 • Cause & Effect",
+        emoji: "⛰️",
+        q: "5. After a wildfire burns away all the trees and grass on a steep Alberta hillside, heavy rain falls. What is most likely to happen next and why?",
+        choices: [
+          "🌊 Soil washes away in mudslides because no plant roots are holding the dirt",
+          "❄️ The hill freezes solid because leaves keep the ground warm",
+          "🪨 Rocks turn into sand because shade disappeared",
+          "🐟 More fish swim uphill because the river gets clearer"
+        ],
         ans: 0,
-        explain: "Right! Ethanol is a plant biofuel blended into gasoline."
+        explain: "Great thinking! Living plant roots bind soil particles together; without roots, rain erodes topsoil quickly."
       },
       {
-        emoji: "♻️",
-        q: "18. Why are biofuels made from canola and corn called renewable energy?",
-        choices: ["♻️ Farmers can plant new crops every spring", "🪨 They come from deep rocks", "🔋 They use batteries", "❄️ They only work in winter"],
+        level: 2,
+        levelLabel: "Level 2 • Cause & Effect",
+        emoji: "🦆",
+        q: "6. A town drains a large wetland marsh to build a parking lot. How will this directly affect the nearby river?",
+        choices: [
+          "💧 The river becomes muddier and more polluted because marsh plants are no longer filtering water",
+          "🌬️ The river stops flowing because cattails push the water downstream",
+          "🧂 The river turns into saltwater",
+          "☀️ The river dries up completely overnight"
+        ],
         ans: 0,
-        explain: "Yes! Because we can regrow crops every year, plant biofuels are renewable."
+        explain: "Spot on! Wetland plants slow down runoff and trap mud and pollutants before water enters rivers."
       },
       {
-        emoji: "🔄",
-        q: "19. What is it called when a farmer plants wheat one year and peas the next to keep soil healthy?",
-        choices: ["🔄 Crop Rotation", "🌲 Clear-Cutting", "🏗️ Paving", "🧂 Salting"],
+        level: 2,
+        levelLabel: "Level 2 • Cause & Effect",
+        emoji: "🥔",
+        q: "7. A potato grows underground, yet scientists classify it as a thickened stem (tuber) rather than a root. Which clue proves a potato is a stem?",
+        choices: [
+          "👀 It has 'eyes' (buds) that sprout new leafy shoots and stems",
+          "🟤 It has brown skin and grows in dirt",
+          "🍽️ People can bake or mash it for dinner",
+          "💧 It absorbs water when boiled"
+        ],
         ans: 0,
-        explain: "Correct! Crop rotation puts nutrients back into the soil and prevents pests."
+        explain: "Excellent observation! Only stems have nodes and buds ('eyes') capable of sprouting new branches and leaves."
       },
       {
+        level: 2,
+        levelLabel: "Level 2 • Cause & Effect",
+        emoji: "⚙️",
+        q: "8. Suppose a flour mill breaks down during harvest season in Alberta. Which step in turning wheat into store-bought bread stops immediately?",
+        choices: [
+          "⚙️ Crushing harvested wheat seeds into fine flour for bakeries",
+          "🚜 Planting seeds in the spring",
+          "🌧️ Rain falling on the wheat fields",
+          "🐝 Bees pollinating nearby clover"
+        ],
+        ans: 0,
+        explain: "Right! Without the mill grinding the wheat kernels into flour, bakeries cannot mix dough to bake bread."
+      },
+
+      /* --- LEVEL 3: COMPARISON & CLASSIFICATION (Q9–Q12) --- */
+      {
+        level: 3,
+        levelLabel: "Level 3 • Comparison & Classification",
+        emoji: "🧵",
+        q: "9. How are cotton fibres different from flax and hemp fibres in the way they come from the plant?",
+        choices: [
+          "☁️ Cotton comes from fluffy seed hairs, while flax and hemp come from tough stem fibres",
+          "🌲 Cotton comes from tree bark, while flax comes from flower petals",
+          "🥕 Cotton grows underground, while hemp grows underwater",
+          "💊 Cotton is a liquid sap, while flax is a crushed berry"
+        ],
+        ans: 0,
+        explain: "Great comparison! Cotton is harvested from seed pods, whereas long, strong linen and rope fibres are stripped from flax and hemp stems."
+      },
+      {
+        level: 3,
+        levelLabel: "Level 3 • Comparison & Classification",
+        emoji: "🌿",
+        q: "10. First Nations healers boiled willow bark to relieve pain and fevers, while modern pharmacies sell Aspirin tablets. What connects these two?",
+        choices: [
+          "💊 Both rely on the same pain-relieving chemical compound originally discovered in willow bark",
+          "🍬 Both are made from melted sugar beets",
+          "🌲 Both are brewed from evergreen pine needles",
+          "🌵 Both use aloe gel to cool sunburns"
+        ],
+        ans: 0,
+        explain: "Correct! Traditional Indigenous medicinal knowledge identified willow bark's healing power, which scientists later synthesized as Aspirin."
+      },
+      {
+        level: 3,
+        levelLabel: "Level 3 • Comparison & Classification",
         emoji: "🌲",
-        q: "20. How do Alberta forestry workers make sure forests grow back after logging?",
-        choices: ["🔥 Burn the dirt", "🌲 Plant millions of baby seedlings", "🏗️ Pave with concrete", "🧂 Pour salt"],
-        ans: 1,
-        explain: "Awesome! Planting baby tree seedlings keeps Alberta forests healthy for the future."
+        q: "11. During long winters when fresh fruit was unavailable, Indigenous peoples brewed spruce needle tea. What health problem did this prevent?",
+        choices: [
+          "🍊 Vitamin C deficiency (scurvy), keeping gums, skin, and immune systems healthy",
+          "🦴 Broken bones from slipping on ice",
+          "👂 Hearing loss from cold wind",
+          "🦷 Cavities from eating too much candy"
+        ],
+        ans: 0,
+        explain: "Yes! Evergreen spruce needles are surprisingly high in Vitamin C, protecting people from scurvy all winter."
+      },
+      {
+        level: 3,
+        levelLabel: "Level 3 • Comparison & Classification",
+        emoji: "🌼",
+        q: "12. Compare how Alberta canola seeds and Alberta wheat seeds are processed after harvest. What is the main difference?",
+        choices: [
+          "🛢️ Canola seeds are pressed to squeeze out liquid cooking oil, while wheat seeds are ground into dry flour",
+          "🍞 Canola is baked directly into bread, while wheat is squeezed into juice",
+          "👕 Canola is woven into shirts, while wheat is carved into lumber",
+          "🔥 Canola is burned as firewood, while wheat is made into rubber tires"
+        ],
+        ans: 0,
+        explain: "Spot on! Oilseed crops like canola are crushed for liquid oil, whereas cereal grains like wheat are milled into dry flour."
+      },
+
+      /* --- LEVEL 4: REAL-WORLD PROBLEM SOLVING (Q13–Q16) --- */
+      {
+        level: 4,
+        levelLabel: "Level 4 • Real-World Problem Solving",
+        emoji: "🛶",
+        q: "13. Imagine you need to travel across shallow rivers and carry your boat over land trails (portaging). Why was birch bark an ideal engineering material for Indigenous canoe builders?",
+        choices: [
+          "🛶 It peels in large sheets that are lightweight to carry, flexible to shape, and naturally waterproof",
+          "🪨 It is heavier than oak so the canoe sinks to the river bottom",
+          "🧽 It soaks up river water like a sponge to cool your feet",
+          "❄️ It melts in warm summer sunlight"
+        ],
+        ans: 0,
+        explain: "Brilliant engineering! Birch bark's low weight, strength, and natural waterproofing made canoes fast on water and easy to carry on land."
+      },
+      {
+        level: 4,
+        levelLabel: "Level 4 • Real-World Problem Solving",
+        emoji: "🛞",
+        q: "14. A bicycle tire must stretch over a rim, grip rough pavement, and bounce back without cracking. Why is latex sap from rubber trees better for this than pine lumber?",
+        choices: [
+          "🛞 Processed latex forms elastic, flexible rubber, whereas pine lumber is rigid and cannot stretch",
+          "🪵 Pine lumber stretches twice as far as rubber",
+          "💧 Latex sap dissolves when it touches rain",
+          "🔥 Rubber trees grow inside solid rock"
+        ],
+        ans: 0,
+        explain: "Correct! Different plant materials have unique physical properties—elastic polymers in latex suit tires, while rigid wood fibres suit framing."
+      },
+      {
+        level: 4,
+        levelLabel: "Level 4 • Real-World Problem Solving",
+        emoji: "⛽",
+        q: "15. A trucking company wants to reduce black soot exhaust without replacing its diesel engines. Which plant-based fuel solution solves this problem?",
+        choices: [
+          "⛽ Switching to biodiesel made from Alberta canola oil, which burns cleaner than petroleum diesel",
+          "🪵 Stuffing dry spruce logs into the fuel tank",
+          "🥬 Filling the tank with blended lettuce leaves",
+          "🪨 Burning crushed coal rocks"
+        ],
+        ans: 0,
+        explain: "Yes! Canola oil can be refined into clean-burning biodiesel that works in diesel engines and lowers harmful soot."
+      },
+      {
+        level: 4,
+        levelLabel: "Level 4 • Real-World Problem Solving",
+        emoji: "♻️",
+        q: "16. Why do scientists classify corn ethanol and canola biodiesel as renewable fuels, while coal and gasoline are classified as non-renewable fossil fuels?",
+        choices: [
+          "♻️ Farmers can plant and harvest new biofuel crops every year, while fossil fuels take millions of years to form underground",
+          "⚡ Biofuels are made from lightning bolts",
+          "🪨 Coal grows back on trees every autumn",
+          "🌊 Gasoline is pumped directly from ocean water"
+        ],
+        ans: 0,
+        explain: "Well reasoned! Because crops can be regrown each season, plant biofuels are renewable, whereas ancient buried plant matter (fossil fuels) cannot be quickly replaced."
+      },
+
+      /* --- LEVEL 5: SYSTEMS THINKING & ALBERTA SCENARIOS (Q17–Q20) --- */
+      {
+        level: 5,
+        levelLabel: "Level 5 • Systems Thinking & Synthesis",
+        emoji: "🔄",
+        q: "17. An Alberta farmer plants wheat in the same field for 5 years straight, and harvests shrink each year. Switching to field peas in Year 6 restores the soil. Why does this work?",
+        choices: [
+          "🔄 Crop rotation breaks pest cycles and pea roots return vital nitrogen nutrients to the soil",
+          "🌧️ Pea plants make it rain twice as much over that single field",
+          "🪨 Peas turn clay dirt into solid granite",
+          "❄️ Wheat steals all the sunlight from the sky"
+        ],
+        ans: 0,
+        explain: "Master-level farm science! Legumes like peas add natural nitrogen back into soil that wheat used up, while disrupting wheat-eating pests."
+      },
+      {
+        level: 5,
+        levelLabel: "Level 5 • Systems Thinking & Synthesis",
+        emoji: "🐄",
+        q: "18. At an Alberta canola crushing plant, seeds are squeezed for cooking oil. Instead of throwing away the crushed seed meal, how do farms create a 'zero-waste' loop?",
+        choices: [
+          "🐄 The protein-rich leftover seed meal is fed to dairy cows and chickens, turning farm waste into food",
+          "🗑️ It is buried in a plastic landfill",
+          "🌊 It is dumped into mountain lakes",
+          "🧱 It is mixed into sidewalk concrete"
+        ],
+        ans: 0,
+        explain: "Excellent systems thinking! Using leftover canola meal as high-protein livestock feed wastes nothing and supports Alberta ranchers."
+      },
+      {
+        level: 5,
+        levelLabel: "Level 5 • Systems Thinking & Synthesis",
+        emoji: "🐝",
+        q: "19. If heavy pesticide spraying wipes out wild bees near an Alberta canola and apple farm, what chain reaction happens next?",
+        choices: [
+          "🐝 Flowers are not pollinated, so far fewer seeds and fruits develop—lowering both crop yields and farm income",
+          "🍎 Apple trees grow twice as many apples without bees",
+          "🌼 Canola plants turn into pine trees",
+          "💨 Bees stop making oxygen for humans"
+        ],
+        ans: 0,
+        explain: "Spot on! Flowering crops depend on insect pollinators to transfer pollen so seeds and fruit can form."
+      },
+      {
+        level: 5,
+        levelLabel: "Level 5 • Systems Thinking & Synthesis",
+        emoji: "🌲",
+        q: "20. A sustainable forestry plan in northern Alberta harvests mature spruce trees for lumber and paper, then plants millions of seedlings. Why must forestry companies also protect nearby wetlands and old-growth strips?",
+        choices: [
+          "🏞️ Protecting wetlands and wildlife corridors keeps water clean and preserves habitats while new seedlings take decades to grow",
+          "🪵 Because baby seedlings grow into 30-metre trees in two weeks",
+          "🔥 Because wet marshes help forests burn faster",
+          "🏗️ So cities can pave over the wetlands later"
+        ],
+        ans: 0,
+        explain: "Outstanding synthesis! True sustainability balances harvesting wood and replanting seedlings with protecting water filtration and wildlife habitats over the decades trees take to mature."
       }
     ];
 
     /* =====================================================================
        LOCAL STORAGE PROGRESS STATE (SAVES AUTOMATICALLY ON CHROMEBOOK)
        ===================================================================== */
-    const STORAGE_KEY = "sci7_ub_6_1_student_progress_v1";
+    const STORAGE_KEY = "sci7_ub_6_1_student_progress_v2";
 
     let state = {
       activeTab: "learn",
@@ -1476,7 +1632,7 @@
       visitedSteps: [0],
       sortedIds: [],
       qIdx: 0,
-      quizAnswers: {}, // { questionIndex: chosenOptionIndex }
+      quizAnswers: {},
       autoVoice: true
     };
 
@@ -1499,7 +1655,7 @@
           };
         }
       } catch (e) {
-        // Ignore storage errors in restricted incognito modes
+        // Ignore storage errors in restricted modes
       }
     }
 
@@ -1537,7 +1693,7 @@
 
       document.getElementById("progLessons").textContent = `📖 Lessons Viewed: ${uniqueSteps} / ${lessons.length}`;
       document.getElementById("progSort").textContent = `🎯 Picture Sort: ${sortedCount} / ${sortItems.length}`;
-      document.getElementById("progQuiz").textContent = `⭐ Quiz Score: ${correctCount} / ${quizData.length} (${answeredCount} answered)`;
+      document.getElementById("progQuiz").textContent = `⭐ Thinking Quiz: ${correctCount} / ${quizData.length} (${answeredCount} answered)`;
     }
 
     function resetAllSavedProgress() {
@@ -1779,7 +1935,7 @@
     }
 
     /* =====================================================================
-       TAB 3 LOGIC: 20-QUESTION PRACTICE QUIZ WITH SAVED ANSWERS
+       TAB 3 LOGIC: 20-QUESTION PROGRESSIVE THINKING LADDER
        ===================================================================== */
     function renderQuizNavStrip() {
       const strip = document.getElementById("qNavStrip");
@@ -1794,7 +1950,7 @@
         }
         pill.className = cls;
         pill.textContent = idx + 1;
-        pill.title = `Jump to Question ${idx + 1}`;
+        pill.title = `Question ${idx + 1} (${item.levelLabel})`;
         pill.onclick = () => {
           state.qIdx = idx;
           saveProgress("Question position saved");
@@ -1814,6 +1970,11 @@
 
       document.getElementById("qCount").textContent = `Question ${qIdx + 1} of ${quizData.length}`;
       document.getElementById("qScore").textContent = `Score: ${score} / ${quizData.length}`;
+
+      const badge = document.getElementById("qLevelBadge");
+      badge.textContent = item.levelLabel;
+      badge.className = `level-pill lvl-${item.level}`;
+
       document.getElementById("qEmoji").textContent = item.emoji;
       document.getElementById("qText").textContent = item.q;
       document.getElementById("qPrevBtn").disabled = qIdx === 0;
@@ -1849,7 +2010,7 @@
         fb.className = "banner-msg";
       }
 
-      nextBtn.textContent = qIdx < quizData.length - 1 ? "Next Question ➡" : "Back to Question 1 ↺";
+      nextBtn.textContent = qIdx < quizData.length - 1 ? "Next Level Question ➡" : "Back to Question 1 ↺";
     }
 
     function checkAnswer(chosenIdx) {
@@ -1896,7 +2057,7 @@
 
     function readQuiz() {
       const item = quizData[state.qIdx];
-      speakText(item.q + " " + item.choices.join(", "));
+      speakText(item.levelLabel + ". " + item.q + " " + item.choices.join(". "));
     }
 
     /* =====================================================================
