@@ -3,752 +3,1239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alberta Math 7–12 &amp; Science 7–9 Interactive Lessons</title>
+  <title>Lessons Math 7–12 &amp; Science 7–9 Interactive Lessons</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
+      --bg-accent: #e2e8f0;
       --card: #ffffff;
       --navy: #0f172a;
+      --navy-soft: #1e293b;
       --teal: #0f766e;
       --green: #15803d;
+      --green-soft: #dcfce7;
       --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --amber: #f59e0b;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+      background-size: 24px 24px;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Hero Header */
     header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #fff;
+      padding: 3.1rem 1.5rem 3.85rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.14) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto 1.35rem;
+    }
+
+    /* Practice Hub CTA Banner */
+    .practice-cta-wrap {
+      margin-bottom: 1.35rem;
+    }
+
+    .practice-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 0.72rem 1.4rem;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.38);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .practice-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(217, 119, 6, 0.48);
+      filter: brightness(1.05);
+    }
+
+    .practice-cta span.arrow {
+      font-size: 1.1rem;
+      transition: transform 0.18s ease;
+    }
+
+    .practice-cta:hover span.arrow {
+      transform: translateX(3px);
+    }
+
+    .feature-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .feature-pill {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: -1.75rem auto 0;
+      padding: 0 1.25rem 5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.25rem;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.95rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.4rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+
+    .filter-btn.active {
       background: var(--navy);
       color: #fff;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
+      border-color: var(--navy);
     }
-    header h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
-    header p { color: #cbd5e1; max-width: 680px; margin: 0 auto; }
-    main { max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 4rem; }
-    h2 {
+
+    /* Section Headers */
+    .section-block {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .section-title h2 {
       font-size: 1.35rem;
+      font-weight: 800;
       color: var(--navy);
-      margin: 2rem 0 1rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
     }
+
+    .section-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Grid & Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.35rem;
       align-items: start;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      border-top: 4px solid var(--blue);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: #e0f2fe;
-      color: #0369a1;
-      margin-bottom: 0.6rem;
-      width: fit-content;
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
     }
-    .badge.sci { background: #dcfce7; color: var(--green); }
-    .card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--navy); }
-    .unit-banner {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--green);
+
+    .card.sci-card {
+      border-top-color: var(--green);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 0.65rem;
     }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #1d4ed8;
+    }
+
+    .badge.sci {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .unit-banner {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--green);
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+    }
+
+    /* Accordion Unit Boxes */
     details.unit-box {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.65rem 0.8rem;
+      padding: 0.7rem 0.85rem;
       margin-bottom: 0.65rem;
-      background: #fcfdfe;
+      background: #f8fafc;
+      transition: background 0.15s, border-color 0.15s;
     }
-    details.unit-box[open] {
-      border-color: #99f6e4;
+
+    details.unit-box:hover {
+      border-color: #cbd5e1;
       background: #ffffff;
     }
+
+    details.unit-box[open] {
+      border-color: #93c5fd;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.05);
+    }
+
     details.unit-box.sci[open] {
       border-color: #86efac;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.05);
     }
+
     details.unit-box summary {
       cursor: pointer;
       list-style: none;
       font-weight: 700;
       font-size: 0.92rem;
-      color: var(--teal);
+      color: #0f766e;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
     }
+
     details.unit-box.sci summary {
       color: var(--green);
     }
-    details.unit-box summary::-webkit-details-marker { display: none; }
+
+    details.unit-box summary::-webkit-details-marker {
+      display: none;
+    }
+
     details.unit-box summary::after {
       content: "▸";
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       color: var(--muted);
-      transition: transform 0.15s ease;
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
     }
+
     details.unit-box[open] summary::after {
       transform: rotate(90deg);
     }
+
     .unit-meta {
       font-size: 0.78rem;
       color: var(--muted);
       margin: 0.35rem 0 0.65rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px dashed var(--border);
     }
-    .lesson-list { list-style: none; margin: 0.2rem 0 0; }
-    .lesson-list li { margin-bottom: 0.45rem; }
+
+    .lesson-list {
+      list-style: none;
+      margin: 0.25rem 0 0;
+    }
+
+    .lesson-list li {
+      margin-bottom: 0.45rem;
+    }
+
     .lesson-link {
-      display: block;
-      padding: 0.55rem 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
       background: #eff6ff;
-      color: var(--blue);
+      color: #1e40af;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       border-radius: 8px;
       border: 1px solid #bfdbfe;
+      transition: all 0.15s ease;
     }
-    .lesson-link:hover { background: #dbeafe; }
+
+    .lesson-link::after {
+      content: "→";
+      font-weight: 800;
+      opacity: 0.65;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .lesson-link:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      transform: translateX(2px);
+    }
+
+    .lesson-link:hover::after {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+
     .lesson-link.sci {
       background: #f0fdf4;
-      color: var(--green);
+      color: #166534;
       border-color: #bbf7d0;
     }
-    .lesson-link.sci:hover { background: #dcfce7; }
-    .coming-soon { font-size: 0.88rem; color: var(--muted); font-style: italic; }
+
+    .lesson-link.sci:hover {
+      background: #dcfce7;
+      border-color: #86efac;
+    }
+
+    .coming-soon {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid #cbd5e1;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    footer a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 2.5rem 1rem 3rem;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Alberta Math 7–12 &amp; Science 7–9</h1>
-    <p>Interactive Visual Lessons, Voice Narration &amp; Self-Checking Practice Labs</p>
+    <div class="header-inner">
+      <div class="hero-pill">📚 Program of Studies • Interactive Lessons</div>
+      <h1>Lessons Math 7–12 &amp; Science 7–9</h1>
+      <p>Interactive Visual Lessons, Voice Narration &amp; Self-Checking Practice Labs</p>
+
+      <div class="practice-cta-wrap">
+        <a class="practice-cta" href="https://123learn-alberta.pages.dev/" target="_blank" rel="noopener noreferrer">
+          <span>🎯 For Practice Hub, click here</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="feature-pills">
+        <span class="feature-pill">🎨 Interactive Visual Models</span>
+        <span class="feature-pill">🔊 Built-In Audio Reader</span>
+        <span class="feature-pill">✅ Instant Practice Quizzes</span>
+      </div>
+    </div>
   </header>
 
   <main>
-    <h2>Junior High Mathematics (Grades 7–9)</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <span class="badge">Mathematics 7</span>
-          <h3>Grade 7 Math</h3>
-        </div>
-        <p class="coming-soon">Lessons coming soon...</p>
+    <!-- Search & Quick Filter Toolbar -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="lessonSearch"
+          class="search-input"
+          placeholder="Search any lesson (e.g., WHMIS, Ionic, Photosynthesis, Pythagorean, Slope)..."
+          oninput="filterLessons()"
+        />
       </div>
-
-      <div class="card">
-        <div>
-          <span class="badge">Mathematics 8</span>
-          <h3>Grade 8 Math</h3>
-
-          <!-- MATH 8 UNIT 4 -->
-          <details class="unit-box" open>
-            <summary>Unit 4 – Algebra Foundations &amp; Polynomials</summary>
-            <p class="unit-meta">Symbolic &amp; Algebra-Tile Models</p>
-            <ul class="lesson-list">
-              <li>
-                <a class="lesson-link" href="polynomial_terms_elements_step_by_step_guide_tts_practice_lab.html">
-                  Lesson 1: Variables, Constants, Coefficients, Terms, Exponents &amp; Degree
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u4_l2_classifying_polynomials.html">
-                  Lesson 2: Classifying Monomials, Binomials, Trinomials &amp; Polynomials
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u4_l3_combining_like_terms.html">
-                  Lesson 3: Like Terms &amp; Combining Like Terms (Symbols &amp; Algebra Tiles)
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u4_l4_adding_subtracting_polynomials.html">
-                  Lesson 4: Adding and Subtracting Polynomials
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u4_l5_reentry_review.html">
-                  Lesson 5: Re-entry Review &amp; Formative Check
-                </a>
-              </li>
-            </ul>
-          </details>
-
-          <!-- MATH 8 UNIT 5 -->
-          <details class="unit-box">
-            <summary>Unit 5 – Linear Equations &amp; Inequalities</summary>
-            <p class="unit-meta">Rational Numbers &amp; Number Lines</p>
-            <ul class="lesson-list">
-              <li>
-                <a class="lesson-link" href="math8_u5_l1_one_two_step_equations.html">
-                  Lesson 1: One-Step and Two-Step Equations with Rational Numbers
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u5_l2_multistep_distributive.html">
-                  Lesson 2: Multi-Step Equations and the Distributive Property
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u5_l3_variables_both_sides.html">
-                  Lesson 3: Rational Coefficients, Variables on Both Sides &amp; Verification
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u5_l4_inequalities_semester1_review.html">
-                  Lesson 4: Inequality Symbols, Number-Line Graphs &amp; Semester 1 Review
-                </a>
-              </li>
-            </ul>
-          </details>
-
-          <!-- MATH 8 UNIT 6 -->
-          <details class="unit-box">
-            <summary>Unit 6 – Similarity, Dilations &amp; Scale Factor</summary>
-            <p class="unit-meta">Corresponding Measures &amp; Coordinates</p>
-            <ul class="lesson-list">
-              <li>
-                <a class="lesson-link" href="math8_u6_l1_similar_congruent_figures.html">
-                  Lesson 1: Similar and Congruent Figures; Corresponding Sides &amp; Angles
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u6_l2_scale_factor_drawings.html">
-                  Lesson 2: Scale Factor and Scale Drawings
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u6_l3_length_area_dilations.html">
-                  Lesson 3: Effects of Scale Factor on Length &amp; Area; Dilations on Cartesian Plane
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u6_l4_consolidation_assessment.html">
-                  Lesson 4: Consolidation and Assessment
-                </a>
-              </li>
-            </ul>
-          </details>
-
-          <!-- MATH 8 UNIT 7 -->
-          <details class="unit-box">
-            <summary>Unit 7 – Triangle &amp; Pythagorean Theorems</summary>
-            <p class="unit-meta">Angle-Sum, Right Triangles &amp; Converse</p>
-            <ul class="lesson-list">
-              <li>
-                <a class="lesson-link" href="math8_u7_l1_triangle_theorems.html">
-                  Lesson 1: Triangle Angle-Sum and Triangle Inequality Theorems
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u7_l2_pythagorean_theorem.html">
-                  Lesson 2: Right Triangles and the Pythagorean Theorem
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u7_l3_converse_applications.html">
-                  Lesson 3: Converse of Pythagorean Theorem, Missing Lengths &amp; Classification
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u7_l4_consolidation_assessment.html">
-                  Lesson 4: Consolidation and Assessment
-                </a>
-              </li>
-            </ul>
-          </details>
-
-          <!-- MATH 8 UNIT 8 -->
-          <details class="unit-box">
-            <summary>Unit 8 – Surface Area &amp; 3-D Shapes</summary>
-            <p class="unit-meta">Nets, Prisms, Cylinders &amp; Drawings</p>
-            <ul class="lesson-list">
-              <li>
-                <a class="lesson-link" href="math8_u8_l1_3d_shapes_attributes.html">
-                  Lesson 1: Polyhedrons, Prisms, Pyramids, Cylinders &amp; Their Attributes
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u8_l2_nets_surface_area.html">
-                  Lesson 2: Nets and Surface Area Using 2-D Models; Valid &amp; Invalid Cube Nets
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u8_l3_orthographic_isometric_drawings.html">
-                  Lesson 3: Orthographic and Isometric Drawings; 3-D Representations
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u8_l4_applications_review.html">
-                  Lesson 4: Applications, Review, and Assessment
-                </a>
-              </li>
-            </ul>
-          </details>
-
-          <!-- MATH 8 UNIT 9 -->
-          <details class="unit-box">
-            <summary>Unit 9 – Linear Functions, Graphs &amp; Slope</summary>
-            <p class="unit-meta">y = mx + b, Domain &amp; Range</p>
-            <ul class="lesson-list">
-              <li>
-                <a class="lesson-link" href="math8_u9_l1_cartesian_linear_relations.html">
-                  Lesson 1: Cartesian Plane; Linear and Non-Linear Relations
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u9_l2_rate_of_change_slope.html">
-                  Lesson 2: Rate of Change and Slope from Graphs and Tables
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u9_l3_slope_intercept_form.html">
-                  Lesson 3: The Form y = mx + b; Slope and Intercepts
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u9_l4_parallel_perpendicular_lines.html">
-                  Lesson 4: Equations, Tables, Graphs &amp; Parallel / Perpendicular Lines
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u9_l5_domain_range_applications.html">
-                  Lesson 5: Contextual Domain and Range; Applications, Review &amp; Assessment
-                </a>
-              </li>
-            </ul>
-          </details>
-
-          <!-- MATH 8 UNIT 10 -->
-          <details class="unit-box">
-            <summary>Unit 10 – Statistics and Probability</summary>
-            <p class="unit-meta">Distributions &amp; Compound Events</p>
-            <ul class="lesson-list">
-              <li>
-                <a class="lesson-link" href="math8_u10_l1_statistical_questions_samples.html">
-                  Lesson 1: Statistical Questions, Samples, and Distributions
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u10_l2_bar_graphs_histograms.html">
-                  Lesson 2: Bar Graphs, Histograms, and the Shape of a Distribution
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u10_l3_mean_median_mode.html">
-                  Lesson 3: Mean, Median, Mode, and Comparing Samples
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u10_l4_compound_probability.html">
-                  Lesson 4: Sample Spaces; Compound, Independent &amp; Dependent Events
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link" href="math8_u10_l5_applications_review.html">
-                  Lesson 5: Applications, Review, and Assessment
-                </a>
-              </li>
-            </ul>
-          </details>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <span class="badge">Mathematics 9</span>
-          <h3>Grade 9 Math</h3>
-        </div>
-        <p class="coming-soon">Lessons coming soon...</p>
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="filterSection('all', this)">All Subjects</button>
+        <button class="filter-btn" onclick="filterSection('jh-math', this)">📐 Math 7–9</button>
+        <button class="filter-btn" onclick="filterSection('hs-math', this)">🎓 Math 10–12</button>
+        <button class="filter-btn" onclick="filterSection('jh-sci', this)">🔬 Science 7–9</button>
       </div>
     </div>
 
-    <h2>High School Mathematics (Grades 10–12)</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <span class="badge">Mathematics 10</span>
-          <h3>Math 10C / 10-3</h3>
-        </div>
-        <p class="coming-soon">Lessons coming soon...</p>
+    <!-- JUNIOR HIGH MATH -->
+    <section class="section-block" data-category="jh-math">
+      <div class="section-title">
+        <h2>📐 Junior High Mathematics (Grades 7–9)</h2>
+        <span class="section-sub">K–9 Mathematics Curriculum</span>
       </div>
-
-      <div class="card">
-        <div>
-          <span class="badge">Mathematics 20</span>
-          <h3>Math 20-1 / 20-2 / 20-3</h3>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">Mathematics 7</span>
+            </div>
+            <h3>Grade 7 Math</h3>
+          </div>
+          <p class="coming-soon">Lessons coming soon...</p>
         </div>
-        <p class="coming-soon">Lessons coming soon...</p>
-      </div>
 
-      <div class="card">
-        <div>
-          <span class="badge">Mathematics 30</span>
-          <h3>Math 30-1 / 30-2 / 30-3</h3>
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">Mathematics 8</span>
+            </div>
+            <h3>Grade 8 Math</h3>
+
+            <!-- MATH 8 UNIT 4 -->
+            <details class="unit-box" open>
+              <summary>Unit 4 – Algebra Foundations &amp; Polynomials</summary>
+              <p class="unit-meta">Symbolic &amp; Algebra-Tile Models</p>
+              <ul class="lesson-list">
+                <li>
+                  <a class="lesson-link" href="polynomial_terms_elements_step_by_step_guide_tts_practice_lab.html">
+                    Lesson 1: Variables, Constants, Coefficients, Terms, Exponents &amp; Degree
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u4_l2_classifying_polynomials.html">
+                    Lesson 2: Classifying Monomials, Binomials, Trinomials &amp; Polynomials
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u4_l3_combining_like_terms.html">
+                    Lesson 3: Like Terms &amp; Combining Like Terms (Symbols &amp; Algebra Tiles)
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u4_l4_adding_subtracting_polynomials.html">
+                    Lesson 4: Adding and Subtracting Polynomials
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u4_l5_reentry_review.html">
+                    Lesson 5: Re-entry Review &amp; Formative Check
+                  </a>
+                </li>
+              </ul>
+            </details>
+
+            <!-- MATH 8 UNIT 5 -->
+            <details class="unit-box">
+              <summary>Unit 5 – Linear Equations &amp; Inequalities</summary>
+              <p class="unit-meta">Rational Numbers &amp; Number Lines</p>
+              <ul class="lesson-list">
+                <li>
+                  <a class="lesson-link" href="math8_u5_l1_one_two_step_equations.html">
+                    Lesson 1: One-Step and Two-Step Equations with Rational Numbers
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u5_l2_multistep_distributive.html">
+                    Lesson 2: Multi-Step Equations and the Distributive Property
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u5_l3_variables_both_sides.html">
+                    Lesson 3: Rational Coefficients, Variables on Both Sides &amp; Verification
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u5_l4_inequalities_semester1_review.html">
+                    Lesson 4: Inequality Symbols, Number-Line Graphs &amp; Semester 1 Review
+                  </a>
+                </li>
+              </ul>
+            </details>
+
+            <!-- MATH 8 UNIT 6 -->
+            <details class="unit-box">
+              <summary>Unit 6 – Similarity, Dilations &amp; Scale Factor</summary>
+              <p class="unit-meta">Corresponding Measures &amp; Coordinates</p>
+              <ul class="lesson-list">
+                <li>
+                  <a class="lesson-link" href="math8_u6_l1_similar_congruent_figures.html">
+                    Lesson 1: Similar and Congruent Figures; Corresponding Sides &amp; Angles
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u6_l2_scale_factor_drawings.html">
+                    Lesson 2: Scale Factor and Scale Drawings
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u6_l3_length_area_dilations.html">
+                    Lesson 3: Effects of Scale Factor on Length &amp; Area; Dilations on Cartesian Plane
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u6_l4_consolidation_assessment.html">
+                    Lesson 4: Consolidation and Assessment
+                  </a>
+                </li>
+              </ul>
+            </details>
+
+            <!-- MATH 8 UNIT 7 -->
+            <details class="unit-box">
+              <summary>Unit 7 – Triangle &amp; Pythagorean Theorems</summary>
+              <p class="unit-meta">Angle-Sum, Right Triangles &amp; Converse</p>
+              <ul class="lesson-list">
+                <li>
+                  <a class="lesson-link" href="math8_u7_l1_triangle_theorems.html">
+                    Lesson 1: Triangle Angle-Sum and Triangle Inequality Theorems
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u7_l2_pythagorean_theorem.html">
+                    Lesson 2: Right Triangles and the Pythagorean Theorem
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u7_l3_converse_applications.html">
+                    Lesson 3: Converse of Pythagorean Theorem, Missing Lengths &amp; Classification
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u7_l4_consolidation_assessment.html">
+                    Lesson 4: Consolidation and Assessment
+                  </a>
+                </li>
+              </ul>
+            </details>
+
+            <!-- MATH 8 UNIT 8 -->
+            <details class="unit-box">
+              <summary>Unit 8 – Surface Area &amp; 3-D Shapes</summary>
+              <p class="unit-meta">Nets, Prisms, Cylinders &amp; Drawings</p>
+              <ul class="lesson-list">
+                <li>
+                  <a class="lesson-link" href="math8_u8_l1_3d_shapes_attributes.html">
+                    Lesson 1: Polyhedrons, Prisms, Pyramids, Cylinders &amp; Their Attributes
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u8_l2_nets_surface_area.html">
+                    Lesson 2: Nets and Surface Area Using 2-D Models; Valid &amp; Invalid Cube Nets
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u8_l3_orthographic_isometric_drawings.html">
+                    Lesson 3: Orthographic and Isometric Drawings; 3-D Representations
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u8_l4_applications_review.html">
+                    Lesson 4: Applications, Review, and Assessment
+                  </a>
+                </li>
+              </ul>
+            </details>
+
+            <!-- MATH 8 UNIT 9 -->
+            <details class="unit-box">
+              <summary>Unit 9 – Linear Functions, Graphs &amp; Slope</summary>
+              <p class="unit-meta">y = mx + b, Domain &amp; Range</p>
+              <ul class="lesson-list">
+                <li>
+                  <a class="lesson-link" href="math8_u9_l1_cartesian_linear_relations.html">
+                    Lesson 1: Cartesian Plane; Linear and Non-Linear Relations
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u9_l2_rate_of_change_slope.html">
+                    Lesson 2: Rate of Change and Slope from Graphs and Tables
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u9_l3_slope_intercept_form.html">
+                    Lesson 3: The Form y = mx + b; Slope and Intercepts
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u9_l4_parallel_perpendicular_lines.html">
+                    Lesson 4: Equations, Tables, Graphs &amp; Parallel / Perpendicular Lines
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u9_l5_domain_range_applications.html">
+                    Lesson 5: Contextual Domain and Range; Applications, Review &amp; Assessment
+                  </a>
+                </li>
+              </ul>
+            </details>
+
+            <!-- MATH 8 UNIT 10 -->
+            <details class="unit-box">
+              <summary>Unit 10 – Statistics and Probability</summary>
+              <p class="unit-meta">Distributions &amp; Compound Events</p>
+              <ul class="lesson-list">
+                <li>
+                  <a class="lesson-link" href="math8_u10_l1_statistical_questions_samples.html">
+                    Lesson 1: Statistical Questions, Samples, and Distributions
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u10_l2_bar_graphs_histograms.html">
+                    Lesson 2: Bar Graphs, Histograms, and the Shape of a Distribution
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u10_l3_mean_median_mode.html">
+                    Lesson 3: Mean, Median, Mode, and Comparing Samples
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u10_l4_compound_probability.html">
+                    Lesson 4: Sample Spaces; Compound, Independent &amp; Dependent Events
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="math8_u10_l5_applications_review.html">
+                    Lesson 5: Applications, Review, and Assessment
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </div>
         </div>
-        <p class="coming-soon">Lessons coming soon...</p>
-      </div>
-    </div>
 
-    <h2>Junior High Science (Grades 7–9)</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <span class="badge sci">Science 7</span>
-          <h3>Grade 7 Science</h3>
-          <p class="unit-banner">Unit B – Plants for Food and Fibre</p>
-
-          <!-- TOPIC 1: WHAT DO PLANTS NEED TO GROW? -->
-          <details class="unit-box sci" open>
-            <summary>1. What do plants need to grow?</summary>
-            <p class="unit-meta">Growth Requirements, Soil &amp; Hydroponics</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci7_ub_1_1_requirements_plant_growth.html">1.1 Requirements for Plant Growth</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_1_2_water_mineral_nutrients.html">1.2 Water and Mineral Nutrients</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_1_3_soil_types_characteristics.html">1.3 Soil Types and Characteristics</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_1_4_plant_needs_growing_conditions.html">1.4 Plant Needs and Growing Conditions</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_1_5_plant_tolerance.html">1.5 Plant Tolerance: Drought, Salinity and Short Growing Seasons</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_1_6_improving_plant_growth_yield.html">1.6 Improving Plant Growth and Yield</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_1_7_artificial_growing_hydroponics.html">1.7 Artificial Growing Environments and Hydroponics</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 2: HOW DO PLANTS MAKE FOOD? -->
-          <details class="unit-box sci">
-            <summary>2. How do plants make food?</summary>
-            <p class="unit-meta">Photosynthesis, Transport &amp; Gas Exchange</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci7_ub_2_1_intro_photosynthesis.html">2.1 Introduction to Photosynthesis</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_2_2_photosynthesis_energy_transformation.html">2.2 Photosynthesis and Energy Transformation</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_2_3_diffusion_in_plants.html">2.3 Diffusion in Plants</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_2_4_osmosis_in_plants.html">2.4 Osmosis in Plants</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_2_5_conduction_of_fluids.html">2.5 Conduction of Fluids in Plants</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_2_6_transpiration.html">2.6 Transpiration</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_2_7_gas_exchange_in_plants.html">2.7 Gas Exchange in Plants</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_2_8_plant_processes_working_together.html">2.8 How Plant Processes Work Together</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 3: HOW ARE PLANT STRUCTURES RELATED TO THEIR FUNCTIONS? -->
-          <details class="unit-box sci">
-            <summary>3. How are plant structures related to their functions?</summary>
-            <p class="unit-meta">Roots, Stems, Leaves &amp; Flowers</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci7_ub_3_1_general_structure_seed_plants.html">3.1 General Structure of Seed Plants</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_3_2_roots_structure_function.html">3.2 Roots: Structure and Function</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_3_3_stems_structure_function.html">3.3 Stems: Structure and Function</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_3_4_leaves_structure_function.html">3.4 Leaves: Structure and Function</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_3_5_flowers_structure_function.html">3.5 Flowers: Structure and Function</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_3_6_variations_plant_structures.html">3.6 Variations in Plant Structures</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_3_7_plant_structural_adaptations.html">3.7 Plant Structural Adaptations</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 4: HOW DO PLANTS REPRODUCE? -->
-          <details class="unit-box sci">
-            <summary>4. How do plants reproduce?</summary>
-            <p class="unit-meta">Life Cycles, Pollination &amp; Propagation</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci7_ub_4_1_plant_reproduction.html">4.1 Plant Reproduction</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_4_2_life_cycles_seed_plants.html">4.2 Life Cycles of Seed Plants</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_4_3_angiosperms_flowering_plants.html">4.3 Angiosperms (Flowering Plants)</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_4_4_conifers.html">4.4 Conifers</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_4_5_pollination_seed_formation.html">4.5 Pollination and Seed Formation</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_4_6_seed_germination.html">4.6 Seed Germination</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_4_7_growing_plants_from_seeds.html">4.7 Growing Plants from Seeds</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_4_8_vegetative_reproduction_cuttings.html">4.8 Vegetative Reproduction and Plant Cuttings</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_4_9_supporting_plant_reproduction_pollination.html">4.9 Supporting Plant Reproduction Through Pollination</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 5: HOW ARE PLANTS ADAPTED TO THEIR ENVIRONMENTS? -->
-          <details class="unit-box sci">
-            <summary>5. How are plants adapted to their environments?</summary>
-            <p class="unit-meta">Structural &amp; Environmental Adaptations</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci7_ub_5_1_plant_adaptations.html">5.1 Plant Adaptations</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_5_2_root_adaptations.html">5.2 Root Adaptations</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_5_3_leaf_adaptations.html">5.3 Leaf Adaptations</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_5_4_flower_variations_adaptations.html">5.4 Flower Variations and Adaptations</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_5_5_adaptations_growing_conditions.html">5.5 Adaptations to Different Growing Conditions</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_5_6_plant_adaptations_local_environments.html">5.6 Plant Adaptations to Local Environments</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 6: HOW DO HUMANS USE PLANTS? -->
-          <details class="unit-box sci">
-            <summary>6. How do humans use plants?</summary>
-            <p class="unit-meta">Food, Fibre, Management &amp; Sustainability</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci7_ub_6_1_plants_sources_food.html">6.1 Plants as Sources of Food</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_6_2_plants_fibre_raw_materials.html">6.2 Plants as Sources of Fibre and Raw Materials</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_6_3_medicinal_other_uses.html">6.3 Medicinal and Other Uses of Plants</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_6_4_plants_natural_environments.html">6.4 Plants in Natural Environments: Forests and Grasslands</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_6_5_plants_managed_environments.html">6.5 Plants in Managed Environments: Farms, Gardens and Greenhouses</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_6_6_improving_plant_production.html">6.6 Improving Plant Production</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_6_7_fertilizers_soil_management.html">6.7 Fertilizers and Soil Management</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_6_8_herbicides_pesticides.html">6.8 Herbicides and Pesticides</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_6_9_biological_controls.html">6.9 Biological Controls in Agriculture and Forestry</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_6_10_sustainable_plant_production.html">6.10 Sustainable Plant Production</a></li>
-              <li><a class="lesson-link sci" href="sci7_ub_6_11_human_impacts_plant_environments.html">6.11 Human Impacts on Plant Environments</a></li>
-            </ul>
-          </details>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <span class="badge sci">Science 8</span>
-          <h3>Grade 8 Science</h3>
-          <p class="unit-banner">Unit B – Cells and Systems</p>
-
-          <!-- TOPIC 1: CELLS -->
-          <details class="unit-box sci" open>
-            <summary>1. Cells (B.STS-K.2)</summary>
-            <p class="unit-meta">Role of Cells Within Living Things</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci8_ub_1_1_intro_living_things.html">1.1 Introduction to Living Things</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_1_2_cell_basic_unit.html">1.2 The Cell: Basic Unit of Life</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_1_3_animal_cells.html">1.3 Animal Cells</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_1_4_plant_cells.html">1.4 Plant Cells</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_1_5_comparing_plant_animal_cells.html">1.5 Comparing Plant and Animal Cells</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_1_6_specialized_cells.html">1.6 Specialized Cells</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_1_7_movement_across_membranes.html">1.7 Movement Across Cell Membranes</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_1_8_unicellular_multicellular.html">1.8 Unicellular and Multicellular Organisms</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 2: MICROSCOPY -->
-          <details class="unit-box sci">
-            <summary>2. Microscopy (Investigation &amp; Observation)</summary>
-            <p class="unit-meta">Collecting &amp; Interpreting Scientific Observations</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci8_ub_2_1_intro_microscopes.html">2.1 Introduction to Microscopes</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_2_2_parts_compound_microscope.html">2.2 Parts of a Compound Microscope</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_2_3_microscope_safety_handling.html">2.3 Microscope Safety and Handling</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_2_4_magnification.html">2.4 Magnification</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_2_5_focusing_microscope.html">2.5 Focusing a Microscope</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_2_6_preparing_observing_slides.html">2.6 Preparing and Observing Slides</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_2_7_scientific_drawings.html">2.7 Scientific Drawings</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_2_8_field_of_view.html">2.8 Field of View</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 3: TISSUES AND ORGANS -->
-          <details class="unit-box sci">
-            <summary>3. Tissues and Organs (B.STS-K.2.e)</summary>
-            <p class="unit-meta">Plant &amp; Animal Structures and Organization</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci8_ub_3_1_levels_of_organization.html">3.1 Levels of Organization</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_3_2_what_are_tissues.html">3.2 What Are Tissues?</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_3_3_types_human_tissues.html">3.3 Types of Human Tissues</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_3_4_what_are_organs.html">3.4 What Are Organs?</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_3_5_heart_as_organ.html">3.5 The Heart as an Organ</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_3_6_plant_tissues_organs.html">3.6 Plant Tissues and Organs</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_3_7_structure_and_function.html">3.7 Structure and Function</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 4: BODY SYSTEMS -->
-          <details class="unit-box sci">
-            <summary>4. Body Systems (B.STS-K.3)</summary>
-            <p class="unit-meta">Healthy Function &amp; Responses to Stimuli</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci8_ub_4_1_intro_body_systems.html">4.1 Introduction to Body Systems</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_4_2_digestive_system.html">4.2 Digestive System</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_4_3_respiratory_system.html">4.3 Respiratory System</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_4_4_circulatory_system.html">4.4 Circulatory System</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_4_5_excretory_system.html">4.5 Excretory System</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_4_6_nervous_system_sensory.html">4.6 Nervous System and Sensory Awareness</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_4_7_muscular_skeletal_systems.html">4.7 Muscular and Skeletal Systems</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_4_8_systems_working_together.html">4.8 Systems Working Together</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_4_9_responses_changing_conditions.html">4.9 Responses to Changing Conditions</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_4_10_maintaining_healthy_systems.html">4.10 Maintaining Healthy Body Systems</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 5: SCIENTIFIC INVESTIGATION -->
-          <details class="unit-box sci">
-            <summary>5. Scientific Investigation (Foundation 3 – Skills)</summary>
-            <p class="unit-meta">Inquiry, Fair Testing &amp; Scientific Communication</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci8_ub_5_1_asking_scientific_questions.html">5.1 Asking Scientific Questions</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_5_2_testable_questions_hypotheses.html">5.2 Testable Questions and Hypotheses</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_5_3_variables_investigation.html">5.3 Variables in an Investigation</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_5_4_planning_investigation.html">5.4 Planning an Investigation</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_5_5_collecting_scientific_data.html">5.5 Collecting Scientific Data</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_5_6_analyzing_results.html">5.6 Analyzing Results</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_5_7_drawing_conclusions.html">5.7 Drawing Conclusions</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_5_8_scientific_communication.html">5.8 Scientific Communication</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_5_9_evaluating_investigations.html">5.9 Evaluating Investigations</a></li>
-              <li><a class="lesson-link sci" href="sci8_ub_5_10_science_technology_medicine.html">5.10 Science, Technology and Medicine</a></li>
-            </ul>
-          </details>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <span class="badge sci">Science 9</span>
-          <h3>Grade 9 Science</h3>
-          <p class="unit-banner">Unit 2 – Matter and Chemical Change (Alberta POS)</p>
-
-          <!-- TOPIC 1: MATTER, MATERIALS AND LABORATORY SAFETY -->
-          <details class="unit-box sci" open>
-            <summary>1. Matter, Materials and Laboratory Safety</summary>
-            <p class="unit-meta">WHMIS, Physical Properties &amp; Observations</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci9_u2_1_1_intro_matter_materials.html">1.1 Introduction to Matter and Materials</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_1_2_lab_safety_whmis.html">1.2 Laboratory Safety and WHMIS</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_1_3_physical_properties_matter.html">1.3 Physical Properties of Matter</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_1_4_qualitative_quantitative_observations.html">1.4 Qualitative and Quantitative Observations</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_1_5_classification_of_materials.html">1.5 Classification of Materials</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 2: PURE SUBSTANCES AND MIXTURES -->
-          <details class="unit-box sci">
-            <summary>2. Pure Substances and Mixtures</summary>
-            <p class="unit-meta">Elements, Compounds, Solutions &amp; Separation</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci9_u2_2_1_pure_substances.html">2.1 Pure Substances</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_2_2_elements_and_compounds.html">2.2 Elements and Compounds</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_2_3_mechanical_mixtures.html">2.3 Mechanical Mixtures</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_2_4_solutions_properties.html">2.4 Solutions and Their Properties</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_2_5_metals_and_nonmetals.html">2.5 Metals and Non-Metals</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_2_6_classifying_separating_materials.html">2.6 Classifying and Separating Materials</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 3: PHYSICAL AND CHEMICAL CHANGES -->
-          <details class="unit-box sci">
-            <summary>3. Physical and Chemical Changes</summary>
-            <p class="unit-meta">Evidence &amp; Formation of New Substances</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci9_u2_3_1_physical_changes.html">3.1 Physical Changes</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_3_2_chemical_changes.html">3.2 Chemical Changes</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_3_3_evidence_chemical_change.html">3.3 Evidence of Chemical Change</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_3_4_formation_new_substances.html">3.4 Formation of New Substances</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_3_5_comparing_physical_chemical_changes.html">3.5 Comparing Physical and Chemical Changes</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 4: CHEMICAL REACTIONS -->
-          <details class="unit-box sci">
-            <summary>4. Chemical Reactions</summary>
-            <p class="unit-meta">Reactants, Products, Combustion &amp; Corrosion</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci9_u2_4_1_intro_chemical_reactions.html">4.1 Introduction to Chemical Reactions</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_4_2_reactants_and_products.html">4.2 Reactants and Products</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_4_3_signs_chemical_reactions.html">4.3 Signs of Chemical Reactions</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_4_4_combustion_reactions.html">4.4 Combustion Reactions</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_4_5_corrosion_and_oxidation.html">4.5 Corrosion and Oxidation</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_4_6_chemical_reactivity.html">4.6 Chemical Reactivity</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_4_7_chemical_reaction_safety.html">4.7 Chemical Reaction Safety</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 5: ENERGY AND RATES OF CHEMICAL REACTIONS -->
-          <details class="unit-box sci">
-            <summary>5. Energy and Rates of Chemical Reactions</summary>
-            <p class="unit-meta">Exothermic, Endothermic &amp; Reaction Speeds</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci9_u2_5_1_energy_changes_reactions.html">5.1 Energy Changes During Chemical Reactions</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_5_2_exothermic_reactions.html">5.2 Exothermic Reactions</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_5_3_endothermic_reactions.html">5.3 Endothermic Reactions</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_5_4_factors_affecting_reaction_rates.html">5.4 Factors Affecting Reaction Rates</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_5_5_temperature_reaction_rates.html">5.5 Temperature and Reaction Rates</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_5_6_concentration_reaction_rates.html">5.6 Concentration and Reaction Rates</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_5_7_surface_area_reaction_rates.html">5.7 Surface Area and Reaction Rates</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_5_8_catalysts_chemical_reactions.html">5.8 Catalysts and Chemical Reactions</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 6: CONSERVATION OF MASS -->
-          <details class="unit-box sci">
-            <summary>6. Conservation of Mass</summary>
-            <p class="unit-meta">Open vs. Closed Systems &amp; Lab Evidence</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci9_u2_6_1_law_conservation_mass.html">6.1 Law of Conservation of Mass</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_6_2_atoms_in_chemical_reactions.html">6.2 Atoms in Chemical Reactions</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_6_3_conservation_mass_reactions.html">6.3 Conservation of Mass in Chemical Reactions</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_6_4_open_and_closed_systems.html">6.4 Open and Closed Systems</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_6_5_collecting_recording_data.html">6.5 Collecting and Recording Experimental Data</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_6_6_interpreting_evidence_reactions.html">6.6 Interpreting Evidence from Chemical Reactions</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 7: THE PERIODIC TABLE AND ELEMENTS -->
-          <details class="unit-box sci">
-            <summary>7. The Periodic Table and Elements</summary>
-            <p class="unit-meta">Atomic Number, Groups, Periods &amp; Patterns</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci9_u2_7_1_intro_periodic_table.html">7.1 Introduction to the Periodic Table</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_7_2_organization_periodic_table.html">7.2 Organization of the Periodic Table</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_7_3_atomic_number_element_symbols.html">7.3 Atomic Number and Element Symbols</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_7_4_first_18_elements.html">7.4 The First 18 Elements</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_7_5_metals_nonmetals_metalloids.html">7.5 Metals, Non-Metals and Metalloids</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_7_6_groups_and_periods.html">7.6 Groups and Periods</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_7_7_patterns_chemical_properties.html">7.7 Patterns in Chemical Properties</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_7_8_predicting_element_behaviour.html">7.8 Predicting Element Behaviour</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 8: IONIC AND MOLECULAR COMPOUNDS -->
-          <details class="unit-box sci">
-            <summary>8. Ionic and Molecular Compounds</summary>
-            <p class="unit-meta">Electron Transfer, Sharing &amp; Formulas</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci9_u2_8_1_intro_chemical_compounds.html">8.1 Introduction to Chemical Compounds</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_8_2_atoms_ions_electron_transfer.html">8.2 Atoms, Ions and Electron Transfer</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_8_3_formation_ionic_compounds.html">8.3 Formation of Ionic Compounds</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_8_4_formation_molecular_compounds.html">8.4 Formation of Molecular Compounds</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_8_5_ionic_molecular_properties.html">8.5 Ionic and Molecular Properties</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_8_6_chemical_symbols_formulas.html">8.6 Chemical Symbols and Formulas</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_8_7_combining_ratios_compounds.html">8.7 Combining Ratios in Chemical Compounds</a></li>
-            </ul>
-          </details>
-
-          <!-- TOPIC 9: CHEMICAL NOMENCLATURE AND EQUATIONS -->
-          <details class="unit-box sci">
-            <summary>9. Chemical Nomenclature and Equations</summary>
-            <p class="unit-meta">Naming Compounds, Formulas &amp; Word Equations</p>
-            <ul class="lesson-list">
-              <li><a class="lesson-link sci" href="sci9_u2_9_1_naming_ionic_compounds.html">9.1 Naming Ionic Compounds</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_9_2_naming_molecular_compounds.html">9.2 Naming Molecular Compounds</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_9_3_writing_chemical_formulas.html">9.3 Writing Chemical Formulas</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_9_4_common_chemical_names_formulas.html">9.4 Common Chemical Names and Formulas</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_9_5_chemical_word_equations.html">9.5 Chemical Word Equations</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_9_6_identifying_reactants_products.html">9.6 Identifying Reactants and Products</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_9_7_applications_chemical_compounds.html">9.7 Applications of Chemical Compounds</a></li>
-              <li><a class="lesson-link sci" href="sci9_u2_9_8_unit_review_assessment.html">9.8 Unit Review and Assessment</a></li>
-            </ul>
-          </details>
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">Mathematics 9</span>
+            </div>
+            <h3>Grade 9 Math</h3>
+          </div>
+          <p class="coming-soon">Lessons coming soon...</p>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- HIGH SCHOOL MATH -->
+    <section class="section-block" data-category="hs-math">
+      <div class="section-title">
+        <h2>🎓 High School Mathematics (Grades 10–12)</h2>
+        <span class="section-sub">10–12 Mathematics Streams</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">Mathematics 10</span>
+            </div>
+            <h3>Math 10C / 10-3</h3>
+          </div>
+          <p class="coming-soon">Lessons coming soon...</p>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">Mathematics 20</span>
+            </div>
+            <h3>Math 20-1 / 20-2 / 20-3</h3>
+          </div>
+          <p class="coming-soon">Lessons coming soon...</p>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="badge">Mathematics 30</span>
+            </div>
+            <h3>Math 30-1 / 30-2 / 30-3</h3>
+          </div>
+          <p class="coming-soon">Lessons coming soon...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUNIOR HIGH SCIENCE -->
+    <section class="section-block" data-category="jh-sci">
+      <div class="section-title">
+        <h2>🔬 Junior High Science (Grades 7–9)</h2>
+        <span class="section-sub">Science Program of Studies</span>
+      </div>
+      <div class="grid">
+        <!-- SCIENCE 7 -->
+        <div class="card sci-card">
+          <div>
+            <div class="card-top">
+              <span class="badge sci">Science 7</span>
+            </div>
+            <h3>Grade 7 Science</h3>
+            <p class="unit-banner">🌱 Unit B – Plants for Food and Fibre</p>
+
+            <!-- TOPIC 1: WHAT DO PLANTS NEED TO GROW? -->
+            <details class="unit-box sci" open>
+              <summary>1. What do plants need to grow?</summary>
+              <p class="unit-meta">Growth Requirements, Soil &amp; Hydroponics</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci7_ub_1_1_requirements_plant_growth.html">1.1 Requirements for Plant Growth</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_1_2_water_mineral_nutrients.html">1.2 Water and Mineral Nutrients</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_1_3_soil_types_characteristics.html">1.3 Soil Types and Characteristics</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_1_4_plant_needs_growing_conditions.html">1.4 Plant Needs and Growing Conditions</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_1_5_plant_tolerance.html">1.5 Plant Tolerance: Drought, Salinity and Short Growing Seasons</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_1_6_improving_plant_growth_yield.html">1.6 Improving Plant Growth and Yield</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_1_7_artificial_growing_hydroponics.html">1.7 Artificial Growing Environments and Hydroponics</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 2: HOW DO PLANTS MAKE FOOD? -->
+            <details class="unit-box sci">
+              <summary>2. How do plants make food?</summary>
+              <p class="unit-meta">Photosynthesis, Transport &amp; Gas Exchange</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci7_ub_2_1_intro_photosynthesis.html">2.1 Introduction to Photosynthesis</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_2_2_photosynthesis_energy_transformation.html">2.2 Photosynthesis and Energy Transformation</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_2_3_diffusion_in_plants.html">2.3 Diffusion in Plants</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_2_4_osmosis_in_plants.html">2.4 Osmosis in Plants</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_2_5_conduction_of_fluids.html">2.5 Conduction of Fluids in Plants</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_2_6_transpiration.html">2.6 Transpiration</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_2_7_gas_exchange_in_plants.html">2.7 Gas Exchange in Plants</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_2_8_plant_processes_working_together.html">2.8 How Plant Processes Work Together</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 3: HOW ARE PLANT STRUCTURES RELATED TO THEIR FUNCTIONS? -->
+            <details class="unit-box sci">
+              <summary>3. How are plant structures related to their functions?</summary>
+              <p class="unit-meta">Roots, Stems, Leaves &amp; Flowers</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci7_ub_3_1_general_structure_seed_plants.html">3.1 General Structure of Seed Plants</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_3_2_roots_structure_function.html">3.2 Roots: Structure and Function</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_3_3_stems_structure_function.html">3.3 Stems: Structure and Function</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_3_4_leaves_structure_function.html">3.4 Leaves: Structure and Function</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_3_5_flowers_structure_function.html">3.5 Flowers: Structure and Function</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_3_6_variations_plant_structures.html">3.6 Variations in Plant Structures</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_3_7_plant_structural_adaptations.html">3.7 Plant Structural Adaptations</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 4: HOW DO PLANTS REPRODUCE? -->
+            <details class="unit-box sci">
+              <summary>4. How do plants reproduce?</summary>
+              <p class="unit-meta">Life Cycles, Pollination &amp; Propagation</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci7_ub_4_1_plant_reproduction.html">4.1 Plant Reproduction</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_4_2_life_cycles_seed_plants.html">4.2 Life Cycles of Seed Plants</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_4_3_angiosperms_flowering_plants.html">4.3 Angiosperms (Flowering Plants)</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_4_4_conifers.html">4.4 Conifers</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_4_5_pollination_seed_formation.html">4.5 Pollination and Seed Formation</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_4_6_seed_germination.html">4.6 Seed Germination</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_4_7_growing_plants_from_seeds.html">4.7 Growing Plants from Seeds</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_4_8_vegetative_reproduction_cuttings.html">4.8 Vegetative Reproduction and Plant Cuttings</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_4_9_supporting_plant_reproduction_pollination.html">4.9 Supporting Plant Reproduction Through Pollination</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 5: HOW ARE PLANTS ADAPTED TO THEIR ENVIRONMENTS? -->
+            <details class="unit-box sci">
+              <summary>5. How are plants adapted to their environments?</summary>
+              <p class="unit-meta">Structural &amp; Environmental Adaptations</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci7_ub_5_1_plant_adaptations.html">5.1 Plant Adaptations</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_5_2_root_adaptations.html">5.2 Root Adaptations</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_5_3_leaf_adaptations.html">5.3 Leaf Adaptations</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_5_4_flower_variations_adaptations.html">5.4 Flower Variations and Adaptations</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_5_5_adaptations_growing_conditions.html">5.5 Adaptations to Different Growing Conditions</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_5_6_plant_adaptations_local_environments.html">5.6 Plant Adaptations to Local Environments</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 6: HOW DO HUMANS USE PLANTS? -->
+            <details class="unit-box sci">
+              <summary>6. How do humans use plants?</summary>
+              <p class="unit-meta">Food, Fibre, Management &amp; Sustainability</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci7_ub_6_1_plants_sources_food.html">6.1 Plants as Sources of Food</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_6_2_plants_fibre_raw_materials.html">6.2 Plants as Sources of Fibre and Raw Materials</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_6_3_medicinal_other_uses.html">6.3 Medicinal and Other Uses of Plants</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_6_4_plants_natural_environments.html">6.4 Plants in Natural Environments: Forests and Grasslands</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_6_5_plants_managed_environments.html">6.5 Plants in Managed Environments: Farms, Gardens and Greenhouses</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_6_6_improving_plant_production.html">6.6 Improving Plant Production</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_6_7_fertilizers_soil_management.html">6.7 Fertilizers and Soil Management</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_6_8_herbicides_pesticides.html">6.8 Herbicides and Pesticides</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_6_9_biological_controls.html">6.9 Biological Controls in Agriculture and Forestry</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_6_10_sustainable_plant_production.html">6.10 Sustainable Plant Production</a></li>
+                <li><a class="lesson-link sci" href="sci7_ub_6_11_human_impacts_plant_environments.html">6.11 Human Impacts on Plant Environments</a></li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- SCIENCE 8 -->
+        <div class="card sci-card">
+          <div>
+            <div class="card-top">
+              <span class="badge sci">Science 8</span>
+            </div>
+            <h3>Grade 8 Science</h3>
+            <p class="unit-banner">🧬 Unit B – Cells and Systems</p>
+
+            <!-- TOPIC 1: CELLS -->
+            <details class="unit-box sci" open>
+              <summary>1. Cells (B.STS-K.2)</summary>
+              <p class="unit-meta">Role of Cells Within Living Things</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci8_ub_1_1_intro_living_things.html">1.1 Introduction to Living Things</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_1_2_cell_basic_unit.html">1.2 The Cell: Basic Unit of Life</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_1_3_animal_cells.html">1.3 Animal Cells</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_1_4_plant_cells.html">1.4 Plant Cells</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_1_5_comparing_plant_animal_cells.html">1.5 Comparing Plant and Animal Cells</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_1_6_specialized_cells.html">1.6 Specialized Cells</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_1_7_movement_across_membranes.html">1.7 Movement Across Cell Membranes</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_1_8_unicellular_multicellular.html">1.8 Unicellular and Multicellular Organisms</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 2: MICROSCOPY -->
+            <details class="unit-box sci">
+              <summary>2. Microscopy (Investigation &amp; Observation)</summary>
+              <p class="unit-meta">Collecting &amp; Interpreting Scientific Observations</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci8_ub_2_1_intro_microscopes.html">2.1 Introduction to Microscopes</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_2_2_parts_compound_microscope.html">2.2 Parts of a Compound Microscope</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_2_3_microscope_safety_handling.html">2.3 Microscope Safety and Handling</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_2_4_magnification.html">2.4 Magnification</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_2_5_focusing_microscope.html">2.5 Focusing a Microscope</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_2_6_preparing_observing_slides.html">2.6 Preparing and Observing Slides</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_2_7_scientific_drawings.html">2.7 Scientific Drawings</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_2_8_field_of_view.html">2.8 Field of View</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 3: TISSUES AND ORGANS -->
+            <details class="unit-box sci">
+              <summary>3. Tissues and Organs (B.STS-K.2.e)</summary>
+              <p class="unit-meta">Plant &amp; Animal Structures and Organization</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci8_ub_3_1_levels_of_organization.html">3.1 Levels of Organization</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_3_2_what_are_tissues.html">3.2 What Are Tissues?</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_3_3_types_human_tissues.html">3.3 Types of Human Tissues</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_3_4_what_are_organs.html">3.4 What Are Organs?</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_3_5_heart_as_organ.html">3.5 The Heart as an Organ</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_3_6_plant_tissues_organs.html">3.6 Plant Tissues and Organs</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_3_7_structure_and_function.html">3.7 Structure and Function</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 4: BODY SYSTEMS -->
+            <details class="unit-box sci">
+              <summary>4. Body Systems (B.STS-K.3)</summary>
+              <p class="unit-meta">Healthy Function &amp; Responses to Stimuli</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci8_ub_4_1_intro_body_systems.html">4.1 Introduction to Body Systems</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_4_2_digestive_system.html">4.2 Digestive System</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_4_3_respiratory_system.html">4.3 Respiratory System</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_4_4_circulatory_system.html">4.4 Circulatory System</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_4_5_excretory_system.html">4.5 Excretory System</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_4_6_nervous_system_sensory.html">4.6 Nervous System and Sensory Awareness</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_4_7_muscular_skeletal_systems.html">4.7 Muscular and Skeletal Systems</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_4_8_systems_working_together.html">4.8 Systems Working Together</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_4_9_responses_changing_conditions.html">4.9 Responses to Changing Conditions</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_4_10_maintaining_healthy_systems.html">4.10 Maintaining Healthy Body Systems</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 5: SCIENTIFIC INVESTIGATION -->
+            <details class="unit-box sci">
+              <summary>5. Scientific Investigation (Foundation 3 – Skills)</summary>
+              <p class="unit-meta">Inquiry, Fair Testing &amp; Scientific Communication</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci8_ub_5_1_asking_scientific_questions.html">5.1 Asking Scientific Questions</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_5_2_testable_questions_hypotheses.html">5.2 Testable Questions and Hypotheses</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_5_3_variables_investigation.html">5.3 Variables in an Investigation</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_5_4_planning_investigation.html">5.4 Planning an Investigation</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_5_5_collecting_scientific_data.html">5.5 Collecting Scientific Data</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_5_6_analyzing_results.html">5.6 Analyzing Results</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_5_7_drawing_conclusions.html">5.7 Drawing Conclusions</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_5_8_scientific_communication.html">5.8 Scientific Communication</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_5_9_evaluating_investigations.html">5.9 Evaluating Investigations</a></li>
+                <li><a class="lesson-link sci" href="sci8_ub_5_10_science_technology_medicine.html">5.10 Science, Technology and Medicine</a></li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- SCIENCE 9 -->
+        <div class="card sci-card">
+          <div>
+            <div class="card-top">
+              <span class="badge sci">Science 9</span>
+            </div>
+            <h3>Grade 9 Science</h3>
+            <p class="unit-banner">⚗️ Unit 2 – Matter and Chemical Change</p>
+
+            <!-- TOPIC 1: MATTER, MATERIALS AND LABORATORY SAFETY -->
+            <details class="unit-box sci" open>
+              <summary>1. Matter, Materials and Laboratory Safety</summary>
+              <p class="unit-meta">WHMIS, Physical Properties &amp; Observations</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci9_u2_1_1_intro_matter_materials.html">1.1 Introduction to Matter and Materials</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_1_2_lab_safety_whmis.html">1.2 Laboratory Safety and WHMIS</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_1_3_physical_properties_matter.html">1.3 Physical Properties of Matter</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_1_4_qualitative_quantitative_observations.html">1.4 Qualitative and Quantitative Observations</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_1_5_classification_of_materials.html">1.5 Classification of Materials</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 2: PURE SUBSTANCES AND MIXTURES -->
+            <details class="unit-box sci">
+              <summary>2. Pure Substances and Mixtures</summary>
+              <p class="unit-meta">Elements, Compounds, Solutions &amp; Separation</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci9_u2_2_1_pure_substances.html">2.1 Pure Substances</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_2_2_elements_and_compounds.html">2.2 Elements and Compounds</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_2_3_mechanical_mixtures.html">2.3 Mechanical Mixtures</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_2_4_solutions_properties.html">2.4 Solutions and Their Properties</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_2_5_metals_and_nonmetals.html">2.5 Metals and Non-Metals</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_2_6_classifying_separating_materials.html">2.6 Classifying and Separating Materials</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 3: PHYSICAL AND CHEMICAL CHANGES -->
+            <details class="unit-box sci">
+              <summary>3. Physical and Chemical Changes</summary>
+              <p class="unit-meta">Evidence &amp; Formation of New Substances</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci9_u2_3_1_physical_changes.html">3.1 Physical Changes</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_3_2_chemical_changes.html">3.2 Chemical Changes</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_3_3_evidence_chemical_change.html">3.3 Evidence of Chemical Change</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_3_4_formation_new_substances.html">3.4 Formation of New Substances</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_3_5_comparing_physical_chemical_changes.html">3.5 Comparing Physical and Chemical Changes</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 4: CHEMICAL REACTIONS -->
+            <details class="unit-box sci">
+              <summary>4. Chemical Reactions</summary>
+              <p class="unit-meta">Reactants, Products, Combustion &amp; Corrosion</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci9_u2_4_1_intro_chemical_reactions.html">4.1 Introduction to Chemical Reactions</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_4_2_reactants_and_products.html">4.2 Reactants and Products</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_4_3_signs_chemical_reactions.html">4.3 Signs of Chemical Reactions</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_4_4_combustion_reactions.html">4.4 Combustion Reactions</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_4_5_corrosion_and_oxidation.html">4.5 Corrosion and Oxidation</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_4_6_chemical_reactivity.html">4.6 Chemical Reactivity</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_4_7_chemical_reaction_safety.html">4.7 Chemical Reaction Safety</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 5: ENERGY AND RATES OF CHEMICAL REACTIONS -->
+            <details class="unit-box sci">
+              <summary>5. Energy and Rates of Chemical Reactions</summary>
+              <p class="unit-meta">Exothermic, Endothermic &amp; Reaction Speeds</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci9_u2_5_1_energy_changes_reactions.html">5.1 Energy Changes During Chemical Reactions</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_5_2_exothermic_reactions.html">5.2 Exothermic Reactions</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_5_3_endothermic_reactions.html">5.3 Endothermic Reactions</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_5_4_factors_affecting_reaction_rates.html">5.4 Factors Affecting Reaction Rates</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_5_5_temperature_reaction_rates.html">5.5 Temperature and Reaction Rates</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_5_6_concentration_reaction_rates.html">5.6 Concentration and Reaction Rates</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_5_7_surface_area_reaction_rates.html">5.7 Surface Area and Reaction Rates</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_5_8_catalysts_chemical_reactions.html">5.8 Catalysts and Chemical Reactions</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 6: CONSERVATION OF MASS -->
+            <details class="unit-box sci">
+              <summary>6. Conservation of Mass</summary>
+              <p class="unit-meta">Open vs. Closed Systems &amp; Lab Evidence</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci9_u2_6_1_law_conservation_mass.html">6.1 Law of Conservation of Mass</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_6_2_atoms_in_chemical_reactions.html">6.2 Atoms in Chemical Reactions</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_6_3_conservation_mass_reactions.html">6.3 Conservation of Mass in Chemical Reactions</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_6_4_open_and_closed_systems.html">6.4 Open and Closed Systems</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_6_5_collecting_recording_data.html">6.5 Collecting and Recording Experimental Data</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_6_6_interpreting_evidence_reactions.html">6.6 Interpreting Evidence from Chemical Reactions</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 7: THE PERIODIC TABLE AND ELEMENTS -->
+            <details class="unit-box sci">
+              <summary>7. The Periodic Table and Elements</summary>
+              <p class="unit-meta">Atomic Number, Groups, Periods &amp; Patterns</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci9_u2_7_1_intro_periodic_table.html">7.1 Introduction to the Periodic Table</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_7_2_organization_periodic_table.html">7.2 Organization of the Periodic Table</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_7_3_atomic_number_element_symbols.html">7.3 Atomic Number and Element Symbols</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_7_4_first_18_elements.html">7.4 The First 18 Elements</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_7_5_metals_nonmetals_metalloids.html">7.5 Metals, Non-Metals and Metalloids</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_7_6_groups_and_periods.html">7.6 Groups and Periods</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_7_7_patterns_chemical_properties.html">7.7 Patterns in Chemical Properties</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_7_8_predicting_element_behaviour.html">7.8 Predicting Element Behaviour</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 8: IONIC AND MOLECULAR COMPOUNDS -->
+            <details class="unit-box sci">
+              <summary>8. Ionic and Molecular Compounds</summary>
+              <p class="unit-meta">Electron Transfer, Sharing &amp; Formulas</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci9_u2_8_1_intro_chemical_compounds.html">8.1 Introduction to Chemical Compounds</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_8_2_atoms_ions_electron_transfer.html">8.2 Atoms, Ions and Electron Transfer</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_8_3_formation_ionic_compounds.html">8.3 Formation of Ionic Compounds</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_8_4_formation_molecular_compounds.html">8.4 Formation of Molecular Compounds</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_8_5_ionic_molecular_properties.html">8.5 Ionic and Molecular Properties</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_8_6_chemical_symbols_formulas.html">8.6 Chemical Symbols and Formulas</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_8_7_combining_ratios_compounds.html">8.7 Combining Ratios in Chemical Compounds</a></li>
+              </ul>
+            </details>
+
+            <!-- TOPIC 9: CHEMICAL NOMENCLATURE AND EQUATIONS -->
+            <details class="unit-box sci">
+              <summary>9. Chemical Nomenclature and Equations</summary>
+              <p class="unit-meta">Naming Compounds, Formulas &amp; Word Equations</p>
+              <ul class="lesson-list">
+                <li><a class="lesson-link sci" href="sci9_u2_9_1_naming_ionic_compounds.html">9.1 Naming Ionic Compounds</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_9_2_naming_molecular_compounds.html">9.2 Naming Molecular Compounds</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_9_3_writing_chemical_formulas.html">9.3 Writing Chemical Formulas</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_9_4_common_chemical_names_formulas.html">9.4 Common Chemical Names and Formulas</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_9_5_chemical_word_equations.html">9.5 Chemical Word Equations</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_9_6_identifying_reactants_products.html">9.6 Identifying Reactants and Products</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_9_7_applications_chemical_compounds.html">9.7 Applications of Chemical Compounds</a></li>
+                <li><a class="lesson-link sci" href="sci9_u2_9_8_unit_review_assessment.html">9.8 Unit Review and Assessment</a></li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    STEM Interactive Lessons • Need extra practice? Visit the
+    <a href="https://123learn-alberta.pages.dev/" target="_blank" rel="noopener noreferrer">Practice Hub →</a>
+  </footer>
+
+  <script>
+    function filterSection(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.querySelectorAll(".section-block").forEach((sec) => {
+        if (category === "all" || sec.dataset.category === category) {
+          sec.style.display = "block";
+        } else {
+          sec.style.display = "none";
+        }
+      });
+    }
+
+    function filterLessons() {
+      const q = document.getElementById("lessonSearch").value.trim().toLowerCase();
+      const cards = document.querySelectorAll(".card");
+
+      cards.forEach((card) => {
+        const unitBoxes = card.querySelectorAll("details.unit-box");
+        if (unitBoxes.length === 0) {
+          card.style.display = q === "" ? "flex" : "none";
+          return;
+        }
+
+        let cardHasMatch = false;
+        unitBoxes.forEach((box) => {
+          const items = box.querySelectorAll(".lesson-list li");
+          let boxHasMatch = false;
+
+          items.forEach((li) => {
+            const match = li.textContent.toLowerCase().includes(q);
+            li.style.display = match ? "block" : "none";
+            if (match) boxHasMatch = true;
+          });
+
+          box.style.display = boxHasMatch ? "block" : "none";
+          if (q !== "" && boxHasMatch) box.open = true;
+          if (boxHasMatch) cardHasMatch = true;
+        });
+
+        card.style.display = cardHasMatch ? "flex" : "none";
+      });
+    }
+  </script>
 </body>
 </html>
