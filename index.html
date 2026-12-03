@@ -10,6 +10,7 @@
       --card: #ffffff;
       --navy: #0f172a;
       --teal: #0f766e;
+      --green: #15803d;
       --blue: #2563eb;
       --text: #1e293b;
       --muted: #64748b;
@@ -66,8 +67,14 @@
       margin-bottom: 0.6rem;
       width: fit-content;
     }
-    .badge.sci { background: #dcfce7; color: #15803d; }
+    .badge.sci { background: #dcfce7; color: var(--green); }
     .card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--navy); }
+    .unit-banner {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.65rem;
+    }
     details.unit-box {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -79,6 +86,9 @@
       border-color: #99f6e4;
       background: #ffffff;
     }
+    details.unit-box.sci[open] {
+      border-color: #86efac;
+    }
     details.unit-box summary {
       cursor: pointer;
       list-style: none;
@@ -89,6 +99,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
+    }
+    details.unit-box.sci summary {
+      color: var(--green);
     }
     details.unit-box summary::-webkit-details-marker { display: none; }
     details.unit-box summary::after {
@@ -121,7 +134,7 @@
     .lesson-link:hover { background: #dbeafe; }
     .lesson-link.sci {
       background: #f0fdf4;
-      color: #15803d;
+      color: var(--green);
       border-color: #bbf7d0;
     }
     .lesson-link.sci:hover { background: #dcfce7; }
@@ -150,7 +163,7 @@
           <span class="badge">Mathematics 8</span>
           <h3>Grade 8 Math</h3>
 
-          <!-- UNIT 4 -->
+          <!-- MATH 8 UNIT 4 -->
           <details class="unit-box" open>
             <summary>Unit 4 – Algebra Foundations &amp; Polynomials</summary>
             <p class="unit-meta">Symbolic &amp; Algebra-Tile Models</p>
@@ -183,7 +196,7 @@
             </ul>
           </details>
 
-          <!-- UNIT 5 -->
+          <!-- MATH 8 UNIT 5 -->
           <details class="unit-box">
             <summary>Unit 5 – Linear Equations &amp; Inequalities</summary>
             <p class="unit-meta">Rational Numbers &amp; Number Lines</p>
@@ -211,7 +224,7 @@
             </ul>
           </details>
 
-          <!-- UNIT 6 -->
+          <!-- MATH 8 UNIT 6 -->
           <details class="unit-box">
             <summary>Unit 6 – Similarity, Dilations &amp; Scale Factor</summary>
             <p class="unit-meta">Corresponding Measures &amp; Coordinates</p>
@@ -239,7 +252,7 @@
             </ul>
           </details>
 
-          <!-- UNIT 7 -->
+          <!-- MATH 8 UNIT 7 -->
           <details class="unit-box">
             <summary>Unit 7 – Triangle &amp; Pythagorean Theorems</summary>
             <p class="unit-meta">Angle-Sum, Right Triangles &amp; Converse</p>
@@ -267,7 +280,7 @@
             </ul>
           </details>
 
-          <!-- UNIT 8 -->
+          <!-- MATH 8 UNIT 8 -->
           <details class="unit-box">
             <summary>Unit 8 – Surface Area &amp; 3-D Shapes</summary>
             <p class="unit-meta">Nets, Prisms, Cylinders &amp; Drawings</p>
@@ -295,7 +308,7 @@
             </ul>
           </details>
 
-          <!-- UNIT 9 -->
+          <!-- MATH 8 UNIT 9 -->
           <details class="unit-box">
             <summary>Unit 9 – Linear Functions, Graphs &amp; Slope</summary>
             <p class="unit-meta">y = mx + b, Domain &amp; Range</p>
@@ -328,7 +341,7 @@
             </ul>
           </details>
 
-          <!-- UNIT 10 -->
+          <!-- MATH 8 UNIT 10 -->
           <details class="unit-box">
             <summary>Unit 10 – Statistics and Probability</summary>
             <p class="unit-meta">Distributions &amp; Compound Events</p>
@@ -413,37 +426,88 @@
         <div>
           <span class="badge sci">Science 8</span>
           <h3>Grade 8 Science</h3>
+          <p class="unit-banner">Unit B – Cells and Systems</p>
 
-          <!-- SCIENCE 8 UNIT 2 -->
-          <details class="unit-box" open>
-            <summary>Unit 2 – Cells and Systems</summary>
-            <p class="unit-meta">Structures, Microscopy &amp; Body Systems</p>
+          <!-- TOPIC 1: CELLS -->
+          <details class="unit-box sci" open>
+            <summary>1. Cells (B.STS-K.2)</summary>
+            <p class="unit-meta">Role of Cells Within Living Things</p>
             <ul class="lesson-list">
-              <li>
-                <a class="lesson-link sci" href="sci8_u2_cells.html">
-                  Cells
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link sci" href="sci8_u2_microscopy.html">
-                  Microscopy
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link sci" href="sci8_u2_tissues_organs.html">
-                  Tissues and Organs
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link sci" href="sci8_u2_body_systems.html">
-                  Body Systems
-                </a>
-              </li>
-              <li>
-                <a class="lesson-link sci" href="sci8_u2_scientific_investigation.html">
-                  Scientific Investigation
-                </a>
-              </li>
+              <li><a class="lesson-link sci" href="sci8_ub_1_1_intro_living_things.html">1.1 Introduction to Living Things</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_1_2_cell_basic_unit.html">1.2 The Cell: Basic Unit of Life</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_1_3_animal_cells.html">1.3 Animal Cells</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_1_4_plant_cells.html">1.4 Plant Cells</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_1_5_comparing_plant_animal_cells.html">1.5 Comparing Plant and Animal Cells</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_1_6_specialized_cells.html">1.6 Specialized Cells</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_1_7_movement_across_membranes.html">1.7 Movement Across Cell Membranes</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_1_8_unicellular_multicellular.html">1.8 Unicellular and Multicellular Organisms</a></li>
+            </ul>
+          </details>
+
+          <!-- TOPIC 2: MICROSCOPY -->
+          <details class="unit-box sci">
+            <summary>2. Microscopy (Investigation &amp; Observation)</summary>
+            <p class="unit-meta">Collecting &amp; Interpreting Scientific Observations</p>
+            <ul class="lesson-list">
+              <li><a class="lesson-link sci" href="sci8_ub_2_1_intro_microscopes.html">2.1 Introduction to Microscopes</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_2_2_parts_compound_microscope.html">2.2 Parts of a Compound Microscope</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_2_3_microscope_safety_handling.html">2.3 Microscope Safety and Handling</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_2_4_magnification.html">2.4 Magnification</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_2_5_focusing_microscope.html">2.5 Focusing a Microscope</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_2_6_preparing_observing_slides.html">2.6 Preparing and Observing Slides</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_2_7_scientific_drawings.html">2.7 Scientific Drawings</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_2_8_field_of_view.html">2.8 Field of View</a></li>
+            </ul>
+          </details>
+
+          <!-- TOPIC 3: TISSUES AND ORGANS -->
+          <details class="unit-box sci">
+            <summary>3. Tissues and Organs (B.STS-K.2.e)</summary>
+            <p class="unit-meta">Plant &amp; Animal Structures and Organization</p>
+            <ul class="lesson-list">
+              <li><a class="lesson-link sci" href="sci8_ub_3_1_levels_of_organization.html">3.1 Levels of Organization</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_3_2_what_are_tissues.html">3.2 What Are Tissues?</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_3_3_types_human_tissues.html">3.3 Types of Human Tissues</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_3_4_what_are_organs.html">3.4 What Are Organs?</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_3_5_heart_as_organ.html">3.5 The Heart as an Organ</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_3_6_plant_tissues_organs.html">3.6 Plant Tissues and Organs</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_3_7_structure_and_function.html">3.7 Structure and Function</a></li>
+            </ul>
+          </details>
+
+          <!-- TOPIC 4: BODY SYSTEMS -->
+          <details class="unit-box sci">
+            <summary>4. Body Systems (B.STS-K.3)</summary>
+            <p class="unit-meta">Healthy Function &amp; Responses to Stimuli</p>
+            <ul class="lesson-list">
+              <li><a class="lesson-link sci" href="sci8_ub_4_1_intro_body_systems.html">4.1 Introduction to Body Systems</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_4_2_digestive_system.html">4.2 Digestive System</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_4_3_respiratory_system.html">4.3 Respiratory System</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_4_4_circulatory_system.html">4.4 Circulatory System</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_4_5_excretory_system.html">4.5 Excretory System</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_4_6_nervous_system_sensory.html">4.6 Nervous System and Sensory Awareness</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_4_7_muscular_skeletal_systems.html">4.7 Muscular and Skeletal Systems</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_4_8_systems_working_together.html">4.8 Systems Working Together</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_4_9_responses_changing_conditions.html">4.9 Responses to Changing Conditions</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_4_10_maintaining_healthy_systems.html">4.10 Maintaining Healthy Body Systems</a></li>
+            </ul>
+          </details>
+
+          <!-- TOPIC 5: SCIENTIFIC INVESTIGATION -->
+          <details class="unit-box sci">
+            <summary>5. Scientific Investigation (Foundation 3 – Skills)</summary>
+            <p class="unit-meta">Inquiry, Fair Testing &amp; Scientific Communication</p>
+            <ul class="lesson-list">
+              <li><a class="lesson-link sci" href="sci8_ub_5_1_asking_scientific_questions.html">5.1 Asking Scientific Questions</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_5_2_testable_questions_hypotheses.html">5.2 Testable Questions and Hypotheses</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_5_3_variables_investigation.html">5.3 Variables in an Investigation</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_5_4_planning_investigation.html">5.4 Planning an Investigation</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_5_5_collecting_scientific_data.html">5.5 Collecting Scientific Data</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_5_6_analyzing_results.html">5.6 Analyzing Results</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_5_7_drawing_conclusions.html">5.7 Drawing Conclusions</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_5_8_scientific_communication.html">5.8 Scientific Communication</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_5_9_evaluating_investigations.html">5.9 Evaluating Investigations</a></li>
+              <li><a class="lesson-link sci" href="sci8_ub_5_10_science_technology_medicine.html">5.10 Science, Technology and Medicine</a></li>
             </ul>
           </details>
         </div>
