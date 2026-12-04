@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Common Diseases &amp; Disorders of Body Systems — Grade 8 Science (B.4)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes bloodFlow {
+      0% { stroke-dashoffset: 40; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes neuronSpark {
+      0%, 100% { opacity: 0.25; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    @keyframes airwayPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    @keyframes soundWave {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+    .blood-stream-anim {
+      stroke-dasharray: 10 10;
+      animation: bloodFlow 1.2s linear infinite;
+    }
+    .neuron-spark {
+      animation: neuronSpark 1s ease-in-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .airway-breath {
+      animation: airwayPulse 2.4s ease-in-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .speaking-bar {
+      animation: soundWave 0.6s ease-in-out infinite;
+    }
+    .speaking-bar:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .speaking-bar:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- STICKY TOP HEADER & STUDENT PROGRESS COUNTER BAR          -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 via-indigo-500 to-teal-500 flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h3l2-5 4 10 2-5h4" />
+              <circle cx="12" cy="12" r="9" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Common Diseases &amp; Disorders of Body Systems</h1>
+              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30">
+                Grade 8 Science • B.4
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 hidden sm:block">Stroke • Asthma • Celiac Disease • Epilepsy — Interactive Simulators &amp; Mastery Check</p>
+          </div>
+        </div>
+
+        <!-- Global Controls: UK Male Voice Badge, Test Voice, Read Lesson & Download HTML -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-slate-300" title="Active Text-to-Speech UK English Male Voice (Pitch 0.98)">
+            <span id="audio-unlock-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>Voice:</span>
+            <strong id="active-voice-name" class="text-sky-300 max-w-[140px] truncate">Auto UK Male</strong>
+          </div>
+
+          <button onclick="testMaleVoice()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-900/80 hover:bg-indigo-800 text-indigo-200 border border-indigo-600/50 transition shadow-sm cursor-pointer"
+            title="Test UK English Male Voice (Pitch 0.98)">
+            <span>🎙️</span>
+            <span class="hidden sm:inline">Test Voice</span>
+          </button>
+
+          <button id="global-tts-btn" onclick="toggleGlobalSpeech()"
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600 transition shadow-sm cursor-pointer"
+            title="Listen to the full unit summary">
+            <span id="global-tts-icon">🔊</span>
+            <span id="global-tts-label">Read Lesson</span>
+            <span id="tts-wave" class="hidden items-end gap-0.5 h-4 ml-1">
+              <span class="w-1 bg-sky-400 rounded-full speaking-bar"></span>
+              <span class="w-1 bg-sky-400 rounded-full speaking-bar"></span>
+              <span class="w-1 bg-sky-400 rounded-full speaking-bar"></span>
+            </span>
+          </button>
+
+          <button onclick="downloadStandaloneHTML()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-md hover:shadow-lg transition transform active:scale-95 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Download HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Progress Tracking Counter Bar -->
+      <div class="mt-3 pt-2.5 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 items-center text-xs">
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Disease Labs</span>
+          <span id="counter-labs" class="font-extrabold text-sky-400 text-xs sm:text-sm">0 / 8</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Fill-in-Blank</span>
+          <span id="counter-fitb" class="font-extrabold text-cyan-400 text-xs sm:text-sm">0 / 8</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Matching</span>
+          <span id="counter-matching" class="font-extrabold text-purple-400 text-xs sm:text-sm">0 / 8</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Written Tasks</span>
+          <span id="counter-written" class="font-extrabold text-amber-400 text-xs sm:text-sm">0 / 6</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">True/False</span>
+          <span id="counter-quiz" class="font-extrabold text-emerald-400 text-xs sm:text-sm">0 / 10</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Rank</span>
+          <span id="student-rank" class="font-extrabold text-amber-300 truncate ml-1">🌱 Novice</span>
+        </div>
+        <div class="col-span-2 sm:col-span-2 lg:col-span-1 flex items-center gap-1.5">
+          <div class="flex-1 bg-slate-800 h-3 rounded-full overflow-hidden border border-slate-700">
+            <div id="mastery-bar" class="h-full bg-gradient-to-r from-rose-400 via-indigo-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="mastery-percent" class="font-extrabold text-white w-9 text-right">0%</span>
+          <button onclick="resetProgress()" title="Reset Student Progress" class="text-slate-400 hover:text-rose-400 transition p-1 cursor-pointer">
+            ↺
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- Quick Navigation Pills -->
+    <nav class="flex flex-wrap gap-2 justify-center sm:justify-start">
+      <a href="#section-stroke" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">1. Stroke (Brain Attack)</a>
+      <a href="#section-asthma" class="px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">2. Asthma (Lungs)</a>
+      <a href="#section-celiac" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">3. Celiac Disease (Digestive)</a>
+      <a href="#section-epilepsy" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">4. Epilepsy (Nervous)</a>
+      <a href="#section-fitb" class="px-3.5 py-2 rounded-xl bg-white hover:bg-cyan-50 text-slate-700 hover:text-cyan-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">5. Fill-in-the-Blank</a>
+      <a href="#section-matching" class="px-3.5 py-2 rounded-xl bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">6. Matching Game</a>
+      <a href="#section-written" class="px-3.5 py-2 rounded-xl bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">7. Written Questions</a>
+      <a href="#section-quiz" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">8. True or False (10)</a>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: COMMON DISEASE — STROKE (PAGE 1 OF PDF)        -->
+    <!-- ========================================================= -->
+    <section id="section-stroke" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-rose-700 via-red-600 to-orange-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-rose-100">Disease 1 • Circulatory &amp; Nervous Systems (Curriculum B.4)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Common Disease — Stroke ("Brain Attack")</h2>
+        </div>
+        <button onclick="speakText(strokeSpeechText)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm backdrop-blur-sm border border-white/25 transition cursor-pointer">
+          <span>🔊</span> Listen to Stroke Lesson
+        </button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 Cols: Stroke Explanation + F.A.S.T. Interactive Guide -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="p-4 rounded-2xl bg-rose-50/75 border border-rose-200">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-rose-950 text-base sm:text-lg">🧠 What is a Stroke?</h3>
+              <button onclick="speakText('What is a Stroke? A stroke is sometimes called a brain attack as it happens when blood flow to the brain stops, even for just a second. Since blood carries oxygen, a stroke leads to the brain not having oxygen, which causes brain cells to die. Sometimes a person who had a stroke will have permanent brain damage, which may cause their body to stop working as it should. If a stroke is treated quickly by calling 911 and getting medical attention, the person can have a full recovery with no permanent brain damage.')"
+                class="text-xs font-bold text-rose-800 bg-white px-2.5 py-1 rounded-lg border border-rose-300 cursor-pointer">🔊 Read</button>
+            </div>
+            <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+              A <strong>stroke</strong> is sometimes called a <strong class="text-rose-800">"brain attack"</strong> because it happens when <strong>blood flow to the brain stops</strong>, even for just a second. Since blood carries <strong>oxygen</strong>, a stroke leaves the brain without oxygen, which causes <strong>brain cells to die</strong>.
+            </p>
+            <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+              Sometimes a stroke causes permanent brain damage so the body stops working properly—<strong>however</strong>, if a stroke is treated quickly by <strong>calling 911</strong> and getting immediate medical attention, the person can make a <strong>full recovery with no permanent brain damage</strong>!
+            </p>
+          </div>
+
+          <!-- Interactive F.A.S.T. Emergency Acronym Cards -->
+          <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-amber-950 text-base">🚨 When to Call 911 — The F.A.S.T. Check</h3>
+              <button onclick="speakText('When to Call 911: The acronym F.A.S.T. helps us know when to call 911. F stands for Face: Is it drooping? A stands for Arms: Can you raise both? S stands for Speech: Is it slurred or jumbled? T stands for Time: Time to call 911 right away!')"
+                class="text-xs font-bold text-amber-900 bg-white px-2.5 py-1 rounded-lg border border-amber-300 cursor-pointer">🔊 Read F.A.S.T.</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button onclick="inspectFastLetter('F')" class="p-3 rounded-xl bg-white hover:bg-rose-100 border-2 border-rose-300 text-center shadow-sm transition cursor-pointer">
+                <div class="text-2xl font-black text-rose-600">F</div>
+                <div class="text-xs font-extrabold text-slate-900 mt-0.5">Face</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">Is it drooping?</div>
+              </button>
+              <button onclick="inspectFastLetter('A')" class="p-3 rounded-xl bg-white hover:bg-rose-100 border-2 border-rose-300 text-center shadow-sm transition cursor-pointer">
+                <div class="text-2xl font-black text-rose-600">A</div>
+                <div class="text-xs font-extrabold text-slate-900 mt-0.5">Arms</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">Raise both?</div>
+              </button>
+              <button onclick="inspectFastLetter('S')" class="p-3 rounded-xl bg-white hover:bg-rose-100 border-2 border-rose-300 text-center shadow-sm transition cursor-pointer">
+                <div class="text-2xl font-black text-rose-600">S</div>
+                <div class="text-xs font-extrabold text-slate-900 mt-0.5">Speech</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">Slurred/jumbled?</div>
+              </button>
+              <button onclick="inspectFastLetter('T')" class="p-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white border-2 border-rose-700 text-center shadow-sm transition cursor-pointer">
+                <div class="text-2xl font-black">T</div>
+                <div class="text-xs font-extrabold mt-0.5">Time</div>
+                <div class="text-[11px] text-rose-100 mt-0.5">Call 911 now!</div>
+              </button>
+            </div>
+
+            <div id="fast-detail-box" class="text-xs sm:text-sm text-slate-800 bg-white px-3.5 py-2.5 rounded-xl border border-amber-300 font-medium">
+              👆 Tap <strong>F</strong>, <strong>A</strong>, <strong>S</strong>, or <strong>T</strong> above to inspect each emergency warning sign!
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive Diagram 1 — Brain Oxygen & Blood Flow Simulator -->
+        <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 sm:p-5 text-white border border-slate-700 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-300">Interactive Simulator 1</span>
+              <h3 class="text-sm sm:text-base font-extrabold">Brain Blood Flow &amp; Oxygen Lab</h3>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setStrokeSim('healthy')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold cursor-pointer">Healthy Flow</button>
+              <button onclick="setStrokeSim('blocked')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold cursor-pointer">Blocked Artery</button>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 380 230" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800">
+            <!-- Brain Silhouette -->
+            <path d="M 110 130 C 80 125, 70 85, 95 55 C 115 30, 165 22, 215 30 C 265 38, 295 70, 285 110 C 278 135, 250 148, 222 145 C 215 165, 195 176, 175 170 L 165 205 L 145 205 L 152 162 C 132 160, 118 148, 110 130 Z"
+              fill="#fbcfe8" stroke="#f472b6" stroke-width="2" />
+            <!-- Cerebellum -->
+            <ellipse cx="226" cy="156" rx="28" ry="15" fill="#ea580c" stroke="#fdba74" stroke-width="1.5" />
+
+            <!-- Artery Supplying Brain -->
+            <path d="M 155 215 L 155 125 Q 155 95 198 85" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round" />
+            <path id="stroke-oxygen-stream" d="M 155 215 L 155 125 Q 155 95 198 85" fill="none" stroke="#fecaca" stroke-width="3" class="blood-stream-anim" />
+
+            <!-- Blood Clot Blockage (Hidden in Healthy mode) -->
+            <g id="stroke-clot-group" class="hidden">
+              <circle cx="155" cy="128" r="9" fill="#7f1d1d" stroke="#fbbf24" stroke-width="2" />
+              <text x="108" y="132" text-anchor="end" fill="#fca5a5" font-size="10" font-weight="bold">BLOCKED FLOW</text>
+              <circle cx="215" cy="78" r="26" fill="#450a0a" opacity="0.75" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="215" y="76" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="bold">NO OXYGEN</text>
+              <text x="215" y="88" text-anchor="middle" fill="#ffffff" font-size="8">Cells at risk!</text>
+            </g>
+
+            <!-- Oxygen Status Label -->
+            <text id="stroke-sim-status" x="190" y="222" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">
+              ✅ Steady Oxygen-Rich Blood Flowing to Brain Cells
+            </text>
+          </svg>
+
+          <div id="stroke-sim-caption" class="text-xs text-rose-200 bg-slate-800/90 px-3 py-2 rounded-xl border border-slate-700">
+            💡 Click <strong>Blocked Artery</strong> to see how stopping blood flow deprives brain cells of oxygen—and why calling <strong>911</strong> right away saves brain cells!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: COMMON DISEASE — ASTHMA (PAGE 2 OF PDF)        -->
+    <!-- ========================================================= -->
+    <section id="section-asthma" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-sky-700 via-blue-600 to-cyan-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-sky-100">Disease 2 • Respiratory System (Curriculum B.4)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Common Disease — Asthma</h2>
+        </div>
+        <button onclick="speakText(asthmaSpeechText)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm backdrop-blur-sm border border-white/25 transition cursor-pointer">
+          <span>🔊</span> Listen to Asthma Lesson
+        </button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 Cols: Asthma Explanation, Triggers & Treatment -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-sky-950 text-base sm:text-lg">🫁 What is Asthma?</h3>
+              <button onclick="speakText('What is Asthma? Asthma is a disease that causes breathing problems because the airways in the lungs get swollen, smaller, and filled with mucus. Asthma can be mild, meaning it does not affect someone very much. Asthma can also be severe, causing people to take medication daily and avoid strenuous activity.')"
+                class="text-xs font-bold text-sky-800 bg-white px-2.5 py-1 rounded-lg border border-sky-300 cursor-pointer">🔊 Read</button>
+            </div>
+            <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <strong>Asthma</strong> is a respiratory disease that causes <strong>breathing problems</strong> because the <strong>airways in the lungs get swollen, smaller, and filled with mucus</strong>. Asthma can be <em>mild</em> (barely affecting daily life) or <em>severe</em> (requiring daily medication and avoiding strenuous activity).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 4 Common Asthma Triggers -->
+            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+              <h4 class="font-extrabold text-amber-950 text-sm">⚠️ Common Flare-Up Triggers</h4>
+              <p class="text-xs text-slate-600">Asthma is common in kids, often runs in families, and flare-ups happen due to:</p>
+              <ul class="text-xs sm:text-sm text-slate-800 space-y-1 font-medium">
+                <li>🏃 <strong>Exercise</strong> (during sports or running)</li>
+                <li>🌼 <strong>Airborne allergens</strong> (pollen, mold, pet dander)</li>
+                <li>🤧 <strong>Colds or the flu</strong></li>
+                <li>🌦️ <strong>Weather conditions</strong> (cold or humid air)</li>
+              </ul>
+            </div>
+
+            <!-- Treating Asthma -->
+            <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-2">
+              <h4 class="font-extrabold text-emerald-950 text-sm">💨 Treating Asthma</h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                People prevent flare-ups by <strong>avoiding known triggers</strong>. During breathing trouble, they use an <strong>inhaler</strong>—medicine inhaled directly into the lungs that <strong>opens up tight airways</strong>!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive Simulator 2 — Lung Airway & Inhaler Simulator -->
+        <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 sm:p-5 text-white border border-slate-700 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Interactive Simulator 2</span>
+              <h3 class="text-sm sm:text-base font-extrabold">Lung Airway Cross-Section Lab</h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setAsthmaMode('normal')" class="px-2 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold cursor-pointer">😊 Normal</button>
+            <button onclick="setAsthmaMode('flareup')" class="px-2 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold cursor-pointer">⚠️ Flare-Up</button>
+            <button onclick="setAsthmaMode('inhaler')" class="px-2 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold cursor-pointer">💨 Use Inhaler</button>
+          </div>
+
+          <svg viewBox="0 0 380 225" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800">
+            <!-- Outer Airway Wall -->
+            <circle cx="190" cy="108" r="76" fill="#be123c" stroke="#fb7185" stroke-width="3" class="airway-breath" />
+            <!-- Swollen Lining (Expands during Flare-Up) -->
+            <circle id="asthma-swelling-ring" cx="190" cy="108" r="56" fill="#fda4af" transition="all 0.3s" />
+            <!-- Excess Mucus Ring (Visible during Flare-Up) -->
+            <circle id="asthma-mucus-ring" cx="190" cy="108" r="34" fill="#fde047" opacity="0" />
+            <!-- Open Air Passageway -->
+            <circle id="asthma-air-hole" cx="190" cy="108" r="52" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+
+            <text id="asthma-hole-label" x="190" y="105" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="bold">WIDE AIRWAY</text>
+            <text id="asthma-hole-sub" x="190" y="120" text-anchor="middle" fill="#bae6fd" font-size="9">Easy Air Flow</text>
+
+            <text id="asthma-sim-status" x="190" y="208" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">
+              ✅ Open Airway — Oxygen Flows Freely Into Lungs
+            </text>
+          </svg>
+
+          <div id="asthma-sim-caption" class="text-xs text-sky-200 bg-slate-800/90 px-3 py-2 rounded-xl border border-slate-700">
+            👆 Click <strong>Flare-Up</strong> to see how airways swell and fill with mucus, then click <strong>Use Inhaler</strong> to open the tight airway!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: COMMON DISEASE — CELIAC DISEASE (PAGE 3)       -->
+    <!-- ========================================================= -->
+    <section id="section-celiac" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-700 via-orange-600 to-yellow-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-100">Disease 3 • Digestive System (Curriculum B.4)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Common Disease — Celiac Disease</h2>
+        </div>
+        <button onclick="speakText(celiacSpeechText)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm backdrop-blur-sm border border-white/25 transition cursor-pointer">
+          <span>🔊</span> Listen to Celiac Lesson
+        </button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 Cols: Celiac Explanation, Diet & Symptoms -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-amber-950 text-base sm:text-lg">🍞 What is Celiac Disease?</h3>
+              <button onclick="speakText('What is Celiac Disease? Celiac disease is a digestive system disease that means someone cannot digest gluten properly. When someone with celiac disease eats gluten, their body overreacts to the gluten protein and damages their villi. When the villi are injured, the small intestine cannot properly absorb nutrients from food. If your body cannot absorb nutrients, it will have issues because our bodies need vitamins and minerals like iron to survive. For example, iron is needed to produce blood.')"
+                class="text-xs font-bold text-amber-900 bg-white px-2.5 py-1 rounded-lg border border-amber-300 cursor-pointer">🔊 Read</button>
+            </div>
+            <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <strong>Celiac disease</strong> is a <strong>digestive system disease</strong> where a person cannot digest <strong>gluten</strong> (a protein found in wheat) properly. Eating gluten causes the body to overreact and damage tiny finger-like structures in the small intestine called <strong class="text-amber-900">villi</strong>.
+            </p>
+            <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+              When villi are injured, the small intestine cannot absorb vital nutrients—such as vitamins and minerals like <strong>iron</strong> (which is needed to produce blood). About <strong>1 in 100 people</strong> have celiac disease.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-rose-50/75 border border-rose-200">
+              <h4 class="font-extrabold text-rose-950 text-sm">🩺 Common Symptoms</h4>
+              <ul class="mt-1.5 text-xs sm:text-sm text-slate-800 space-y-1 font-medium">
+                <li>• Frequent <strong>stomachaches</strong></li>
+                <li>• <strong>Diarrhea</strong></li>
+                <li>• <strong>Weight loss</strong> &amp; loss of appetite</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/75 border border-emerald-200">
+              <h4 class="font-extrabold text-emerald-950 text-sm">🥗 Treatment: Gluten-Free Diet</h4>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                The treatment is a strict <strong>gluten-free diet</strong>—avoiding regular wheat breads, cereals, crackers, certain sauces, and chicken nugget breading. Today, many grocery stores and restaurants offer gluten-free options!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive Simulator 3 — Small Intestine Villi & Nutrient Absorption -->
+        <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 sm:p-5 text-white border border-slate-700 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Interactive Simulator 3</span>
+              <h3 class="text-sm sm:text-base font-extrabold">Small Intestine Villi Lab</h3>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setCeliacMode('healthy')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold cursor-pointer">Healthy Villi</button>
+              <button onclick="setCeliacMode('damaged')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold cursor-pointer">Gluten Damage</button>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 380 225" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800">
+            <!-- Nutrients Floating Above Villi -->
+            <circle cx="95" cy="40" r="6" fill="#38bdf8" class="animate-float" />
+            <circle cx="165" cy="34" r="6" fill="#fbbf24" class="animate-float" />
+            <circle cx="235" cy="42" r="6" fill="#34d399" class="animate-float" />
+            <circle cx="295" cy="36" r="6" fill="#f472b6" class="animate-float" />
+            <text x="190" y="20" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="bold">VITAMINS &amp; MINERALS (Iron &amp; Nutrients)</text>
+
+            <!-- Healthy Tall Finger-Like Villi -->
+            <g id="villi-healthy-group">
+              <path d="M 30 165 L 30 92 Q 50 65 70 92 L 70 165 L 85 165 L 85 88 Q 105 60 125 88 L 125 165 L 140 165 L 140 90 Q 160 62 180 90 L 180 165 L 195 165 L 195 88 Q 215 60 235 88 L 235 165 L 250 165 L 250 92 Q 270 65 290 92 L 290 165 L 305 165 L 305 90 Q 325 62 345 90 L 345 165 Z"
+                fill="#fb7185" stroke="#fecdd3" stroke-width="2" />
+            </g>
+
+            <!-- Flattened Damaged Villi (Hidden in Healthy mode) -->
+            <g id="villi-damaged-group" class="hidden">
+              <path d="M 30 165 L 30 144 Q 90 138 150 146 Q 210 138 270 146 Q 315 140 345 145 L 345 165 Z"
+                fill="#9f1239" stroke="#fda4af" stroke-width="2" />
+              <text x="190" y="122" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="bold">FLATTENED VILLI (Nutrients Cannot Absorb!)</text>
+            </g>
+
+            <!-- Intestinal Wall Base -->
+            <rect x="20" y="165" width="340" height="24" rx="6" fill="#881337" />
+            <text id="celiac-sim-status" x="190" y="208" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">
+              ✅ Tall Healthy Villi Absorbing Iron &amp; Nutrients Into Blood
+            </text>
+          </svg>
+
+          <div id="celiac-sim-caption" class="text-xs text-amber-200 bg-slate-800/90 px-3 py-2 rounded-xl border border-slate-700">
+            👆 Click <strong>Gluten Damage</strong> to see how eating gluten flattens the villi in someone with celiac disease, blocking iron and vitamin absorption!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: COMMON DISEASE — EPILEPSY (PAGE 4 OF PDF)      -->
+    <!-- ========================================================= -->
+    <section id="section-epilepsy" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-800 via-purple-700 to-violet-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-indigo-200">Disease 4 • Nervous System (Curriculum B.4)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Common Disease — Epilepsy</h2>
+        </div>
+        <button onclick="speakText(epilepsySpeechText)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm backdrop-blur-sm border border-white/25 transition cursor-pointer">
+          <span>🔊</span> Listen to Epilepsy Lesson
+        </button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 Cols: Epilepsy Explanation & Seizure Facts -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-indigo-950 text-base sm:text-lg">⚡ What is Epilepsy?</h3>
+              <button onclick="speakText('What is Epilepsy? Epilepsy is one of the most common diseases of the nervous system. Epilepsy is a disease that causes seizures because of unusual electrical activity in the brain. Our brains are constantly sending electrical signals that travel through our nerves to the rest of our bodies. When these electrical signals are interrupted, they can cause a seizure. A seizure will have different results depending on where in the brain the electrical signals fail. Someone with epilepsy may have a seizure that causes them to shake, pass out, fall down, stiffen up or stare into space.')"
+                class="text-xs font-bold text-indigo-800 bg-white px-2.5 py-1 rounded-lg border border-indigo-300 cursor-pointer">🔊 Read</button>
+            </div>
+            <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <strong>Epilepsy</strong> is one of the most common diseases of the <strong class="text-indigo-900">nervous system</strong>. It causes <strong>seizures</strong> due to <strong>unusual electrical activity in the brain</strong>. Normally, your brain sends smooth electrical signals through nerves to the rest of the body; when those signals are interrupted, a seizure occurs.
+            </p>
+            <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+              Seizures look different depending on <em>where</em> in the brain the signals fail—causing someone to <strong>shake, pass out, fall down, stiffen up, or stare into space</strong>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-purple-50/80 border border-purple-200">
+              <h4 class="font-extrabold text-purple-950 text-sm">⏱️ Duration &amp; Warning Signs</h4>
+              <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Most seizures last between <strong>30 seconds to 2 minutes</strong>. While most happen suddenly without warning, some people notice a <em>funny feeling, upset stomach, or a weird smell or taste</em> beforehand.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+              <h4 class="font-extrabold text-amber-950 text-sm">🎮 Common Triggers</h4>
+              <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Some people with epilepsy may experience seizures when they <strong>play too many video games</strong> or when they <strong>don't get enough sleep</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive Simulator 4 — Brain Electrical Signal Lab -->
+        <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 sm:p-5 text-white border border-slate-700 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Interactive Simulator 4</span>
+              <h3 class="text-sm sm:text-base font-extrabold">Brain Electrical Signal Lab</h3>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setEpilepsyMode('normal')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold cursor-pointer">Steady Signals</button>
+              <button onclick="setEpilepsyMode('seizure')" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">Signal Surge</button>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 380 225" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800">
+            <!-- Brain Outline -->
+            <path d="M 115 125 C 85 120, 75 80, 100 50 C 120 25, 170 18, 220 26 C 270 34, 298 66, 288 106 C 280 130, 252 142, 225 140 L 175 162 L 152 156 C 134 154, 120 142, 115 125 Z"
+              fill="#312e81" stroke="#818cf8" stroke-width="2.5" />
+
+            <!-- Normal Smooth Nerve Wave -->
+            <path id="epilepsy-normal-wave" d="M 40 182 Q 75 166 110 182 T 180 182 T 250 182 T 340 182"
+              fill="none" stroke="#34d399" stroke-width="3" />
+
+            <!-- Chaotic Seizure Spike Wave (Hidden in Normal mode) -->
+            <polyline id="epilepsy-seizure-wave" class="hidden"
+              points="40,182 65,152 85,204 105,146 125,208 148,144 170,206 192,148 215,205 240,146 265,204 295,155 340,182"
+              fill="none" stroke="#fbbf24" stroke-width="3.5" />
+
+            <!-- Sparks inside Brain -->
+            <circle cx="155" cy="76" r="8" fill="#818cf8" class="neuron-spark" />
+            <circle cx="215" cy="84" r="8" fill="#38bdf8" class="neuron-spark" />
+            <g id="epilepsy-surge-sparks" class="hidden">
+              <circle cx="182" cy="64" r="14" fill="#fbbf24" class="neuron-spark" />
+              <circle cx="238" cy="96" r="12" fill="#f43f5e" class="neuron-spark" />
+              <text x="190" y="92" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="bold">⚡ UNUSUAL ELECTRICAL SURGE</text>
+            </g>
+
+            <text id="epilepsy-sim-status" x="190" y="218" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">
+              ✅ Smooth Electrical Signals Traveling Along Nerves
+            </text>
+          </svg>
+
+          <div id="epilepsy-sim-caption" class="text-xs text-indigo-200 bg-slate-800/90 px-3 py-2 rounded-xl border border-slate-700">
+            👆 Click <strong>Signal Surge</strong> to see how interrupted, rapid electrical signals in the brain trigger a seizure (typically lasting 30 seconds to 2 minutes).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: FILL-IN-THE-BLANK CHALLENGE (8 QUESTIONS)      -->
+    <!-- ========================================================= -->
+    <section id="section-fitb" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-cyan-700 via-sky-700 to-indigo-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-cyan-200">Part 5 • Vocabulary &amp; Disease Recall</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Fill-in-the-Blank Challenge</h2>
+          <p class="text-xs sm:text-sm text-cyan-100 mt-0.5">Click a word from the Word Bank to fill the active blank, or type your answer directly!</p>
+        </div>
+        <div class="bg-white/15 px-4 py-2 rounded-xl border border-white/25 text-right">
+          <div class="text-xs text-cyan-100">Blanks Mastered</div>
+          <div id="fitb-score-display" class="text-lg font-extrabold">0 / 8</div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-900">📦 Word Bank (Click a blank below, then tap a word):</span>
+            <button onclick="checkAllFillInBlanks()"
+              class="px-3.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold shadow transition cursor-pointer">
+              ✓ Check All 8 Answers
+            </button>
+          </div>
+          <div id="fitb-word-bank" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="fitb-questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: INTERACTIVE MATCHING ACTIVITY (8 PAIRS)        -->
+    <!-- ========================================================= -->
+    <section id="section-matching" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-purple-700 via-violet-700 to-fuchsia-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-purple-200">Part 6 • Body Systems &amp; Diseases Connection</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Diseases &amp; Symptoms Matching Game</h2>
+          <p class="text-xs sm:text-sm text-purple-100 mt-0.5">Tap a disease or medical term on the left, then tap its matching description on the right!</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-white/15 px-3.5 py-1.5 rounded-xl border border-white/25 text-right">
+            <div class="text-xs text-purple-100">Matched</div>
+            <div id="matching-score-display" class="text-base font-extrabold">0 / 8</div>
+          </div>
+          <button onclick="resetMatchingGame(true)"
+            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition cursor-pointer">
+            🔀 Shuffle &amp; Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div id="matching-status-banner" class="mb-4 px-4 py-2.5 rounded-xl bg-purple-50 border border-purple-200 text-xs sm:text-sm font-semibold text-purple-950 flex items-center justify-between">
+          <span>👉 Step 1: Click any <strong>Disease / Term</strong> on the left column to begin pairing.</span>
+          <button onclick="speakText('Diseases and Symptoms Matching Game: Tap a term on the left column, then tap its matching description on the right column to draw a connection line.')"
+            class="text-xs font-bold text-purple-700 hover:underline cursor-pointer shrink-0 ml-2">🔊 Instructions</button>
+        </div>
+
+        <div id="matching-board" class="relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-stretch">
+          <div id="matching-left-col" class="md:col-span-5 space-y-2.5 z-10"></div>
+          <div class="hidden md:block md:col-span-2 relative">
+            <svg id="matching-svg-lines" class="w-full h-full overflow-visible pointer-events-none"></svg>
+          </div>
+          <div id="matching-right-col" class="md:col-span-5 space-y-2.5 z-10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7: WRITTEN COMPREHENSION & REFLECTIONS (6 TASKS)  -->
+    <!-- ========================================================= -->
+    <section id="section-written" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-100">Part 7 • All Worksheet Questions &amp; Reflections</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Written Comprehension &amp; Personal Connections</h2>
+        </div>
+        <div class="text-xs font-bold bg-white/15 px-3.5 py-2 rounded-xl border border-white/25">
+          Completed: <span id="written-badge-count">0 of 6</span> Tasks
+        </div>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Task 1: Stroke Q1 & Q2 -->
+        <div class="p-5 rounded-2xl bg-rose-50/60 border-2 border-rose-200 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">1. Stroke: What is a stroke, what happens to the brain, and how do you know if someone is having one?</h3>
+            <button onclick="speakText('Stroke Questions: What is a stroke? What happens to the brain? And how do you know if someone is having a stroke?')"
+              class="px-2.5 py-1 rounded-lg bg-white border border-rose-300 text-xs font-bold text-rose-800 shrink-0 cursor-pointer">🔊</button>
+          </div>
+          <textarea id="input-w1" rows="3" placeholder="Explain blood/oxygen loss to the brain and the F.A.S.T. signs..."
+            class="w-full p-3 rounded-xl border-2 border-rose-200 focus:border-rose-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span id="status-w1" class="text-xs font-bold text-slate-500">Not checked</span>
+            <button onclick="checkWrittenResponse('w1')" class="px-3.5 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold shadow cursor-pointer">✓ Check Answer</button>
+          </div>
+          <div id="feedback-w1" class="hidden p-3 rounded-xl bg-white border border-emerald-300 text-xs text-slate-800">
+            <strong class="text-emerald-800">✓ Key Evidence:</strong> A stroke ("brain attack") happens when <strong>blood flow to the brain stops</strong>, starving brain cells of <strong>oxygen</strong> so they die. You can spot it using <strong>F.A.S.T.</strong>: <strong>F</strong>ace drooping, <strong>A</strong>rms unable to raise both, <strong>S</strong>peech slurred/jumbled, <strong>T</strong>ime to call 911!
+          </div>
+        </div>
+
+        <!-- Task 2: Asthma Q1 & Q2 -->
+        <div class="p-5 rounded-2xl bg-sky-50/60 border-2 border-sky-200 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">2. Asthma: What happens to the airways during asthma, and how can someone treat it?</h3>
+            <button onclick="speakText('Asthma Questions: What is asthma? What happens to people with asthma? And how can someone treat asthma?')"
+              class="px-2.5 py-1 rounded-lg bg-white border border-sky-300 text-xs font-bold text-sky-800 shrink-0 cursor-pointer">🔊</button>
+          </div>
+          <textarea id="input-w2" rows="3" placeholder="Describe swollen/narrow airways, mucus, avoiding triggers, and inhalers..."
+            class="w-full p-3 rounded-xl border-2 border-sky-200 focus:border-sky-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span id="status-w2" class="text-xs font-bold text-slate-500">Not checked</span>
+            <button onclick="checkWrittenResponse('w2')" class="px-3.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold shadow cursor-pointer">✓ Check Answer</button>
+          </div>
+          <div id="feedback-w2" class="hidden p-3 rounded-xl bg-white border border-emerald-300 text-xs text-slate-800">
+            <strong class="text-emerald-800">✓ Key Evidence:</strong> In asthma, the <strong>airways in the lungs get swollen, smaller, and filled with mucus</strong>, causing breathing problems. People treat it by <strong>avoiding flare-up triggers</strong> (exercise, pollen, mold, pet dander, cold/flu, weather) and using <strong>inhaled medicine (inhalers)</strong> that opens tight airways.
+          </div>
+        </div>
+
+        <!-- Task 3: Asthma Making Connections -->
+        <div class="p-5 rounded-2xl bg-teal-50/60 border-2 border-teal-200 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">3. Making Connections (Asthma): Do you know anyone who has asthma? Have they had a flare-up?</h3>
+            <button onclick="speakText('Making Connections: Do you know anyone who has asthma? Have they had a flare-up?')"
+              class="px-2.5 py-1 rounded-lg bg-white border border-teal-300 text-xs font-bold text-teal-800 shrink-0 cursor-pointer">🔊</button>
+          </div>
+          <textarea id="input-w3" rows="3" placeholder="Write about a friend, teammate, family member, or what triggers an asthma flare-up..."
+            class="w-full p-3 rounded-xl border-2 border-teal-200 focus:border-teal-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span id="status-w3" class="text-xs font-bold text-slate-500">Not saved</span>
+            <button onclick="checkWrittenResponse('w3')" class="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow cursor-pointer">✓ Save Reflection</button>
+          </div>
+          <div id="feedback-w3" class="hidden p-3 rounded-xl bg-white border border-emerald-300 text-xs text-slate-800">
+            <strong class="text-emerald-800">✓ Reflection Saved!</strong> Knowing how triggers like cold air, pollen, or running affect someone with asthma helps friends and teammates recognize when an inhaler is needed.
+          </div>
+        </div>
+
+        <!-- Task 4: Celiac Disease Q1 & Q2 -->
+        <div class="p-5 rounded-2xl bg-amber-50/60 border-2 border-amber-200 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">4. Celiac Disease: How does gluten affect someone with celiac disease, and how do they treat it?</h3>
+            <button onclick="speakText('Celiac Disease Questions: How does gluten affect someone with celiac disease? Is it hard to be someone with celiac disease, and what do they need to do to treat it?')"
+              class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-xs font-bold text-amber-800 shrink-0 cursor-pointer">🔊</button>
+          </div>
+          <textarea id="input-w4" rows="3" placeholder="Explain villi damage, nutrient/iron absorption, and following a gluten-free diet..."
+            class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span id="status-w4" class="text-xs font-bold text-slate-500">Not checked</span>
+            <button onclick="checkWrittenResponse('w4')" class="px-3.5 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold shadow cursor-pointer">✓ Check Answer</button>
+          </div>
+          <div id="feedback-w4" class="hidden p-3 rounded-xl bg-white border border-emerald-300 text-xs text-slate-800">
+            <strong class="text-emerald-800">✓ Key Evidence:</strong> Eating <strong>gluten</strong> damages the <strong>villi</strong> in the small intestine so it cannot absorb nutrients like <strong>iron</strong> (causing stomachaches, diarrhea, and weight loss). Treatment requires a strict <strong>gluten-free diet</strong> (avoiding wheat breads, cereals, crackers, and breading).
+          </div>
+        </div>
+
+        <!-- Task 5: Celiac Reflection -->
+        <div class="p-5 rounded-2xl bg-orange-50/60 border-2 border-orange-200 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">5. Reflect (Celiac): Have you seen gluten-free options at a grocery store or restaurant? Explain.</h3>
+            <button onclick="speakText('Reflect: Have you seen gluten-free options at a grocery store or restaurant? Explain.')"
+              class="px-2.5 py-1 rounded-lg bg-white border border-orange-300 text-xs font-bold text-orange-800 shrink-0 cursor-pointer">🔊</button>
+          </div>
+          <textarea id="input-w5" rows="3" placeholder="Share examples of gluten-free bread, pasta, pizza, or labels you have seen..."
+            class="w-full p-3 rounded-xl border-2 border-orange-200 focus:border-orange-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span id="status-w5" class="text-xs font-bold text-slate-500">Not saved</span>
+            <button onclick="checkWrittenResponse('w5')" class="px-3.5 py-1.5 rounded-xl bg-orange-700 hover:bg-orange-600 text-white text-xs font-bold shadow cursor-pointer">✓ Save Reflection</button>
+          </div>
+          <div id="feedback-w5" class="hidden p-3 rounded-xl bg-white border border-emerald-300 text-xs text-slate-800">
+            <strong class="text-emerald-800">✓ Reflection Saved!</strong> Grocery stores and fast-food chains now offer gluten-free buns, pasta, and snacks so the 1 in 100 people with celiac disease can eat safely.
+          </div>
+        </div>
+
+        <!-- Task 6: Epilepsy Q1 & Q2 -->
+        <div class="p-5 rounded-2xl bg-indigo-50/60 border-2 border-indigo-200 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">6. Epilepsy: Why do seizures happen in epilepsy, and what can a seizure look like?</h3>
+            <button onclick="speakText('Epilepsy Questions: What is epilepsy? Why do seizures happen? And what does it look like for some people having a seizure?')"
+              class="px-2.5 py-1 rounded-lg bg-white border border-indigo-300 text-xs font-bold text-indigo-800 shrink-0 cursor-pointer">🔊</button>
+          </div>
+          <textarea id="input-w6" rows="3" placeholder="Explain interrupted electrical signals in the brain and how seizures appear..."
+            class="w-full p-3 rounded-xl border-2 border-indigo-200 focus:border-indigo-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span id="status-w6" class="text-xs font-bold text-slate-500">Not checked</span>
+            <button onclick="checkWrittenResponse('w6')" class="px-3.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-bold shadow cursor-pointer">✓ Check Answer</button>
+          </div>
+          <div id="feedback-w6" class="hidden p-3 rounded-xl bg-white border border-emerald-300 text-xs text-slate-800">
+            <strong class="text-emerald-800">✓ Key Evidence:</strong> Epilepsy is a nervous system disease where <strong>unusual or interrupted electrical signals in the brain</strong> cause seizures. Depending on where signals fail, a person may <strong>shake, pass out, fall down, stiffen up, or stare into space</strong> (usually for 30 seconds to 2 minutes).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8: TRUE OR FALSE MASTERY QUIZ (10 QUESTIONS)      -->
+    <!-- ========================================================= -->
+    <section id="section-quiz" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-emerald-200">Part 8 • Stroke (5) + Epilepsy (5) Assessment</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">True or False Assessment (10 Questions)</h2>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-0.5">Answer all 10 True/False statements from Page 1 (Stroke) and Page 4 (Epilepsy) of your worksheet.</p>
+        </div>
+        <div class="bg-white/15 px-4 py-2 rounded-xl border border-white/25 text-right">
+          <div class="text-xs text-emerald-100">Quiz Score</div>
+          <div id="quiz-score-display" class="text-lg font-extrabold">0 / 10 (0%)</div>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="p-6 space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 text-center border-t border-slate-800 mt-10">
+    <p class="font-semibold text-slate-300">Grade 8 Science • Curriculum Connection B.4 — Common Diseases &amp; Disorders of Body Systems</p>
+    <p class="mt-1">Interactive Classroom Resource • UK English Male Web Speech TTS (Pitch 0.98) &amp; Local Progress Tracking</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC: TTS, 4 DISEASE SIMULATORS, FITB & QUIZ  -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. NATURAL UK ENGLISH MALE VOICE TTS ENGINE (PITCH 0.98 + INSTANT UNLOCK)
+    // ---------------------------------------------------------
+    const PREFERRED_MALE_VOICES = [
+      'Google UK English Male',
+      'Daniel',
+      'George',
+      'Arthur',
+      'Ryan',
+      'Oliver',
+      'en-GB',
+      'UK English Male',
+      'Male'
+    ];
+
+    let selectedVoice = null;
+    let audioUnlocked = false;
+    let webAudioCtx = null;
+
+    function resolveBestMaleVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+
+      for (const targetName of PREFERRED_MALE_VOICES) {
+        const match = voices.find(v =>
+          v.name && v.name.toLowerCase().includes(targetName.toLowerCase())
+        );
+        if (match) {
+          selectedVoice = match;
+          updateVoiceBadge(match.name);
+          return match;
+        }
+      }
+
+      const ukFallback = voices.find(v => v.lang && v.lang.toLowerCase().includes('en-gb'));
+      if (ukFallback) {
+        selectedVoice = ukFallback;
+        updateVoiceBadge(ukFallback.name);
+        return ukFallback;
+      }
+
+      const enFallback = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) || voices[0];
+      if (enFallback) {
+        selectedVoice = enFallback;
+        updateVoiceBadge(enFallback.name);
+      }
+      return selectedVoice;
+    }
+
+    function updateVoiceBadge(voiceName) {
+      const nameEl = document.getElementById('active-voice-name');
+      if (nameEl && voiceName) {
+        nameEl.textContent = voiceName.replace(/Microsoft |Google |Apple /g, '');
+        nameEl.title = voiceName;
+      }
+    }
+
+    function unlockAudioOnFirstInteraction() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          if (!webAudioCtx) webAudioCtx = new AudioContextClass();
+          if (webAudioCtx.state === 'suspended') {
+            webAudioCtx.resume();
+          }
+          const buffer = webAudioCtx.createBuffer(1, 1, 22050);
+          const source = webAudioCtx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(webAudioCtx.destination);
+          source.start(0);
+        }
+      } catch (e) {}
+
+      if ('speechSynthesis' in window) {
+        resolveBestMaleVoice();
+        try {
+          const primer = new SpeechSynthesisUtterance(' ');
+          primer.volume = 0;
+          primer.rate = 10;
+          if (selectedVoice) primer.voice = selectedVoice;
+          window.speechSynthesis.speak(primer);
+        } catch (e) {}
+      }
+
+      const dot = document.getElementById('audio-unlock-dot');
+      if (dot) {
+        dot.classList.remove('bg-amber-400');
+        dot.classList.add('bg-emerald-400');
+      }
+    }
+
+    document.addEventListener('pointerdown', unlockAudioOnFirstInteraction, { once: true, passive: true });
+    document.addEventListener('click', unlockAudioOnFirstInteraction, { once: true, passive: true });
+    document.addEventListener('keydown', unlockAudioOnFirstInteraction, { once: true, passive: true });
+
+    if ('speechSynthesis' in window) {
+      resolveBestMaleVoice();
+      window.speechSynthesis.onvoiceschanged = resolveBestMaleVoice;
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const wave = document.getElementById('tts-wave');
+      const label = document.getElementById('global-tts-label');
+      const icon = document.getElementById('global-tts-icon');
+      if (wave) { wave.classList.add('hidden'); wave.classList.remove('inline-flex'); }
+      if (label) label.textContent = 'Read Lesson';
+      if (icon) icon.textContent = '🔊';
+    }
+
+    function speakText(text) {
+      unlockAudioOnFirstInteraction();
+      if (!('speechSynthesis' in window)) {
+        showToast('⚠️', 'Text-to-Speech is not supported in this browser.');
+        return;
+      }
+      stopSpeech();
+
+      if (!selectedVoice) resolveBestMaleVoice();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.pitch = 0.98;
+      utterance.rate = 0.96;
+
+      const wave = document.getElementById('tts-wave');
+      const label = document.getElementById('global-tts-label');
+      const icon = document.getElementById('global-tts-icon');
+
+      utterance.onstart = () => {
+        if (wave) { wave.classList.remove('hidden'); wave.classList.add('inline-flex'); }
+        if (label) label.textContent = 'Stop Audio';
+        if (icon) icon.textContent = '⏹️';
+      };
+      utterance.onend = () => stopSpeech();
+      utterance.onerror = () => stopSpeech();
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleGlobalSpeech() {
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopSpeech();
+      } else {
+        speakText(fullUnitSpeechText);
+      }
+    }
+
+    function testMaleVoice() {
+      const vName = selectedVoice ? selectedVoice.name : 'Default UK English Male Voice';
+      speakText(`Hello Grade 8 scientists! I am your health and body systems guide, speaking with ${vName} at pitch 0.98. Explore Stroke, Asthma, Celiac Disease, and Epilepsy below!`);
+    }
+
+    // ---------------------------------------------------------
+    // 2. CURRICULUM CONTENT SPEECH STRINGS
+    // ---------------------------------------------------------
+    const strokeSpeechText =
+      "Common Disease: Stroke. A stroke is sometimes called a brain attack as it happens when blood flow to the brain stops, even for just a second. " +
+      "Since blood carries oxygen, a stroke leads to the brain not having oxygen, which causes brain cells to die. " +
+      "If a stroke is treated quickly by calling 911 and getting medical attention, the person can have a full recovery with no permanent brain damage. " +
+      "Use F.A.S.T.: Face drooping, Arms unable to raise both, Speech slurred or jumbled, Time to call 911 right away.";
+
+    const asthmaSpeechText =
+      "Common Disease: Asthma. Asthma is a disease that causes breathing problems because the airways in the lungs get swollen, smaller, and filled with mucus. " +
+      "Flare-ups happen due to triggers like exercise, allergens in the air such as pollen, mold, and pet dander, getting a cold or flu, or weather conditions. " +
+      "People treat asthma by avoiding triggers and using medicine inhaled directly into the lungs to open up tight airways.";
+
+    const celiacSpeechText =
+      "Common Disease: Celiac Disease. Celiac disease is a digestive system disease that means someone cannot digest gluten properly. " +
+      "When someone with celiac disease eats gluten, their body overreacts and damages their villi, so the small intestine cannot properly absorb nutrients like iron. " +
+      "The treatment is a diet with no gluten, avoiding wheat breads, cereals, crackers, and breading.";
+
+    const epilepsySpeechText =
+      "Common Disease: Epilepsy. Epilepsy is one of the most common diseases of the nervous system. It causes seizures because of unusual electrical activity in the brain. " +
+      "When electrical signals are interrupted, a seizure can cause someone to shake, pass out, fall down, stiffen up, or stare into space. " +
+      "Most seizures last between 30 seconds to two minutes and can sometimes be triggered by playing too many video games or not getting enough sleep.";
+
+    const fullUnitSpeechText = strokeSpeechText + " " + asthmaSpeechText + " " + celiacSpeechText + " " + epilepsySpeechText;
+
+    // ---------------------------------------------------------
+    // 3. FILL-IN-THE-BLANK DATA (8 QUESTIONS)
+    // ---------------------------------------------------------
+    const fitbQuestions = [
+      { id: 1, prefix: "A stroke is sometimes called a 'brain attack' because blood flow stops, depriving the brain of ", suffix: ".", answer: "oxygen", hint: "The gas carried by red blood cells that brain cells need to survive." },
+      { id: 2, prefix: "The acronym ", suffix: " (Face, Arms, Speech, Time) helps us know when to call 911 for a stroke.", answer: "FAST", hint: "4 letters: Face, Arms, Speech, Time." },
+      { id: 3, prefix: "During an asthma flare-up, the airways in the lungs get swollen, smaller, and filled with ", suffix: ".", answer: "mucus", hint: "Thick sticky fluid that blocks narrow airways." },
+      { id: 4, prefix: "People with asthma use medicine that is ", suffix: " directly into the lungs to open tight airways.", answer: "inhaled", hint: "Breathed in using an inhaler." },
+      { id: 5, prefix: "Celiac disease is a digestive disease where someone cannot properly digest ", suffix: ".", answer: "gluten", hint: "A protein found in wheat, breads, cereals, and crackers." },
+      { id: 6, prefix: "In celiac disease, eating gluten damages the ", suffix: " in the small intestine so nutrients cannot be absorbed.", answer: "villi", hint: "Tiny finger-like projections inside the small intestine." },
+      { id: 7, prefix: "Epilepsy is a nervous system disease that causes ", suffix: " due to unusual electrical activity in the brain.", answer: "seizures", hint: "Sudden episodes lasting 30 seconds to 2 minutes." },
+      { id: 8, prefix: "Playing too many video games or not getting enough ", suffix: " can trigger seizures in some people with epilepsy.", answer: "sleep", hint: "Rest your brain needs every night." }
+    ];
+
+    // ---------------------------------------------------------
+    // 4. MATCHING GAME DATA (8 PAIRS)
+    // ---------------------------------------------------------
+    const matchingPairs = [
+      { id: "m1", term: "Stroke ('Brain Attack')", definition: "Blood flow to the brain stops, depriving brain cells of oxygen." },
+      { id: "m2", term: "F.A.S.T. Acronym", definition: "Face drooping, Arms weakness, Speech slurred, Time to call 911." },
+      { id: "m3", term: "Asthma", definition: "Lung airways become swollen, smaller, and filled with mucus." },
+      { id: "m4", term: "Asthma Triggers", definition: "Exercise, pollen, mold, pet dander, colds/flu, and weather." },
+      { id: "m5", term: "Celiac Disease", definition: "Digestive disease where gluten damages small intestine villi." },
+      { id: "m6", term: "Iron & Nutrients", definition: "Blocked from absorption when villi are injured; iron makes blood." },
+      { id: "m7", term: "Epilepsy", definition: "Nervous system disease caused by interrupted brain electrical signals." },
+      { id: "m8", term: "30 Seconds – 2 Minutes", definition: "How long most epileptic seizures typically last." }
+    ];
+
+    // ---------------------------------------------------------
+    // 5. TRUE OR FALSE ASSESSMENT (10 QUESTIONS FROM PDF PAGES 1 & 4)
+    // ---------------------------------------------------------
+    const quizQuestions = [
+      { id: 1, category: "Stroke", statement: "A stroke affects the heart mainly", answer: false, explanation: "False! A stroke is a 'brain attack'—it affects the brain when blood and oxygen flow to the brain stops." },
+      { id: 2, category: "Stroke", statement: "A stroke is a brain organ disease", answer: true, explanation: "True! A stroke occurs in the brain when interrupted blood flow starves brain cells of oxygen." },
+      { id: 3, category: "Stroke", statement: "Kids shouldn't call 911 if they think an adult around them is having a stroke", answer: false, explanation: "False! Anyone—including kids—should call 911 right away if they see F.A.S.T. signs so the person can recover without permanent brain damage." },
+      { id: 4, category: "Stroke", statement: "A stroke happens when the brain doesn't receive oxygen", answer: true, explanation: "True! Because blood carries oxygen, stopping blood flow to the brain leaves brain cells without oxygen." },
+      { id: 5, category: "Stroke", statement: "A stroke always leads to permanent brain damage", answer: false, explanation: "False! If treated quickly by calling 911 and getting medical attention, a person can have a full recovery with no permanent brain damage." },
+      { id: 6, category: "Epilepsy", statement: "Epilepsy is a disease that affects the brain", answer: true, explanation: "True! Epilepsy is a nervous system disease caused by unusual electrical activity in the brain." },
+      { id: 7, category: "Epilepsy", statement: "Epilepsy causes seizures because of failed electrical signals in the brain", answer: true, explanation: "True! When the brain's electrical signals are interrupted or fail, it triggers a seizure." },
+      { id: 8, category: "Epilepsy", statement: "Seizures are the same for everyone with epilepsy", answer: false, explanation: "False! A seizure has different results depending on where in the brain electrical signals fail—some people shake, fall, stiffen up, or simply stare into space." },
+      { id: 9, category: "Epilepsy", statement: "Seizures can be caused by video games and not sleeping enough", answer: true, explanation: "True! Playing too many video games or not getting enough sleep can trigger seizures in some people with epilepsy." },
+      { id: 10, category: "Epilepsy", statement: "Seizures usually last 5 minutes", answer: false, explanation: "False! Most seizures last between 30 seconds to two minutes." }
+    ];
+
+    // ---------------------------------------------------------
+    // 6. STUDENT PROGRESS STATE (PERSISTED IN LOCALSTORAGE)
+    // ---------------------------------------------------------
+    const STORAGE_KEY = 'sci8_diseases_progress_v1';
+
+    let progressState = {
+      exploredItems: [],
+      fitbAnswers: {},
+      matchedIds: [],
+      shuffledRightOrder: [],
+      writtenCompleted: { w1: false, w2: false, w3: false, w4: false, w5: false, w6: false },
+      writtenTexts: { w1: '', w2: '', w3: '', w4: '', w5: '', w6: '' },
+      quizAnswers: {}
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          progressState = {
+            exploredItems: Array.isArray(parsed.exploredItems) ? parsed.exploredItems : [],
+            fitbAnswers: parsed.fitbAnswers || {},
+            matchedIds: Array.isArray(parsed.matchedIds) ? parsed.matchedIds : [],
+            shuffledRightOrder: Array.isArray(parsed.shuffledRightOrder) ? parsed.shuffledRightOrder : [],
+            writtenCompleted: parsed.writtenCompleted || { w1: false, w2: false, w3: false, w4: false, w5: false, w6: false },
+            writtenTexts: parsed.writtenTexts || { w1: '', w2: '', w3: '', w4: '', w5: '', w6: '' },
+            quizAnswers: parsed.quizAnswers || {}
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function markExplored(itemKey, toastMsg) {
+      if (!progressState.exploredItems.includes(itemKey)) {
+        progressState.exploredItems.push(itemKey);
+        saveProgress();
+        if (toastMsg) showToast('🩺', toastMsg);
+      }
+    }
+
+    function resetProgress() {
+      progressState = {
+        exploredItems: [],
+        fitbAnswers: {},
+        matchedIds: [],
+        shuffledRightOrder: [],
+        writtenCompleted: { w1: false, w2: false, w3: false, w4: false, w5: false, w6: false },
+        writtenTexts: { w1: '', w2: '', w3: '', w4: '', w5: '', w6: '' },
+        quizAnswers: {}
+      };
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'].forEach(key => {
+        const inp = document.getElementById('input-' + key);
+        const fb = document.getElementById('feedback-' + key);
+        const st = document.getElementById('status-' + key);
+        if (inp) inp.value = '';
+        if (fb) fb.classList.add('hidden');
+        if (st) {
+          st.textContent = 'Not checked';
+          st.className = 'text-xs font-bold text-slate-500';
+        }
+      });
+      renderFillInBlanks();
+      resetMatchingGame(true);
+      renderQuiz();
+      updateProgressUI();
+      showToast('🔄', 'All student progress has been reset.');
+    }
+
+    function updateProgressUI() {
+      const labsCount = progressState.exploredItems.length;
+
+      let fitbCorrect = 0;
+      fitbQuestions.forEach(q => {
+        const val = (progressState.fitbAnswers[q.id] || '').trim().toLowerCase();
+        if (val === q.answer.toLowerCase()) fitbCorrect++;
+      });
+
+      const matchedCount = progressState.matchedIds.length;
+      const writtenCount = Object.values(progressState.writtenCompleted).filter(Boolean).length;
+
+      let quizCorrect = 0;
+      quizQuestions.forEach(q => {
+        if (progressState.quizAnswers[q.id] === q.answer) quizCorrect++;
+      });
+
+      document.getElementById('counter-labs').textContent = `${labsCount} / 8`;
+      document.getElementById('counter-fitb').textContent = `${fitbCorrect} / 8`;
+      document.getElementById('counter-matching').textContent = `${matchedCount} / 8`;
+      document.getElementById('counter-written').textContent = `${writtenCount} / 6`;
+      document.getElementById('counter-quiz').textContent = `${quizCorrect} / 10`;
+
+      document.getElementById('fitb-score-display').textContent = `${fitbCorrect} / 8`;
+      document.getElementById('matching-score-display').textContent = `${matchedCount} / 8`;
+      document.getElementById('written-badge-count').textContent = `${writtenCount} of 6`;
+      const quizPct = Math.round((quizCorrect / 10) * 100);
+      document.getElementById('quiz-score-display').textContent = `${quizCorrect} / 10 (${quizPct}%)`;
+
+      const totalPoints = labsCount + fitbCorrect + matchedCount + writtenCount + quizCorrect;
+      const totalPercent = Math.round((totalPoints / 40) * 100);
+      document.getElementById('mastery-bar').style.width = `${totalPercent}%`;
+      document.getElementById('mastery-percent').textContent = `${totalPercent}%`;
+
+      const rankEl = document.getElementById('student-rank');
+      if (totalPercent === 100) rankEl.textContent = '🏆 Health Specialist';
+      else if (totalPercent >= 75) rankEl.textContent = '🩺 Medical Pro';
+      else if (totalPercent >= 40) rankEl.textContent = '🔬 Body Explorer';
+      else rankEl.textContent = '🌱 Novice';
+    }
+
+    // ---------------------------------------------------------
+    // 7. INTERACTIVE DISEASE SIMULATORS (8 LAB MILESTONES)
+    // ---------------------------------------------------------
+    function inspectFastLetter(letter) {
+      const box = document.getElementById('fast-detail-box');
+      const details = {
+        F: "F — FACE: Ask the person to smile. Does one side of their face droop or feel numb?",
+        A: "A — ARMS: Ask the person to raise both arms. Does one arm drift downward or feel weak?",
+        S: "S — SPEECH: Ask the person to repeat a simple sentence. Is their speech slurred, jumbled, or hard to understand?",
+        T: "T — TIME: If you see ANY of these signs—even for a moment—it is TIME to call 911 immediately!"
+      };
+      if (box && details[letter]) {
+        box.textContent = details[letter];
+        speakText(details[letter]);
+      }
+      markExplored('fast_' + letter, `Reviewed F.A.S.T. warning sign: ${letter}!`);
+    }
+
+    function setStrokeSim(mode) {
+      const clot = document.getElementById('stroke-clot-group');
+      const stream = document.getElementById('stroke-oxygen-stream');
+      const status = document.getElementById('stroke-sim-status');
+      const caption = document.getElementById('stroke-sim-caption');
+      if (!clot || !stream || !status || !caption) return;
+
+      if (mode === 'blocked') {
+        clot.classList.remove('hidden');
+        stream.classList.add('hidden');
+        status.textContent = "⚠️ STROKE: Oxygen Blocked — Brain Cells Dying!";
+        status.setAttribute('fill', '#fca5a5');
+        caption.innerHTML = "🚨 <strong>Blocked Blood Flow:</strong> Without oxygen from blood, brain cells begin dying quickly. Calling <strong>911</strong> immediately restores blood flow and prevents permanent damage!";
+      } else {
+        clot.classList.add('hidden');
+        stream.classList.remove('hidden');
+        status.textContent = "✅ Steady Oxygen-Rich Blood Flowing to Brain Cells";
+        status.setAttribute('fill', '#6ee7b7');
+        caption.innerHTML = "✅ <strong>Healthy Blood Flow:</strong> Arteries carry oxygen-rich blood continuously to keep brain cells healthy.";
+      }
+      markExplored('sim_stroke', 'Tested Brain Blood Flow & Stroke Lab!');
+    }
+
+    function setAsthmaMode(mode) {
+      const swelling = document.getElementById('asthma-swelling-ring');
+      const mucus = document.getElementById('asthma-mucus-ring');
+      const hole = document.getElementById('asthma-air-hole');
+      const label = document.getElementById('asthma-hole-label');
+      const sub = document.getElementById('asthma-hole-sub');
+      const status = document.getElementById('asthma-sim-status');
+      const caption = document.getElementById('asthma-sim-caption');
+      if (!hole) return;
+
+      if (mode === 'flareup') {
+        swelling.setAttribute('r', '66');
+        mucus.setAttribute('opacity', '0.9');
+        mucus.setAttribute('r', '34');
+        hole.setAttribute('r', '18');
+        label.textContent = "TIGHT";
+        sub.textContent = "Swollen + Mucus";
+        status.textContent = "⚠️ FLARE-UP: Swollen Airway & Excess Mucus!";
+        status.setAttribute('fill', '#fca5a5');
+        caption.innerHTML = "⚠️ <strong>Asthma Flare-Up:</strong> A trigger (exercise, pollen, cold/flu, weather) made the airway swell, shrink, and fill with mucus!";
+      } else if (mode === 'inhaler') {
+        swelling.setAttribute('r', '56');
+        mucus.setAttribute('opacity', '0.2');
+        hole.setAttribute('r', '48');
+        label.textContent = "OPENED";
+        sub.textContent = "Inhaler Working";
+        status.textContent = "💨 Inhaler Medicine Opened Up the Tight Airway!";
+        status.setAttribute('fill', '#7dd3fc');
+        caption.innerHTML = "💨 <strong>Inhaler Relief:</strong> Medicine inhaled directly into the lungs relaxes and opens up the tight airways so air can flow again!";
+      } else {
+        swelling.setAttribute('r', '56');
+        mucus.setAttribute('opacity', '0');
+        hole.setAttribute('r', '52');
+        label.textContent = "WIDE AIRWAY";
+        sub.textContent = "Easy Air Flow";
+        status.textContent = "✅ Open Airway — Oxygen Flows Freely Into Lungs";
+        status.setAttribute('fill', '#6ee7b7');
+        caption.innerHTML = "✅ <strong>Normal Breathing:</strong> Healthy airways stay wide and clear.";
+      }
+      markExplored('sim_asthma', 'Tested Lung Airway & Inhaler Simulator!');
+    }
+
+    function setCeliacMode(mode) {
+      const healthy = document.getElementById('villi-healthy-group');
+      const damaged = document.getElementById('villi-damaged-group');
+      const status = document.getElementById('celiac-sim-status');
+      const caption = document.getElementById('celiac-sim-caption');
+      if (!healthy || !damaged) return;
+
+      if (mode === 'damaged') {
+        healthy.classList.add('hidden');
+        damaged.classList.remove('hidden');
+        status.textContent = "⚠️ Injured Villi — Cannot Absorb Iron & Vitamins!";
+        status.setAttribute('fill', '#fca5a5');
+        caption.innerHTML = "🚨 <strong>Gluten Reaction:</strong> Eating gluten injured the villi, preventing the small intestine from absorbing vitamins and minerals like <strong>iron</strong> (needed to make blood).";
+      } else {
+        healthy.classList.remove('hidden');
+        damaged.classList.add('hidden');
+        status.textContent = "✅ Tall Healthy Villi Absorbing Iron & Nutrients Into Blood";
+        status.setAttribute('fill', '#6ee7b7');
+        caption.innerHTML = "✅ <strong>Gluten-Free Diet:</strong> Avoiding wheat and gluten allows the villi to stay healthy and absorb nutrients properly!";
+      }
+      markExplored('sim_celiac', 'Tested Small Intestine Villi Simulator!');
+    }
+
+    function setEpilepsyMode(mode) {
+      const normalWave = document.getElementById('epilepsy-normal-wave');
+      const seizureWave = document.getElementById('epilepsy-seizure-wave');
+      const sparks = document.getElementById('epilepsy-surge-sparks');
+      const status = document.getElementById('epilepsy-sim-status');
+      const caption = document.getElementById('epilepsy-sim-caption');
+      if (!normalWave || !seizureWave) return;
+
+      if (mode === 'seizure') {
+        normalWave.classList.add('hidden');
+        seizureWave.classList.remove('hidden');
+        sparks.classList.remove('hidden');
+        status.textContent = "⚡ SEIZURE: Interrupted Brain Electrical Signals (30s–2m)";
+        status.setAttribute('fill', '#fde047');
+        caption.innerHTML = "⚡ <strong>Electrical Signal Disruption:</strong> Depending on where in the brain signals fail, a person may shake, pass out, fall down, stiffen up, or stare into space.";
+      } else {
+        normalWave.classList.remove('hidden');
+        seizureWave.classList.add('hidden');
+        sparks.classList.add('hidden');
+        status.textContent = "✅ Smooth Electrical Signals Traveling Along Nerves";
+        status.setAttribute('fill', '#6ee7b7');
+        caption.innerHTML = "✅ <strong>Normal Brain Signaling:</strong> Smooth electrical messages travel from the brain through nerves to control the body.";
+      }
+      markExplored('sim_epilepsy', 'Tested Brain Electrical Signal Lab!');
+    }
+
+    // ---------------------------------------------------------
+    // 8. FILL-IN-THE-BLANK INTERACTIVE ACTIVITY (8 QUESTIONS)
+    // ---------------------------------------------------------
+    let activeFitbInputId = 1;
+
+    function renderFillInBlanks() {
+      const bankContainer = document.getElementById('fitb-word-bank');
+      const listContainer = document.getElementById('fitb-questions-list');
+      if (!bankContainer || !listContainer) return;
+
+      const usedWords = Object.values(progressState.fitbAnswers).map(w => (w || '').trim().toLowerCase());
+      const displayWords = ['mucus', 'FAST', 'villi', 'oxygen', 'seizures', 'inhaled', 'sleep', 'gluten'];
+
+      bankContainer.innerHTML = displayWords.map(word => {
+        const isUsed = usedWords.includes(word.toLowerCase());
+        return `
+          <button type="button" onclick="fillWordFromBank('${word}')"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
+              isUsed
+                ? 'bg-slate-200 text-slate-500 border-slate-300 line-through'
+                : 'bg-white hover:bg-sky-600 hover:text-white text-sky-950 border-sky-300 shadow-sm'
+            }">
+            ${word}
+          </button>
+        `;
+      }).join('');
+
+      listContainer.innerHTML = fitbQuestions.map(q => {
+        const savedVal = progressState.fitbAnswers[q.id] || '';
+        const isCorrect = savedVal.trim().toLowerCase() === q.answer.toLowerCase();
+        const isWrong = savedVal.trim().length > 0 && !isCorrect;
+
+        const borderClass = isCorrect
+          ? 'border-emerald-400 bg-emerald-50/60'
+          : isWrong
+            ? 'border-rose-300 bg-rose-50/50'
+            : activeFitbInputId === q.id
+              ? 'border-sky-500 bg-sky-50/40 ring-2 ring-sky-200'
+              : 'border-slate-200 bg-slate-50/70';
+
+        const fullSentenceSpeech = `${q.prefix} blank ${q.suffix}`;
+
+        return `
+          <div onclick="setActiveFitb(${q.id})" class="p-4 rounded-2xl border-2 transition ${borderClass}">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold">#${q.id}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="event.stopPropagation(); speakText('${fullSentenceSpeech.replace(/"/g, '')}')"
+                  class="text-xs font-bold text-sky-700 hover:text-sky-900 cursor-pointer" title="Listen">🔊</button>
+                <button type="button" onclick="event.stopPropagation(); showToast('💡', '${q.hint.replace(/'/g, "\\'")}')"
+                  class="text-xs font-bold text-amber-700 hover:text-amber-900 cursor-pointer" title="Hint">💡 Hint</button>
+              </div>
+            </div>
+            <div class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+              ${q.prefix}
+              <input id="fitb-input-${q.id}" type="text" value="${savedVal}"
+                onfocus="setActiveFitb(${q.id})"
+                oninput="handleFitbTyping(${q.id}, this.value)"
+                placeholder="________"
+                class="inline-block w-32 px-2.5 py-1 mx-1 rounded-lg border-2 font-bold text-center text-sm outline-none transition ${
+                  isCorrect
+                    ? 'border-emerald-500 bg-white text-emerald-800'
+                    : isWrong
+                      ? 'border-rose-400 bg-white text-rose-700'
+                      : 'border-sky-300 bg-white text-slate-900 focus:border-sky-600'
+                }" />
+              ${q.suffix}
+            </div>
+            <div class="mt-2 flex items-center justify-between text-xs">
+              <span class="font-bold ${isCorrect ? 'text-emerald-700' : isWrong ? 'text-rose-600' : 'text-slate-400'}">
+                ${isCorrect ? '✓ Correct!' : isWrong ? '✗ Try another word' : 'Tap box or type answer'}
+              </span>
+              ${savedVal ? `<button type="button" onclick="event.stopPropagation(); clearFitb(${q.id})" class="text-slate-400 hover:text-slate-700 underline cursor-pointer">Clear</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setActiveFitb(id) {
+      activeFitbInputId = id;
+    }
+
+    function fillWordFromBank(word) {
+      let targetId = activeFitbInputId;
+      const currentVal = (progressState.fitbAnswers[targetId] || '').trim().toLowerCase();
+      const targetQ = fitbQuestions.find(q => q.id === targetId);
+      if (!targetQ || currentVal === targetQ.answer.toLowerCase()) {
+        const nextOpen = fitbQuestions.find(q => (progressState.fitbAnswers[q.id] || '').trim().toLowerCase() !== q.answer.toLowerCase());
+        if (nextOpen) targetId = nextOpen.id;
+      }
+
+      progressState.fitbAnswers[targetId] = word;
+      saveProgress();
+      renderFillInBlanks();
+
+      const matchedQ = fitbQuestions.find(q => q.id === targetId);
+      if (matchedQ && matchedQ.answer.toLowerCase() === word.toLowerCase()) {
+        showToast('🎉', `Correct! "${word}" fits blank #${targetId}.`);
+        const nextUnanswered = fitbQuestions.find(q => (progressState.fitbAnswers[q.id] || '').trim().toLowerCase() !== q.answer.toLowerCase());
+        if (nextUnanswered) activeFitbInputId = nextUnanswered.id;
+      } else {
+        showToast('🤔', `"${word}" placed in #${targetId} — check the clue!`);
+      }
+    }
+
+    function handleFitbTyping(id, value) {
+      progressState.fitbAnswers[id] = value;
+      saveProgress();
+      const q = fitbQuestions.find(item => item.id === id);
+      if (q && value.trim().toLowerCase() === q.answer.toLowerCase()) {
+        renderFillInBlanks();
+        showToast('🎉', `Blank #${id} solved!`);
+      }
+    }
+
+    function clearFitb(id) {
+      delete progressState.fitbAnswers[id];
+      activeFitbInputId = id;
+      saveProgress();
+      renderFillInBlanks();
+    }
+
+    function checkAllFillInBlanks() {
+      renderFillInBlanks();
+      let correct = 0;
+      fitbQuestions.forEach(q => {
+        if ((progressState.fitbAnswers[q.id] || '').trim().toLowerCase() === q.answer.toLowerCase()) correct++;
+      });
+      showToast('📊', `Fill-in-the-Blank Score: ${correct} out of 8 correct!`);
+    }
+
+    // ---------------------------------------------------------
+    // 9. INTERACTIVE MATCHING GAME (8 PAIRS + SVG LINES)
+    // ---------------------------------------------------------
+    let selectedLeftMatchId = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function ensureShuffledMatchingOrder() {
+      if (!progressState.shuffledRightOrder || progressState.shuffledRightOrder.length !== matchingPairs.length) {
+        progressState.shuffledRightOrder = shuffleArray(matchingPairs.map(p => p.id));
+      }
+    }
+
+    function renderMatchingGame() {
+      ensureShuffledMatchingOrder();
+      const leftCol = document.getElementById('matching-left-col');
+      const rightCol = document.getElementById('matching-right-col');
+      if (!leftCol || !rightCol) return;
+
+      leftCol.innerHTML = matchingPairs.map(pair => {
+        const isMatched = progressState.matchedIds.includes(pair.id);
+        const isSelected = selectedLeftMatchId === pair.id;
+
+        const btnStyle = isMatched
+          ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+          : isSelected
+            ? 'bg-purple-600 border-purple-700 text-white shadow-md scale-[1.02]'
+            : 'bg-slate-50 hover:bg-purple-50 border-slate-300 text-slate-900';
+
+        return `
+          <div id="match-left-${pair.id}" onclick="selectMatchingLeft('${pair.id}')"
+            class="p-3.5 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer ${btnStyle}">
+            <span>${pair.term}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="event.stopPropagation(); speakText('${pair.term.replace(/'/g, "\\'")}')"
+                class="px-1.5 py-0.5 rounded bg-black/10 hover:bg-black/20 text-xs cursor-pointer" title="Listen">🔊</button>
+              <span class="text-xs font-extrabold">${isMatched ? '✓' : '●'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      rightCol.innerHTML = progressState.shuffledRightOrder.map(pairId => {
+        const pair = matchingPairs.find(p => p.id === pairId);
+        if (!pair) return '';
+        const isMatched = progressState.matchedIds.includes(pair.id);
+
+        const btnStyle = isMatched
+          ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+          : 'bg-white hover:bg-purple-50 border-slate-300 text-slate-700';
+
+        return `
+          <div id="match-right-${pair.id}" onclick="selectMatchingRight('${pair.id}')"
+            class="p-3 rounded-2xl border-2 text-xs sm:text-sm font-medium leading-snug flex items-center justify-between gap-2 transition cursor-pointer ${btnStyle}">
+            <span>${pair.definition}</span>
+            <button type="button" onclick="event.stopPropagation(); speakText('${pair.definition.replace(/'/g, "\\'")}')"
+              class="px-1.5 py-0.5 rounded bg-slate-200/70 hover:bg-slate-300 text-xs shrink-0 cursor-pointer" title="Listen">🔊</button>
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(drawMatchingLines);
+    }
+
+    function selectMatchingLeft(id) {
+      if (progressState.matchedIds.includes(id)) {
+        showToast('✓', 'That term is already matched!');
+        return;
+      }
+      selectedLeftMatchId = id;
+      const pair = matchingPairs.find(p => p.id === id);
+      const banner = document.getElementById('matching-status-banner');
+      if (banner && pair) {
+        banner.innerHTML = `<span>🎯 Selected <strong>${pair.term}</strong> — now tap its matching description on the right!</span>`;
+      }
+      renderMatchingGame();
+    }
+
+    function selectMatchingRight(rightId) {
+      if (progressState.matchedIds.includes(rightId)) {
+        showToast('✓', 'That definition is already matched!');
+        return;
+      }
+      if (!selectedLeftMatchId) {
+        showToast('👈', 'First tap a Disease / Term on the left column!');
+        return;
+      }
+
+      if (selectedLeftMatchId === rightId) {
+        progressState.matchedIds.push(rightId);
+        const matchedPair = matchingPairs.find(p => p.id === rightId);
+        selectedLeftMatchId = null;
+        saveProgress();
+        renderMatchingGame();
+        const banner = document.getElementById('matching-status-banner');
+        if (banner && matchedPair) {
+          banner.innerHTML = `<span>🎉 Matched <strong>${matchedPair.term}</strong>! (${progressState.matchedIds.length}/8 complete)</span>`;
+        }
+        showToast('🎉', `Matched ${matchedPair.term}!`);
+      } else {
+        const leftPair = matchingPairs.find(p => p.id === selectedLeftMatchId);
+        showToast('💡', `Not quite! Re-read the lesson section for ${leftPair ? leftPair.term : 'that term'} and try again.`);
+      }
+    }
+
+    function drawMatchingLines() {
+      const svg = document.getElementById('matching-svg-lines');
+      const board = document.getElementById('matching-board');
+      if (!svg || !board) return;
+
+      const svgRect = svg.getBoundingClientRect();
+      if (svgRect.width === 0) return;
+
+      svg.innerHTML = '';
+      progressState.matchedIds.forEach(id => {
+        const leftEl = document.getElementById('match-left-' + id);
+        const rightEl = document.getElementById('match-right-' + id);
+        if (!leftEl || !rightEl) return;
+
+        const lRect = leftEl.getBoundingClientRect();
+        const rRect = rightEl.getBoundingClientRect();
+
+        const x1 = lRect.right - svgRect.left;
+        const y1 = lRect.top + lRect.height / 2 - svgRect.top;
+        const x2 = rRect.left - svgRect.left;
+        const y2 = rRect.top + rRect.height / 2 - svgRect.top;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const midX = (x1 + x2) / 2;
+        path.setAttribute('d', `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#10b981');
+        path.setAttribute('stroke-width', '3.5');
+        path.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(path);
+      });
+    }
+
+    function resetMatchingGame(reshuffle) {
+      progressState.matchedIds = [];
+      selectedLeftMatchId = null;
+      if (reshuffle) {
+        progressState.shuffledRightOrder = shuffleArray(matchingPairs.map(p => p.id));
+      }
+      saveProgress();
+      renderMatchingGame();
+      const banner = document.getElementById('matching-status-banner');
+      if (banner) {
+        banner.innerHTML = `<span>👉 Step 1: Click any <strong>Disease / Term</strong> on the left column to begin pairing.</span>`;
+      }
+    }
+
+    window.addEventListener('resize', drawMatchingLines);
+
+    // ---------------------------------------------------------
+    // 10. WRITTEN PRACTICE, TRUE/FALSE QUIZ, TOAST & DOWNLOAD
+    // ---------------------------------------------------------
+    function checkWrittenResponse(key) {
+      const inputEl = document.getElementById('input-' + key);
+      const feedbackEl = document.getElementById('feedback-' + key);
+      const statusEl = document.getElementById('status-' + key);
+      if (!inputEl) return;
+
+      const text = inputEl.value.trim();
+      if (text.length < 8) {
+        showToast('✍️', 'Please write a complete sentence before checking your answer!');
+        return;
+      }
+
+      progressState.writtenTexts[key] = text;
+      progressState.writtenCompleted[key] = true;
+      saveProgress();
+
+      if (feedbackEl) feedbackEl.classList.remove('hidden');
+      if (statusEl) {
+        statusEl.textContent = '✓ Saved & Checked';
+        statusEl.className = 'text-xs font-extrabold text-emerald-700';
+      }
+      showToast('🌟', 'Great job! Your written response has been recorded.');
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = quizQuestions.map(q => {
+        const userAns = progressState.quizAnswers[q.id];
+        const hasAnswered = typeof userAns === 'boolean';
+        const isCorrect = hasAnswered && userAns === q.answer;
+
+        const cardBorder = !hasAnswered
+          ? 'border-slate-200 bg-slate-50/70'
+          : isCorrect
+            ? 'border-emerald-400 bg-emerald-50/70'
+            : 'border-rose-300 bg-rose-50/60';
+
+        const trueBtnClass = hasAnswered && userAns === true
+          ? (q.answer === true
+              ? 'bg-emerald-600 text-white border-emerald-700 shadow'
+              : 'bg-rose-600 text-white border-rose-700 shadow')
+          : 'bg-white hover:bg-emerald-50 text-slate-800 border-slate-300';
+
+        const falseBtnClass = hasAnswered && userAns === false
+          ? (q.answer === false
+              ? 'bg-emerald-600 text-white border-emerald-700 shadow'
+              : 'bg-rose-600 text-white border-rose-700 shadow')
+          : 'bg-white hover:bg-rose-50 text-slate-800 border-slate-300';
+
+        const topicBadge = q.category === 'Stroke'
+          ? 'bg-rose-100 text-rose-800'
+          : 'bg-indigo-100 text-indigo-800';
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border-2 transition ${cardBorder}">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-start gap-3 flex-1">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-extrabold shrink-0">${q.id}</span>
+                <div>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-extrabold ${topicBadge}">${q.category}</span>
+                  <p class="text-sm sm:text-base font-bold text-slate-900 mt-1">${q.statement}.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="speakText('${q.statement.replace(/'/g, "\\'")}')"
+                  class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer" title="Read statement">
+                  🔊
+                </button>
+                <button type="button" onclick="answerQuiz(${q.id}, true)"
+                  class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${trueBtnClass}">
+                  True
+                </button>
+                <button type="button" onclick="answerQuiz(${q.id}, false)"
+                  class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${falseBtnClass}">
+                  False
+                </button>
+              </div>
+            </div>
+            ${hasAnswered ? `
+              <div class="mt-3 pt-2.5 border-t border-slate-200/80 text-xs sm:text-sm font-semibold ${isCorrect ? 'text-emerald-800' : 'text-rose-800'} flex items-center justify-between gap-2">
+                <span>${isCorrect ? '✅' : '❌'} ${q.explanation}</span>
+                <button type="button" onclick="speakText('${q.explanation.replace(/'/g, "\\'")}')" class="text-xs underline shrink-0 cursor-pointer">🔊 Listen</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(questionId, selectedBool) {
+      progressState.quizAnswers[questionId] = selectedBool;
+      saveProgress();
+      renderQuiz();
+
+      const q = quizQuestions.find(item => item.id === questionId);
+      if (q) {
+        if (selectedBool === q.answer) {
+          showToast('✅', `Correct on Question #${questionId}!`);
+        } else {
+          showToast('💡', `Review the explanation for Question #${questionId} and try again!`);
+        }
+      }
+    }
+
+    function showToast(icon, message) {
+      let toast = document.getElementById('sci8-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'sci8-toast';
+        toast.className = 'fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-semibold transition-all duration-300';
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `<span class="text-lg shrink-0">${icon}</span><span>${message}</span>`;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+
+      clearTimeout(window._sci8ToastTimer);
+      window._sci8ToastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(12px)';
+      }, 3600);
+    }
+
+    function downloadStandaloneHTML() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'sci8_ub_15_6_common_diseases_disorders.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('📥', 'Downloaded sci8_ub_15_6_common_diseases_disorders.html!');
+      } catch (err) {
+        showToast('⚠️', 'Unable to trigger download in this preview window.');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 11. INITIALIZATION ON PAGE LOAD
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      resolveBestMaleVoice();
+
+      ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'].forEach(key => {
+        if (progressState.writtenTexts[key]) {
+          const inp = document.getElementById('input-' + key);
+          if (inp) inp.value = progressState.writtenTexts[key];
+        }
+        if (progressState.writtenCompleted[key]) {
+          const st = document.getElementById('status-' + key);
+          if (st) {
+            st.textContent = '✓ Saved & Checked';
+            st.className = 'text-xs font-extrabold text-emerald-700';
+          }
+        }
+      });
+
+      renderFillInBlanks();
+      renderMatchingGame();
+      renderQuiz();
+      updateProgressUI();
+    });
+  </script>
+</body>
+</html>
