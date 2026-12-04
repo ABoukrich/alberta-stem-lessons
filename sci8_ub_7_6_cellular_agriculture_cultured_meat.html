@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cellular Agriculture: Growing Tissues &amp; Cultured Meat — Grade 8 Science (B.4)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes cellDivide {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    @keyframes mediaFlow {
+      0% { stroke-dashoffset: 36; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes soundWave {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    .animate-cell-divide {
+      animation: cellDivide 1.8s ease-in-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .media-stream-anim {
+      stroke-dasharray: 9 9;
+      animation: mediaFlow 1.2s linear infinite;
+    }
+    .speaking-bar {
+      animation: soundWave 0.6s ease-in-out infinite;
+    }
+    .speaking-bar:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .speaking-bar:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- STICKY TOP HEADER & STUDENT PROGRESS COUNTER BAR          -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="9" cy="12" r="4" />
+              <circle cx="16" cy="9" r="3" />
+              <circle cx="16" cy="16" r="2.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Cellular Agriculture: Growing Tissues &amp; Cultured Meat</h1>
+              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                Grade 8 Science • B.4
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 hidden sm:block">Stem Cells • Bioreactors • Pros &amp; Cons • Multiple Perspectives — Interactive Lab</p>
+          </div>
+        </div>
+
+        <!-- Global Controls: UK Male Voice Badge, Test Voice, Read Lesson & Download HTML -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-slate-300" title="Active Text-to-Speech UK English Male Voice (Pitch 0.98)">
+            <span id="audio-unlock-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>Voice:</span>
+            <strong id="active-voice-name" class="text-emerald-300 max-w-[140px] truncate">Auto UK Male</strong>
+          </div>
+
+          <button onclick="testMaleVoice()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-900/80 hover:bg-indigo-800 text-indigo-200 border border-indigo-600/50 transition shadow-sm cursor-pointer"
+            title="Test UK English Male Voice (Pitch 0.98)">
+            <span>🎙️</span>
+            <span class="hidden sm:inline">Test Voice</span>
+          </button>
+
+          <button id="global-tts-btn" onclick="toggleGlobalSpeech()"
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 transition shadow-sm cursor-pointer"
+            title="Listen to the full unit summary">
+            <span id="global-tts-icon">🔊</span>
+            <span id="global-tts-label">Read Lesson</span>
+            <span id="tts-wave" class="hidden items-end gap-0.5 h-4 ml-1">
+              <span class="w-1 bg-emerald-400 rounded-full speaking-bar"></span>
+              <span class="w-1 bg-emerald-400 rounded-full speaking-bar"></span>
+              <span class="w-1 bg-emerald-400 rounded-full speaking-bar"></span>
+            </span>
+          </button>
+
+          <button onclick="downloadStandaloneHTML()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-md hover:shadow-lg transition transform active:scale-95 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Download HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Progress Tracking Counter Bar -->
+      <div class="mt-3 pt-2.5 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 items-center text-xs">
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Biotech Labs</span>
+          <span id="counter-labs" class="font-extrabold text-emerald-400 text-xs sm:text-sm">0 / 8</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Fill-in-Blank</span>
+          <span id="counter-fitb" class="font-extrabold text-cyan-400 text-xs sm:text-sm">0 / 8</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Matching</span>
+          <span id="counter-matching" class="font-extrabold text-purple-400 text-xs sm:text-sm">0 / 7</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Written Tasks</span>
+          <span id="counter-written" class="font-extrabold text-amber-400 text-xs sm:text-sm">0 / 7</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">True/False</span>
+          <span id="counter-quiz" class="font-extrabold text-rose-400 text-xs sm:text-sm">0 / 6</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Rank</span>
+          <span id="student-rank" class="font-extrabold text-amber-300 truncate ml-1">🌱 Novice</span>
+        </div>
+        <div class="col-span-2 sm:col-span-2 lg:col-span-1 flex items-center gap-1.5">
+          <div class="flex-1 bg-slate-800 h-3 rounded-full overflow-hidden border border-slate-700">
+            <div id="mastery-bar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-amber-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="mastery-percent" class="font-extrabold text-white w-9 text-right">0%</span>
+          <button onclick="resetProgress()" title="Reset Student Progress" class="text-slate-400 hover:text-rose-400 transition p-1 cursor-pointer">
+            ↺
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- Quick Navigation Pills -->
+    <nav class="flex flex-wrap gap-2 justify-center sm:justify-start">
+      <a href="#section-overview" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">1. What is Cellular Agriculture?</a>
+      <a href="#section-pipeline" class="px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">2. 6-Step Bioreactor Pipeline</a>
+      <a href="#section-proscons" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">3. Advantages vs. Disadvantages</a>
+      <a href="#section-fitb" class="px-3.5 py-2 rounded-xl bg-white hover:bg-cyan-50 text-slate-700 hover:text-cyan-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">4. Fill-in-the-Blank</a>
+      <a href="#section-matching" class="px-3.5 py-2 rounded-xl bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">5. Matching Game</a>
+      <a href="#section-written" class="px-3.5 py-2 rounded-xl bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">6. Questions &amp; Perspectives</a>
+      <a href="#section-quiz" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">7. True or False (6)</a>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: WHAT IS CELLULAR AGRICULTURE? (PAGE 1 OF PDF)  -->
+    <!-- ========================================================= -->
+    <section id="section-overview" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-emerald-100">Part 1 • Cell Biology &amp; Food Technology (Curriculum B.4)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">What is Cellular Agriculture &amp; Cultured Meat?</h2>
+        </div>
+        <button onclick="speakText(overviewSpeechText)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm backdrop-blur-sm border border-white/25 transition cursor-pointer">
+          <span>🔊</span> Listen to Overview
+        </button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 Cols: Definition, CellAgri Quote & Global Availability -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-emerald-950 text-base sm:text-lg">🧬 Growing Animal Products From Cells</h3>
+              <button onclick="speakText('What is Cellular Agriculture? Cellular agriculture is the field of agriculture that produces animal products like meat, dairy and even products like leather, directly from cells instead of raising animals for these exact same products.')"
+                class="text-xs font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-lg border border-emerald-300 cursor-pointer">🔊 Read</button>
+            </div>
+            <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <strong>Cellular agriculture</strong> is the field of agriculture that produces animal products—such as <strong class="text-emerald-800">meat, dairy, and even leather</strong>—<strong>directly from cells</strong> instead of raising whole animals from birth for those same products.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">🇨🇦 Canadian Insight • Ahmed Khan (CellAgri)</span>
+              <button onclick="speakText('Ahmed Khan, owner of the Canadian non-profit organization CellAgri, explains: You take a biopsy, a small injection from an animal like a cow, containing stem cells. Stem cells can divide into more cells and specialize and differentiate into muscle cells and fat cells. Placed into nutrient-rich cell culture media inside a large bioreactor, they produce cell-cultured meat!')"
+                class="text-xs font-bold text-teal-800 bg-white px-2.5 py-1 rounded-lg border border-teal-300 cursor-pointer">🔊 Read Quote</button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed italic border-l-4 border-teal-500 pl-3">
+              "Instead of raising a cow from birth for meat, dairy, and leather, you take a <strong>biopsy</strong> (a small injection) containing <strong>stem cells</strong>—cells that can <strong>divide</strong> into more cells as well as <strong>specialize and differentiate</strong> into muscle cells and fat cells. Placed into a nutrient formulation called <strong>cell culture media</strong> inside a large <strong>bioreactor</strong>, the output is cell-cultured (cell-based) meat."
+            </p>
+          </div>
+
+          <!-- Global Status Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200">
+              <div class="text-xs font-extrabold uppercase text-sky-900">🇸🇬 First Country Approved</div>
+              <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Cultured meat has already been approved in <strong>Singapore</strong> and is being sold successfully there!
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200">
+              <div class="text-xs font-extrabold uppercase text-rose-900">🇨🇦 Status in Canada</div>
+              <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                As of 2022, lab-grown meat was not yet in Canadian grocery stores, though experts predicted approval and sales in Canada by <strong>2025 or sooner</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive Diagram 1 — Stem Cell Differentiation Lab -->
+        <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 sm:p-5 text-white border border-slate-700 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Interactive Simulator 1</span>
+              <h3 class="text-sm sm:text-base font-extrabold">Stem Cell Differentiation Lab</h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setCellLabMode('divide')" class="px-2 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-bold cursor-pointer">1. Divide</button>
+            <button onclick="setCellLabMode('muscle')" class="px-2 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold cursor-pointer">2. Muscle Cells</button>
+            <button onclick="setCellLabMode('fat')" class="px-2 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">3. Fat Cells</button>
+          </div>
+
+          <svg viewBox="0 0 380 225" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800">
+            <!-- Bioreactor Dish -->
+            <ellipse cx="190" cy="115" rx="145" ry="68" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2.5" />
+            <ellipse cx="190" cy="115" rx="135" ry="58" fill="#881337" opacity="0.55" />
+            <text x="190" y="25" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="bold">BIOREACTOR + PLANT-BASED CELL CULTURE MEDIA</text>
+
+            <!-- Undifferentiated Stem Cells -->
+            <g id="cell-group-divide">
+              <circle cx="135" cy="105" r="14" fill="#2dd4bf" stroke="#ffffff" stroke-width="2" class="animate-cell-divide" />
+              <circle cx="135" cy="105" r="5" fill="#0f172a" />
+              <circle cx="190" cy="118" r="14" fill="#2dd4bf" stroke="#ffffff" stroke-width="2" class="animate-cell-divide" />
+              <circle cx="190" cy="118" r="5" fill="#0f172a" />
+              <circle cx="245" cy="105" r="14" fill="#2dd4bf" stroke="#ffffff" stroke-width="2" class="animate-cell-divide" />
+              <circle cx="245" cy="105" r="5" fill="#0f172a" />
+              <circle cx="165" cy="135" r="12" fill="#2dd4bf" stroke="#ffffff" stroke-width="2" class="animate-cell-divide" />
+              <circle cx="220" cy="135" r="12" fill="#2dd4bf" stroke="#ffffff" stroke-width="2" class="animate-cell-divide" />
+            </g>
+
+            <!-- Differentiated Muscle Fibers (Hidden initially) -->
+            <g id="cell-group-muscle" class="hidden">
+              <path d="M 95 102 Q 190 88 285 102 Q 190 116 95 102 Z" fill="#fb7185" stroke="#ffe4e6" stroke-width="1.8" />
+              <path d="M 95 122 Q 190 108 285 122 Q 190 136 95 122 Z" fill="#f43f5e" stroke="#ffe4e6" stroke-width="1.8" />
+              <path d="M 110 140 Q 190 128 270 140 Q 190 150 110 140 Z" fill="#fb7185" stroke="#ffe4e6" stroke-width="1.8" />
+            </g>
+
+            <!-- Differentiated Fat Cells (Hidden initially) -->
+            <g id="cell-group-fat" class="hidden">
+              <circle cx="130" cy="112" r="18" fill="#fde047" stroke="#fef9c3" stroke-width="2" />
+              <circle cx="172" cy="118" r="20" fill="#facc15" stroke="#fef9c3" stroke-width="2" />
+              <circle cx="215" cy="112" r="19" fill="#fde047" stroke="#fef9c3" stroke-width="2" />
+              <circle cx="255" cy="120" r="17" fill="#facc15" stroke="#fef9c3" stroke-width="2" />
+            </g>
+
+            <text id="cell-lab-status" x="190" y="208" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">
+              🧬 Stem Cells Multiplying Rapidly in Nutrient Media
+            </text>
+          </svg>
+
+          <div id="cell-lab-caption" class="text-xs text-emerald-200 bg-slate-800/90 px-3 py-2 rounded-xl border border-slate-700">
+            👆 Click <strong>Divide</strong>, <strong>Muscle Cells</strong>, or <strong>Fat Cells</strong> to watch stem cells specialize into real meat tissues!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: INTERACTIVE 6-STEP CULTURED MEAT PIPELINE      -->
+    <!-- ========================================================= -->
+    <section id="section-pipeline" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-teal-950 to-slate-800 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-300">Part 2 • Step-by-Step Production Diagram (Page 1 of PDF)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">How Cultured Meat is Made (6 Interactive Steps)</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Click each numbered stage from 1 to 6—or press <strong>Play Full Process</strong>—to trace cultured meat from cow biopsy to burger!</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="playFullPipeline()"
+            class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow transition cursor-pointer">
+            ▶️ Play Full Process
+          </button>
+          <div class="text-xs font-bold bg-white/10 px-3 py-2 rounded-xl border border-white/15">
+            Steps Explored: <span id="pipeline-badge-count" class="text-amber-300">0 of 6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- 6 Clickable Step Cards Matching Diagram on Page 1 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <button id="step-card-1" onclick="selectPipelineStep(1)"
+            class="pipeline-card p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-left transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="w-6 h-6 rounded-full bg-rose-800 text-white text-xs font-extrabold inline-flex items-center justify-center">1</span>
+              <span class="text-xl">🐄💉</span>
+            </div>
+            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 mt-2">Removal of Muscle Tissue</h3>
+            <p class="text-[11px] text-slate-600 mt-1">Harmless biopsy injection from a cow.</p>
+          </button>
+
+          <button id="step-card-2" onclick="selectPipelineStep(2)"
+            class="pipeline-card p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-left transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="w-6 h-6 rounded-full bg-rose-800 text-white text-xs font-extrabold inline-flex items-center justify-center">2</span>
+              <span class="text-xl">🧬</span>
+            </div>
+            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 mt-2">Stem Cells Isolated</h3>
+            <p class="text-[11px] text-slate-600 mt-1">Cells extracted that can divide &amp; specialize.</p>
+          </button>
+
+          <button id="step-card-3" onclick="selectPipelineStep(3)"
+            class="pipeline-card p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-left transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="w-6 h-6 rounded-full bg-rose-800 text-white text-xs font-extrabold inline-flex items-center justify-center">3</span>
+              <span class="text-xl">🌱🧪</span>
+            </div>
+            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 mt-2">Plant-Based Serum</h3>
+            <p class="text-[11px] text-slate-600 mt-1">Nutrient-rich cell culture media feeds cells.</p>
+          </button>
+
+          <button id="step-card-4" onclick="selectPipelineStep(4)"
+            class="pipeline-card p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-left transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="w-6 h-6 rounded-full bg-rose-800 text-white text-xs font-extrabold inline-flex items-center justify-center">4</span>
+              <span class="text-xl">🥩🔬</span>
+            </div>
+            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 mt-2">Muscle Grows</h3>
+            <p class="text-[11px] text-slate-600 mt-1">In a bioreactor, cells form muscle tissue.</p>
+          </button>
+
+          <button id="step-card-5" onclick="selectPipelineStep(5)"
+            class="pipeline-card p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-left transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="w-6 h-6 rounded-full bg-rose-800 text-white text-xs font-extrabold inline-flex items-center justify-center">5</span>
+              <span class="text-xl">⚙️</span>
+            </div>
+            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 mt-2">Processing</h3>
+            <p class="text-[11px] text-slate-600 mt-1">Harvested tissue is shaped &amp; prepared.</p>
+          </button>
+
+          <button id="step-card-6" onclick="selectPipelineStep(6)"
+            class="pipeline-card p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-teal-50 text-left transition cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="w-6 h-6 rounded-full bg-rose-800 text-white text-xs font-extrabold inline-flex items-center justify-center">6</span>
+              <span class="text-xl">🍔</span>
+            </div>
+            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 mt-2">Ready to Consume</h3>
+            <p class="text-[11px] text-slate-600 mt-1">Cultured meat is cooked and eaten!</p>
+          </button>
+        </div>
+
+        <!-- Detailed Step Readout Bar -->
+        <div class="p-4 rounded-2xl bg-teal-50/80 border-2 border-teal-200 flex flex-wrap items-center justify-between gap-3">
+          <div id="pipeline-detail-text" class="text-xs sm:text-sm font-semibold text-teal-950 flex-1">
+            👆 Click any of the <strong>6 steps</strong> above to hear and read the detailed science behind each stage!
+          </div>
+          <button onclick="speakCurrentPipelineStep()"
+            class="px-3.5 py-1.5 rounded-xl bg-teal-800 hover:bg-teal-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+            🔊 Read Step
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: ADVANTAGES VS. DISADVANTAGES + LAND IMPACT LAB -->
+    <!-- ========================================================= -->
+    <section id="section-proscons" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-100">Part 3 • Weighing Benefits &amp; Challenges</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Advantages vs. Disadvantages of Cultured Meat</h2>
+        </div>
+        <button onclick="speakText(prosConsSpeechText)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/25 cursor-pointer">
+          <span>🔊</span> Listen to Pros &amp; Cons
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Advantages Card -->
+          <div class="p-5 rounded-2xl bg-emerald-50/80 border-2 border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">✅ Advantages of Cell-Cultured Meat</h3>
+              <button onclick="speakText('Advantages of Cell Cultured Meat: First, we will not need to kill animals for human consumption. Second, it is more sustainable, as livestock farming contributes massive amounts of greenhouse gases that are causing global warming. Third, farms take up a lot more space than laboratories; the same amount of meat could be made using only 1 percent of the land needed for livestock farming.')"
+                class="text-xs font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-lg border border-emerald-300 cursor-pointer">🔊 Read</button>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-800">
+              <li class="p-3 rounded-xl bg-white border border-emerald-200">
+                <strong>🐄 Animal Welfare:</strong> We will <strong>not need to kill animals</strong> for human consumption.
+              </li>
+              <li class="p-3 rounded-xl bg-white border border-emerald-200">
+                <strong>🌍 Climate Sustainability:</strong> Livestock farming produces massive amounts of <strong>greenhouse gases</strong> causing global warming; cultured meat is far more sustainable.
+              </li>
+              <li class="p-3 rounded-xl bg-white border border-emerald-200">
+                <strong>🗺️ 99% Less Land Needed:</strong> The same amount of meat can be made in laboratories using only <strong>1% of the land</strong> needed for traditional livestock farming!
+              </li>
+            </ul>
+          </div>
+
+          <!-- Disadvantages Card -->
+          <div class="p-5 rounded-2xl bg-rose-50/80 border-2 border-rose-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base sm:text-lg font-extrabold text-rose-950">⚠️ Disadvantages of Cell-Cultured Meat</h3>
+              <button onclick="speakText('Disadvantages of Cell Cultured Meat: First, it is costly to complete the process, which means the meat will be more expensive. Second, it is very time consuming as the stem cells need time to divide repeatedly to become substantial muscle tissue. Third, quality control could be problematic as this is a new technology and the process has not been perfected yet.')"
+                class="text-xs font-bold text-rose-800 bg-white px-2.5 py-1 rounded-lg border border-rose-300 cursor-pointer">🔊 Read</button>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-800">
+              <li class="p-3 rounded-xl bg-white border border-rose-200">
+                <strong>💰 High Cost:</strong> It is <strong>costly</strong> to complete the process, making cultured meat more expensive for shoppers.
+              </li>
+              <li class="p-3 rounded-xl bg-white border border-rose-200">
+                <strong>⏳ Time Consuming:</strong> Stem cells need significant time to <strong>divide repeatedly</strong> to form substantial muscle tissue.
+              </li>
+              <li class="p-3 rounded-xl bg-white border border-rose-200">
+                <strong>🔬 Quality Control:</strong> Because it is a <strong>new technology</strong> not yet perfected, small changes in the process could lead to poorer quality meats.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Land Footprint Simulator (100% Farm Land vs 1% Lab Land) -->
+        <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-700 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1 max-w-xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Interactive Comparison • 1% Land Footprint</span>
+            <h4 class="text-base sm:text-lg font-extrabold">Land Required for the Same Amount of Meat</h4>
+            <p id="land-sim-caption" class="text-xs sm:text-sm text-slate-300">
+              Toggle between <strong>Traditional Livestock Farm (100% Land)</strong> and <strong>Cellular Agriculture Lab (1% Land)</strong> to compare space!
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="toggleLandComparison('farm')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold cursor-pointer">🚜 Livestock Farm (100%)</button>
+            <button onclick="toggleLandComparison('lab')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">🏭 Bioreactor Lab (1%)</button>
+          </div>
+          <div class="w-full bg-slate-800 h-6 rounded-xl overflow-hidden border border-slate-700 p-1">
+            <div id="land-bar-fill" class="h-full rounded-lg bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-500 flex items-center justify-end pr-2 text-[11px] font-black text-white" style="width: 100%">
+              100% Land Area
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: FILL-IN-THE-BLANK CHALLENGE (8 QUESTIONS)      -->
+    <!-- ========================================================= -->
+    <section id="section-fitb" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-cyan-700 via-sky-700 to-indigo-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-cyan-200">Part 4 • Biotechnology Vocabulary Check</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Fill-in-the-Blank Challenge</h2>
+          <p class="text-xs sm:text-sm text-cyan-100 mt-0.5">Click a word from the Word Bank to fill the active blank, or type your answer directly!</p>
+        </div>
+        <div class="bg-white/15 px-4 py-2 rounded-xl border border-white/25 text-right">
+          <div class="text-xs text-cyan-100">Blanks Mastered</div>
+          <div id="fitb-score-display" class="text-lg font-extrabold">0 / 8</div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-900">📦 Word Bank (Click a blank below, then tap a word):</span>
+            <button onclick="checkAllFillInBlanks()"
+              class="px-3.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold shadow transition cursor-pointer">
+              ✓ Check All 8 Answers
+            </button>
+          </div>
+          <div id="fitb-word-bank" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="fitb-questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: INTERACTIVE MATCHING ACTIVITY (7 PAIRS)        -->
+    <!-- ========================================================= -->
+    <section id="section-matching" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-purple-700 via-violet-700 to-fuchsia-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-purple-200">Part 5 • Concept Connection Game</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Cellular Agriculture Matching Game</h2>
+          <p class="text-xs sm:text-sm text-purple-100 mt-0.5">Tap a term on the left, then tap its matching definition on the right!</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-white/15 px-3.5 py-1.5 rounded-xl border border-white/25 text-right">
+            <div class="text-xs text-purple-100">Matched</div>
+            <div id="matching-score-display" class="text-base font-extrabold">0 / 7</div>
+          </div>
+          <button onclick="resetMatchingGame(true)"
+            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition cursor-pointer">
+            🔀 Shuffle &amp; Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div id="matching-status-banner" class="mb-4 px-4 py-2.5 rounded-xl bg-purple-50 border border-purple-200 text-xs sm:text-sm font-semibold text-purple-950 flex items-center justify-between">
+          <span>👉 Step 1: Click any <strong>Term</strong> on the left column to begin pairing.</span>
+          <button onclick="speakText('Cellular Agriculture Matching Game: Tap a term on the left column, then tap its matching definition on the right column to draw a connection line.')"
+            class="text-xs font-bold text-purple-700 hover:underline cursor-pointer shrink-0 ml-2">🔊 Instructions</button>
+        </div>
+
+        <div id="matching-board" class="relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-stretch">
+          <div id="matching-left-col" class="md:col-span-5 space-y-2.5 z-10"></div>
+          <div class="hidden md:block md:col-span-2 relative">
+            <svg id="matching-svg-lines" class="w-full h-full overflow-visible pointer-events-none"></svg>
+          </div>
+          <div id="matching-right-col" class="md:col-span-5 space-y-2.5 z-10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: WORKSHEET QUESTIONS & MULTIPLE PERSPECTIVES    -->
+    <!-- ========================================================= -->
+    <section id="section-written" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-100">Part 6 • Pages 2 &amp; 3 Worksheet Tasks</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Comprehension Questions &amp; Multiple Perspectives</h2>
+        </div>
+        <div class="text-xs font-bold bg-white/15 px-3.5 py-2 rounded-xl border border-white/25">
+          Completed: <span id="written-badge-count">0 of 7</span> Tasks
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Page 2 Comprehension Questions (3 Cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-900">1) What is cellular agriculture and cultured meat?</h3>
+              <button onclick="speakText('Question 1: What is cellular agriculture and cultured meat?')" class="px-2 py-1 rounded bg-white border border-emerald-300 text-xs font-bold cursor-pointer">🔊</button>
+            </div>
+            <textarea id="input-w1" rows="3" placeholder="Explain producing meat, dairy, or leather directly from cells..."
+              class="w-full p-2.5 rounded-xl border border-emerald-200 bg-white text-xs sm:text-sm outline-none"></textarea>
+            <div class="flex items-center justify-between">
+              <span id="status-w1" class="text-xs font-bold text-slate-500">Not checked</span>
+              <button onclick="checkWrittenResponse('w1')" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold cursor-pointer">✓ Check</button>
+            </div>
+            <div id="feedback-w1" class="hidden p-2.5 rounded-xl bg-white border border-emerald-300 text-xs text-slate-700">
+              <strong>✓ Sample Answer:</strong> Cellular agriculture produces animal products (meat, dairy, leather) directly from cells instead of raising animals. Cultured meat is meat grown from animal stem cells in a bioreactor.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-teal-50/70 border-2 border-teal-200 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-900">2) How is cultured meat made?</h3>
+              <button onclick="speakText('Question 2: How is cultured meat made?')" class="px-2 py-1 rounded bg-white border border-teal-300 text-xs font-bold cursor-pointer">🔊</button>
+            </div>
+            <textarea id="input-w2" rows="3" placeholder="Describe the biopsy, stem cells, plant-based serum/media, and bioreactor..."
+              class="w-full p-2.5 rounded-xl border border-teal-200 bg-white text-xs sm:text-sm outline-none"></textarea>
+            <div class="flex items-center justify-between">
+              <span id="status-w2" class="text-xs font-bold text-slate-500">Not checked</span>
+              <button onclick="checkWrittenResponse('w2')" class="px-3 py-1 rounded-lg bg-teal-700 text-white text-xs font-bold cursor-pointer">✓ Check</button>
+            </div>
+            <div id="feedback-w2" class="hidden p-2.5 rounded-xl bg-white border border-emerald-300 text-xs text-slate-700">
+              <strong>✓ Sample Answer:</strong> Scientists take a small biopsy from an animal to collect stem cells, feed them plant-based serum (cell culture media) in a bioreactor so they divide and specialize into muscle and fat cells, then process the grown muscle into meat.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50/70 border-2 border-amber-200 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-900">3) Explain the advantages and disadvantages of cultured meats.</h3>
+              <button onclick="speakText('Question 3: Explain the advantages and disadvantages of cultured meats.')" class="px-2 py-1 rounded bg-white border border-amber-300 text-xs font-bold cursor-pointer">🔊</button>
+            </div>
+            <textarea id="input-w3" rows="3" placeholder="List at least 2 advantages and 2 disadvantages from the reading..."
+              class="w-full p-2.5 rounded-xl border border-amber-200 bg-white text-xs sm:text-sm outline-none"></textarea>
+            <div class="flex items-center justify-between">
+              <span id="status-w3" class="text-xs font-bold text-slate-500">Not checked</span>
+              <button onclick="checkWrittenResponse('w3')" class="px-3 py-1 rounded-lg bg-amber-700 text-white text-xs font-bold cursor-pointer">✓ Check</button>
+            </div>
+            <div id="feedback-w3" class="hidden p-2.5 rounded-xl bg-white border border-emerald-300 text-xs text-slate-700">
+              <strong>✓ Sample Answer:</strong> Advantages: No animals killed, fewer greenhouse gases, uses only 1% of farm land. Disadvantages: Expensive, time-consuming for cells to divide, and quality control challenges.
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 3 Multiple Perspectives Grid (4 Stakeholders) -->
+        <div class="p-5 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-200 text-indigo-950">Page 3 • Using Cultured Meats — Multiple Perspectives</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Scenario: "Cultured meat will be sold in grocery stores in Canada soon." What is each group's perspective?</h3>
+            </div>
+            <button onclick="speakText('Using Cultured Meats, Multiple Perspectives: Cultured meat will be sold in grocery stores in Canada soon. Explain what you think the point of view would be of: Animals such as pigs, cows and chickens; Livestock farmers; Environmentalists; and the average person in Canada.')"
+              class="px-3 py-1.5 rounded-xl bg-white border border-indigo-300 text-xs font-bold text-indigo-900 cursor-pointer">🔊 Read Scenario</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Perspective 1: Animals -->
+            <div class="p-4 rounded-xl bg-white border border-indigo-200 space-y-2">
+              <h4 class="font-extrabold text-sm text-slate-900">🐄🐖🐔 1. Animals (Pigs, Cows, and Chickens)</h4>
+              <textarea id="input-w4" rows="2" placeholder="How would farm animals benefit if meat comes from cells instead?"
+                class="w-full p-2.5 rounded-lg border border-slate-200 text-xs sm:text-sm outline-none"></textarea>
+              <div class="flex items-center justify-between">
+                <span id="status-w4" class="text-xs font-bold text-slate-400">Not saved</span>
+                <button onclick="checkWrittenResponse('w4')" class="px-3 py-1 rounded-lg bg-indigo-700 text-white text-xs font-bold cursor-pointer">✓ Save Perspective</button>
+              </div>
+              <div id="feedback-w4" class="hidden p-2 rounded-lg bg-emerald-50 text-xs text-slate-700">
+                <strong>Sample View:</strong> Positive! Animals would not need to be raised in crowded conditions or killed for human food—only a small, painless cell biopsy is needed.
+              </div>
+            </div>
+
+            <!-- Perspective 2: Livestock Farmers -->
+            <div class="p-4 rounded-xl bg-white border border-indigo-200 space-y-2">
+              <h4 class="font-extrabold text-sm text-slate-900">🚜 2. Livestock Farmers</h4>
+              <textarea id="input-w5" rows="2" placeholder="Why might traditional livestock farmers feel concerned or need to adapt?"
+                class="w-full p-2.5 rounded-lg border border-slate-200 text-xs sm:text-sm outline-none"></textarea>
+              <div class="flex items-center justify-between">
+                <span id="status-w5" class="text-xs font-bold text-slate-400">Not saved</span>
+                <button onclick="checkWrittenResponse('w5')" class="px-3 py-1 rounded-lg bg-indigo-700 text-white text-xs font-bold cursor-pointer">✓ Save Perspective</button>
+              </div>
+              <div id="feedback-w5" class="hidden p-2 rounded-lg bg-emerald-50 text-xs text-slate-700">
+                <strong>Sample View:</strong> Concerned about losing income and jobs if lab-grown meat replaces traditional ranching, though some farmers might shift to growing crops for plant-based cell serum!
+              </div>
+            </div>
+
+            <!-- Perspective 3: Environmentalists -->
+            <div class="p-4 rounded-xl bg-white border border-indigo-200 space-y-2">
+              <h4 class="font-extrabold text-sm text-slate-900">🌲 3. Environmentalists</h4>
+              <textarea id="input-w6" rows="2" placeholder="How would people who care deeply about the environment view cultured meat?"
+                class="w-full p-2.5 rounded-lg border border-slate-200 text-xs sm:text-sm outline-none"></textarea>
+              <div class="flex items-center justify-between">
+                <span id="status-w6" class="text-xs font-bold text-slate-400">Not saved</span>
+                <button onclick="checkWrittenResponse('w6')" class="px-3 py-1 rounded-lg bg-indigo-700 text-white text-xs font-bold cursor-pointer">✓ Save Perspective</button>
+              </div>
+              <div id="feedback-w6" class="hidden p-2 rounded-lg bg-emerald-50 text-xs text-slate-700">
+                <strong>Sample View:</strong> Very supportive! Cultured meat cuts greenhouse gas emissions from livestock and uses only 1% of the land, leaving 99% more space for forests and wildlife habitats.
+              </div>
+            </div>
+
+            <!-- Perspective 4: Average Person in Canada -->
+            <div class="p-4 rounded-xl bg-white border border-indigo-200 space-y-2">
+              <h4 class="font-extrabold text-sm text-slate-900">🇨🇦 4. Average Person in Canada</h4>
+              <textarea id="input-w7" rows="2" placeholder="What mixed feelings (price, safety, taste, ethics) might Canadian shoppers have?"
+                class="w-full p-2.5 rounded-lg border border-slate-200 text-xs sm:text-sm outline-none"></textarea>
+              <div class="flex items-center justify-between">
+                <span id="status-w7" class="text-xs font-bold text-slate-400">Not saved</span>
+                <button onclick="checkWrittenResponse('w7')" class="px-3 py-1 rounded-lg bg-indigo-700 text-white text-xs font-bold cursor-pointer">✓ Save Perspective</button>
+              </div>
+              <div id="feedback-w7" class="hidden p-2 rounded-lg bg-emerald-50 text-xs text-slate-700">
+                <strong>Sample View:</strong> Curious but cautious—many Canadians like helping animals and the planet, but may worry about higher grocery prices, taste/quality control, or trying a brand-new food technology.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7: TRUE OR FALSE MASTERY QUIZ (6 QUESTIONS)       -->
+    <!-- ========================================================= -->
+    <section id="section-quiz" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-emerald-200">Part 7 • Unit Mastery Check</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">True or False Assessment (6 Questions)</h2>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-0.5">Test your knowledge of Cellular Agriculture and Cultured Meat!</p>
+        </div>
+        <div class="bg-white/15 px-4 py-2 rounded-xl border border-white/25 text-right">
+          <div class="text-xs text-emerald-100">Quiz Score</div>
+          <div id="quiz-score-display" class="text-lg font-extrabold">0 / 6 (0%)</div>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="p-6 space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 text-center border-t border-slate-800 mt-10">
+    <p class="font-semibold text-slate-300">Grade 8 Science • Curriculum Connection B.4 — Cellular Agriculture: Growing Tissues &amp; Cultured Meat</p>
+    <p class="mt-1">Interactive Classroom Resource • UK English Male Web Speech TTS (Pitch 0.98) &amp; Local Progress Tracking</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC: TTS, BIOREACTOR LABS, FITB, MATCH & QUIZ -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. NATURAL UK ENGLISH MALE VOICE TTS ENGINE (PITCH 0.98 + INSTANT UNLOCK)
+    // ---------------------------------------------------------
+    const PREFERRED_MALE_VOICES = [
+      'Google UK English Male',
+      'Daniel',
+      'George',
+      'Arthur',
+      'Ryan',
+      'Oliver',
+      'en-GB',
+      'UK English Male',
+      'Male'
+    ];
+
+    let selectedVoice = null;
+    let audioUnlocked = false;
+    let webAudioCtx = null;
+
+    function resolveBestMaleVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+
+      for (const targetName of PREFERRED_MALE_VOICES) {
+        const match = voices.find(v =>
+          v.name && v.name.toLowerCase().includes(targetName.toLowerCase())
+        );
+        if (match) {
+          selectedVoice = match;
+          updateVoiceBadge(match.name);
+          return match;
+        }
+      }
+
+      const ukFallback = voices.find(v => v.lang && v.lang.toLowerCase().includes('en-gb'));
+      if (ukFallback) {
+        selectedVoice = ukFallback;
+        updateVoiceBadge(ukFallback.name);
+        return ukFallback;
+      }
+
+      const enFallback = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) || voices[0];
+      if (enFallback) {
+        selectedVoice = enFallback;
+        updateVoiceBadge(enFallback.name);
+      }
+      return selectedVoice;
+    }
+
+    function updateVoiceBadge(voiceName) {
+      const nameEl = document.getElementById('active-voice-name');
+      if (nameEl && voiceName) {
+        nameEl.textContent = voiceName.replace(/Microsoft |Google |Apple /g, '');
+        nameEl.title = voiceName;
+      }
+    }
+
+    function unlockAudioOnFirstInteraction() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          if (!webAudioCtx) webAudioCtx = new AudioContextClass();
+          if (webAudioCtx.state === 'suspended') {
+            webAudioCtx.resume();
+          }
+          const buffer = webAudioCtx.createBuffer(1, 1, 22050);
+          const source = webAudioCtx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(webAudioCtx.destination);
+          source.start(0);
+        }
+      } catch (e) {}
+
+      if ('speechSynthesis' in window) {
+        resolveBestMaleVoice();
+        try {
+          const primer = new SpeechSynthesisUtterance(' ');
+          primer.volume = 0;
+          primer.rate = 10;
+          if (selectedVoice) primer.voice = selectedVoice;
+          window.speechSynthesis.speak(primer);
+        } catch (e) {}
+      }
+
+      const dot = document.getElementById('audio-unlock-dot');
+      if (dot) {
+        dot.classList.remove('bg-amber-400');
+        dot.classList.add('bg-emerald-400');
+      }
+    }
+
+    document.addEventListener('pointerdown', unlockAudioOnFirstInteraction, { once: true, passive: true });
+    document.addEventListener('click', unlockAudioOnFirstInteraction, { once: true, passive: true });
+    document.addEventListener('keydown', unlockAudioOnFirstInteraction, { once: true, passive: true });
+
+    if ('speechSynthesis' in window) {
+      resolveBestMaleVoice();
+      window.speechSynthesis.onvoiceschanged = resolveBestMaleVoice;
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const wave = document.getElementById('tts-wave');
+      const label = document.getElementById('global-tts-label');
+      const icon = document.getElementById('global-tts-icon');
+      if (wave) { wave.classList.add('hidden'); wave.classList.remove('inline-flex'); }
+      if (label) label.textContent = 'Read Lesson';
+      if (icon) icon.textContent = '🔊';
+    }
+
+    function speakText(text) {
+      unlockAudioOnFirstInteraction();
+      if (!('speechSynthesis' in window)) {
+        showToast('⚠️', 'Text-to-Speech is not supported in this browser.');
+        return;
+      }
+      stopSpeech();
+
+      if (!selectedVoice) resolveBestMaleVoice();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.pitch = 0.98;
+      utterance.rate = 0.96;
+
+      const wave = document.getElementById('tts-wave');
+      const label = document.getElementById('global-tts-label');
+      const icon = document.getElementById('global-tts-icon');
+
+      utterance.onstart = () => {
+        if (wave) { wave.classList.remove('hidden'); wave.classList.add('inline-flex'); }
+        if (label) label.textContent = 'Stop Audio';
+        if (icon) icon.textContent = '⏹️';
+      };
+      utterance.onend = () => stopSpeech();
+      utterance.onerror = () => stopSpeech();
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleGlobalSpeech() {
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopSpeech();
+      } else {
+        speakText(overviewSpeechText + " " + prosConsSpeechText);
+      }
+    }
+
+    function testMaleVoice() {
+      const vName = selectedVoice ? selectedVoice.name : 'Default UK English Male Voice';
+      speakText(`Hello Grade 8 scientists! I am your cellular agriculture guide, speaking with ${vName} at pitch 0.98. Explore stem cells, bioreactors, and cultured meat below!`);
+    }
+
+    // ---------------------------------------------------------
+    // 2. CURRICULUM SPEECH & PIPELINE DATA
+    // ---------------------------------------------------------
+    const overviewSpeechText =
+      "Cellular Agriculture and Cultured Meats. Cellular agriculture is the field of agriculture that produces animal products like meat, dairy, and even leather directly from cells instead of raising animals. " +
+      "Scientists take a small biopsy injection from an animal such as a cow to collect stem cells. These stem cells divide and differentiate into muscle cells and fat cells inside nutrient-rich cell culture media in a large bioreactor. " +
+      "Cultured meat is already approved and sold in Singapore, and experts expect it in Canadian grocery stores soon.";
+
+    const prosConsSpeechText =
+      "Advantages of cultured meat include not needing to kill animals, reducing greenhouse gases that cause global warming, and using only 1 percent of the land required for livestock farming. " +
+      "Disadvantages include high cost, the long time needed for stem cells to divide repeatedly, and quality control challenges in a new technology.";
+
+    const pipelineStepDetails = {
+      1: "Step 1 — Removal of Muscle Tissue: A scientist takes a small, harmless biopsy injection from an animal (such as a cow) to collect a tiny sample of muscle tissue.",
+      2: "Step 2 — Stem Cells Isolated: From that biopsy, special stem cells are separated—cells capable of dividing repeatedly and specializing into muscle and fat cells.",
+      3: "Step 3 — Plant-Based Serum (Cell Culture Media): The stem cells are fed a nutrient-rich liquid formulation containing vitamins, minerals, and amino acids.",
+      4: "Step 4 — Muscle Grows in Bioreactor: Inside a warm, sterile bioreactor tank, the stem cells divide and differentiate into real muscle tissue fibers.",
+      5: "Step 5 — Processing: Once substantial muscle tissue has grown, it is harvested and processed into familiar cuts or ground meat.",
+      6: "Step 6 — Ready to Consume: The finished cell-cultured meat burger is cooked and ready to eat—identical at the cellular level to traditional meat!"
+    };
+
+    let currentPipelineStep = 1;
+
+    // ---------------------------------------------------------
+    // 3. FILL-IN-THE-BLANK DATA (8 QUESTIONS)
+    // ---------------------------------------------------------
+    const fitbQuestions = [
+      { id: 1, prefix: "Cellular agriculture produces animal products like meat, dairy, and leather directly from ", suffix: ".", answer: "cells", hint: "The basic building blocks of all living organisms." },
+      { id: 2, prefix: "To start making cultured meat, scientists take a small injection from a cow called a ", suffix: ".", answer: "biopsy", hint: "A tiny tissue sample taken with a needle." },
+      { id: 3, prefix: "The biopsy contains ", suffix: " cells, which can divide and specialize into muscle and fat cells.", answer: "stem", hint: "Unspecialized cells that can differentiate into specific cell types." },
+      { id: 4, prefix: "Stem cells are placed into a nutrient formulation called cell culture ", suffix: " (or plant-based serum).", answer: "media", hint: "The liquid nutrient bath that feeds growing cells." },
+      { id: 5, prefix: "At large scale, stem cells grow into muscle tissue inside a sterile tank called a ", suffix: ".", answer: "bioreactor", hint: "A large stainless-steel vessel used to grow cells." },
+      { id: 6, prefix: "Cultured meat has already been approved and sold successfully in ", suffix: ".", answer: "Singapore", hint: "An island city-state in Southeast Asia." },
+      { id: 7, prefix: "Lab-grown meat could be made using only ", suffix: " percent of the land needed for livestock farming.", answer: "1", hint: "A single digit: 100% minus 99%!" },
+      { id: 8, prefix: "Livestock farming contributes massive amounts of ", suffix: " gases that cause global warming.", answer: "greenhouse", hint: "Gases like methane and carbon dioxide that trap heat in Earth's atmosphere." }
+    ];
+
+    // ---------------------------------------------------------
+    // 4. MATCHING GAME DATA (7 PAIRS)
+    // ---------------------------------------------------------
+    const matchingPairs = [
+      { id: "m1", term: "Cellular Agriculture", definition: "Producing meat, dairy, and leather directly from cells instead of raising animals." },
+      { id: "m2", term: "Biopsy", definition: "A small injection used to collect muscle tissue and stem cells from an animal." },
+      { id: "m3", term: "Stem Cells", definition: "Cells that can divide into more cells and differentiate into muscle and fat cells." },
+      { id: "m4", term: "Cell Culture Media", definition: "Plant-based serum / nutrient formulation that feeds growing cells." },
+      { id: "m5", term: "Bioreactor", definition: "Large vessel where stem cells grow at scale into cell-cultured meat." },
+      { id: "m6", term: "1% of Land Needed", definition: "Major sustainability advantage compared to traditional livestock farms." },
+      { id: "m7", term: "High Cost & Time", definition: "Disadvantages caused by slow cell division and new technology." }
+    ];
+
+    // ---------------------------------------------------------
+    // 5. TRUE OR FALSE ASSESSMENT (6 QUESTIONS)
+    // ---------------------------------------------------------
+    const quizQuestions = [
+      { id: 1, statement: "Cellular agriculture can only produce beef burgers and cannot make dairy or leather", answer: false, explanation: "False! Cellular agriculture produces animal products including meat, dairy, and even leather directly from cells." },
+      { id: 2, statement: "Stem cells can divide into more cells and differentiate into muscle and fat cells", answer: true, explanation: "True! As Ahmed Khan of CellAgri explains, stem cells both divide and specialize (differentiate) into muscle and fat cells." },
+      { id: 3, statement: "Cultured meat was already approved and sold successfully in Singapore", answer: true, explanation: "True! Singapore was the first country to approve and successfully sell cultured meat." },
+      { id: 4, statement: "Producing cultured meat in laboratories requires 10 times more land than livestock farming", answer: false, explanation: "False! Cultured meat is estimated to use only 1% of the land needed for traditional livestock farming." },
+      { id: 5, statement: "One disadvantage of cultured meat is that it is costly and time-consuming to grow", answer: true, explanation: "True! Stem cells take a long time to divide repeatedly into substantial muscle tissue, making the process expensive." },
+      { id: 6, statement: "Animals must be killed to collect the stem cells needed for cultured meat", answer: false, explanation: "False! Scientists only take a small biopsy injection from a living animal—we do not need to kill animals for human consumption." }
+    ];
+
+    // ---------------------------------------------------------
+    // 6. STUDENT PROGRESS STATE (PERSISTED IN LOCALSTORAGE)
+    // ---------------------------------------------------------
+    const STORAGE_KEY = 'sci8_cellagri_progress_v1';
+
+    let progressState = {
+      exploredItems: [],
+      fitbAnswers: {},
+      matchedIds: [],
+      shuffledRightOrder: [],
+      writtenCompleted: { w1: false, w2: false, w3: false, w4: false, w5: false, w6: false, w7: false },
+      writtenTexts: { w1: '', w2: '', w3: '', w4: '', w5: '', w6: '', w7: '' },
+      quizAnswers: {}
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          progressState = {
+            exploredItems: Array.isArray(parsed.exploredItems) ? parsed.exploredItems : [],
+            fitbAnswers: parsed.fitbAnswers || {},
+            matchedIds: Array.isArray(parsed.matchedIds) ? parsed.matchedIds : [],
+            shuffledRightOrder: Array.isArray(parsed.shuffledRightOrder) ? parsed.shuffledRightOrder : [],
+            writtenCompleted: parsed.writtenCompleted || { w1: false, w2: false, w3: false, w4: false, w5: false, w6: false, w7: false },
+            writtenTexts: parsed.writtenTexts || { w1: '', w2: '', w3: '', w4: '', w5: '', w6: '', w7: '' },
+            quizAnswers: parsed.quizAnswers || {}
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function markExplored(itemKey, toastMsg) {
+      if (!progressState.exploredItems.includes(itemKey)) {
+        progressState.exploredItems.push(itemKey);
+        saveProgress();
+        if (toastMsg) showToast('🧬', toastMsg);
+      }
+    }
+
+    function resetProgress() {
+      progressState = {
+        exploredItems: [],
+        fitbAnswers: {},
+        matchedIds: [],
+        shuffledRightOrder: [],
+        writtenCompleted: { w1: false, w2: false, w3: false, w4: false, w5: false, w6: false, w7: false },
+        writtenTexts: { w1: '', w2: '', w3: '', w4: '', w5: '', w6: '', w7: '' },
+        quizAnswers: {}
+      };
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7'].forEach(key => {
+        const inp = document.getElementById('input-' + key);
+        const fb = document.getElementById('feedback-' + key);
+        const st = document.getElementById('status-' + key);
+        if (inp) inp.value = '';
+        if (fb) fb.classList.add('hidden');
+        if (st) {
+          st.textContent = 'Not checked';
+          st.className = 'text-xs font-bold text-slate-500';
+        }
+      });
+      renderFillInBlanks();
+      resetMatchingGame(true);
+      renderQuiz();
+      updateProgressUI();
+      showToast('🔄', 'All student progress has been reset.');
+    }
+
+    function updateProgressUI() {
+      const labsCount = progressState.exploredItems.length;
+      const pipelineCount = [1, 2, 3, 4, 5, 6].filter(s => progressState.exploredItems.includes('step_' + s)).length;
+
+      let fitbCorrect = 0;
+      fitbQuestions.forEach(q => {
+        const val = (progressState.fitbAnswers[q.id] || '').trim().toLowerCase();
+        if (val === q.answer.toLowerCase()) fitbCorrect++;
+      });
+
+      const matchedCount = progressState.matchedIds.length;
+      const writtenCount = Object.values(progressState.writtenCompleted).filter(Boolean).length;
+
+      let quizCorrect = 0;
+      quizQuestions.forEach(q => {
+        if (progressState.quizAnswers[q.id] === q.answer) quizCorrect++;
+      });
+
+      document.getElementById('counter-labs').textContent = `${labsCount} / 8`;
+      document.getElementById('counter-fitb').textContent = `${fitbCorrect} / 8`;
+      document.getElementById('counter-matching').textContent = `${matchedCount} / 7`;
+      document.getElementById('counter-written').textContent = `${writtenCount} / 7`;
+      document.getElementById('counter-quiz').textContent = `${quizCorrect} / 6`;
+
+      document.getElementById('pipeline-badge-count').textContent = `${pipelineCount} of 6`;
+      document.getElementById('fitb-score-display').textContent = `${fitbCorrect} / 8`;
+      document.getElementById('matching-score-display').textContent = `${matchedCount} / 7`;
+      document.getElementById('written-badge-count').textContent = `${writtenCount} of 7`;
+      const quizPct = Math.round((quizCorrect / 6) * 100);
+      document.getElementById('quiz-score-display').textContent = `${quizCorrect} / 6 (${quizPct}%)`;
+
+      const totalPoints = labsCount + fitbCorrect + matchedCount + writtenCount + quizCorrect;
+      const totalPercent = Math.round((totalPoints / 36) * 100);
+      document.getElementById('mastery-bar').style.width = `${totalPercent}%`;
+      document.getElementById('mastery-percent').textContent = `${totalPercent}%`;
+
+      const rankEl = document.getElementById('student-rank');
+      if (totalPercent === 100) rankEl.textContent = '🏆 Biotech Pioneer';
+      else if (totalPercent >= 75) rankEl.textContent = '🔬 Cell Scientist';
+      else if (totalPercent >= 40) rankEl.textContent = '🧪 Lab Apprentice';
+      else rankEl.textContent = '🌱 Novice';
+    }
+
+    // ---------------------------------------------------------
+    // 7. INTERACTIVE LABS & PIPELINE STEPPER
+    // ---------------------------------------------------------
+    function setCellLabMode(mode) {
+      const divGrp = document.getElementById('cell-group-divide');
+      const musGrp = document.getElementById('cell-group-muscle');
+      const fatGrp = document.getElementById('cell-group-fat');
+      const status = document.getElementById('cell-lab-status');
+      const caption = document.getElementById('cell-lab-caption');
+      if (!divGrp) return;
+
+      divGrp.classList.add('hidden');
+      musGrp.classList.add('hidden');
+      fatGrp.classList.add('hidden');
+
+      if (mode === 'muscle') {
+        musGrp.classList.remove('hidden');
+        status.textContent = "🥩 Specialized Muscle Fibers Forming Meat Texture!";
+        status.setAttribute('fill', '#fda4af');
+        caption.innerHTML = "🥩 <strong>Differentiation into Muscle Cells:</strong> With the right signals in the cell culture media, stem cells specialize into elongated muscle fibers.";
+      } else if (mode === 'fat') {
+        fatGrp.classList.remove('hidden');
+        status.textContent = "🧈 Specialized Fat Cells Adding Rich Flavour!";
+        status.setAttribute('fill', '#fde047');
+        caption.innerHTML = "🧈 <strong>Differentiation into Fat Cells:</strong> Other stem cells differentiate into fat cells, giving cultured meat authentic taste and juiciness.";
+      } else {
+        divGrp.classList.remove('hidden');
+        status.textContent = "🧬 Stem Cells Multiplying Rapidly in Nutrient Media";
+        status.setAttribute('fill', '#6ee7b7');
+        caption.innerHTML = "🧬 <strong>Cell Division:</strong> Stem cells repeatedly divide inside the bioreactor so a tiny biopsy produces large amounts of tissue.";
+      }
+      markExplored('sim_cell_lab', 'Tested Stem Cell Differentiation Lab!');
+    }
+
+    function selectPipelineStep(stepNum) {
+      currentPipelineStep = stepNum;
+      document.querySelectorAll('.pipeline-card').forEach(card => {
+        card.classList.remove('border-teal-600', 'bg-teal-50', 'ring-2', 'ring-teal-300', 'scale-[1.02]');
+        card.classList.add('border-slate-200', 'bg-slate-50');
+      });
+      const activeCard = document.getElementById('step-card-' + stepNum);
+      if (activeCard) {
+        activeCard.classList.remove('border-slate-200', 'bg-slate-50');
+        activeCard.classList.add('border-teal-600', 'bg-teal-50', 'ring-2', 'ring-teal-300', 'scale-[1.02]');
+      }
+      const box = document.getElementById('pipeline-detail-text');
+      if (box && pipelineStepDetails[stepNum]) {
+        box.textContent = pipelineStepDetails[stepNum];
+      }
+      markExplored('step_' + stepNum, `Explored Cultured Meat Step ${stepNum}!`);
+    }
+
+    function speakCurrentPipelineStep() {
+      if (pipelineStepDetails[currentPipelineStep]) {
+        speakText(pipelineStepDetails[currentPipelineStep]);
+      }
+    }
+
+    function playFullPipeline() {
+      [1, 2, 3, 4, 5, 6].forEach((step, idx) => {
+        setTimeout(() => selectPipelineStep(step), idx * 650);
+      });
+    }
+
+    function toggleLandComparison(mode) {
+      const bar = document.getElementById('land-bar-fill');
+      const caption = document.getElementById('land-sim-caption');
+      if (!bar || !caption) return;
+
+      if (mode === 'lab') {
+        bar.style.width = '4%';
+        bar.textContent = '1%';
+        bar.className = 'h-full rounded-lg bg-emerald-400 transition-all duration-500 flex items-center justify-center text-[10px] font-black text-slate-950';
+        caption.innerHTML = "🏭 <strong>Cellular Agriculture Lab (1% Land):</strong> Producing the exact same amount of meat in bioreactors uses only <strong>1%</strong> of the land—saving 99% of land for forests and ecosystems!";
+      } else {
+        bar.style.width = '100%';
+        bar.textContent = '100% Land Area';
+        bar.className = 'h-full rounded-lg bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-500 flex items-center justify-end pr-2 text-[11px] font-black text-white';
+        caption.innerHTML = "🚜 <strong>Traditional Livestock Farm (100% Land):</strong> Raising animals requires vast pastures, feed crops, and produces massive greenhouse gases.";
+      }
+      markExplored('sim_land', 'Compared 100% Farm Land vs. 1% Bioreactor Land!');
+    }
+
+    // ---------------------------------------------------------
+    // 8. FILL-IN-THE-BLANK INTERACTIVE ACTIVITY (8 QUESTIONS)
+    // ---------------------------------------------------------
+    let activeFitbInputId = 1;
+
+    function renderFillInBlanks() {
+      const bankContainer = document.getElementById('fitb-word-bank');
+      const listContainer = document.getElementById('fitb-questions-list');
+      if (!bankContainer || !listContainer) return;
+
+      const usedWords = Object.values(progressState.fitbAnswers).map(w => (w || '').trim().toLowerCase());
+      const displayWords = ['bioreactor', 'cells', 'Singapore', 'biopsy', 'greenhouse', 'stem', '1', 'media'];
+
+      bankContainer.innerHTML = displayWords.map(word => {
+        const isUsed = usedWords.includes(word.toLowerCase());
+        return `
+          <button type="button" onclick="fillWordFromBank('${word}')"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
+              isUsed
+                ? 'bg-slate-200 text-slate-500 border-slate-300 line-through'
+                : 'bg-white hover:bg-sky-600 hover:text-white text-sky-950 border-sky-300 shadow-sm'
+            }">
+            ${word}
+          </button>
+        `;
+      }).join('');
+
+      listContainer.innerHTML = fitbQuestions.map(q => {
+        const savedVal = progressState.fitbAnswers[q.id] || '';
+        const isCorrect = savedVal.trim().toLowerCase() === q.answer.toLowerCase();
+        const isWrong = savedVal.trim().length > 0 && !isCorrect;
+
+        const borderClass = isCorrect
+          ? 'border-emerald-400 bg-emerald-50/60'
+          : isWrong
+            ? 'border-rose-300 bg-rose-50/50'
+            : activeFitbInputId === q.id
+              ? 'border-sky-500 bg-sky-50/40 ring-2 ring-sky-200'
+              : 'border-slate-200 bg-slate-50/70';
+
+        const fullSentenceSpeech = `${q.prefix} blank ${q.suffix}`;
+
+        return `
+          <div onclick="setActiveFitb(${q.id})" class="p-4 rounded-2xl border-2 transition ${borderClass}">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold">#${q.id}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="event.stopPropagation(); speakText('${fullSentenceSpeech.replace(/"/g, '')}')"
+                  class="text-xs font-bold text-sky-700 hover:text-sky-900 cursor-pointer" title="Listen">🔊</button>
+                <button type="button" onclick="event.stopPropagation(); showToast('💡', '${q.hint.replace(/'/g, "\\'")}')"
+                  class="text-xs font-bold text-amber-700 hover:text-amber-900 cursor-pointer" title="Hint">💡 Hint</button>
+              </div>
+            </div>
+            <div class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+              ${q.prefix}
+              <input id="fitb-input-${q.id}" type="text" value="${savedVal}"
+                onfocus="setActiveFitb(${q.id})"
+                oninput="handleFitbTyping(${q.id}, this.value)"
+                placeholder="________"
+                class="inline-block w-32 px-2.5 py-1 mx-1 rounded-lg border-2 font-bold text-center text-sm outline-none transition ${
+                  isCorrect
+                    ? 'border-emerald-500 bg-white text-emerald-800'
+                    : isWrong
+                      ? 'border-rose-400 bg-white text-rose-700'
+                      : 'border-sky-300 bg-white text-slate-900 focus:border-sky-600'
+                }" />
+              ${q.suffix}
+            </div>
+            <div class="mt-2 flex items-center justify-between text-xs">
+              <span class="font-bold ${isCorrect ? 'text-emerald-700' : isWrong ? 'text-rose-600' : 'text-slate-400'}">
+                ${isCorrect ? '✓ Correct!' : isWrong ? '✗ Try another word' : 'Tap box or type answer'}
+              </span>
+              ${savedVal ? `<button type="button" onclick="event.stopPropagation(); clearFitb(${q.id})" class="text-slate-400 hover:text-slate-700 underline cursor-pointer">Clear</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setActiveFitb(id) {
+      activeFitbInputId = id;
+    }
+
+    function fillWordFromBank(word) {
+      let targetId = activeFitbInputId;
+      const currentVal = (progressState.fitbAnswers[targetId] || '').trim().toLowerCase();
+      const targetQ = fitbQuestions.find(q => q.id === targetId);
+      if (!targetQ || currentVal === targetQ.answer.toLowerCase()) {
+        const nextOpen = fitbQuestions.find(q => (progressState.fitbAnswers[q.id] || '').trim().toLowerCase() !== q.answer.toLowerCase());
+        if (nextOpen) targetId = nextOpen.id;
+      }
+
+      progressState.fitbAnswers[targetId] = word;
+      saveProgress();
+      renderFillInBlanks();
+
+      const matchedQ = fitbQuestions.find(q => q.id === targetId);
+      if (matchedQ && matchedQ.answer.toLowerCase() === word.toLowerCase()) {
+        showToast('🎉', `Correct! "${word}" fits blank #${targetId}.`);
+        const nextUnanswered = fitbQuestions.find(q => (progressState.fitbAnswers[q.id] || '').trim().toLowerCase() !== q.answer.toLowerCase());
+        if (nextUnanswered) activeFitbInputId = nextUnanswered.id;
+      } else {
+        showToast('🤔', `"${word}" placed in #${targetId} — check the clue!`);
+      }
+    }
+
+    function handleFitbTyping(id, value) {
+      progressState.fitbAnswers[id] = value;
+      saveProgress();
+      const q = fitbQuestions.find(item => item.id === id);
+      if (q && value.trim().toLowerCase() === q.answer.toLowerCase()) {
+        renderFillInBlanks();
+        showToast('🎉', `Blank #${id} solved!`);
+      }
+    }
+
+    function clearFitb(id) {
+      delete progressState.fitbAnswers[id];
+      activeFitbInputId = id;
+      saveProgress();
+      renderFillInBlanks();
+    }
+
+    function checkAllFillInBlanks() {
+      renderFillInBlanks();
+      let correct = 0;
+      fitbQuestions.forEach(q => {
+        if ((progressState.fitbAnswers[q.id] || '').trim().toLowerCase() === q.answer.toLowerCase()) correct++;
+      });
+      showToast('📊', `Fill-in-the-Blank Score: ${correct} out of 8 correct!`);
+    }
+
+    // ---------------------------------------------------------
+    // 9. INTERACTIVE MATCHING GAME (7 PAIRS + SVG LINES)
+    // ---------------------------------------------------------
+    let selectedLeftMatchId = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function ensureShuffledMatchingOrder() {
+      if (!progressState.shuffledRightOrder || progressState.shuffledRightOrder.length !== matchingPairs.length) {
+        progressState.shuffledRightOrder = shuffleArray(matchingPairs.map(p => p.id));
+      }
+    }
+
+    function renderMatchingGame() {
+      ensureShuffledMatchingOrder();
+      const leftCol = document.getElementById('matching-left-col');
+      const rightCol = document.getElementById('matching-right-col');
+      if (!leftCol || !rightCol) return;
+
+      leftCol.innerHTML = matchingPairs.map(pair => {
+        const isMatched = progressState.matchedIds.includes(pair.id);
+        const isSelected = selectedLeftMatchId === pair.id;
+
+        const btnStyle = isMatched
+          ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+          : isSelected
+            ? 'bg-purple-600 border-purple-700 text-white shadow-md scale-[1.02]'
+            : 'bg-slate-50 hover:bg-purple-50 border-slate-300 text-slate-900';
+
+        return `
+          <div id="match-left-${pair.id}" onclick="selectMatchingLeft('${pair.id}')"
+            class="p-3.5 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer ${btnStyle}">
+            <span>${pair.term}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="event.stopPropagation(); speakText('${pair.term.replace(/'/g, "\\'")}')"
+                class="px-1.5 py-0.5 rounded bg-black/10 hover:bg-black/20 text-xs cursor-pointer" title="Listen">🔊</button>
+              <span class="text-xs font-extrabold">${isMatched ? '✓' : '●'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      rightCol.innerHTML = progressState.shuffledRightOrder.map(pairId => {
+        const pair = matchingPairs.find(p => p.id === pairId);
+        if (!pair) return '';
+        const isMatched = progressState.matchedIds.includes(pair.id);
+
+        const btnStyle = isMatched
+          ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+          : 'bg-white hover:bg-purple-50 border-slate-300 text-slate-700';
+
+        return `
+          <div id="match-right-${pair.id}" onclick="selectMatchingRight('${pair.id}')"
+            class="p-3 rounded-2xl border-2 text-xs sm:text-sm font-medium leading-snug flex items-center justify-between gap-2 transition cursor-pointer ${btnStyle}">
+            <span>${pair.definition}</span>
+            <button type="button" onclick="event.stopPropagation(); speakText('${pair.definition.replace(/'/g, "\\'")}')"
+              class="px-1.5 py-0.5 rounded bg-slate-200/70 hover:bg-slate-300 text-xs shrink-0 cursor-pointer" title="Listen">🔊</button>
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(drawMatchingLines);
+    }
+
+    function selectMatchingLeft(id) {
+      if (progressState.matchedIds.includes(id)) {
+        showToast('✓', 'That term is already matched!');
+        return;
+      }
+      selectedLeftMatchId = id;
+      const pair = matchingPairs.find(p => p.id === id);
+      const banner = document.getElementById('matching-status-banner');
+      if (banner && pair) {
+        banner.innerHTML = `<span>🎯 Selected <strong>${pair.term}</strong> — now tap its matching definition on the right!</span>`;
+      }
+      renderMatchingGame();
+    }
+
+    function selectMatchingRight(rightId) {
+      if (progressState.matchedIds.includes(rightId)) {
+        showToast('✓', 'That definition is already matched!');
+        return;
+      }
+      if (!selectedLeftMatchId) {
+        showToast('👈', 'First tap a Term on the left column!');
+        return;
+      }
+
+      if (selectedLeftMatchId === rightId) {
+        progressState.matchedIds.push(rightId);
+        const matchedPair = matchingPairs.find(p => p.id === rightId);
+        selectedLeftMatchId = null;
+        saveProgress();
+        renderMatchingGame();
+        const banner = document.getElementById('matching-status-banner');
+        if (banner && matchedPair) {
+          banner.innerHTML = `<span>🎉 Matched <strong>${matchedPair.term}</strong>! (${progressState.matchedIds.length}/7 complete)</span>`;
+        }
+        showToast('🎉', `Matched ${matchedPair.term}!`);
+      } else {
+        const leftPair = matchingPairs.find(p => p.id === selectedLeftMatchId);
+        showToast('💡', `Not quite! Re-read the lesson section for ${leftPair ? leftPair.term : 'that term'} and try again.`);
+      }
+    }
+
+    function drawMatchingLines() {
+      const svg = document.getElementById('matching-svg-lines');
+      const board = document.getElementById('matching-board');
+      if (!svg || !board) return;
+
+      const svgRect = svg.getBoundingClientRect();
+      if (svgRect.width === 0) return;
+
+      svg.innerHTML = '';
+      progressState.matchedIds.forEach(id => {
+        const leftEl = document.getElementById('match-left-' + id);
+        const rightEl = document.getElementById('match-right-' + id);
+        if (!leftEl || !rightEl) return;
+
+        const lRect = leftEl.getBoundingClientRect();
+        const rRect = rightEl.getBoundingClientRect();
+
+        const x1 = lRect.right - svgRect.left;
+        const y1 = lRect.top + lRect.height / 2 - svgRect.top;
+        const x2 = rRect.left - svgRect.left;
+        const y2 = rRect.top + rRect.height / 2 - svgRect.top;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const midX = (x1 + x2) / 2;
+        path.setAttribute('d', `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#10b981');
+        path.setAttribute('stroke-width', '3.5');
+        path.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(path);
+      });
+    }
+
+    function resetMatchingGame(reshuffle) {
+      progressState.matchedIds = [];
+      selectedLeftMatchId = null;
+      if (reshuffle) {
+        progressState.shuffledRightOrder = shuffleArray(matchingPairs.map(p => p.id));
+      }
+      saveProgress();
+      renderMatchingGame();
+      const banner = document.getElementById('matching-status-banner');
+      if (banner) {
+        banner.innerHTML = `<span>👉 Step 1: Click any <strong>Term</strong> on the left column to begin pairing.</span>`;
+      }
+    }
+
+    window.addEventListener('resize', drawMatchingLines);
+
+    // ---------------------------------------------------------
+    // 10. WRITTEN PRACTICE, TRUE/FALSE QUIZ, TOAST & DOWNLOAD
+    // ---------------------------------------------------------
+    function checkWrittenResponse(key) {
+      const inputEl = document.getElementById('input-' + key);
+      const feedbackEl = document.getElementById('feedback-' + key);
+      const statusEl = document.getElementById('status-' + key);
+      if (!inputEl) return;
+
+      const text = inputEl.value.trim();
+      if (text.length < 8) {
+        showToast('✍️', 'Please write a complete sentence before saving!');
+        return;
+      }
+
+      progressState.writtenTexts[key] = text;
+      progressState.writtenCompleted[key] = true;
+      saveProgress();
+
+      if (feedbackEl) feedbackEl.classList.remove('hidden');
+      if (statusEl) {
+        statusEl.textContent = '✓ Saved';
+        statusEl.className = 'text-xs font-extrabold text-emerald-700';
+      }
+      showToast('🌟', 'Great work! Your answer has been recorded.');
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = quizQuestions.map(q => {
+        const userAns = progressState.quizAnswers[q.id];
+        const hasAnswered = typeof userAns === 'boolean';
+        const isCorrect = hasAnswered && userAns === q.answer;
+
+        const cardBorder = !hasAnswered
+          ? 'border-slate-200 bg-slate-50/70'
+          : isCorrect
+            ? 'border-emerald-400 bg-emerald-50/70'
+            : 'border-rose-300 bg-rose-50/60';
+
+        const trueBtnClass = hasAnswered && userAns === true
+          ? (q.answer === true
+              ? 'bg-emerald-600 text-white border-emerald-700 shadow'
+              : 'bg-rose-600 text-white border-rose-700 shadow')
+          : 'bg-white hover:bg-emerald-50 text-slate-800 border-slate-300';
+
+        const falseBtnClass = hasAnswered && userAns === false
+          ? (q.answer === false
+              ? 'bg-emerald-600 text-white border-emerald-700 shadow'
+              : 'bg-rose-600 text-white border-rose-700 shadow')
+          : 'bg-white hover:bg-rose-50 text-slate-800 border-slate-300';
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border-2 transition ${cardBorder}">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-start gap-3 flex-1">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-extrabold shrink-0">${q.id}</span>
+                <p class="text-sm sm:text-base font-bold text-slate-900">${q.statement}.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="speakText('${q.statement.replace(/'/g, "\\'")}')"
+                  class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer" title="Read statement">
+                  🔊
+                </button>
+                <button type="button" onclick="answerQuiz(${q.id}, true)"
+                  class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${trueBtnClass}">
+                  True
+                </button>
+                <button type="button" onclick="answerQuiz(${q.id}, false)"
+                  class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${falseBtnClass}">
+                  False
+                </button>
+              </div>
+            </div>
+            ${hasAnswered ? `
+              <div class="mt-3 pt-2.5 border-t border-slate-200/80 text-xs sm:text-sm font-semibold ${isCorrect ? 'text-emerald-800' : 'text-rose-800'} flex items-center justify-between gap-2">
+                <span>${isCorrect ? '✅' : '❌'} ${q.explanation}</span>
+                <button type="button" onclick="speakText('${q.explanation.replace(/'/g, "\\'")}')" class="text-xs underline shrink-0 cursor-pointer">🔊 Listen</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(questionId, selectedBool) {
+      progressState.quizAnswers[questionId] = selectedBool;
+      saveProgress();
+      renderQuiz();
+
+      const q = quizQuestions.find(item => item.id === questionId);
+      if (q) {
+        if (selectedBool === q.answer) {
+          showToast('✅', `Correct on Question #${questionId}!`);
+        } else {
+          showToast('💡', `Review the explanation for Question #${questionId} and try again!`);
+        }
+      }
+    }
+
+    function showToast(icon, message) {
+      let toast = document.getElementById('sci8-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'sci8-toast';
+        toast.className = 'fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-semibold transition-all duration-300';
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `<span class="text-lg shrink-0">${icon}</span><span>${message}</span>`;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+
+      clearTimeout(window._sci8ToastTimer);
+      window._sci8ToastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(12px)';
+      }, 3600);
+    }
+
+    function downloadStandaloneHTML() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'sci8_ub_7_6_cellular_agriculture_cultured_meat.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('📥', 'Downloaded sci8_ub_7_6_cellular_agriculture_cultured_meat.html!');
+      } catch (err) {
+        showToast('⚠️', 'Unable to trigger download in this preview window.');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 11. INITIALIZATION ON PAGE LOAD
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      resolveBestMaleVoice();
+
+      ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7'].forEach(key => {
+        if (progressState.writtenTexts[key]) {
+          const inp = document.getElementById('input-' + key);
+          if (inp) inp.value = progressState.writtenTexts[key];
+        }
+        if (progressState.writtenCompleted[key]) {
+          const st = document.getElementById('status-' + key);
+          if (st) {
+            st.textContent = '✓ Saved';
+            st.className = 'text-xs font-extrabold text-emerald-700';
+          }
+        }
+      });
+
+      renderFillInBlanks();
+      renderMatchingGame();
+      renderQuiz();
+      updateProgressUI();
+    });
+  </script>
+</body>
+</html>
