@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.4 Cells as the Basic Units of Life | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-light);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #475569;
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #1e1b18;
+      border-color: var(--warning);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #1e293b 70%);
+      border: 1px solid #047857;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: #6ee7b7;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      font-size: 0.96rem;
+    }
+
+    /* Concept Cards */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .concept-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .concept-card h3 {
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .concept-card p {
+      font-size: 0.93rem;
+      color: #cbd5e1;
+    }
+
+    /* Interactive Scale Zoomer */
+    .zoom-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .zoom-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    .zoom-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    .zoom-stage {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    @media (max-width: 680px) {
+      .zoom-stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .scale-circle {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1e3a5f, #0f172a);
+      border: 3px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    }
+
+    .scale-emoji {
+      font-size: 3.1rem;
+      line-height: 1.1;
+    }
+
+    .scale-size {
+      font-size: 0.78rem;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
+
+    .scale-info h3 {
+      color: #6ee7b7;
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .scale-info p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .tool-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Interactive Cell Job Matcher */
+    .matcher-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-row:last-child {
+      border-bottom: none;
+    }
+
+    select {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.93rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #26354d;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+
+    .option-btn.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      display: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #06281e;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero -->
+    <div class="hero">
+      <span class="badge">Unit B • Topic 1.4</span>
+      <h1>Cells as the Basic Units of Life</h1>
+      <p>
+        Every living thing is built out of cells—tiny, self-contained packages of life. Whether an organism is made of one cell or trillions, every life process begins inside the cell.
+      </p>
+      <div class="outcomes-box">
+        <strong>Alberta Science 8 Outcome (B.STS-K.1 / K.2):</strong> Explain why the cell is considered the basic structural and functional unit of all living organisms, and compare how cells carry out life processes.
+      </div>
+    </div>
+
+    <!-- Section 1: Why Cells Are the Basic Unit of Life -->
+    <section>
+      <h2>🧫 Why Is the Cell the "Basic Unit of Life"?</h2>
+      <p class="section-intro">
+        Just as bricks are the basic units of a brick house, cells are the smallest units that are truly alive.
+      </p>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <h3>🧱 1. Basic Unit of Structure</h3>
+          <p>
+            Every part of an organism—skin, roots, muscles, leaves, and blood—is made of cells or materials produced by cells. Nothing smaller than a single cell (like an atom or a single organelle on its own) can survive independently as a living thing.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>⚙️ 2. Basic Unit of Function</h3>
+          <p>
+            All the functions that keep an organism alive happen inside its cells: releasing energy from nutrients, taking in water and gases, removing wastes, and reproducing by dividing into new cells.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>📏 3. Why Are Cells So Small?</h3>
+          <p>
+            Cells stay microscopic so nutrients, oxygen, and wastes can travel quickly across the cell membrane to reach every part of the cell interior. Large organisms grow by making <em>more</em> cells, not giant single cells!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Biological Scale Explorer -->
+    <section>
+      <h2>🔍 Interactive Microscopic Scale Explorer</h2>
+      <p class="section-intro">
+        Most cells are measured in <strong>micrometres (μm)</strong>—one millionth of a metre! Click each scale level below to see how cells compare to objects you can see.
+      </p>
+
+      <div class="zoom-box">
+        <div class="zoom-controls" id="scaleBtns"></div>
+        <div class="zoom-stage" id="scaleStage"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: How Cells Carry Out Life Functions -->
+    <section>
+      <h2>🧩 Interactive Match: How Cells Do Every Life Job</h2>
+      <p class="section-intro">
+        Match each life function on the left with how a living cell actually carries it out on the right.
+      </p>
+
+      <div class="matcher-box" id="matcherContainer"></div>
+      <div style="margin-top:1rem; display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="checkMatches()">✔ Check Matches</button>
+        <span id="matchResult" style="font-weight:600; font-size:0.93rem;"></span>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Answer these 4 questions to complete Topic 1 of Unit B!</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#6ee7b7;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="lesson-footer">
+      <a href="sci8_ub_1_3_basic_needs_living_things.html" class="nav-link-btn">← Previous: 1.3 Basic Needs of Living Things</a>
+      <a href="sci8_ub_2_1_development_cell_theory.html" class="nav-link-btn">Next: 2.1 Development of Cell Theory →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. Scale Explorer
+    const scales = [
+      {
+        label: "Ant (5 mm)",
+        emoji: "🐜",
+        size: "~5,000 μm (5 mm)",
+        title: "Multicellular Organism — Visible to the Unaided Eye",
+        desc: "A small garden ant is about 5 millimetres long and contains hundreds of thousands of specialized insect cells.",
+        tool: "Viewing Tool: Unaided Human Eye"
+      },
+      {
+        label: "Human Egg Cell (120 μm)",
+        emoji: "🥚",
+        size: "~120 μm (0.12 mm)",
+        title: "Largest Human Cell — Barely Visible as a Tiny Speck",
+        desc: "At roughly the width of a fine strand of human hair, the human egg cell is one of the very few cells large enough to barely spot without magnification.",
+        tool: "Viewing Tool: Magnifying Glass / Light Microscope"
+      },
+      {
+        label: "Elodea Leaf Cell (60 μm)",
+        emoji: "🌿",
+        size: "~60 μm",
+        title: "Typical Plant Cell — Rectangular & Green",
+        desc: "Aquatic plant cells have rigid cell walls and green chloroplasts clearly visible under a school compound light microscope.",
+        tool: "Viewing Tool: Compound Light Microscope (100× – 400×)"
+      },
+      {
+        label: "Red Blood Cell (8 μm)",
+        emoji: "🩸",
+        size: "~8 μm",
+        title: "Typical Animal Cell — Microscopic Disc",
+        desc: "Thousands of red blood cells could fit on the period at the end of this sentence. Their small, flexible disc shape lets them squeeze through tiny capillaries.",
+        tool: "Viewing Tool: Compound Light Microscope (400×)"
+      },
+      {
+        label: "Bacterium (2 μm)",
+        emoji: "🦠",
+        size: "~1 – 2 μm",
+        title: "Single-Celled Prokaryote — Ultra-Microscopic",
+        desc: "Bacterial cells are 10 to 50 times smaller than plant or animal cells, yet each single cell is a complete living organism.",
+        tool: "Viewing Tool: High-Power Light (1000×) or Electron Microscope"
+      }
+    ];
+
+    let activeScale = 2;
+
+    function renderScale() {
+      document.getElementById('scaleBtns').innerHTML = scales.map((s, idx) => `
+        <button class="zoom-btn ${idx === activeScale ? 'active' : ''}" onclick="setScale(${idx})">
+          ${s.label}
+        </button>
+      `).join('');
+
+      const item = scales[activeScale];
+      document.getElementById('scaleStage').innerHTML = `
+        <div class="scale-circle">
+          <span class="scale-emoji">${item.emoji}</span>
+          <span class="scale-size">${item.size}</span>
+        </div>
+        <div class="scale-info">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <span class="tool-badge">${item.tool}</span>
+        </div>
+      `;
+    }
+
+    function setScale(idx) {
+      activeScale = idx;
+      renderScale();
+    }
+
+    // 2. Job Matcher
+    const matchItems = [
+      {
+        prompt: "1. Getting Energy from Food",
+        correct: "energy",
+        options: [
+          { value: "", text: "-- Choose how a cell does this --" },
+          { value: "divide", text: "One parent cell splits into two new daughter cells" },
+          { value: "energy", text: "Cell organelles break down sugar using oxygen to release usable energy" },
+          { value: "membrane", text: "Nutrients enter and wastes exit through a selective outer boundary" },
+          { value: "respond", text: "Sensors on the cell surface detect chemicals, light, or temperature changes" }
+        ]
+      },
+      {
+        prompt: "2. Exchanging Materials & Removing Waste",
+        correct: "membrane",
+        options: [
+          { value: "", text: "-- Choose how a cell does this --" },
+          { value: "divide", text: "One parent cell splits into two new daughter cells" },
+          { value: "energy", text: "Cell organelles break down sugar using oxygen to release usable energy" },
+          { value: "membrane", text: "Nutrients enter and wastes exit through a selective outer boundary" },
+          { value: "respond", text: "Sensors on the cell surface detect chemicals, light, or temperature changes" }
+        ]
+      },
+      {
+        prompt: "3. Reproducing & Healing Tissues",
+        correct: "divide",
+        options: [
+          { value: "", text: "-- Choose how a cell does this --" },
+          { value: "divide", text: "One parent cell splits into two new daughter cells" },
+          { value: "energy", text: "Cell organelles break down sugar using oxygen to release usable energy" },
+          { value: "membrane", text: "Nutrients enter and wastes exit through a selective outer boundary" },
+          { value: "respond", text: "Sensors on the cell surface detect chemicals, light, or temperature changes" }
+        ]
+      },
+      {
+        prompt: "4. Responding to the Environment",
+        correct: "respond",
+        options: [
+          { value: "", text: "-- Choose how a cell does this --" },
+          { value: "divide", text: "One parent cell splits into two new daughter cells" },
+          { value: "energy", text: "Cell organelles break down sugar using oxygen to release usable energy" },
+          { value: "membrane", text: "Nutrients enter and wastes exit through a selective outer boundary" },
+          { value: "respond", text: "Sensors on the cell surface detect chemicals, light, or temperature changes" }
+        ]
+      }
+    ];
+
+    function renderMatcher() {
+      document.getElementById('matcherContainer').innerHTML = matchItems.map((m, idx) => `
+        <div class="match-row">
+          <div><strong>${m.prompt}</strong></div>
+          <div>
+            <select id="match-${idx}">
+              ${m.options.map(o => `<option value="${o.value}">${o.text}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkMatches() {
+      let right = 0;
+      matchItems.forEach((m, idx) => {
+        const sel = document.getElementById(`match-${idx}`);
+        if (sel.value === m.correct) {
+          right++;
+          sel.style.borderColor = '#10b981';
+        } else {
+          sel.style.borderColor = '#ef4444';
+        }
+      });
+      const res = document.getElementById('matchResult');
+      if (right === matchItems.length) {
+        res.style.color = '#6ee7b7';
+        res.textContent = `🎉 All ${right}/${matchItems.length} matched correctly! Every life function happens at the cellular level.`;
+      } else {
+        res.style.color = '#fcd34d';
+        res.textContent = `You got ${right}/${matchItems.length} correct. Check the boxes outlined in red and try again!`;
+      }
+    }
+
+    // 3. Quiz
+    const quizData = [
+      {
+        q: "1. Why do scientists call the cell the 'basic unit of life'?",
+        options: [
+          "Because cells are the largest parts of an organism",
+          "Because a cell is the smallest unit capable of carrying out all life processes",
+          "Because non-living rocks are also made of cells",
+          "Because cells never need energy or water"
+        ],
+        answer: 1,
+        explanation: "A single cell is the smallest structure that exhibits all characteristics of life—nothing smaller can survive independently."
+      },
+      {
+        q: "2. How does an elephant grow from a baby calf into a massive adult?",
+        options: [
+          "Each of its individual cells expands to the size of a basketball",
+          "Its cells divide repeatedly to produce many more cells",
+          "It absorbs non-living cells from the soil",
+          "Its cells stop dividing and stretch out"
+        ],
+        answer: 1,
+        explanation: "Multicellular organisms grow primarily by increasing their total number of cells through cell division, keeping each cell small and efficient."
+      },
+      {
+        q: "3. Why is it an advantage for living cells to remain microscopic in size?",
+        options: [
+          "So materials like oxygen, water, and wastes can move in and out quickly",
+          "So predators cannot see them with microscopes",
+          "Because smaller cells do not produce any waste",
+          "Because light cannot pass through small cells"
+        ],
+        answer: 0,
+        explanation: "A small cell has a high surface-area-to-volume ratio, allowing nutrients and wastes to travel quickly across its membrane."
+      },
+      {
+        q: "4. Which unit is most commonly used to measure the diameter of plant and animal cells?",
+        options: [
+          "Kilometres (km)",
+          "Metres (m)",
+          "Micrometres (μm)",
+          "Litres (L)"
+        ],
+        answer: 2,
+        explanation: "Most plant and animal cells measure between 10 and 100 micrometres (μm), where 1,000 μm equals 1 millimetre."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = 'rgba(16, 185, 129, 0.15)';
+        fb.style.color = '#6ee7b7';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#fca5a5';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 4. Text-to-Speech
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    renderScale();
+    renderMatcher();
+    renderQuiz();
+  </script>
+</body>
+</html>
