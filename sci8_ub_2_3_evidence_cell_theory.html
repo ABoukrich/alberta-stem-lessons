@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.3 Evidence for Cell Theory | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-light);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #475569;
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #1e1b18;
+      border-color: var(--warning);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #1e293b 70%);
+      border: 1px solid #047857;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: #6ee7b7;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      font-size: 0.96rem;
+    }
+
+    /* Evidence Cards */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .ev-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ev-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .ev-tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .ev-card h3 {
+      font-size: 1.14rem;
+      color: #6ee7b7;
+      margin-bottom: 0.5rem;
+    }
+
+    .ev-card p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    /* Interactive Pasteur Swan-Neck Flask Experiment */
+    .lab-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .flask-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .flask-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    .flask-btn.active {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .flask-stage {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    @media (max-width: 680px) {
+      .flask-stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .flask-visual {
+      background: #0f172a;
+      border: 2px solid #475569;
+      border-radius: 12px;
+      padding: 1.15rem;
+      text-align: center;
+    }
+
+    .flask-emoji {
+      font-size: 3.3rem;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .flask-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .flask-info h3 {
+      color: var(--accent);
+      font-size: 1.18rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .flask-info p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .conclusion-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border-left: 3px solid var(--primary);
+      padding: 0.6rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.89rem;
+      color: #a7f3d0;
+    }
+
+    /* Interactive Evidence Matcher */
+    .matcher-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-row:last-child {
+      border-bottom: none;
+    }
+
+    select {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.93rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #26354d;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+
+    .option-btn.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      display: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #06281e;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero -->
+    <div class="hero">
+      <span class="badge">Unit B • Topic 2.3</span>
+      <h1>Evidence for Cell Theory</h1>
+      <p>
+        Scientific theories stand or fall based on physical evidence. From direct microscope observations of dividing cells to controlled experiments that disproved spontaneous generation, multiple lines of evidence confirm Cell Theory.
+      </p>
+      <div class="outcomes-box">
+        <strong>Alberta Science 8 Outcome (B.STS-K.1 / STS-S.2):</strong> Identify direct observational and experimental evidence supporting the three principles of cell theory, including Louis Pasteur's swan-neck flask experiment.
+      </div>
+    </div>
+
+    <!-- Section 1: Three Types of Evidence -->
+    <section>
+      <h2>🔬 Key Lines of Evidence Supporting Cell Theory</h2>
+      <p class="section-intro">
+        Biologists rely on three major categories of evidence to verify all three pillars of cell theory:
+      </p>
+
+      <div class="evidence-grid">
+        <div class="ev-card">
+          <span class="ev-tag">EVIDENCE FOR PRINCIPLE 1</span>
+          <h3>1. Universal Microscope Surveys</h3>
+          <p>
+            Over the past 180+ years, scientists have examined tissue samples from thousands of species—plants, animals, fungi, protists, and bacteria. Every single living organism ever studied is built of cells.
+          </p>
+        </div>
+
+        <div class="ev-card">
+          <span class="ev-tag">EVIDENCE FOR PRINCIPLE 2</span>
+          <h3>2. Single-Cell Survival &amp; Metabolism</h3>
+          <p>
+            When unicellular organisms (like yeast or amoebas) are isolated in nutrient broth, a single cell consumes energy, exchanges gases, removes wastes, and reproduces—proving the cell itself performs all life functions.
+          </p>
+        </div>
+
+        <div class="ev-card">
+          <span class="ev-tag">EVIDENCE FOR PRINCIPLE 3</span>
+          <h3>3. Live Cell Division &amp; Sterile Broth</h3>
+          <p>
+            Time-lapse microscopy captures parent cells splitting into daughter cells (mitosis and binary fission). Meanwhile, sterilized nutrient broth stays completely free of life unless existing cells enter it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Louis Pasteur Swan-Neck Flask Lab -->
+    <section>
+      <h2>🧪 Virtual Experiment: Louis Pasteur's Swan-Neck Flask (1861)</h2>
+      <p class="section-intro">
+        In 1861, French chemist <strong>Louis Pasteur</strong> designed a famous controlled experiment to test whether microbes appear out of nowhere ("spontaneous generation") or come from pre-existing airborne cells. Click through the 4 steps below!
+      </p>
+
+      <div class="lab-box">
+        <div class="flask-tabs" id="flaskTabs"></div>
+        <div class="flask-stage" id="flaskStage"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Evidence-to-Principle Matcher -->
+    <section>
+      <h2>🧩 Interactive Match: Connect Evidence to the Principle It Proves</h2>
+      <p class="section-intro">
+        Match each piece of scientific evidence with the principle of cell theory it directly supports.
+      </p>
+
+      <div class="matcher-box" id="matcherContainer"></div>
+      <div style="margin-top:1rem; display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="checkMatches()">✔ Check Matches</button>
+        <span id="matchResult" style="font-weight:600; font-size:0.93rem;"></span>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Answer these 4 questions to complete Topic 2 of Unit B!</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#6ee7b7;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="lesson-footer">
+      <a href="sci8_ub_2_2_main_principles_cell_theory.html" class="nav-link-btn">← Previous: 2.2 Main Principles of Cell Theory</a>
+      <a href="sci8_ub_3_1_single_celled_organisms.html" class="nav-link-btn">Next: 3.1 Single-Celled Organisms →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. Pasteur Experiment Steps
+    const pasteurSteps = [
+      {
+        tab: "Step 1: Boil Broth",
+        emoji: "🔥",
+        status: "Sterilized Broth (0 Live Cells)",
+        statusBg: "rgba(56, 189, 248, 0.18)",
+        statusColor: "#38bdf8",
+        title: "Step 1: Sterilizing Nutrient Broth in a Swan-Neck Flask",
+        desc: "Pasteur poured nutrient-rich broth into a glass flask with a long S-shaped ('swan-neck') tube open to the air, then boiled the broth to kill all pre-existing microorganisms.",
+        conclusion: "Purpose: Ensures no living cells remain inside the flask at the start of the test, while still letting fresh air enter."
+      },
+      {
+        tab: "Step 2: Wait Months",
+        emoji: "⏳",
+        status: "Broth Stays Crystal Clear",
+        statusBg: "rgba(16, 185, 129, 0.18)",
+        statusColor: "#6ee7b7",
+        title: "Step 2: Dust & Microbes Trap in the Curved Neck",
+        desc: "Even after sitting open for months, the broth stayed completely clear and free of bacteria. Gravity trapped dust particles and airborne microbial cells in the lower bend of the S-shaped neck.",
+        conclusion: "Evidence: Fresh air and rich nutrients alone CANNOT create living cells spontaneously."
+      },
+      {
+        tab: "Step 3: Tilt the Flask",
+        emoji: "🧪",
+        status: "Broth Turns Cloudy with Bacteria",
+        statusBg: "rgba(245, 158, 11, 0.18)",
+        statusColor: "#fcd34d",
+        title: "Step 3: Letting Trapped Microbes Touch the Broth",
+        desc: "When Pasteur tilted the flask so sterile broth touched the dust trapped in the bend—or broke off the swan neck—microorganisms quickly multiplied, turning the broth cloudy within days.",
+        conclusion: "Conclusion: New cells only appeared once pre-existing microbial cells from the dust entered the broth—confirming Principle 3!"
+      }
+    ];
+
+    let activeStep = 0;
+
+    function renderPasteur() {
+      document.getElementById('flaskTabs').innerHTML = pasteurSteps.map((s, idx) => `
+        <button class="flask-btn ${idx === activeStep ? 'active' : ''}" onclick="setPasteur(${idx})">
+          ${s.tab}
+        </button>
+      `).join('');
+
+      const item = pasteurSteps[activeStep];
+      document.getElementById('flaskStage').innerHTML = `
+        <div class="flask-visual">
+          <span class="flask-emoji">${item.emoji}</span>
+          <span class="flask-status" style="background:${item.statusBg}; color:${item.statusColor};">${item.status}</span>
+        </div>
+        <div class="flask-info">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="conclusion-pill">🔬 ${item.conclusion}</div>
+        </div>
+      `;
+    }
+
+    function setPasteur(idx) {
+      activeStep = idx;
+      renderPasteur();
+    }
+
+    // 2. Evidence Matcher
+    const matchItems = [
+      {
+        prompt: "1. Boiled broth in a swan-neck flask remains sterile until airborne microbes enter it",
+        correct: "p3"
+      },
+      {
+        prompt: "2. Every leaf, muscle, root, and skin sample ever viewed under a microscope is made of cells",
+        correct: "p1"
+      },
+      {
+        prompt: "3. A single isolated yeast cell breaks down sugar, releases CO₂, and buds into new yeast",
+        correct: "p2"
+      },
+      {
+        prompt: "4. Time-lapse video shows one onion root cell splitting its chromosomes into two daughter cells",
+        correct: "p3"
+      }
+    ];
+
+    const principleOptions = [
+      { value: "", text: "-- Choose Principle Supported --" },
+      { value: "p1", text: "Principle 1: All organisms are made of one or more cells" },
+      { value: "p2", text: "Principle 2: The cell is the basic unit of structure and function" },
+      { value: "p3", text: "Principle 3: All cells come from pre-existing cells" }
+    ];
+
+    function renderMatcher() {
+      document.getElementById('matcherContainer').innerHTML = matchItems.map((m, idx) => `
+        <div class="match-row">
+          <div>${m.prompt}</div>
+          <div>
+            <select id="match-${idx}">
+              ${principleOptions.map(o => `<option value="${o.value}">${o.text}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkMatches() {
+      let right = 0;
+      matchItems.forEach((m, idx) => {
+        const sel = document.getElementById(`match-${idx}`);
+        if (sel.value === m.correct) {
+          right++;
+          sel.style.borderColor = '#10b981';
+        } else {
+          sel.style.borderColor = '#ef4444';
+        }
+      });
+      const res = document.getElementById('matchResult');
+      if (right === matchItems.length) {
+        res.style.color = '#6ee7b7';
+        res.textContent = `🎉 Awesome! All ${right}/${matchItems.length} pieces of evidence are correctly linked.`;
+      } else {
+        res.style.color = '#fcd34d';
+        res.textContent = `You got ${right}/${matchItems.length} correct. Review the red-outlined boxes and try again!`;
+      }
+    }
+
+    // 3. Quiz
+    const quizData = [
+      {
+        q: "1. Why did Louis Pasteur design his flask with a long S-shaped ('swan-neck') tube instead of sealing it completely with a cork?",
+        options: [
+          "To keep all air out of the flask",
+          "To allow air to enter while trapping dust and airborne microorganisms in the curved bend",
+          "To boil the broth faster",
+          "To prevent light from reaching the liquid"
+        ],
+        answer: 1,
+        explanation: "Critics claimed sealing a flask blocked a 'life force' in air. Pasteur's open swan-neck let air enter freely while trapping dust-borne microbes in the curve."
+      },
+      {
+        q: "2. What happened when Pasteur tilted his swan-neck flask so the sterile broth touched the dust trapped in the bend?",
+        options: [
+          "Nothing changed; the broth stayed clear forever",
+          "Microorganisms rapidly grew and turned the broth cloudy",
+          "The broth turned into solid glass",
+          "All bacteria immediately died"
+        ],
+        answer: 1,
+        explanation: "Once existing microbial cells trapped in the dust contacted the nutrient broth, they divided rapidly—proving cells come from pre-existing cells."
+      },
+      {
+        q: "3. Which observation provides direct evidence for Principle 1 of cell theory?",
+        options: [
+          "Examining hundreds of different plant and animal tissues and finding cells in every sample",
+          "Measuring the temperature of boiling water",
+          "Observing that rocks are made of crystals",
+          "Seeing a shadow move across a wall"
+        ],
+        answer: 0,
+        explanation: "Consistent microscopic observations across all organisms confirm that every living thing is composed of one or more cells."
+      },
+      {
+        q: "4. Watching a single-celled Paramecium ingest food, pump out excess water, and divide in half provides strong evidence for which ideas?",
+        options: [
+          "Only animals have cells",
+          "Cells are the basic functional units of life and new cells arise from pre-existing cells",
+          "Cells do not need nutrients",
+          "Microscopes cannot magnify living things"
+        ],
+        answer: 1,
+        explanation: "A single Paramecium carries out all life functions inside one cell (Principle 2) and reproduces by dividing into daughter cells (Principle 3)."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = 'rgba(16, 185, 129, 0.15)';
+        fb.style.color = '#6ee7b7';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#fca5a5';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 4. Text-to-Speech
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    renderPasteur();
+    renderMatcher();
+    renderQuiz();
+  </script>
+</body>
+</html>
