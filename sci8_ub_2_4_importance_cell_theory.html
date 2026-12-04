@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.4 Importance of Cell Theory | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --primary: #059669;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --purple: #7c3aed;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--border);
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #ffffff;
+      border-color: var(--warning);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Bright Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 60%, #ffffff 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.2;
+      color: #0f172a;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: #ffffff;
+      border-left: 4px solid var(--primary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero-visual {
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.5rem auto;
+    }
+
+    .caption-sm {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.9rem;
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: #065f46;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.98rem;
+    }
+
+    /* Impact Cards Grid */
+    .impact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .impact-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .impact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      border-color: var(--primary);
+    }
+
+    .impact-illus {
+      background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
+      padding: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .impact-illus svg {
+      width: 100%;
+      max-width: 240px;
+      height: 145px;
+    }
+
+    .impact-body {
+      padding: 1.3rem;
+      flex: 1;
+    }
+
+    .impact-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .impact-body h3 {
+      font-size: 1.18rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .impact-body p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .principle-badge {
+      background: #f0fdf4;
+      border-left: 3px solid var(--primary);
+      padding: 0.55rem 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    /* Interactive Case Study Lab */
+    .case-lab {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .case-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .case-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .case-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .case-stage {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    @media (max-width: 720px) {
+      .case-stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .case-visual {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .case-info h3 {
+      font-size: 1.25rem;
+      color: #0369a1;
+      margin-bottom: 0.5rem;
+    }
+
+    .case-info p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .connection-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .conn-pill {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .conn-pill strong {
+      color: #059669;
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    /* Interactive Matcher */
+    .matcher-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid #cbd5e1;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 680px) {
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-row:last-child {
+      border-bottom: none;
+    }
+
+    select {
+      width: 100%;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #ffffff;
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f0f9ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.incorrect {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.91rem;
+      display: none;
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #047857;
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <span class="badge">Unit B • Topic 2.4</span>
+        <h1>Importance of Cell Theory</h1>
+        <p>
+          Cell theory is far more than a list of facts in a science textbook—it is the foundation of modern <strong>medicine, agriculture, food safety, and biotechnology</strong>. Understanding how cells live, divide, and get sick allows doctors and scientists to save millions of lives every year.
+        </p>
+        <div class="outcomes-box">
+          <strong>Alberta Science 8 Outcome (B.STS-K.1 &amp; STS-SEC.1):</strong> Explain why cell theory is fundamental to biology and describe how understanding cells guides real-world medical, agricultural, and health practices.
+        </div>
+      </div>
+
+      <!-- Light-theme Hero Illustration -->
+      <div class="hero-visual">
+        <svg viewBox="0 0 260 185" xmlns="http://www.w3.org/2000/svg" aria-label="Cell theory connecting medicine, food safety, and agriculture">
+          <!-- Central Cell Hub -->
+          <circle cx="130" cy="92" r="36" fill="#dcfce7" stroke="#059669" stroke-width="3"/>
+          <circle cx="130" cy="92" r="12" fill="#059669"/>
+          <text x="130" y="96" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="bold">CELL</text>
+
+          <!-- Connector Lines -->
+          <line x1="96" y1="76" x2="55" y2="45" stroke="#0284c7" stroke-width="2.2"/>
+          <line x1="164" y1="76" x2="205" y2="45" stroke="#0284c7" stroke-width="2.2"/>
+          <line x1="96" y1="108" x2="55" y2="140" stroke="#0284c7" stroke-width="2.2"/>
+          <line x1="164" y1="108" x2="205" y2="140" stroke="#0284c7" stroke-width="2.2"/>
+
+          <!-- Node 1: Medicine -->
+          <rect x="12" y="22" width="76" height="32" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="50" y="42" font-size="10.5" fill="#991b1b" text-anchor="middle" font-weight="bold">Medicine</text>
+
+          <!-- Node 2: Food Safety -->
+          <rect x="172" y="22" width="76" height="32" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="210" y="42" font-size="10.5" fill="#0369a1" text-anchor="middle" font-weight="bold">Food Safety</text>
+
+          <!-- Node 3: Agriculture -->
+          <rect x="12" y="130" width="76" height="32" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="50" y="150" font-size="10.5" fill="#92400e" text-anchor="middle" font-weight="bold">Agriculture</text>
+
+          <!-- Node 4: Genetics -->
+          <rect x="172" y="130" width="76" height="32" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="210" y="150" font-size="10.5" fill="#5b21b6" text-anchor="middle" font-weight="bold">Biotech</text>
+        </svg>
+        <div class="caption-sm">One unifying theory powers breakthroughs across health, food, and science.</div>
+      </div>
+    </div>
+
+    <!-- Section 1: 4 Real-World Areas Transformed by Cell Theory -->
+    <section>
+      <h2>🌍 How Cell Theory Changed Our World</h2>
+      <p class="section-intro">
+        Once scientists realized that all living things are made of cells—and that new cells only come from existing cells—four major fields were revolutionized:
+      </p>
+
+      <div class="impact-cards">
+        <!-- Card 1: Disease Prevention & Sanitation -->
+        <div class="impact-card">
+          <div class="impact-illus">
+            <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+              <!-- Hospital Cross + Shield -->
+              <path d="M120 18 L168 38 V78 C168 106 146 124 120 132 C94 124 72 106 72 78 V38 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+              <rect x="112" y="50" width="16" height="48" rx="3" fill="#dc2626"/>
+              <rect x="96" y="66" width="48" height="16" rx="3" fill="#dc2626"/>
+            </svg>
+          </div>
+          <div class="impact-body">
+            <span class="impact-tag" style="background:#fee2e2; color:#991b1b;">Medicine &amp; Hygiene</span>
+            <h3>1. Stopping Infectious Diseases</h3>
+            <p>
+              Because bacteria and fungi are living cells that come from pre-existing cells (not "bad air"), hospitals introduced handwashing, sterilized surgical tools, and antibiotics to stop harmful microbes from multiplying.
+            </p>
+            <div class="principle-badge">Uses Principle 3: Blocking existing germs prevents new infections.</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Cancer & Cellular Disease Research -->
+        <div class="impact-card">
+          <div class="impact-illus">
+            <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+              <!-- Controlled division vs uncontrolled -->
+              <circle cx="72" cy="72" r="24" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/>
+              <circle cx="72" cy="72" r="8" fill="#059669"/>
+              <text x="72" y="114" font-size="10" fill="#065f46" text-anchor="middle" font-weight="bold">Normal Cell</text>
+
+              <path d="M108 72 L132 72" stroke="#0284c7" stroke-width="2.5"/>
+              <polygon points="132,67 140,72 132,77" fill="#0284c7"/>
+
+              <!-- Dividing cluster -->
+              <circle cx="166" cy="60" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+              <circle cx="192" cy="68" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+              <circle cx="176" cy="88" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+              <text x="180" y="120" font-size="10" fill="#92400e" text-anchor="middle" font-weight="bold">Cell Division</text>
+            </svg>
+          </div>
+          <div class="impact-body">
+            <span class="impact-tag" style="background:#fef3c7; color:#92400e;">Health &amp; Pathology</span>
+            <h3>2. Understanding Disease at the Cell Level</h3>
+            <p>
+              Doctors now know that illnesses begin inside cells. For example, diabetes occurs when pancreas cells cannot make enough insulin, and cancer happens when damaged cells divide out of control.
+            </p>
+            <div class="principle-badge">Uses Principle 2: Healthy body function depends on healthy cells.</div>
+          </div>
+        </div>
+
+        <!-- Card 3: Food Preservation & Pasteurization -->
+        <div class="impact-card">
+          <div class="impact-illus">
+            <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+              <!-- Milk Carton + Thermometer -->
+              <rect x="78" y="36" width="54" height="86" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <polygon points="78,36 105,18 132,36" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="105" y="84" font-size="11" fill="#0369a1" text-anchor="middle" font-weight="bold">MILK</text>
+              <!-- Heat wave -->
+              <path d="M150 45 Q160 55 150 65 T150 85 T150 105" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="184" y="78" font-size="10" fill="#991b1b" font-weight="bold">72°C Heat</text>
+            </svg>
+          </div>
+          <div class="impact-body">
+            <span class="impact-tag" style="background:#e0f2fe; color:#0369a1;">Food Science</span>
+            <h3>3. Food Safety &amp; Pasteurization</h3>
+            <p>
+              Milk, juice, and canned foods spoil when airborne bacteria and mold cells land in them and multiply. Heating foods (pasteurization) and sealing containers kills existing microbes so new ones cannot grow.
+            </p>
+            <div class="principle-badge">Uses Principle 3: No living microbes = no spoilage.</div>
+          </div>
+        </div>
+
+        <!-- Card 4: Agriculture & Tissue Regeneration -->
+        <div class="impact-card">
+          <div class="impact-illus">
+            <svg viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+              <!-- Petri dish with growing plantlet -->
+              <ellipse cx="120" cy="108" rx="64" ry="16" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+              <path d="M120 104 V54" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+              <path d="M120 74 C98 62 94 46 118 56" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+              <path d="M120 64 C142 52 146 36 122 46" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+              <text x="120" y="136" font-size="10" fill="#166534" text-anchor="middle" font-weight="bold">Plant Tissue Culture</text>
+            </svg>
+          </div>
+          <div class="impact-body">
+            <span class="impact-tag" style="background:#dcfce7; color:#166534;">Agriculture &amp; Biotech</span>
+            <h3>4. Crop Improvement &amp; Stem Cells</h3>
+            <p>
+              Because every plant and animal grows from dividing cells, scientists can grow disease-free crops from tiny plant tissue samples and use stem cells to repair damaged skin, blood, and bone tissues.
+            </p>
+            <div class="principle-badge">Uses Principles 1 &amp; 3: New tissues grow from living cells.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Real-World Problem Solver -->
+    <section>
+      <h2>🩺 Interactive Case Studies: Apply Cell Theory</h2>
+      <p class="section-intro">
+        Select a everyday situation below to see how cell theory explains what is happening and guides the solution:
+      </p>
+
+      <div class="case-lab">
+        <div class="case-tabs" id="caseTabs"></div>
+        <div class="case-stage" id="caseStage"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Application Matcher -->
+    <section>
+      <h2>🧩 Quick Match: Connect the Practice to Cell Theory</h2>
+      <p class="section-intro">
+        Match each everyday health or science practice with the reason it works according to cell theory.
+      </p>
+
+      <div class="matcher-box" id="matcherContainer"></div>
+      <div style="margin-top:1rem; display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="checkMatches()">✔ Check Matches</button>
+        <span id="matchResult" style="font-weight:600; font-size:0.94rem;"></span>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Answer these 4 questions to complete Topic 2.4.</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#059669;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="lesson-footer">
+      <a href="sci8_ub_2_3_evidence_cell_theory.html" class="nav-link-btn">← Previous: 2.3 Evidence for Cell Theory</a>
+      <a href="sci8_ub_3_1_single_celled_organisms.html" class="nav-link-btn">Next: 3.1 Single-Celled Organisms →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. Case Study Lab
+    const cases = [
+      {
+        tab: "🧼 Washing Hands Before Eating",
+        title: "Case 1: Handwashing & Infection Control",
+        desc: "Before cell theory and germ theory were accepted, surgeons rarely washed their hands between patients, causing deadly infections. Today, scrubbing with soap removes bacteria and viruses from skin before they enter the body.",
+        principle: "Principle 3: All cells come from pre-existing cells.",
+        solution: "Removing existing bacterial cells stops them from dividing inside a cut or digestive tract.",
+        svg: `
+          <svg viewBox="0 0 180 140" width="170" height="130" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="90" cy="70" r="46" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+            <circle cx="72" cy="58" r="12" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="105" cy="54" r="15" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="88" cy="84" r="14" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+            <text x="90" y="128" font-size="11" fill="#0369a1" text-anchor="middle" font-weight="bold">Soap Lifts Away Microbes</text>
+          </svg>
+        `
+      },
+      {
+        tab: "🥫 Canning & Freezing Food",
+        title: "Case 2: Keeping Food Fresh Longer",
+        desc: "Fresh strawberries left on a warm counter grow fuzzy mold within days. Freezing slows down microbial cell division, while boiling and sealing jars kills existing fungi and bacteria.",
+        principle: "Principle 3: New mold/bacterial cells only grow from existing cells.",
+        solution: "Killing or slowing existing microbial cells prevents food spoilage.",
+        svg: `
+          <svg viewBox="0 0 180 140" width="170" height="130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="58" y="34" width="64" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <rect x="54" y="24" width="72" height="12" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+            <text x="90" y="74" font-size="11" fill="#92400e" text-anchor="middle" font-weight="bold">SEALED</text>
+            <text x="90" y="128" font-size="11" fill="#92400e" text-anchor="middle" font-weight="bold">Blocks Airborne Cells</text>
+          </svg>
+        `
+      },
+      {
+        tab: "🩺 Skin Grafts for Burns",
+        title: "Case 3: Growing New Skin for Burn Patients",
+        desc: "When someone suffers a severe burn, doctors can take a tiny postage-stamp sample of the patient's healthy skin cells and grow a full sheet of new skin in a nutrient-rich lab dish.",
+        principle: "Principles 1 & 3: Tissues are made of cells that divide from existing cells.",
+        solution: "Healthy donor cells divide repeatedly to replace destroyed skin tissue.",
+        svg: `
+          <svg viewBox="0 0 180 140" width="170" height="130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="34" y="42" width="112" height="52" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/>
+            <line x1="71" y1="42" x2="71" y2="94" stroke="#059669" stroke-width="1.8"/>
+            <line x1="108" y1="42" x2="108" y2="94" stroke="#059669" stroke-width="1.8"/>
+            <line x1="34" y1="68" x2="146" y2="68" stroke="#059669" stroke-width="1.8"/>
+            <text x="90" y="122" font-size="11" fill="#065f46" text-anchor="middle" font-weight="bold">Regenerated Skin Sheet</text>
+          </svg>
+        `
+      }
+    ];
+
+    let activeCase = 0;
+
+    function renderCases() {
+      document.getElementById('caseTabs').innerHTML = cases.map((c, idx) => `
+        <button class="case-btn ${idx === activeCase ? 'active' : ''}" onclick="setCase(${idx})">
+          ${c.tab}
+        </button>
+      `).join('');
+
+      const item = cases[activeCase];
+      document.getElementById('caseStage').innerHTML = `
+        <div class="case-visual">${item.svg}</div>
+        <div class="case-info">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="connection-row">
+            <div class="conn-pill"><strong>Cell Theory Link</strong>${item.principle}</div>
+            <div class="conn-pill"><strong>Real-World Impact</strong>${item.solution}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setCase(idx) {
+      activeCase = idx;
+      renderCases();
+    }
+
+    // 2. Matcher
+    const matchItems = [
+      {
+        prompt: "1. Surgeons sterilize scalpels and wear sterile gloves before operations",
+        correct: "germs"
+      },
+      {
+        prompt: "2. Dairies heat milk briefly (pasteurization) before sealing cartons",
+        correct: "spoilage"
+      },
+      {
+        prompt: "3. Medical researchers test new cancer drugs on living human cells in dishes",
+        correct: "disease"
+      },
+      {
+        prompt: "4. Greenhouse growers clone rare orchids from a few root-tip cells",
+        correct: "clone"
+      }
+    ];
+
+    const matchOptions = [
+      { value: "", text: "-- Select Scientific Reason --" },
+      { value: "germs", text: "Prevents existing bacteria from entering wounds and multiplying" },
+      { value: "spoilage", text: "Kills existing microbes so new spoilage cells cannot divide in milk" },
+      { value: "disease", text: "Diseases happen inside cells, so treatments must fix cell function" },
+      { value: "clone", text: "Living plant cells divide to produce complete new plants" }
+    ];
+
+    function renderMatcher() {
+      document.getElementById('matcherContainer').innerHTML = matchItems.map((m, idx) => `
+        <div class="match-row">
+          <div>${m.prompt}</div>
+          <div>
+            <select id="match-${idx}">
+              ${matchOptions.map(o => `<option value="${o.value}">${o.text}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkMatches() {
+      let right = 0;
+      matchItems.forEach((m, idx) => {
+        const sel = document.getElementById(`match-${idx}`);
+        if (sel.value === m.correct) {
+          right++;
+          sel.style.borderColor = '#16a34a';
+        } else {
+          sel.style.borderColor = '#dc2626';
+        }
+      });
+      const res = document.getElementById('matchResult');
+      if (right === matchItems.length) {
+        res.style.color = '#059669';
+        res.textContent = `🎉 Spot on! ${right}/${matchItems.length} real-world applications matched!`;
+      } else {
+        res.style.color = '#d97706';
+        res.textContent = `You matched ${right}/${matchItems.length}. Check the red-outlined boxes and try again!`;
+      }
+    }
+
+    // 3. Quiz
+    const quizData = [
+      {
+        q: "1. How did cell theory change how doctors and hospitals prevent infections after surgery?",
+        options: [
+          "Doctors stopped using microscopes",
+          "Hospitals began sterilizing instruments and washing hands to remove existing microbial cells",
+          "Surgeons started leaving wounds open to dusty air",
+          "Doctors decided bacteria appear from cold water"
+        ],
+        answer: 1,
+        explanation: "Because harmful bacteria are living cells that arise from pre-existing cells, sterilizing tools removes them before they can multiply in a patient."
+      },
+      {
+        q: "2. Why does pasteurizing and sealing apple juice keep it from fermenting or molding on a grocery shelf?",
+        options: [
+          "Heat turns the juice into plastic",
+          "Heating kills existing yeast and mold cells, and sealing blocks new airborne cells from entering",
+          "Air contains no microorganisms",
+          "Apple juice has no nutrients for cells"
+        ],
+        answer: 1,
+        explanation: "Without pre-existing yeast or mold cells inside the sealed container, no new spoilage microbes can form (Principle 3)."
+      },
+      {
+        q: "3. Which statement best explains why cell theory is important for understanding diseases like cancer or diabetes?",
+        options: [
+          "Diseases are caused by rocks inside the stomach",
+          "Because cells are the basic units of function, diseases occur when specific cells stop working or dividing normally",
+          "Only single-celled organisms can get sick",
+          "Cells never change when a person is ill"
+        ],
+        answer: 1,
+        explanation: "Principle 2 shows that all body functions happen at the cellular level, helping scientists target treatments directly to affected cells."
+      },
+      {
+        q: "4. How can scientists grow a whole new crop plant from a tiny piece of leaf tissue in a laboratory?",
+        options: [
+          "Non-living agar gel turns directly into leaves",
+          "Living plant cells divide and specialize into roots, stems, and leaves",
+          "Plant cells do not need water or nutrients",
+          "Only animal cells can divide"
+        ],
+        answer: 1,
+        explanation: "Every living cell comes from pre-existing cells (Principle 3), allowing plant tissue cultures to grow into complete organisms."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#7f1d1d';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 4. Text-to-Speech
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    renderCases();
+    renderMatcher();
+    renderQuiz();
+  </script>
+</body>
+</html>
