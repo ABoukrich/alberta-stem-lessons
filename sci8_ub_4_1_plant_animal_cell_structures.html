@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.1 Plant & Animal Cell Structures | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --primary: #059669;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --purple: #7c3aed;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--border);
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #ffffff;
+      border-color: var(--warning);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Bright Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 60%, #ffffff 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.2;
+      color: #0f172a;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: #ffffff;
+      border-left: 4px solid var(--primary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero-visual {
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.5rem auto;
+    }
+
+    .caption-sm {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.9rem;
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: #065f46;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.98rem;
+    }
+
+    /* Interactive Cell Explorer */
+    .cell-lab {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .cell-toggle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cell-type-btns {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .type-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.1rem;
+      font-size: 0.94rem;
+    }
+
+    .type-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .lab-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    @media (max-width: 780px) {
+      .lab-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.9rem;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+    }
+
+    .hotspot {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .hotspot:hover {
+      opacity: 0.82;
+    }
+
+    .organelle-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .org-pill-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      font-size: 0.85rem;
+      border-radius: 999px;
+    }
+
+    .org-pill-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .org-detail-card {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .org-detail-card h3 {
+      font-size: 1.2rem;
+      color: #0369a1;
+      margin-bottom: 0.4rem;
+    }
+
+    .org-detail-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .analogy-tag {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid #7dd3fc;
+      color: #0284c7;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    /* Organelle Cards Grid */
+    .organelle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .o-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border-top: 4px solid var(--primary);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .o-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .o-card.plant-only {
+      border-top-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .o-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .o-card h3 {
+      font-size: 1.12rem;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .o-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .o-analogy {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Comparison Table */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .comp-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #ffffff;
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f0f9ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.incorrect {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.91rem;
+      display: none;
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #047857;
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <span class="badge">Unit B • Topic 4.1</span>
+        <h1>Plant &amp; Animal Cell Structures</h1>
+        <p>
+          Inside every plant and animal cell is a bustling microscopic factory! Specialized internal structures called <strong>organelles</strong> ("little organs") work together to control the cell, release energy, build proteins, and store water and nutrients.
+        </p>
+        <div class="outcomes-box">
+          <strong>Alberta Science 8 Outcome (B.STS-K.2):</strong> Identify and compare the major structures and organelles of plant and animal cells (cell wall, cell membrane, nucleus, cytoplasm, vacuole, chloroplasts, mitochondria) and explain their functions.
+        </div>
+      </div>
+
+      <!-- Light-theme Hero Illustration -->
+      <div class="hero-visual">
+        <svg viewBox="0 0 260 185" xmlns="http://www.w3.org/2000/svg" aria-label="Plant cell vs animal cell overview">
+          <!-- Plant Cell (Left) -->
+          <rect x="16" y="28" width="102" height="114" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+          <rect x="24" y="36" width="86" height="98" rx="9" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+          <!-- Central Vacuole -->
+          <rect x="44" y="48" width="46" height="52" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+          <!-- Nucleus -->
+          <circle cx="42" cy="112" r="12" fill="#c084fc" stroke="#7e22ce" stroke-width="1.8"/>
+          <!-- Chloroplasts -->
+          <ellipse cx="90" cy="114" rx="11" ry="6" fill="#16a34a"/>
+          <text x="67" y="162" font-size="11" fill="#166534" text-anchor="middle" font-weight="bold">Plant Cell</text>
+
+          <!-- Animal Cell (Right) -->
+          <ellipse cx="192" cy="85" rx="52" ry="54" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+          <!-- Nucleus -->
+          <circle cx="192" cy="82" r="16" fill="#c084fc" stroke="#7e22ce" stroke-width="2"/>
+          <!-- Mitochondrion -->
+          <ellipse cx="166" cy="108" rx="12" ry="6" fill="#fb923c" stroke="#c2410c" stroke-width="1.5"/>
+          <!-- Small Vacuole -->
+          <circle cx="216" cy="60" r="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="192" y="162" font-size="11" fill="#0369a1" text-anchor="middle" font-weight="bold">Animal Cell</text>
+        </svg>
+        <div class="caption-sm">Both share core organelles, while plant cells have a rigid cell wall &amp; chloroplasts.</div>
+      </div>
+    </div>
+
+    <!-- Section 1: Interactive Plant & Animal Cell Explorer -->
+    <section>
+      <h2>🔬 Interactive Cell Explorer: Click Any Organelle</h2>
+      <p class="section-intro">
+        Switch between the <strong>Plant Cell</strong> and <strong>Animal Cell</strong> diagrams below, then click an organelle button (or directly on the cell diagram) to inspect its job:
+      </p>
+
+      <div class="cell-lab">
+        <div class="cell-toggle-bar">
+          <div class="cell-type-btns">
+            <button class="type-btn active" id="btnPlant" onclick="switchCellType('plant')">🌱 Plant Cell</button>
+            <button class="type-btn" id="btnAnimal" onclick="switchCellType('animal')">🐾 Animal Cell</button>
+          </div>
+          <span style="font-size:0.86rem; color:var(--text-muted); font-weight:600;">Tip: Click parts on the diagram or buttons on the right!</span>
+        </div>
+
+        <div class="lab-stage">
+          <div class="diagram-box" id="cellDiagramBox"></div>
+          <div>
+            <div class="organelle-list" id="organelleButtons"></div>
+            <div class="org-detail-card" id="organelleDetail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Complete Guide to Cell Organelles -->
+    <section>
+      <h2>🏭 Cell City: Organelles &amp; Their Functions</h2>
+      <p class="section-intro">
+        Think of a cell as a busy walled city where every structure has a clear role:
+      </p>
+
+      <div class="organelle-grid">
+        <div class="o-card">
+          <span class="o-badge" style="background:#e0f2fe; color:#0369a1;">Both Plant &amp; Animal</span>
+          <h3>1. Cell Membrane</h3>
+          <p>A thin, flexible protective layer surrounding the cell that controls which substances (water, oxygen, nutrients, wastes) enter and leave.</p>
+          <div class="o-analogy">🏙️ City Analogy: Security Gate / Border Patrol</div>
+        </div>
+
+        <div class="o-card">
+          <span class="o-badge" style="background:#e0f2fe; color:#0369a1;">Both Plant &amp; Animal</span>
+          <h3>2. Nucleus</h3>
+          <p>The dark, round control centre of the cell. It contains genetic material (DNA / chromosomes) that directs cell growth, metabolism, and reproduction.</p>
+          <div class="o-analogy">🏙️ City Analogy: City Hall / Command Centre</div>
+        </div>
+
+        <div class="o-card">
+          <span class="o-badge" style="background:#e0f2fe; color:#0369a1;">Both Plant &amp; Animal</span>
+          <h3>3. Cytoplasm</h3>
+          <p>A jelly-like fluid that fills the cell, holds all organelles in place, and allows nutrients and chemicals to move around inside the cell.</p>
+          <div class="o-analogy">🏙️ City Analogy: Streets &amp; Air Filling the City</div>
+        </div>
+
+        <div class="o-card">
+          <span class="o-badge" style="background:#e0f2fe; color:#0369a1;">Both Plant &amp; Animal</span>
+          <h3>4. Mitochondria</h3>
+          <p>Bean-shaped "powerhouses" that break down sugar (glucose) with oxygen during <em>cellular respiration</em> to release usable energy for the cell.</p>
+          <div class="o-analogy">🏙️ City Analogy: Electrical Power Plants</div>
+        </div>
+
+        <div class="o-card">
+          <span class="o-badge" style="background:#e0f2fe; color:#0369a1;">Both Plant &amp; Animal</span>
+          <h3>5. Vacuoles</h3>
+          <p>Fluid-filled storage sacs for water, food, and wastes. Plant cells usually have <strong>one huge central vacuole</strong> that keeps the plant firm; animal cells have several small vacuoles.</p>
+          <div class="o-analogy">🏙️ City Analogy: Water Towers &amp; Warehouses</div>
+        </div>
+
+        <div class="o-card plant-only">
+          <span class="o-badge" style="background:#dcfce7; color:#166534;">Plant Cells Only</span>
+          <h3>6. Cell Wall</h3>
+          <p>A stiff, rigid outer box made of <em>cellulose</em> surrounding the plant cell membrane. It gives plant cells a rectangular shape and supports tall stems and trees.</p>
+          <div class="o-analogy">🏙️ City Analogy: Heavy Stone Fortress Wall</div>
+        </div>
+
+        <div class="o-card plant-only">
+          <span class="o-badge" style="background:#dcfce7; color:#166534;">Plant Cells Only</span>
+          <h3>7. Chloroplasts</h3>
+          <p>Green disc-shaped organelles containing <em>chlorophyll</em>. They capture sunlight energy to convert water and carbon dioxide into sugar (<em>photosynthesis</em>).</p>
+          <div class="o-analogy">🏙️ City Analogy: Solar-Powered Food Factories</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Plant vs Animal Cell Comparison Table -->
+    <section>
+      <h2>⚖️ Comparing Plant &amp; Animal Cells</h2>
+      <p class="section-intro">Use this side-by-side table to review the key structural differences between plant and animal cells:</p>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Structure / Feature</th>
+            <th>Plant Cell</th>
+            <th>Animal Cell</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cell Wall</strong></td>
+            <td>✅ Present (rigid cellulose box outside membrane)</td>
+            <td>❌ Absent</td>
+          </tr>
+          <tr>
+            <td><strong>Cell Membrane</strong></td>
+            <td>✅ Present (just inside the cell wall)</td>
+            <td>✅ Present (outermost boundary)</td>
+          </tr>
+          <tr>
+            <td><strong>Chloroplasts</strong></td>
+            <td>✅ Present in green parts (for photosynthesis)</td>
+            <td>❌ Absent</td>
+          </tr>
+          <tr>
+            <td><strong>Vacuoles</strong></td>
+            <td>One large central vacuole (fills up to 80% of cell)</td>
+            <td>Several small vacuoles</td>
+          </tr>
+          <tr>
+            <td><strong>Typical Shape</strong></td>
+            <td>Regular, boxy / rectangular</td>
+            <td>Irregular, rounded, or specialized</td>
+          </tr>
+          <tr>
+            <td><strong>Nucleus, Cytoplasm &amp; Mitochondria</strong></td>
+            <td>✅ Present in both</td>
+            <td>✅ Present in both</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 4: Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Answer these 4 questions to check your mastery of Topic 4.1.</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#059669;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="lesson-footer">
+      <a href="sci8_ub_3_2_multicellular_organisms.html" class="nav-link-btn">← Previous: 3.2 Multicellular Organisms</a>
+      <a href="sci8_ub_4_2_cell_membrane_transport.html" class="nav-link-btn">Next: 4.2 Cell Membrane &amp; Transport →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. Interactive Plant & Animal Cell Explorer
+    const organelles = {
+      nucleus: {
+        name: "Nucleus (Control Centre)",
+        where: "Found in both Plant & Animal cells",
+        desc: "Surrounded by a nuclear membrane, the nucleus holds the cell's DNA and sends instructions controlling everything the cell makes and does.",
+        analogy: "Analogy: City Hall / Brain of the Cell"
+      },
+      membrane: {
+        name: "Cell Membrane (Selectively Permeable Barrier)",
+        where: "Found in both Plant & Animal cells",
+        desc: "A flexible outer skin that holds the cytoplasm inside and carefully regulates which materials enter and exit the cell.",
+        analogy: "Analogy: Security Gate"
+      },
+      cytoplasm: {
+        name: "Cytoplasm (Jelly-Like Interior)",
+        where: "Found in both Plant & Animal cells",
+        desc: "A watery, gel-like substance filling the cell where chemical reactions take place and organelles are suspended.",
+        analogy: "Analogy: City Streets & Open Space"
+      },
+      mitochondria: {
+        name: "Mitochondria (Energy Powerhouses)",
+        where: "Found in both Plant & Animal cells",
+        desc: "Convert chemical energy stored in food (sugar) into usable energy for the cell through cellular respiration.",
+        analogy: "Analogy: Power Plants"
+      },
+      vacuole: {
+        name: "Vacuole (Storage Sac)",
+        where: "1 Large Central Vacuole in Plants • Small Vacuoles in Animals",
+        desc: "Stores water, sugars, minerals, and wastes. When a plant's central vacuole is full of water, the plant stands upright; when empty, the plant wilts!",
+        analogy: "Analogy: Water Tower & Warehouse"
+      },
+      cellwall: {
+        name: "Cell Wall (Rigid Support Box)",
+        where: "Plant Cells Only",
+        desc: "A tough, non-living layer of cellulose outside the cell membrane that protects the plant cell and gives it a firm rectangular shape.",
+        analogy: "Analogy: Outer Fortress Wall"
+      },
+      chloroplast: {
+        name: "Chloroplasts (Solar Food Makers)",
+        where: "Plant Cells Only",
+        desc: "Contain green chlorophyll that captures sunlight energy to turn carbon dioxide and water into glucose sugar during photosynthesis.",
+        analogy: "Analogy: Solar Panels + Kitchen"
+      }
+    };
+
+    let currentType = 'plant';
+    let currentOrg = 'nucleus';
+
+    function switchCellType(type) {
+      currentType = type;
+      document.getElementById('btnPlant').classList.toggle('active', type === 'plant');
+      document.getElementById('btnAnimal').classList.toggle('active', type === 'animal');
+      if (type === 'animal' && (currentOrg === 'cellwall' || currentOrg === 'chloroplast')) {
+        currentOrg = 'nucleus';
+      }
+      renderLab();
+    }
+
+    function selectOrg(key) {
+      currentOrg = key;
+      renderLab();
+    }
+
+    function renderLab() {
+      const availableKeys = currentType === 'plant'
+        ? ['cellwall', 'membrane', 'nucleus', 'cytoplasm', 'vacuole', 'chloroplast', 'mitochondria']
+        : ['membrane', 'nucleus', 'cytoplasm', 'vacuole', 'mitochondria'];
+
+      document.getElementById('organelleButtons').innerHTML = availableKeys.map(k => `
+        <button class="org-pill-btn ${k === currentOrg ? 'active' : ''}" onclick="selectOrg('${k}')">
+          ${organelles[k].name.split(' (')[0]}
+        </button>
+      `).join('');
+
+      const info = organelles[currentOrg];
+      document.getElementById('organelleDetail').innerHTML = `
+        <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:#059669; margin-bottom:0.25rem;">${info.where}</div>
+        <h3>${info.name}</h3>
+        <p>${info.desc}</p>
+        <span class="analogy-tag">${info.analogy}</span>
+      `;
+
+      const diagramBox = document.getElementById('cellDiagramBox');
+      if (currentType === 'plant') {
+        diagramBox.innerHTML = `
+          <svg viewBox="0 0 340 245" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cell Wall -->
+            <rect class="hotspot" onclick="selectOrg('cellwall')" x="20" y="18" width="300" height="196" rx="22"
+                  fill="#bbf7d0" stroke="${currentOrg === 'cellwall' ? '#dc2626' : '#15803d'}" stroke-width="${currentOrg === 'cellwall' ? '5' : '4'}"/>
+            <!-- Cell Membrane -->
+            <rect class="hotspot" onclick="selectOrg('membrane')" x="32" y="30" width="276" height="172" rx="15"
+                  fill="#fefce8" stroke="${currentOrg === 'membrane' ? '#dc2626' : '#ca8a04'}" stroke-width="${currentOrg === 'membrane' ? '4.5' : '2.5'}"/>
+            <!-- Cytoplasm area -->
+            <rect class="hotspot" onclick="selectOrg('cytoplasm')" x="36" y="34" width="268" height="164" rx="12" fill="#fef9c3" opacity="0.65"/>
+
+            <!-- Large Central Vacuole -->
+            <rect class="hotspot" onclick="selectOrg('vacuole')" x="122" y="52" width="136" height="92" rx="24"
+                  fill="#bae6fd" stroke="${currentOrg === 'vacuole' ? '#dc2626' : '#0284c7'}" stroke-width="${currentOrg === 'vacuole' ? '4' : '2.2'}"/>
+            <text x="190" y="102" font-size="11" fill="#0369a1" text-anchor="middle" font-weight="bold" pointer-events="none">Central Vacuole</text>
+
+            <!-- Nucleus -->
+            <circle class="hotspot" onclick="selectOrg('nucleus')" cx="78" cy="84" r="28"
+                    fill="#d8b4fe" stroke="${currentOrg === 'nucleus' ? '#dc2626' : '#7e22ce'}" stroke-width="${currentOrg === 'nucleus' ? '4' : '2.5'}"/>
+            <circle cx="78" cy="84" r="10" fill="#7e22ce" pointer-events="none"/>
+            <text x="78" y="124" font-size="10.5" fill="#581c87" text-anchor="middle" font-weight="bold" pointer-events="none">Nucleus</text>
+
+            <!-- Chloroplasts -->
+            <g class="hotspot" onclick="selectOrg('chloroplast')">
+              <ellipse cx="76" cy="162" rx="24" ry="12" fill="#22c55e" stroke="${currentOrg === 'chloroplast' ? '#dc2626' : '#14532d'}" stroke-width="2.2"/>
+              <ellipse cx="268" cy="166" rx="22" ry="11" fill="#22c55e" stroke="${currentOrg === 'chloroplast' ? '#dc2626' : '#14532d'}" stroke-width="2.2"/>
+              <text x="76" y="186" font-size="10" fill="#14532d" text-anchor="middle" font-weight="bold">Chloroplast</text>
+            </g>
+
+            <!-- Mitochondria -->
+            <g class="hotspot" onclick="selectOrg('mitochondria')">
+              <ellipse cx="174" cy="168" rx="24" ry="11" fill="#fb923c" stroke="${currentOrg === 'mitochondria' ? '#dc2626' : '#9a3412'}" stroke-width="2.2"/>
+              <path d="M158 168 Q166 162 174 168 T190 168" fill="none" stroke="#9a3412" stroke-width="1.6"/>
+              <text x="174" y="190" font-size="10" fill="#9a3412" text-anchor="middle" font-weight="bold">Mitochondrion</text>
+            </g>
+
+            <text x="170" y="234" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="bold">Plant Cell Diagram (Click any structure)</text>
+          </svg>
+        `;
+      } else {
+        diagramBox.innerHTML = `
+          <svg viewBox="0 0 340 245" xmlns="http://www.w3.org/2000/svg">
+            <!-- Animal Cell Membrane -->
+            <ellipse class="hotspot" onclick="selectOrg('membrane')" cx="170" cy="112" rx="138" ry="92"
+                     fill="#e0f2fe" stroke="${currentOrg === 'membrane' ? '#dc2626' : '#0284c7'}" stroke-width="${currentOrg === 'membrane' ? '5' : '3.5'}"/>
+            <!-- Cytoplasm -->
+            <ellipse class="hotspot" onclick="selectOrg('cytoplasm')" cx="170" cy="112" rx="132" ry="86" fill="#f0f9ff"/>
+
+            <!-- Nucleus -->
+            <circle class="hotspot" onclick="selectOrg('nucleus')" cx="164" cy="108" r="34"
+                    fill="#d8b4fe" stroke="${currentOrg === 'nucleus' ? '#dc2626' : '#7e22ce'}" stroke-width="${currentOrg === 'nucleus' ? '4.5' : '2.5'}"/>
+            <circle cx="164" cy="108" r="12" fill="#7e22ce" pointer-events="none"/>
+            <text x="164" y="154" font-size="11" fill="#581c87" text-anchor="middle" font-weight="bold" pointer-events="none">Nucleus</text>
+
+            <!-- Small Vacuoles -->
+            <g class="hotspot" onclick="selectOrg('vacuole')">
+              <circle cx="96" cy="76" r="15" fill="#ffffff" stroke="${currentOrg === 'vacuole' ? '#dc2626' : '#0284c7'}" stroke-width="2.2"/>
+              <circle cx="242" cy="144" r="14" fill="#ffffff" stroke="${currentOrg === 'vacuole' ? '#dc2626' : '#0284c7'}" stroke-width="2.2"/>
+              <text x="96" y="102" font-size="10" fill="#0369a1" text-anchor="middle" font-weight="bold">Vacuole</text>
+            </g>
+
+            <!-- Mitochondria -->
+            <g class="hotspot" onclick="selectOrg('mitochondria')">
+              <ellipse cx="236" cy="78" rx="25" ry="12" transform="rotate(20 236 78)"
+                       fill="#fb923c" stroke="${currentOrg === 'mitochondria' ? '#dc2626' : '#9a3412'}" stroke-width="2.2"/>
+              <ellipse cx="98" cy="146" rx="24" ry="11" transform="rotate(-18 98 146)"
+                       fill="#fb923c" stroke="${currentOrg === 'mitochondria' ? '#dc2626' : '#9a3412'}" stroke-width="2.2"/>
+              <text x="238" y="104" font-size="10" fill="#9a3412" text-anchor="middle" font-weight="bold">Mitochondrion</text>
+            </g>
+
+            <text x="170" y="234" font-size="11.5" fill="#0369a1" text-anchor="middle" font-weight="bold">Animal Cell Diagram (Click any structure)</text>
+          </svg>
+        `;
+      }
+    }
+
+    // 2. Quiz
+    const quizData = [
+      {
+        q: "1. Which two structures are found in plant cells but NOT in animal cells?",
+        options: [
+          "Nucleus and mitochondria",
+          "Cell wall and chloroplasts",
+          "Cell membrane and cytoplasm",
+          "Vacuoles and nucleus"
+        ],
+        answer: 1,
+        explanation: "Plant cells have a rigid cellulose cell wall for support and green chloroplasts for photosynthesis."
+      },
+      {
+        q: "2. What is the main function of the mitochondria in both plant and animal cells?",
+        options: [
+          "Controlling what enters and leaves the cell",
+          "Converting sugar and oxygen into usable energy for the cell",
+          "Storing excess water and salts",
+          "Holding the cell's DNA"
+        ],
+        answer: 1,
+        explanation: "Mitochondria are the powerhouses of the cell, releasing energy from glucose during cellular respiration."
+      },
+      {
+        q: "3. Why does a houseplant wilt when you forget to water it for several days?",
+        options: [
+          "Its nucleus disappears",
+          "Its large central vacuole loses water and stops pressing outward against the cell wall",
+          "Its mitochondria turn into chloroplasts",
+          "Its cell membrane dissolves"
+        ],
+        answer: 1,
+        explanation: "A full central vacuole creates water pressure (turgor) against the cell wall that keeps stems and leaves firm."
+      },
+      {
+        q: "4. Which organelle acts as the 'control centre' of the cell by storing DNA?",
+        options: [
+          "Cytoplasm",
+          "Cell wall",
+          "Nucleus",
+          "Chloroplast"
+        ],
+        answer: 2,
+        explanation: "The nucleus stores genetic instructions (DNA) that direct cell growth, repair, and reproduction."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#7f1d1d';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 3. Text-to-Speech
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    renderLab();
+    renderQuiz();
+  </script>
+</body>
+</html>
