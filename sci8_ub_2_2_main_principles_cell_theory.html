@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.2 Main Principles of Cell Theory | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-light);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #475569;
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #1e1b18;
+      border-color: var(--warning);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #1e293b 70%);
+      border: 1px solid #047857;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: #6ee7b7;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      font-size: 0.96rem;
+    }
+
+    /* Three Pillars Cards */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .pillar-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .pillar-num {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+      width: fit-content;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.16rem;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.93rem;
+      color: #cbd5e1;
+      margin-bottom: 0.9rem;
+    }
+
+    .pillar-meaning {
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 3px solid var(--accent);
+      padding: 0.6rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.87rem;
+      color: #bae6fd;
+    }
+
+    /* Interactive Scenario Analyzer */
+    .analyzer-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .scen-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    .scen-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    .scen-panel {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .scen-panel h3 {
+      color: #6ee7b7;
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .scen-panel p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .principle-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Myth vs Fact Table */
+    .myth-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .myth-table th,
+    .myth-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .myth-table th {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--accent);
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.93rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #26354d;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+
+    .option-btn.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      display: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #06281e;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero -->
+    <div class="hero">
+      <span class="badge">Unit B • Topic 2.2</span>
+      <h1>Main Principles of Cell Theory</h1>
+      <p>
+        In science, a <strong>theory</strong> is not a guess—it is a well-tested explanation supported by massive amounts of evidence. The <strong>Cell Theory</strong> unites all of biology around three foundational principles.
+      </p>
+      <div class="outcomes-box">
+        <strong>Alberta Science 8 Outcome (B.STS-K.1):</strong> State the three main principles of cell theory and apply them to explain growth, healing, and the unity of living organisms.
+      </div>
+    </div>
+
+    <!-- Section 1: The Three Main Principles -->
+    <section>
+      <h2>📜 The 3 Main Principles of Cell Theory</h2>
+      <p class="section-intro">
+        Every living thing on Earth—past and present—follows these three core statements:
+      </p>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div>
+            <span class="pillar-num">PRINCIPLE 1</span>
+            <h3>All living organisms are composed of one or more cells.</h3>
+            <p>
+              Whether an organism is a single bacterium floating in a pond or a 100-tonne blue whale, its body is built entirely from living cells.
+            </p>
+          </div>
+          <div class="pillar-meaning">
+            <strong>What this means:</strong> If something is not made of cells (such as rocks, water, or viruses outside a host), it is not classified as a cellular organism.
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <span class="pillar-num">PRINCIPLE 2</span>
+            <h3>The cell is the basic unit of structure and function in living things.</h3>
+            <p>
+              Cells are the smallest units that can perform all life processes—converting energy, taking in nutrients, removing wastes, and responding to stimuli.
+            </p>
+          </div>
+          <div class="pillar-meaning">
+            <strong>What this means:</strong> Everything your body does—thinking, moving, digesting—is the combined work of specialized cells.
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <span class="pillar-num">PRINCIPLE 3</span>
+            <h3>All cells come from pre-existing cells.</h3>
+            <p>
+              New cells do not pop into existence out of non-living matter. Instead, existing living cells grow and divide to produce new daughter cells.
+            </p>
+          </div>
+          <div class="pillar-meaning">
+            <strong>What this means:</strong> Every cell in your body today descended from earlier cells dividing, tracing all the way back to one fertilized egg cell.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Real-World Principle Analyzer -->
+    <section>
+      <h2>🔎 Interactive Explorer: Cell Theory in Action</h2>
+      <p class="section-intro">
+        Select a real-life biological scenario below to see which principle of cell theory explains what is happening.
+      </p>
+
+      <div class="analyzer-box">
+        <div class="scenario-tabs" id="scenTabs"></div>
+        <div class="scen-panel" id="scenPanel"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Common Misconceptions vs Scientific Reality -->
+    <section>
+      <h2>💡 Clearing Up Common Misconceptions</h2>
+      <p class="section-intro">
+        Compare outdated ideas with what modern cell theory actually states:
+      </p>
+
+      <table class="myth-table">
+        <thead>
+          <tr>
+            <th>Common Misconception</th>
+            <th>Scientific Reality (Cell Theory)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"Cells can form spontaneously from broth, mud, or air."</td>
+            <td><strong>False.</strong> All cells arise only from pre-existing living cells through cell division (Principle 3).</td>
+          </tr>
+          <tr>
+            <td>"Single-celled organisms are too simple to follow cell theory."</td>
+            <td><strong>False.</strong> Unicellular organisms are made of one cell (Principle 1), and that single cell carries out every life function (Principle 2).</td>
+          </tr>
+          <tr>
+            <td>"A scientific theory is just an unproven hunch."</td>
+            <td><strong>False.</strong> Cell theory has been confirmed by millions of microscope observations across every kingdom of life.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 4: Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Answer these 4 questions to check your mastery of Topic 2.2.</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#6ee7b7;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="lesson-footer">
+      <a href="sci8_ub_2_1_development_cell_theory.html" class="nav-link-btn">← Previous: 2.1 Development of Cell Theory</a>
+      <a href="sci8_ub_2_3_evidence_cell_theory.html" class="nav-link-btn">Next: 2.3 Evidence for Cell Theory →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. Scenario Explorer
+    const scenarios = [
+      {
+        tab: "🩹 Healing a Scraped Knee",
+        title: "Skin Healing After a Scrape",
+        desc: "When you scrape your knee on pavement, healthy skin cells at the edges of the wound divide repeatedly to generate fresh layers of skin cells that close the cut.",
+        principle: "Applies Principle 3: All cells come from pre-existing cells."
+      },
+      {
+        tab: "🌱 Seed Sprouting into a Tree",
+        title: "From Tiny Pine Seed to Towering Tree",
+        desc: "A tiny jack pine seed contains an embryo made of just a few cells. As it absorbs water and nutrients, those cells divide and specialize into roots, trunk wood, bark, and green needles.",
+        principle: "Applies Principles 1 & 3: The tree is built of cells formed from pre-existing cells."
+      },
+      {
+        tab: "🦠 Bacteria Doubling in Milk",
+        title: "Bacterial Reproduction",
+        desc: "One microscopic Lactobacillus bacterium absorbs nutrients from milk, doubles its internal structures, and splits into two complete living bacteria—each capable of surviving on its own.",
+        principle: "Applies Principles 1, 2 & 3: One cell is a complete unit of life and divides to make new cells."
+      },
+      {
+        tab: "💪 Muscle Cells Burning Energy",
+        title: "Sprinting Up a Hill",
+        desc: "When you run, your leg muscles do not move by magic—millions of individual muscle cells break down glucose and oxygen to contract together.",
+        principle: "Applies Principle 2: The cell is the basic unit of function in living organisms."
+      }
+    ];
+
+    let activeScen = 0;
+
+    function renderScenarios() {
+      document.getElementById('scenTabs').innerHTML = scenarios.map((s, idx) => `
+        <button class="scen-btn ${idx === activeScen ? 'active' : ''}" onclick="setScen(${idx})">
+          ${s.tab}
+        </button>
+      `).join('');
+
+      const item = scenarios[activeScen];
+      document.getElementById('scenPanel').innerHTML = `
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+        <span class="principle-tag">✔ ${item.principle}</span>
+      `;
+    }
+
+    function setScen(idx) {
+      activeScen = idx;
+      renderScenarios();
+    }
+
+    // 2. Quiz
+    const quizData = [
+      {
+        q: "1. Which statement is NOT one of the three main principles of cell theory?",
+        options: [
+          "All living things are composed of one or more cells",
+          "All cells contain a rigid wooden cell wall",
+          "The cell is the basic unit of structure and function in living things",
+          "All cells come from pre-existing cells"
+        ],
+        answer: 1,
+        explanation: "Animal cells do NOT have cell walls; the three principles of cell theory apply to ALL living cells, both plant and animal."
+      },
+      {
+        q: "2. A cut on your finger heals over the course of a week as new skin covers the wound. Which principle of cell theory best explains where the new skin cells came from?",
+        options: [
+          "All cells come from pre-existing cells",
+          "Cells are formed from dried blood plasma",
+          "All organisms are unicellular",
+          "Cells never divide after birth"
+        ],
+        answer: 0,
+        explanation: "Existing healthy skin cells around the cut undergo cell division to produce new skin cells."
+      },
+      {
+        q: "3. Why is a single-celled Paramecium considered a complete living organism under cell theory?",
+        options: [
+          "Because it has dozens of organs inside it",
+          "Because all living things are made of one or more cells, and that single cell carries out all life functions",
+          "Because it is larger than an insect",
+          "Because it does not need energy or water"
+        ],
+        answer: 1,
+        explanation: "Principle 1 includes organisms made of just ONE cell, and Principle 2 states that the cell itself is the basic unit of function."
+      },
+      {
+        q: "4. What does it mean when biologists call Cell Theory a 'scientific theory'?",
+        options: [
+          "It is an untested guess made before microscopes existed",
+          "It only applies to plants and not to animals",
+          "It is a comprehensive explanation backed by extensive, repeatable scientific evidence",
+          "It is an opinion that cannot be tested"
+        ],
+        answer: 2,
+        explanation: "In science, a theory is a deeply supported framework built on confirmed observations and experiments."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = 'rgba(16, 185, 129, 0.15)';
+        fb.style.color = '#6ee7b7';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#fca5a5';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 3. Text-to-Speech
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    renderScenarios();
+    renderQuiz();
+  </script>
+</body>
+</html>
