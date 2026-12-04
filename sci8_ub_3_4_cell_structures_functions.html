@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.4 Comparing & Reviewing Plant & Animal Cells</title>
+<style>
+  :root {
+    --primary: #1b4332;
+    --primary-light: #2d6a4f;
+    --accent: #d90429;
+    --accent-soft: #fff0f3;
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --success: #15803d;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  header .badge {
+    background: rgba(255,255,255,0.18);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .container { max-width: 1200px; margin: 1.5rem auto; padding: 0 1.25rem; }
+  .btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.95rem;
+  }
+  .btn:hover { background: #f3f4f6; }
+  .btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.35rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+    margin-bottom: 1.35rem;
+  }
+  .venn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  @media (max-width: 780px) { .venn-grid { grid-template-columns: 1fr; } }
+  .drop-col {
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 10px;
+    padding: 0.9rem;
+    min-height: 220px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .drop-col:hover { background: #f1f5f9; }
+  .drop-col h4 { margin-top: 0; text-align: center; padding-bottom: 0.5rem; border-bottom: 1px solid #cbd5e1; }
+  .chip-pool { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .chip {
+    background: white;
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+  }
+  .chip.active-chip { background: var(--primary); color: white; }
+  .placed-item {
+    background: #dcfce7;
+    color: #14532d;
+    padding: 0.4rem 0.7rem;
+    border-radius: 6px;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+
+  /* Visual Arrow Naming Section */
+  .arrow-quiz-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .arrow-quiz-grid { grid-template-columns: 1fr; } }
+  .svg-frame {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f1f5f9;
+  }
+  .svg-frame svg { width: 100%; height: auto; display: block; }
+  .choice-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.7rem 0.95rem;
+    margin-bottom: 0.55rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    font-weight: 600;
+    font-size: 0.94rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0fdf4; }
+  .choice-btn.right-choice { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .choice-btn.wrong-choice { background: #fee2e2; border-color: #d90429; color: #991b1b; }
+
+  .q-block {
+    margin-bottom: 1.15rem;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .q-block.correct { border-left: 5px solid #16a34a; background: #f0fdf4; }
+  .q-block.incorrect { border-left: 5px solid #d90429; background: #fff1f2; }
+  .feedback-note {
+    margin-top: 0.45rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="badge">Grade 8 Science • Unit B: Cells & Systems</div>
+    <h1>3.4 Comparing & Reviewing Plant & Animal Cells</h1>
+  </div>
+  <div class="badge">Venn Sorter • Image Arrow Naming • 14-Question Review</div>
+</header>
+
+<div class="container">
+  <!-- PART 1: VENN SORTER -->
+  <div class="card">
+    <h2 style="margin-top:0; color:var(--primary);">Part 1: Interactive Plant vs. Animal Cell Venn Sorter</h2>
+    <p style="color:var(--muted);">Click an organelle chip below, then click the correct column (<strong>Plant Only</strong>, <strong>Both Plant & Animal</strong>, or <strong>Animal Only</strong>) to sort it.</p>
+
+    <div class="chip-pool" id="chipPool"></div>
+    <div id="sortFeedback" style="font-weight:700; min-height:1.5rem; margin-bottom:0.5rem;"></div>
+
+    <div class="venn-grid">
+      <div class="drop-col" onclick="placeChip('plant')" style="border-color:#16a34a;">
+        <h4 style="color:#15803d;">🌿 Plant Cell Only</h4>
+        <div id="col-plant"></div>
+      </div>
+      <div class="drop-col" onclick="placeChip('both')" style="border-color:#0284c7;">
+        <h4 style="color:#0369a1;">🔬 Both Plant & Animal</h4>
+        <div id="col-both"></div>
+      </div>
+      <div class="drop-col" onclick="placeChip('animal')" style="border-color:#7c3aed;">
+        <h4 style="color:#6d28d9;">🧬 Animal Cell Only</h4>
+        <div id="col-animal"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 2: IMAGE ARROW-NAMING QUESTIONS -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+      <h2 style="margin:0; color:var(--primary);">Part 2: Image Arrow-Naming Challenge (8 Visual Questions)</h2>
+      <span id="arrowScoreBadge" style="font-weight:700; color:var(--primary); font-size:1rem;">Question 1 of 8 • Score: 0 / 0</span>
+    </div>
+    <p style="color:var(--muted); margin-top:0;">Look at the red SVG pointer arrow on the cell diagram or microscope view and select the structure it is pointing to.</p>
+
+    <div class="arrow-quiz-grid">
+      <div class="svg-frame">
+        <svg id="arrowQuestionSvg" viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div>
+        <div id="arrowPromptTitle" style="font-weight:700; font-size:1.05rem; margin-bottom:0.65rem; color:var(--primary);"></div>
+        <div id="arrowChoices"></div>
+        <div id="arrowFeedback" style="margin-top:0.65rem; font-weight:600; min-height:2.4rem;"></div>
+        <div style="display:flex; gap:0.6rem; margin-top:0.75rem;">
+          <button class="btn active" id="nextArrowBtn" onclick="nextArrowQuestion()" style="display:none;">Next Image Question →</button>
+          <button class="btn" onclick="restartArrowQuiz()">Restart Visual Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 3: COMPREHENSIVE KNOWLEDGE CHECK -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <h2 style="margin:0; color:var(--primary);">Part 3: Section 3 Comprehensive Knowledge Check (14 Questions)</h2>
+      <button class="btn" onclick="resetQuiz()">Reset Quiz</button>
+    </div>
+    <p style="color:var(--muted); margin-top:0.35rem;">Answer all 14 questions covering cell structures, functions, and microscope comparisons, then click <strong>Check My Answers</strong> for instant feedback.</p>
+    <div id="quizContainer"></div>
+    <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-top:1rem;">
+      <button class="btn active" onclick="gradeQuiz()">Check My Answers</button>
+      <div id="quizResult" style="font-weight:700; font-size:1.1rem; color:var(--primary);"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// PART 1: VENN SORTER
+// ==========================================
+const sortItems = [
+  { id: 'cw', name: 'Cell Wall', cat: 'plant' },
+  { id: 'ch', name: 'Chloroplasts', cat: 'plant' },
+  { id: 'lcv', name: 'Large Central Vacuole', cat: 'plant' },
+  { id: 'nuc', name: 'Nucleus', cat: 'both' },
+  { id: 'cm', name: 'Cell Membrane', cat: 'both' },
+  { id: 'cyt', name: 'Cytoplasm', cat: 'both' },
+  { id: 'mit', name: 'Mitochondria', cat: 'both' },
+  { id: 'er', name: 'Endoplasmic Reticulum', cat: 'both' },
+  { id: 'gol', name: 'Golgi Apparatus', cat: 'both' },
+  { id: 'cen', name: 'Centrioles', cat: 'animal' },
+  { id: 'lys', name: 'Lysosomes (Prominent)', cat: 'animal' }
+];
+
+let selectedChip = null;
+let sortedIds = new Set();
+
+function renderSorter() {
+  const pool = document.getElementById('chipPool');
+  pool.innerHTML = '';
+  sortItems.forEach(item => {
+    if (!sortedIds.has(item.id)) {
+      const btn = document.createElement('button');
+      btn.className = 'chip' + (selectedChip && selectedChip.id === item.id ? ' active-chip' : '');
+      btn.textContent = item.name;
+      btn.onclick = () => {
+        selectedChip = item;
+        renderSorter();
+      };
+      pool.appendChild(btn);
+    }
+  });
+  if (sortedIds.size === sortItems.length) {
+    document.getElementById('sortFeedback').innerHTML = '<span style="color:var(--success);">🎉 All 11 structures sorted accurately!</span>';
+  }
+}
+
+function placeChip(targetCat) {
+  const fb = document.getElementById('sortFeedback');
+  if (!selectedChip) {
+    fb.innerHTML = '<span style="color:#b45309;">👆 First click an organelle chip above to select it!</span>';
+    return;
+  }
+  if (selectedChip.cat === targetCat) {
+    sortedIds.add(selectedChip.id);
+    const div = document.createElement('div');
+    div.className = 'placed-item';
+    div.textContent = '✓ ' + selectedChip.name;
+    document.getElementById('col-' + targetCat).appendChild(div);
+    fb.innerHTML = `<span style="color:var(--success);">✅ Correct! ${selectedChip.name} belongs there.</span>`;
+    selectedChip = null;
+    renderSorter();
+  } else {
+    fb.innerHTML = `<span style="color:var(--accent);">❌ Not quite — think about whether ${selectedChip.name} is found in plants, animals, or both.</span>`;
+  }
+}
+
+// ==========================================
+// PART 2: IMAGE ARROW-NAMING QUESTIONS (8 VISUAL QUESTIONS)
+// ==========================================
+function getPlantBaseSvg() {
+  return `
+    <defs>
+      <marker id="redArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d90429"/>
+      </marker>
+    </defs>
+    <rect width="760" height="460" fill="#f1f5f9"/>
+    <text x="20" y="30" fill="#1b4332" font-size="15" font-weight="bold">Specimen A: Plant Cell Cross-Section</text>
+    <!-- Cell Wall -->
+    <polygon points="120,55 640,55 690,105 690,395 170,395 120,345" fill="#15803d" stroke="#14532d" stroke-width="5"/>
+    <rect x="165" y="100" width="520" height="290" rx="18" fill="#86efac" stroke="#166534" stroke-width="6"/>
+    <!-- Cell Membrane -->
+    <rect x="180" y="115" width="490" height="260" rx="14" fill="#fef9c3" stroke="#ca8a04" stroke-width="3.5"/>
+    <!-- Cytoplasm -->
+    <rect x="184" y="119" width="482" height="252" rx="12" fill="#ecfdf5"/>
+    <!-- Large Central Vacuole -->
+    <path d="M 230 158 C 230 135, 440 135, 455 162 C 470 198, 455 308, 420 322 C 370 342, 240 332, 225 298 C 212 265, 230 182, 230 158 Z"
+          fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+    <!-- Nucleus -->
+    <circle cx="565" cy="205" r="45" fill="#ddd6fe" stroke="#6d28d9" stroke-width="3.5"/>
+    <circle cx="565" cy="205" r="15" fill="#5b21b6"/>
+    <!-- ER -->
+    <path d="M 505 170 Q 485 205 505 240 Q 490 260 525 270 Q 565 285 605 265"
+          fill="none" stroke="#9333ea" stroke-width="4" stroke-linecap="round"/>
+    <!-- Chloroplasts -->
+    <g transform="translate(235, 342)">
+      <ellipse cx="0" cy="0" rx="34" ry="16" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+      <line x1="-16" y1="-5" x2="-16" y2="5" stroke="#bbf7d0" stroke-width="4"/>
+      <line x1="0" y1="-6" x2="0" y2="6" stroke="#bbf7d0" stroke-width="4"/>
+      <line x1="16" y1="-5" x2="16" y2="5" stroke="#bbf7d0" stroke-width="4"/>
+    </g>
+    <g transform="translate(595, 138) rotate(20)">
+      <ellipse cx="0" cy="0" rx="30" ry="14" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+      <line x1="-12" y1="-4" x2="-12" y2="4" stroke="#bbf7d0" stroke-width="3.5"/>
+      <line x1="0" y1="-5" x2="0" y2="5" stroke="#bbf7d0" stroke-width="3.5"/>
+      <line x1="12" y1="-4" x2="12" y2="4" stroke="#bbf7d0" stroke-width="3.5"/>
+    </g>
+    <!-- Mitochondria -->
+    <g transform="translate(490, 332) rotate(-12)">
+      <ellipse cx="0" cy="0" rx="28" ry="14" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+      <path d="M -18 0 L -10 -6 L -3 6 L 4 -6 L 11 6 L 18 0" fill="none" stroke="#fff7ed" stroke-width="2"/>
+    </g>
+    <!-- Golgi -->
+    <g transform="translate(605, 312)">
+      <path d="M -22 -12 Q 0 -20 22 -12" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+      <path d="M -26 -2 Q 0 -10 26 -2" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+      <path d="M -22 8 Q 0 0 22 8" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  `;
+}
+
+function getAnimalBaseSvg() {
+  return `
+    <defs>
+      <marker id="redArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d90429"/>
+      </marker>
+    </defs>
+    <rect width="760" height="460" fill="#f1f5f9"/>
+    <text x="20" y="30" fill="#1d4ed8" font-size="15" font-weight="bold">Specimen B: Animal Cell Cross-Section</text>
+    <!-- Cell Membrane -->
+    <path d="M 190 125 C 245 65, 495 65, 565 125 C 635 185, 625 315, 550 375 C 475 435, 265 430, 195 365 C 125 300, 135 185, 190 125 Z"
+          fill="#dbeafe" stroke="#1d4ed8" stroke-width="5"/>
+    <path d="M 200 135 C 250 80, 488 80, 553 135 C 618 190, 610 308, 540 364 C 470 420, 272 416, 206 355 C 140 295, 150 190, 200 135 Z"
+          fill="#eff6ff"/>
+    <!-- Nucleus -->
+    <circle cx="380" cy="235" r="55" fill="#e9d5ff" stroke="#7e22ce" stroke-width="4"/>
+    <circle cx="380" cy="235" r="19" fill="#581c87"/>
+    <!-- ER -->
+    <path d="M 312 205 Q 290 235 312 265 Q 295 290 335 302 Q 380 316 425 300"
+          fill="none" stroke="#9333ea" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Mitochondria -->
+    <g transform="translate(250, 175) rotate(-25)">
+      <ellipse cx="0" cy="0" rx="32" ry="15" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+      <path d="M -20 0 L -11 -6 L -3 6 L 5 -6 L 13 6 L 20 0" fill="none" stroke="#fff7ed" stroke-width="2"/>
+    </g>
+    <!-- Golgi -->
+    <g transform="translate(495, 175) rotate(18)">
+      <path d="M -24 -12 Q 0 -22 24 -12" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+      <path d="M -28 -2 Q 0 -12 28 -2" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+      <path d="M -24 8 Q 0 -2 24 8" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- Small Vacuole & Lysosome -->
+    <circle cx="255" cy="315" r="18" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+    <circle cx="435" cy="355" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>
+    <!-- Centrioles -->
+    <g transform="translate(445, 128)">
+      <rect x="-12" y="-6" width="22" height="9" rx="2" fill="#0d9488" stroke="#115e59" stroke-width="1.5"/>
+      <rect x="4" y="-14" width="9" height="22" rx="2" fill="#14b8a6" stroke="#115e59" stroke-width="1.5"/>
+    </g>
+  `;
+}
+
+function renderPointerOverlay(lx, ly, tx, ty) {
+  return `
+    <line x1="${lx + 55}" y1="${ly + 14}" x2="${tx}" y2="${ty}" stroke="#d90429" stroke-width="4" marker-end="url(#redArrow)"/>
+    <rect x="${lx}" y="${ly}" width="110" height="28" rx="6" fill="#d90429" stroke="#ffffff" stroke-width="2"/>
+    <text x="${lx + 55}" y="${ly + 19}" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Identify Me (?)</text>
+  `;
+}
+
+const arrowQuestions = [
+  {
+    specimen: 'plant',
+    lx: 40, ly: 405, tx: 235, ty: 345,
+    prompt: 'Visual Q1: What green organelle is the red arrow pointing to inside this plant cell?',
+    choices: ['Chloroplast', 'Mitochondria', 'Large Central Vacuole', 'Golgi Apparatus'],
+    ans: 0,
+    note: 'Chloroplasts contain chlorophyll stacks (grana) where sunlight is used to make glucose.'
+  },
+  {
+    specimen: 'plant',
+    lx: 245, ly: 35, tx: 340, ty: 220,
+    prompt: 'Visual Q2: Identify the large fluid-filled sac indicated by the red arrow.',
+    choices: ['Nucleus', 'Endoplasmic Reticulum', 'Large Central Vacuole', 'Cell Wall'],
+    ans: 2,
+    note: 'The large central vacuole stores water and cell sap, maintaining turgor pressure against the cell wall.'
+  },
+  {
+    specimen: 'plant',
+    lx: 20, ly: 170, tx: 168, ty: 235,
+    prompt: 'Visual Q3: What rigid outer boundary layer is the red arrow pointing to?',
+    choices: ['Cell Membrane', 'Cell Wall', 'Cytoplasm', 'Endoplasmic Reticulum'],
+    ans: 1,
+    note: 'The rigid cellulose cell wall surrounds the outside of plant cells and gives them a box-like shape.'
+  },
+  {
+    specimen: 'plant',
+    lx: 325, ly: 405, tx: 490, ty: 334,
+    prompt: 'Visual Q4: Name this bean-shaped organelle with folded inner membranes (cristae).',
+    choices: ['Chloroplast', 'Lysosome', 'Mitochondria', 'Centrioles'],
+    ans: 2,
+    note: 'Mitochondria carry out cellular respiration to release usable energy (ATP) in both plant and animal cells.'
+  },
+  {
+    specimen: 'animal',
+    lx: 310, ly: 32, tx: 380, ty: 225,
+    prompt: 'Visual Q5: Identify the large central control center pointed to in this animal cell.',
+    choices: ['Nucleus', 'Large Central Vacuole', 'Golgi Apparatus', 'Lysosome'],
+    ans: 0,
+    note: 'The nucleus houses DNA and directs all cellular activities.'
+  },
+  {
+    specimen: 'animal',
+    lx: 555, ly: 75, tx: 498, ty: 173,
+    prompt: 'Visual Q6: What stack of flattened membrane sacs is the arrow pointing to?',
+    choices: ['Endoplasmic Reticulum', 'Golgi Apparatus', 'Mitochondria', 'Cell Membrane'],
+    ans: 1,
+    note: 'The Golgi apparatus modifies, sorts, and packages proteins into vesicles.'
+  },
+  {
+    specimen: 'animal',
+    lx: 490, ly: 32, tx: 448, ty: 126,
+    prompt: 'Visual Q7: Identify the paired cylindrical structures near the nucleus (found in animal cells).',
+    choices: ['Chloroplasts', 'Ribosomes', 'Centrioles', 'Cell Wall'],
+    ans: 2,
+    note: 'Centrioles organize spindle fibers during cell division in animal cells.'
+  },
+  {
+    specimen: 'animal',
+    lx: 485, ly: 408, tx: 438, ty: 358,
+    prompt: 'Visual Q8: Name this small enzyme-filled sac that digests waste and worn-out cell parts.',
+    choices: ['Lysosome', 'Chloroplast', 'Nucleolus', 'Cell Wall'],
+    ans: 0,
+    note: 'Lysosomes contain digestive enzymes to break down cellular debris and invaders.'
+  }
+];
+
+let currentArrowIdx = 0;
+let arrowScore = 0;
+let arrowAnswered = 0;
+let arrowLocked = false;
+
+function loadArrowQuestion() {
+  arrowLocked = false;
+  const q = arrowQuestions[currentArrowIdx];
+  const svg = document.getElementById('arrowQuestionSvg');
+  const base = q.specimen === 'plant' ? getPlantBaseSvg() : getAnimalBaseSvg();
+  svg.innerHTML = base + renderPointerOverlay(q.lx, q.ly, q.tx, q.ty);
+
+  document.getElementById('arrowPromptTitle').textContent = q.prompt;
+  document.getElementById('arrowFeedback').innerHTML = '';
+  document.getElementById('nextArrowBtn').style.display = 'none';
+  document.getElementById('arrowScoreBadge').textContent =
+    `Question ${currentArrowIdx + 1} of ${arrowQuestions.length} • Score: ${arrowScore} / ${arrowAnswered}`;
+
+  const choicesDiv = document.getElementById('arrowChoices');
+  choicesDiv.innerHTML = '';
+  q.choices.forEach((choiceText, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = `${String.fromCharCode(65 + idx)}. ${choiceText}`;
+    btn.onclick = () => selectArrowChoice(idx, btn);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function selectArrowChoice(chosenIdx, btnEl) {
+  if (arrowLocked) return;
+  arrowLocked = true;
+  arrowAnswered++;
+  const q = arrowQuestions[currentArrowIdx];
+  const allBtns = document.querySelectorAll('#arrowChoices .choice-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('arrowFeedback');
+  if (chosenIdx === q.ans) {
+    arrowScore++;
+    btnEl.classList.add('right-choice');
+    fb.innerHTML = `<span style="color:#15803d;">✅ Correct! ${q.note}</span>`;
+  } else {
+    btnEl.classList.add('wrong-choice');
+    allBtns[q.ans].classList.add('right-choice');
+    fb.innerHTML = `<span style="color:#d90429;">❌ Incorrect — the arrow points to <strong>${q.choices[q.ans]}</strong>. ${q.note}</span>`;
+  }
+
+  document.getElementById('arrowScoreBadge').textContent =
+    `Question ${currentArrowIdx + 1} of ${arrowQuestions.length} • Score: ${arrowScore} / ${arrowAnswered}`;
+
+  if (currentArrowIdx < arrowQuestions.length - 1) {
+    document.getElementById('nextArrowBtn').style.display = 'inline-block';
+  } else {
+    fb.innerHTML += `<div style="margin-top:0.5rem; color:var(--primary);">🏁 Visual Arrow Quiz Complete! Final Score: ${arrowScore} / ${arrowQuestions.length}</div>`;
+  }
+}
+
+function nextArrowQuestion() {
+  if (currentArrowIdx < arrowQuestions.length - 1) {
+    currentArrowIdx++;
+    loadArrowQuestion();
+  }
+}
+
+function restartArrowQuiz() {
+  currentArrowIdx = 0;
+  arrowScore = 0;
+  arrowAnswered = 0;
+  loadArrowQuestion();
+}
+
+// ==========================================
+// PART 3: 14-QUESTION KNOWLEDGE CHECK
+// ==========================================
+const questions = [
+  {
+    q: '1. Why do Elodea leaf cells maintain a rigid rectangular shape while human cheek cells appear irregular and rounded?',
+    options: [
+      'Elodea cells have a rigid cellulose cell wall; cheek cells only have a flexible cell membrane.',
+      'Cheek cells lack a nucleus to hold their shape.',
+      'Elodea cells have mitochondria while cheek cells do not.'
+    ],
+    ans: 0,
+    explanation: 'The cellulose cell wall outside the plant cell membrane gives Elodea cells a fixed, brick-like structure.'
+  },
+  {
+    q: '2. Which organelle converts solar energy into chemical energy (glucose) inside green plant cells?',
+    options: ['Mitochondria', 'Chloroplast', 'Golgi Apparatus'],
+    ans: 1,
+    explanation: 'Chloroplasts contain chlorophyll and carry out photosynthesis to make glucose.'
+  },
+  {
+    q: '3. Which structure acts as the selectively permeable gatekeeper controlling what enters and leaves BOTH plant and animal cells?',
+    options: ['Cell Wall', 'Large Central Vacuole', 'Cell Membrane'],
+    ans: 2,
+    explanation: 'Every cell has a selectively permeable cell membrane regulating transport in and out.'
+  },
+  {
+    q: '4. When a houseplant wilts from lack of water, which organelle has lost turgor pressure?',
+    options: ['Large Central Vacuole', 'Nucleolus', 'Endoplasmic Reticulum'],
+    ans: 0,
+    explanation: 'Water inside the large central vacuole pushes outward against the cell wall to keep stems firm.'
+  },
+  {
+    q: '5. Do plant cells also need mitochondria, even though they have chloroplasts?',
+    options: [
+      'No, chloroplasts handle all energy needs directly without breaking down sugar.',
+      'Yes, plant cells use mitochondria to break down glucose into usable cellular energy (ATP), especially at night.',
+      'Only root cells have chloroplasts and mitochondria.'
+    ],
+    ans: 1,
+    explanation: 'Chloroplasts make glucose from sunlight, while mitochondria release usable energy from that glucose in both plants and animals.'
+  },
+  {
+    q: '6. Which organelle modifies, sorts, and packages proteins into vesicles for delivery inside or outside the cell?',
+    options: ['Golgi Apparatus', 'Cell Wall', 'Centrioles'],
+    ans: 0,
+    explanation: 'The Golgi apparatus acts like the cell’s packaging and shipping center.'
+  },
+  {
+    q: '7. During a 400× light microscope lab, why do students add methylene blue stain when viewing human cheek cells?',
+    options: [
+      'To turn the cheek cells green so they can photosynthesize.',
+      'To add contrast so transparent structures like the nucleus and cell membrane become clearly visible.',
+      'To dissolve the cell wall of the cheek cells.'
+    ],
+    ans: 1,
+    explanation: 'Animal cheek cells are nearly transparent; methylene blue binds to DNA in the nucleus and outlines the membrane.'
+  },
+  {
+    q: '8. Which organelle contains digestive enzymes that break down worn-out cell parts and invading bacteria in animal cells?',
+    options: ['Lysosome', 'Chloroplast', 'Cytoplasm'],
+    ans: 0,
+    explanation: 'Lysosomes act as the recycling and waste-digestion centers of animal cells.'
+  },
+  {
+    q: '9. A scientist examines an unknown eukaryotic cell under a microscope and observes a nucleus, mitochondria, and paired centrioles, but no cell wall. What type of cell is it?',
+    options: ['Plant leaf cell', 'Animal cell', 'Bacterial cell'],
+    ans: 1,
+    explanation: 'Paired centrioles and the absence of a cell wall are characteristic of animal cells.'
+  },
+  {
+    q: '10. Which sequence correctly matches the organelle to its primary function?',
+    options: [
+      'Nucleus → produces glucose; Cytoplasm → stores DNA',
+      'Endoplasmic Reticulum → transports proteins/lipids; Nucleus → directs cell activities',
+      'Cell Wall → selectively controls all ions; Mitochondria → stores cell sap'
+    ],
+    ans: 1,
+    explanation: 'The ER forms an internal transport network connected to the nucleus, which directs cell functions.'
+  },
+  {
+    q: '11. Why would a white onion root-tip cell growing underground lack chloroplasts?',
+    options: [
+      'Root cells are not cells and have no organelles.',
+      'Underground roots receive no sunlight, so chloroplasts are not needed for photosynthesis.',
+      'Chloroplasts are only found in animal muscle cells.'
+    ],
+    ans: 1,
+    explanation: 'Only plant parts exposed to sunlight (like leaves and green stems) develop chloroplasts.'
+  },
+  {
+    q: '12. Which type of human cell would you expect to contain the highest concentration of mitochondria?',
+    options: [
+      'Heart muscle cell that contracts continuously',
+      'Outer dead skin flake',
+      'Fat storage cell at rest'
+    ],
+    ans: 0,
+    explanation: 'Active muscle cells require large amounts of ATP energy, so they have thousands of mitochondria.'
+  },
+  {
+    q: '13. What is the jelly-like fluid that fills both plant and animal cells, suspends organelles, and allows nutrients to circulate?',
+    options: ['Cellulose', 'Cytoplasm', 'Chlorophyll'],
+    ans: 1,
+    explanation: 'Cytoplasm fills the interior of the cell between the cell membrane and the nucleus.'
+  },
+  {
+    q: '14. How do vacuoles differ between a typical mature plant cell and a typical animal cell?',
+    options: [
+      'Plant cells have one large central vacuole; animal cells have several small vacuoles.',
+      'Animal cells have one huge central vacuole; plant cells have none.',
+      'Plant vacuoles digest bacteria while animal vacuoles perform photosynthesis.'
+    ],
+    ans: 0,
+    explanation: 'Mature plant cells feature a single large central vacuole, whereas animal cells contain smaller temporary vacuoles.'
+  }
+];
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = questions.map((item, idx) => `
+    <div class="q-block" id="qblock-${idx}">
+      <p style="font-weight:700; margin:0 0 0.45rem 0;">${item.q}</p>
+      ${item.options.map((opt, oIdx) => `
+        <label style="display:block; margin:0.3rem 0; cursor:pointer;">
+          <input type="radio" name="q${idx}" value="${oIdx}"> ${opt}
+        </label>
+      `).join('')}
+      <div class="feedback-note" id="fb-${idx}"></div>
+    </div>
+  `).join('');
+}
+
+function gradeQuiz() {
+  let right = 0;
+  questions.forEach((item, idx) => {
+    const block = document.getElementById(`qblock-${idx}`);
+    const fb = document.getElementById(`fb-${idx}`);
+    const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+    block.classList.remove('correct', 'incorrect');
+
+    if (chosen && parseInt(chosen.value, 10) === item.ans) {
+      right++;
+      block.classList.add('correct');
+      fb.innerHTML = `<span style="color:#15803d;">✅ Correct! ${item.explanation}</span>`;
+    } else {
+      block.classList.add('incorrect');
+      fb.innerHTML = `<span style="color:#d90429;">❌ Incorrect. ${item.explanation}</span>`;
+    }
+  });
+  document.getElementById('quizResult').innerHTML = `Score: ${right} / ${questions.length} (${Math.round((right / questions.length) * 100)}%)`;
+}
+
+function resetQuiz() {
+  renderQuiz();
+  document.getElementById('quizResult').innerHTML = '';
+}
+
+renderSorter();
+loadArrowQuestion();
+renderQuiz();
+</script>
+</body>
+</html>
