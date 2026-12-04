@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Human Integumentary System — Grade 8 Science (B.3)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes sweatDropRise {
+      0% { transform: translateY(0px) scale(0.8); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+    }
+    @keyframes heatWaveRise {
+      0% { transform: translateY(0px); opacity: 0.85; }
+      100% { transform: translateY(-24px); opacity: 0; }
+    }
+    @keyframes germBounce {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      50% { transform: translate(18px, -16px) rotate(12deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+    @keyframes bloodPulseFlow {
+      0% { stroke-dashoffset: 40; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes soundWave {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+    @keyframes hotspotGlow {
+      0%, 100% { filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.45)); }
+      50% { filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.95)); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.8s ease-in-out infinite;
+    }
+    .animate-germ {
+      animation: germBounce 3s ease-in-out infinite;
+    }
+    .animate-sweat {
+      animation: sweatDropRise 1.6s ease-out infinite;
+    }
+    .animate-heat-wave {
+      animation: heatWaveRise 1.8s ease-out infinite;
+    }
+    .blood-vessel-flow {
+      stroke-dasharray: 10 10;
+      animation: bloodPulseFlow 1.2s linear infinite;
+    }
+    .skin-hotspot {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .skin-hotspot:hover {
+      filter: brightness(1.08) drop-shadow(0 0 6px rgba(217, 119, 6, 0.7));
+    }
+    .skin-hotspot.active-part {
+      animation: hotspotGlow 1.5s ease-in-out infinite;
+    }
+    .speaking-bar {
+      animation: soundWave 0.6s ease-in-out infinite;
+    }
+    .speaking-bar:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .speaking-bar:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- STICKY TOP HEADER & STUDENT PROGRESS COUNTER BAR          -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.5 2-8 2-8 7 0 5.5 3.8 9.7 8 11 4.2-1.3 8-5.5 8-11 0-5-3.5-5-8-7z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">The Human Integumentary System</h1>
+              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                Grade 8 Science • B.3
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 hidden sm:block">Skin Anatomy Layers, Thermoregulation Lab, Germ Shield, Sketch Pad &amp; Mastery Check</p>
+          </div>
+        </div>
+
+        <!-- Global Controls: Female Voice Badge, Test Voice, Read Page TTS & Download HTML -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-slate-300" title="Active Text-to-Speech Natural Female Voice (Pitch 1.15)">
+            <span id="audio-unlock-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>Voice:</span>
+            <strong id="active-voice-name" class="text-amber-300 max-w-[140px] truncate">Auto Female</strong>
+          </div>
+
+          <button onclick="testFemaleVoice()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-900/80 hover:bg-indigo-800 text-indigo-200 border border-indigo-600/50 transition shadow-sm cursor-pointer"
+            title="Test Natural Female Voice (Pitch 1.15)">
+            <span>🎙️</span>
+            <span class="hidden sm:inline">Test Voice</span>
+          </button>
+
+          <button id="global-tts-btn" onclick="toggleGlobalSpeech()"
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-600 transition shadow-sm cursor-pointer"
+            title="Listen to the full lesson overview">
+            <span id="global-tts-icon">🔊</span>
+            <span id="global-tts-label">Read Lesson</span>
+            <span id="tts-wave" class="hidden items-end gap-0.5 h-4 ml-1">
+              <span class="w-1 bg-amber-400 rounded-full speaking-bar"></span>
+              <span class="w-1 bg-amber-400 rounded-full speaking-bar"></span>
+              <span class="w-1 bg-amber-400 rounded-full speaking-bar"></span>
+            </span>
+          </button>
+
+          <button onclick="downloadStandaloneHTML()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-md hover:shadow-lg transition transform active:scale-95 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Download HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Progress Tracking Counter Bar -->
+      <div class="mt-3 pt-2.5 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 items-center text-xs">
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Skin &amp; Labs</span>
+          <span id="counter-labs" class="font-extrabold text-amber-400 text-xs sm:text-sm">0 / 9</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Fill-in-Blank</span>
+          <span id="counter-fitb" class="font-extrabold text-cyan-400 text-xs sm:text-sm">0 / 8</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Matching</span>
+          <span id="counter-matching" class="font-extrabold text-purple-400 text-xs sm:text-sm">0 / 7</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Visual &amp; Written</span>
+          <span id="counter-written" class="font-extrabold text-emerald-400 text-xs sm:text-sm">0 / 3</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">True/False</span>
+          <span id="counter-quiz" class="font-extrabold text-rose-400 text-xs sm:text-sm">0 / 5</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Rank</span>
+          <span id="student-rank" class="font-extrabold text-amber-300 truncate ml-1">🌱 Novice</span>
+        </div>
+        <div class="col-span-2 sm:col-span-2 lg:col-span-1 flex items-center gap-1.5">
+          <div class="flex-1 bg-slate-800 h-3 rounded-full overflow-hidden border border-slate-700">
+            <div id="mastery-bar" class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="mastery-percent" class="font-extrabold text-white w-9 text-right">0%</span>
+          <button onclick="resetProgress()" title="Reset Student Progress" class="text-slate-400 hover:text-rose-400 transition p-1 cursor-pointer">
+            ↺
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- Quick Navigation Pills -->
+    <nav class="flex flex-wrap gap-2 justify-center sm:justify-start">
+      <a href="#section-overview" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">1. Overview &amp; Germ Shield</a>
+      <a href="#section-anatomy" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">2. Interactive 3D Skin Cross-Section</a>
+      <a href="#section-thermo" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">3. Temperature &amp; Touch Lab</a>
+      <a href="#section-fitb" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">4. Fill-in-the-Blank</a>
+      <a href="#section-matching" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">5. Matching Game</a>
+      <a href="#section-visualizing" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">6. Visualizing &amp; Questions</a>
+      <a href="#section-quiz" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">7. True or False</a>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: INTEGUMENTARY SYSTEM OVERVIEW & GERM SHIELD    -->
+    <!-- ========================================================= -->
+    <section id="section-overview" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-700 via-orange-600 to-rose-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-100">Part 1 • External Covering, Protection &amp; Core Functions</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">What is the Integumentary System?</h2>
+        </div>
+        <button onclick="speakText(overviewSpeechText)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm backdrop-blur-sm border border-white/25 transition cursor-pointer">
+          <span>🔊</span> Listen to Full Overview
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Column: Concept Cards -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-4 rounded-2xl bg-amber-50/75 border border-amber-200">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-amber-950 text-base sm:text-lg flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-amber-600 text-white inline-flex items-center justify-center text-sm font-bold">🛡️</span>
+                  Your Body's Protective Outer Armor
+                </h3>
+                <button onclick="speakText('What is the Integumentary System? The integumentary system is the external covering of the body, including the skin, hair, nails, and sweat glands. It is responsible for excreting wastes and regulating the temperature of our bodies. Our integumentary system also has sensory receptors throughout the system to allow us to sense pain, pressure, and temperature.')"
+                  class="text-xs font-bold text-amber-900 bg-white px-2.5 py-1 rounded-lg border border-amber-300 hover:bg-amber-100 cursor-pointer">🔊 Read</button>
+              </div>
+              <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+                The <strong class="text-amber-900">integumentary system</strong> is the external covering of the body, including the <strong class="text-amber-900">skin</strong>, <strong class="text-amber-900">hair</strong>, <strong class="text-amber-900">nails</strong>, and <strong class="text-amber-900">sweat glands</strong>. It is responsible for <strong>excreting wastes</strong> and <strong>regulating the temperature</strong> of our bodies, and contains <strong>sensory receptors</strong> that allow us to sense <em>pain, pressure, and temperature</em>.
+              </p>
+
+              <!-- 4 Core Components Interactive Row -->
+              <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button onclick="showComponentDetail('skin')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
+                  <div class="text-xl">🧴</div>
+                  <div class="text-xs font-bold text-slate-800 mt-1">Skin</div>
+                </button>
+                <button onclick="showComponentDetail('hair')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
+                  <div class="text-xl">💇‍♀️</div>
+                  <div class="text-xs font-bold text-slate-800 mt-1">Hair</div>
+                </button>
+                <button onclick="showComponentDetail('nails')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
+                  <div class="text-xl">💅</div>
+                  <div class="text-xs font-bold text-slate-800 mt-1">Nails</div>
+                </button>
+                <button onclick="showComponentDetail('sweat')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
+                  <div class="text-xl">💦</div>
+                  <div class="text-xs font-bold text-slate-800 mt-1">Sweat Glands</div>
+                </button>
+              </div>
+              <div id="component-detail-box" class="mt-2.5 text-xs sm:text-sm text-amber-950 bg-white/90 px-3 py-2 rounded-xl border border-amber-200">
+                👆 Click any of the 4 parts above (Skin, Hair, Nails, or Sweat Glands) to inspect its job!
+              </div>
+            </div>
+
+            <!-- Protection & Skin Thickness Comparison -->
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-rose-950 text-base sm:text-lg flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-rose-600 text-white inline-flex items-center justify-center text-sm font-bold">🦠</span>
+                  Protection &amp; Skin Thickness Differences
+                </h3>
+                <button onclick="speakText('Protection: One of the basic functions of the skin is to protect our bodies. The skin around our body is on average 2 millimeters thick. The soles of our feet have a much thicker layer of skin than our eyelids because our feet need more protection as they are constantly in contact with rough and hard surfaces. The skin keeps bad stuff out of our bodies, like germs and dirt that can cause infection.')"
+                  class="text-xs font-bold text-rose-900 bg-white px-2.5 py-1 rounded-lg border border-rose-300 hover:bg-rose-100 cursor-pointer">🔊 Read</button>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                The skin around our body is on average <strong class="text-rose-800">2 mm thick</strong>, yet it is <em>not</em> the same thickness everywhere! The <strong>soles of our feet</strong> have a much thicker layer of skin than our <strong>eyelids</strong> because our feet are constantly in contact with rough and hard surfaces. Skin blocks bad stuff—like <strong>germs and dirt</strong>—from entering our bodies and causing infection.
+              </p>
+
+              <!-- Interactive Thickness Comparator -->
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <button onclick="compareThickness('eyelid')" class="p-2.5 rounded-xl bg-white hover:bg-rose-100 border border-rose-300 text-left transition cursor-pointer">
+                  <div class="text-xs font-extrabold text-rose-800">👁️ Eyelids</div>
+                  <div class="text-xs text-slate-600 mt-0.5">~0.5 mm (Thinnest)</div>
+                </button>
+                <button onclick="compareThickness('average')" class="p-2.5 rounded-xl bg-white hover:bg-rose-100 border border-rose-300 text-left transition cursor-pointer">
+                  <div class="text-xs font-extrabold text-amber-800">💪 Average Body</div>
+                  <div class="text-xs text-slate-600 mt-0.5">~2.0 mm (Standard)</div>
+                </button>
+                <button onclick="compareThickness('sole')" class="p-2.5 rounded-xl bg-white hover:bg-rose-100 border border-rose-300 text-left transition cursor-pointer">
+                  <div class="text-xs font-extrabold text-emerald-800">🦶 Soles of Feet</div>
+                  <div class="text-xs text-slate-600 mt-0.5">~4.0+ mm (Thickest)</div>
+                </button>
+              </div>
+              <div id="thickness-bar-box" class="p-3 rounded-xl bg-white border border-rose-200">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+                  <span id="thickness-label">Average Body Skin (~2 mm)</span>
+                  <span id="thickness-reason" class="text-rose-700">Balanced protection &amp; flexibility</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="thickness-visual-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-300" style="width: 50%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Diagram 1 — Germ & Dirt Barrier Defense Simulator -->
+          <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 sm:p-5 text-white shadow-inner border border-slate-700 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Interactive Diagram 1</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-white">Germ &amp; Dirt Barrier Defense Lab</h3>
+              </div>
+              <button onclick="speakText('Germ and Dirt Barrier Defense Lab: Healthy, unbroken skin acts like a waterproof brick wall that bounces away bacteria, viruses, and dirt before they can cause infection. Test the barrier or see what happens when skin is scraped!')"
+                class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-600 cursor-pointer">
+                🔊 Explain
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="testGermShield('intact')"
+                class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition cursor-pointer">
+                🛡️ Intact Skin Shield
+              </button>
+              <button onclick="testGermShield('scraped')"
+                class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow transition cursor-pointer">
+                🩹 Cut / Scraped Skin
+              </button>
+            </div>
+
+            <svg id="germ-shield-svg" viewBox="0 0 380 250" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800">
+              <!-- Outside Air -->
+              <rect x="0" y="0" width="380" height="105" fill="#0f172a" />
+              <text x="190" y="20" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="bold">OUTSIDE ENVIRONMENT (Germs, Bacteria &amp; Dirt)</text>
+
+              <!-- Cartoon Germs & Dirt Particles -->
+              <g id="germ-1" class="animate-germ">
+                <circle cx="95" cy="58" r="14" fill="#84cc16" stroke="#bef264" stroke-width="2" />
+                <circle cx="90" cy="54" r="2.5" fill="#0f172a" />
+                <circle cx="100" cy="54" r="2.5" fill="#0f172a" />
+                <ellipse cx="95" cy="62" rx="3" ry="4" fill="#0f172a" />
+                <line x1="95" y1="44" x2="95" y2="37" stroke="#bef264" stroke-width="2" />
+                <line x1="81" y1="58" x2="74" y2="58" stroke="#bef264" stroke-width="2" />
+                <line x1="109" y1="58" x2="116" y2="58" stroke="#bef264" stroke-width="2" />
+              </g>
+
+              <g id="germ-2" class="animate-float">
+                <circle cx="275" cy="54" r="12" fill="#a3e635" stroke="#d9f99d" stroke-width="2" />
+                <circle cx="271" cy="51" r="2" fill="#0f172a" />
+                <circle cx="279" cy="51" r="2" fill="#0f172a" />
+                <circle cx="275" cy="58" r="2.5" fill="#0f172a" />
+              </g>
+
+              <!-- Dirt Specks -->
+              <circle cx="155" cy="68" r="4" fill="#78350f" />
+              <circle cx="215" cy="62" r="5" fill="#92400e" />
+
+              <!-- Epidermis Brick Wall -->
+              <g id="epidermis-wall-intact">
+                <rect x="10" y="102" width="360" height="36" rx="6" fill="#d97706" stroke="#fbbf24" stroke-width="2" />
+                <line x1="10" y1="120" x2="370" y2="120" stroke="#92400e" stroke-width="1.5" />
+                <line x1="70" y1="102" x2="70" y2="120" stroke="#92400e" stroke-width="1.5" />
+                <line x1="140" y1="102" x2="140" y2="120" stroke="#92400e" stroke-width="1.5" />
+                <line x1="210" y1="102" x2="210" y2="120" stroke="#92400e" stroke-width="1.5" />
+                <line x1="280" y1="102" x2="280" y2="120" stroke="#92400e" stroke-width="1.5" />
+                <line x1="105" y1="120" x2="105" y2="138" stroke="#92400e" stroke-width="1.5" />
+                <line x1="175" y1="120" x2="175" y2="138" stroke="#92400e" stroke-width="1.5" />
+                <line x1="245" y1="120" x2="245" y2="138" stroke="#92400e" stroke-width="1.5" />
+                <text x="190" y="124" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">EPIDERMIS BARRIER (Blocks Germs &amp; Dirt)</text>
+              </g>
+
+              <!-- Scraped Gap Overlay (Hidden by default) -->
+              <g id="epidermis-scrape-gap" class="hidden">
+                <polygon points="165,100 215,100 202,142 178,142" fill="#450a0a" stroke="#ef4444" stroke-width="2" />
+                <text x="190" y="124" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="bold">OPEN CUT</text>
+              </g>
+
+              <!-- Dermis & Inside Body -->
+              <rect x="10" y="140" width="360" height="98" rx="10" fill="#881337" opacity="0.55" stroke="#fb7185" stroke-width="1.5" />
+              <text x="190" y="172" text-anchor="middle" fill="#ffe4e6" font-size="11" font-weight="bold">INSIDE THE BODY (Dermis, Blood Vessels &amp; Tissues)</text>
+              <text id="germ-inside-status" x="190" y="196" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="bold">
+                ✅ Safe &amp; Clean! 0 Germs Entered.
+              </text>
+
+              <!-- Animation Layer -->
+              <g id="germ-anim-layer"></g>
+            </svg>
+
+            <div id="germ-shield-caption" class="text-xs text-amber-200 bg-slate-800/90 px-3 py-2 rounded-xl border border-slate-700">
+              🛡️ Intact skin blocks germs and dirt from causing infection. Click <strong>Cut / Scraped Skin</strong> to see why washing and bandaging cuts matters!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: INTERACTIVE 3D SKIN CROSS-SECTION LAB          -->
+    <!-- ========================================================= -->
+    <section id="section-anatomy" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-amber-950 to-slate-800 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-300">Part 2 • Interactive Diagram 2 — Skin Anatomy Cross-Section</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Explore the 3 Layers &amp; 5 Structures of Human Skin</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Click any labeled part on the 3D skin block or use the quick buttons to inspect all 8 structures from your worksheet!</p>
+        </div>
+        <div class="text-xs font-bold bg-white/10 px-3.5 py-2 rounded-xl border border-white/15">
+          Structures Explored: <span id="anatomy-badge-count" class="text-amber-300">0 of 8</span>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Column: Interactive 3D Skin Cross-Section SVG (Matches PDF Diagram!) -->
+          <div class="lg:col-span-6 bg-gradient-to-b from-amber-50/70 to-orange-50/50 rounded-2xl p-4 border border-amber-200/80 flex flex-col items-center">
+            <svg id="skin-cross-section-svg" viewBox="0 0 460 360" class="w-full h-auto select-none">
+              <!-- Hair Shafts Rising Above Skin -->
+              <path d="M 185 88 Q 198 42 222 14" fill="none" stroke="#78350f" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M 248 92 Q 268 45 298 16" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round" />
+              <path d="M 318 88 Q 335 50 358 24" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Top Surface of Skin -->
+              <polygon points="125,95 215,65 395,82 315,116" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+
+              <!-- LAYER 1: EPIDERMIS (Top Layer) -->
+              <g id="svg-part-epidermis" class="skin-hotspot" onclick="selectSkinPart('epidermis')">
+                <path d="M 125 95 L 315 116 L 315 144 Q 290 152 268 142 Q 245 133 220 144 Q 195 153 170 142 Q 145 133 125 142 Z"
+                  fill="#fb923c" stroke="#c2410c" stroke-width="1.8" />
+                <path d="M 315 116 L 395 82 L 395 108 Q 375 118 355 112 Q 335 122 315 144 Z"
+                  fill="#ea580c" stroke="#9a3412" stroke-width="1.8" />
+                <!-- Label Callout -->
+                <line x1="78" y1="115" x2="125" y2="115" stroke="#9a3412" stroke-width="1.8" />
+                <rect x="6" y="102" width="74" height="24" rx="6" fill="#c2410c" />
+                <text x="43" y="118" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Epidermis</text>
+              </g>
+
+              <!-- MELANOCYTES (Pigment Cells at Base of Epidermis) -->
+              <g id="svg-part-melanocytes" class="skin-hotspot" onclick="selectSkinPart('melanocytes')">
+                <circle cx="342" cy="116" r="5" fill="#451a03" stroke="#fef3c7" stroke-width="1.2" />
+                <circle cx="366" cy="107" r="5" fill="#451a03" stroke="#fef3c7" stroke-width="1.2" />
+                <circle cx="384" cy="99" r="5" fill="#451a03" stroke="#fef3c7" stroke-width="1.2" />
+                <line x1="366" y1="103" x2="395" y2="54" stroke="#78350f" stroke-width="1.5" stroke-dasharray="3 2" />
+                <rect x="355" y="32" width="96" height="24" rx="6" fill="#78350f" />
+                <text x="403" y="48" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Melanocytes</text>
+              </g>
+
+              <!-- LAYER 2: DERMIS (Thick Middle Layer) -->
+              <g id="svg-part-dermis" class="skin-hotspot" onclick="selectSkinPart('dermis')">
+                <path d="M 125 142 Q 145 133 170 142 Q 195 153 220 144 Q 245 133 268 142 Q 290 152 315 144 L 315 268 L 125 246 Z"
+                  fill="#fbcfe8" stroke="#db2777" stroke-width="1.8" />
+                <path d="M 315 144 Q 335 122 355 112 Q 375 118 395 108 L 395 228 L 315 268 Z"
+                  fill="#f9a8d4" stroke="#be185d" stroke-width="1.8" />
+                <line x1="78" y1="194" x2="125" y2="194" stroke="#be185d" stroke-width="1.8" />
+                <rect x="6" y="181" width="74" height="24" rx="6" fill="#be185d" />
+                <text x="43" y="197" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Dermis</text>
+              </g>
+
+              <!-- LAYER 3: FATTY TISSUE (Bottom Subcutaneous Layer) -->
+              <g id="svg-part-fatty" class="skin-hotspot" onclick="selectSkinPart('fatty')">
+                <polygon points="125,246 315,268 315,302 125,278" fill="#fde047" stroke="#ca8a04" stroke-width="1.8" />
+                <polygon points="315,268 395,228 395,260 315,302" fill="#facc15" stroke="#a16207" stroke-width="1.8" />
+                <!-- Fat Globules -->
+                <circle cx="152" cy="264" r="10" fill="#fef08a" stroke="#eab308" stroke-width="1.2" />
+                <circle cx="182" cy="268" r="11" fill="#fef08a" stroke="#eab308" stroke-width="1.2" />
+                <circle cx="215" cy="272" r="10" fill="#fef08a" stroke="#eab308" stroke-width="1.2" />
+                <circle cx="248" cy="276" r="11" fill="#fef08a" stroke="#eab308" stroke-width="1.2" />
+                <circle cx="285" cy="281" r="10" fill="#fef08a" stroke="#eab308" stroke-width="1.2" />
+                <line x1="88" y1="264" x2="125" y2="264" stroke="#a16207" stroke-width="1.8" />
+                <rect x="4" y="251" width="86" height="24" rx="6" fill="#a16207" />
+                <text x="47" y="267" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Fatty Tissue</text>
+              </g>
+
+              <!-- BLOOD VESSELS (Red Artery & Blue Vein in Dermis) -->
+              <g id="svg-part-vessels" class="skin-hotspot" onclick="selectSkinPart('vessels')">
+                <path d="M 130 226 Q 210 232 310 248" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round" />
+                <path d="M 130 233 Q 210 239 310 255" fill="none" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M 255 240 L 265 162 M 172 229 L 165 160" fill="none" stroke="#ef4444" stroke-width="2.5" />
+                <line x1="158" y1="234" x2="124" y2="316" stroke="#dc2626" stroke-width="1.6" />
+                <rect x="74" y="314" width="92" height="24" rx="6" fill="#b91c1c" />
+                <text x="120" y="330" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Blood Vessels</text>
+              </g>
+
+              <!-- HAIR FOLLICLE -->
+              <g id="svg-part-follicle" class="skin-hotspot" onclick="selectSkinPart('follicle')">
+                <path d="M 248 92 L 214 212 C 208 228 226 234 232 216 L 254 94 Z" fill="#92400e" stroke="#451a03" stroke-width="1.6" />
+                <circle cx="220" cy="218" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="1.5" />
+                <line x1="218" y1="226" x2="212" y2="316" stroke="#78350f" stroke-width="1.6" />
+                <rect x="176" y="314" width="72" height="24" rx="6" fill="#78350f" />
+                <text x="212" y="330" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Follicle</text>
+              </g>
+
+              <!-- OIL GLAND (Sebaceous Gland Attached to Follicle) -->
+              <g id="svg-part-oil" class="skin-hotspot" onclick="selectSkinPart('oil')">
+                <path d="M 240 154 C 254 148 266 158 258 170 C 264 178 250 186 240 176 Z" fill="#fde047" stroke="#b45309" stroke-width="1.6" />
+                <line x1="254" y1="178" x2="294" y2="316" stroke="#b45309" stroke-width="1.6" />
+                <rect x="256" y="314" width="76" height="24" rx="6" fill="#b45309" />
+                <text x="294" y="330" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Oil Gland</text>
+              </g>
+
+              <!-- SWEAT GLAND (Coiled Tube Opening at Pore) -->
+              <g id="svg-part-sweat" class="skin-hotspot" onclick="selectSkinPart('sweat')">
+                <path d="M 346 102 L 348 188 C 338 194 362 200 344 206 C 336 212 362 218 348 224"
+                  fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="346" cy="101" r="3" fill="#38bdf8" />
+                <line x1="356" y1="214" x2="394" y2="288" stroke="#0369a1" stroke-width="1.6" />
+                <rect x="348" y="286" width="88" height="24" rx="6" fill="#0369a1" />
+                <text x="392" y="302" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Sweat Gland</text>
+              </g>
+            </svg>
+            <p class="text-xs text-slate-600 text-center mt-1">👆 Click any label or skin structure in the 3D block above!</p>
+          </div>
+
+          <!-- Right Column: 8 Structure Selector Tabs + Detailed Info Card -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button id="btn-skin-epidermis" onclick="selectSkinPart('epidermis')" class="skin-tab p-2.5 rounded-xl border-2 border-orange-200 bg-orange-50/70 hover:bg-orange-100 text-left transition cursor-pointer">
+                <div class="flex justify-between items-center text-xs font-bold text-orange-900"><span>1. Epidermis</span><span id="chk-epidermis">○</span></div>
+              </button>
+              <button id="btn-skin-dermis" onclick="selectSkinPart('dermis')" class="skin-tab p-2.5 rounded-xl border-2 border-pink-200 bg-pink-50/70 hover:bg-pink-100 text-left transition cursor-pointer">
+                <div class="flex justify-between items-center text-xs font-bold text-pink-900"><span>2. Dermis</span><span id="chk-dermis">○</span></div>
+              </button>
+              <button id="btn-skin-fatty" onclick="selectSkinPart('fatty')" class="skin-tab p-2.5 rounded-xl border-2 border-yellow-200 bg-yellow-50/70 hover:bg-yellow-100 text-left transition cursor-pointer">
+                <div class="flex justify-between items-center text-xs font-bold text-yellow-900"><span>3. Fatty Tissue</span><span id="chk-fatty">○</span></div>
+              </button>
+              <button id="btn-skin-melanocytes" onclick="selectSkinPart('melanocytes')" class="skin-tab p-2.5 rounded-xl border-2 border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-left transition cursor-pointer">
+                <div class="flex justify-between items-center text-xs font-bold text-amber-950"><span>4. Melanocytes</span><span id="chk-melanocytes">○</span></div>
+              </button>
+              <button id="btn-skin-vessels" onclick="selectSkinPart('vessels')" class="skin-tab p-2.5 rounded-xl border-2 border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-left transition cursor-pointer">
+                <div class="flex justify-between items-center text-xs font-bold text-rose-900"><span>5. Blood Vessels</span><span id="chk-vessels">○</span></div>
+              </button>
+              <button id="btn-skin-follicle" onclick="selectSkinPart('follicle')" class="skin-tab p-2.5 rounded-xl border-2 border-stone-300 bg-stone-100 hover:bg-stone-200 text-left transition cursor-pointer">
+                <div class="flex justify-between items-center text-xs font-bold text-stone-900"><span>6. Follicle</span><span id="chk-follicle">○</span></div>
+              </button>
+              <button id="btn-skin-oil" onclick="selectSkinPart('oil')" class="skin-tab p-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 text-left transition cursor-pointer">
+                <div class="flex justify-between items-center text-xs font-bold text-amber-900"><span>7. Oil Gland</span><span id="chk-oil">○</span></div>
+              </button>
+              <button id="btn-skin-sweat" onclick="selectSkinPart('sweat')" class="skin-tab p-2.5 rounded-xl border-2 border-sky-200 bg-sky-50/70 hover:bg-sky-100 text-left transition cursor-pointer">
+                <div class="flex justify-between items-center text-xs font-bold text-sky-900"><span>8. Sweat Gland</span><span id="chk-sweat">○</span></div>
+              </button>
+            </div>
+
+            <!-- Active Skin Structure Card -->
+            <div id="skin-detail-card" class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-5 sm:p-6 shadow-sm transition-all">
+              <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
+                <div>
+                  <span id="skin-part-tag" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900">
+                    Skin Anatomy Explorer
+                  </span>
+                  <h3 id="skin-part-title" class="text-xl font-extrabold text-slate-900 mt-1">
+                    Select a Skin Layer or Structure
+                  </h3>
+                </div>
+                <button onclick="speakCurrentSkinPart()"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow transition cursor-pointer">
+                  <span>🔊</span> Read Structure
+                </button>
+              </div>
+              <div id="skin-part-body" class="mt-4 text-slate-700 text-sm sm:text-base leading-relaxed space-y-3">
+                <p>Click any of the 8 parts—<strong>Epidermis</strong>, <strong>Dermis</strong>, <strong>Fatty Tissue</strong>, <strong>Melanocytes</strong>, <strong>Blood Vessels</strong>, <strong>Follicle</strong>, <strong>Oil Gland</strong>, or <strong>Sweat Gland</strong>—to see how it protects and regulates your body!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: THERMOREGULATION & SENSE OF TOUCH LAB          -->
+    <!-- ========================================================= -->
+    <section id="section-thermo" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-sky-800 via-teal-700 to-emerald-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-sky-200">Part 3 • Interactive Diagram 3 — Homeostasis &amp; Sensory Receptors</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Temperature Control &amp; Sense of Touch Lab</h2>
+        </div>
+        <button onclick="speakText('Temperature Control and Sense of Touch: The skin regulates the temperature of our bodies through sweat. When we get too hot, our skin sweats, which cools us down. It can also widen the skin blood vessels to get more blood near the skin where it can cool off. When we get too cold, our body can narrow blood vessels to help warm us up.')"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold border border-white/25 cursor-pointer">
+          <span>🔊</span> Listen to Explanation
+        </button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 Cols: Live Thermoregulation Simulator -->
+        <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-5 text-white border border-slate-700 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Live Simulation</span>
+              <h3 class="text-base sm:text-lg font-extrabold">How Skin Controls Body Temperature</h3>
+            </div>
+            <div class="flex gap-2">
+              <button id="btn-temp-hot" onclick="setThermoMode('hot')"
+                class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow transition cursor-pointer">
+                ☀️ Too Hot (Exercise)
+              </button>
+              <button id="btn-temp-cold" onclick="setThermoMode('cold')"
+                class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow transition cursor-pointer">
+                ❄️ Too Cold (Winter)
+              </button>
+            </div>
+          </div>
+
+          <svg id="thermo-svg" viewBox="0 0 420 215" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800">
+            <!-- Skin Surface -->
+            <rect x="15" y="68" width="390" height="24" rx="5" fill="#d97706" />
+            <text x="210" y="84" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">SKIN SURFACE &amp; SWEAT PORES</text>
+
+            <!-- Dermis Zone -->
+            <rect x="15" y="94" width="390" height="106" rx="8" fill="#4c0519" stroke="#be185d" stroke-width="1.5" />
+
+            <!-- Sweat Gland & Pore -->
+            <path d="M 95 68 L 95 148 C 85 154 106 160 92 166" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+            <text x="95" y="185" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="bold">Sweat Gland</text>
+
+            <!-- Sweat Droplets & Heat Waves (Active in HOT mode) -->
+            <g id="thermo-hot-effects">
+              <circle cx="95" cy="54" r="5" fill="#38bdf8" class="animate-sweat" />
+              <circle cx="115" cy="48" r="4" fill="#7dd3fc" class="animate-sweat" />
+              <path d="M 210 58 Q 204 46 210 34 Q 216 22 210 12" fill="none" stroke="#fb923c" stroke-width="2.5" class="animate-heat-wave" />
+              <path d="M 275 58 Q 269 46 275 34 Q 281 22 275 12" fill="none" stroke="#fb923c" stroke-width="2.5" class="animate-heat-wave" />
+              <text x="242" y="25" text-anchor="middle" fill="#fdba74" font-size="10" font-weight="bold">Heat Escaping + Sweat Cooling!</text>
+            </g>
+
+            <!-- Cold Shiver Shield (Active in COLD mode) -->
+            <g id="thermo-cold-effects" class="hidden">
+              <text x="210" y="34" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="bold">❄️ Cold Air Outside — Body Trapping Heat Inside!</text>
+              <text x="95" y="54" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="bold">(Sweat Paused)</text>
+            </g>
+
+            <!-- Dynamic Blood Vessel (Widens when HOT, Narrows when COLD) -->
+            <line id="thermo-vessel-line" x1="155" y1="138" x2="385" y2="138" stroke="#ef4444" stroke-width="18" stroke-linecap="round" />
+            <line x1="160" y1="138" x2="380" y2="138" stroke="#fecaca" stroke-width="2.5" class="blood-vessel-flow" />
+            <text id="thermo-vessel-label" x="270" y="172" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="bold">
+              WIDENED Blood Vessels (More blood near skin to cool off)
+            </text>
+          </svg>
+
+          <div id="thermo-explanation-box" class="p-3.5 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm text-amber-200 leading-relaxed">
+            ☀️ <strong>Too Hot Mode:</strong> When we get too hot, our skin <strong>sweats</strong>, which cools us down as it evaporates. It also <strong>widens</strong> the skin's blood vessels to bring more warm blood near the skin's surface where heat can escape!
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Sense of Touch & Receptor Density -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-4 rounded-2xl bg-teal-50/80 border border-teal-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-teal-950 text-base">✋ Sense of Touch &amp; Reflexes</h3>
+              <button onclick="speakText('Sense of Touch: The skin has senses that allow us to interact with our environment. If we touch something hot, these senses tell our brain to move our bodies. Some parts of our skin have more sensory receptors than others. Our hands, feet, and lips have more receptors than our arms and legs.')"
+                class="text-xs font-bold text-teal-800 bg-white px-2.5 py-1 rounded-lg border border-teal-300 cursor-pointer">🔊 Read</button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Sensory receptors in your skin detect <strong>pain, pressure, and temperature</strong>. If you touch something hot, these senses immediately tell your brain to pull your hand away!
+            </p>
+            <div class="p-3 rounded-xl bg-white border border-teal-200 space-y-2">
+              <div class="text-xs font-extrabold uppercase text-teal-800">📊 Sensory Receptor Density Comparison:</div>
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-800 mb-1">
+                  <span>🖐️ Hands, 🦶 Feet &amp; 👄 Lips</span>
+                  <span class="text-emerald-700">HIGH Receptor Density</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500" style="width: 92%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-800 mb-1">
+                  <span>💪 Arms &amp; 🦵 Legs</span>
+                  <span class="text-amber-700">LOWER Receptor Density</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-400" style="width: 35%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">💡 Quick Hot-Stove Reflex Chain</h4>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+              <strong>1. Skin Temperature Receptor</strong> senses extreme heat &rarr; <strong>2. Nerve Signal</strong> races to your brain &rarr; <strong>3. Brain</strong> commands muscles to pull your hand back before a severe burn occurs!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: FILL-IN-THE-BLANK CHALLENGE (8 QUESTIONS)      -->
+    <!-- ========================================================= -->
+    <section id="section-fitb" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-cyan-700 via-sky-700 to-indigo-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-cyan-200">Part 4 • Vocabulary &amp; Concept Recall</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Fill-in-the-Blank Challenge</h2>
+          <p class="text-xs sm:text-sm text-cyan-100 mt-0.5">Click a word from the Word Bank to fill the active blank, or type your answer directly!</p>
+        </div>
+        <div class="bg-white/15 px-4 py-2 rounded-xl border border-white/25 text-right">
+          <div class="text-xs text-cyan-100">Blanks Mastered</div>
+          <div id="fitb-score-display" class="text-lg font-extrabold">0 / 8</div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-900">📦 Word Bank (Click a blank below, then tap a word):</span>
+            <button onclick="checkAllFillInBlanks()"
+              class="px-3.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold shadow transition cursor-pointer">
+              ✓ Check All 8 Answers
+            </button>
+          </div>
+          <div id="fitb-word-bank" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="fitb-questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: INTERACTIVE MATCHING ACTIVITY (7 PAIRS)        -->
+    <!-- ========================================================= -->
+    <section id="section-matching" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-purple-700 via-violet-700 to-fuchsia-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-purple-200">Part 5 • Visual Connection Game</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Integumentary System Matching Activity</h2>
+          <p class="text-xs sm:text-sm text-purple-100 mt-0.5">Tap a skin term on the left, then tap its matching function on the right to connect them!</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-white/15 px-3.5 py-1.5 rounded-xl border border-white/25 text-right">
+            <div class="text-xs text-purple-100">Matched</div>
+            <div id="matching-score-display" class="text-base font-extrabold">0 / 7</div>
+          </div>
+          <button onclick="resetMatchingGame(true)"
+            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition cursor-pointer">
+            🔀 Shuffle &amp; Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div id="matching-status-banner" class="mb-4 px-4 py-2.5 rounded-xl bg-purple-50 border border-purple-200 text-xs sm:text-sm font-semibold text-purple-950 flex items-center justify-between">
+          <span>👉 Step 1: Click any <strong>Skin Structure / Term</strong> on the left column to begin pairing.</span>
+          <button onclick="speakText('Integumentary System Matching Activity: Tap a term on the left column, then tap its matching description on the right column to draw a connection line.')"
+            class="text-xs font-bold text-purple-700 hover:underline cursor-pointer shrink-0 ml-2">🔊 Instructions</button>
+        </div>
+
+        <div id="matching-board" class="relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-stretch">
+          <div id="matching-left-col" class="md:col-span-5 space-y-2.5 z-10"></div>
+          <div class="hidden md:block md:col-span-2 relative">
+            <svg id="matching-svg-lines" class="w-full h-full overflow-visible pointer-events-none"></svg>
+          </div>
+          <div id="matching-right-col" class="md:col-span-5 space-y-2.5 z-10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: VISUALIZING SKETCH PAD & WRITTEN QUESTIONS     -->
+    <!-- ========================================================= -->
+    <section id="section-visualizing" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-100">Part 6 • Page 2 Worksheet Activities</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Visualizing Sketch Pad &amp; Written Questions</h2>
+        </div>
+        <div class="text-xs font-bold bg-white/15 px-3.5 py-2 rounded-xl border border-white/25">
+          Completed: <span id="written-badge-count">0 of 3</span> Tasks
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Visualizing Activity (From Page 2 of PDF) -->
+        <div class="p-5 rounded-2xl bg-amber-50/70 border-2 border-amber-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-200 text-amber-950">Visualizing</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">What were you picturing while you were reading? Draw it!</h3>
+            </div>
+            <button onclick="speakText('Visualizing: What were you picturing while you were reading? Draw it in the sketch pad, then write down what words from the text made you draw this picture!')"
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold cursor-pointer">
+              🔊 Read Prompt
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <!-- Interactive Drawing Canvas -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-3 border-2 border-amber-300 shadow-sm space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-slate-200">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="setBrushColor('#d97706')" class="w-6 h-6 rounded-full bg-amber-600 border-2 border-white shadow cursor-pointer" title="Skin / Amber"></button>
+                  <button type="button" onclick="setBrushColor('#dc2626')" class="w-6 h-6 rounded-full bg-red-600 border-2 border-white shadow cursor-pointer" title="Blood Vessel Red"></button>
+                  <button type="button" onclick="setBrushColor('#0284c7')" class="w-6 h-6 rounded-full bg-sky-600 border-2 border-white shadow cursor-pointer" title="Sweat Blue"></button>
+                  <button type="button" onclick="setBrushColor('#65a30d')" class="w-6 h-6 rounded-full bg-lime-600 border-2 border-white shadow cursor-pointer" title="Germ Green"></button>
+                  <button type="button" onclick="setBrushColor('#1e293b')" class="w-6 h-6 rounded-full bg-slate-800 border-2 border-white shadow cursor-pointer" title="Outline Black"></button>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <button type="button" onclick="stampQuickIcon('sweat')" class="px-2 py-1 rounded bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold cursor-pointer">+ 💦 Sweat</button>
+                  <button type="button" onclick="stampQuickIcon('germ')" class="px-2 py-1 rounded bg-lime-100 hover:bg-lime-200 text-lime-900 font-bold cursor-pointer">+ 🦠 Germ</button>
+                  <button type="button" onclick="clearSketchCanvas()" class="px-2 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold cursor-pointer">Clear</button>
+                </div>
+              </div>
+              <canvas id="visualizing-canvas" class="w-full h-48 rounded-xl bg-stone-50 border border-dashed border-slate-300 touch-none cursor-crosshair"></canvas>
+            </div>
+
+            <!-- Words From Text Box -->
+            <div class="lg:col-span-5 space-y-3">
+              <label for="input-visualizing" class="block text-sm font-extrabold text-slate-900">
+                What words from the text made you draw this picture?
+              </label>
+              <textarea id="input-visualizing" rows="4" placeholder="Example: The words 'sweat cools us down', 'widen blood vessels', and 'keeps bad stuff out like germs and dirt' made me picture..."
+                class="w-full p-3.5 rounded-xl border-2 border-amber-200 focus:border-amber-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <span id="status-visualizing" class="text-xs font-bold text-slate-500">Not saved yet</span>
+                <button onclick="checkWrittenResponse('visualizing')"
+                  class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer">
+                  ✓ Save Drawing &amp; Words
+                </button>
+              </div>
+              <div id="feedback-visualizing" class="hidden p-3 rounded-xl bg-white border border-emerald-300 text-xs text-slate-700">
+                <strong class="text-emerald-700">✓ Visualizing Saved!</strong> Strong science readers connect descriptive phrases (like <em>"2 mm thick," "sweat cools us down,"</em> or <em>"keeps germs and dirt out"</em>) to mental images.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Questions 1 & 2 Grid (From Page 2 of PDF) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Question 1 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">1. Why is the integumentary system important? What are its functions?</h3>
+              <button onclick="speakText('Question 1: Why is the integumentary system important? What are its functions? Use information from the text to support your answer.')"
+                class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">🔊</button>
+            </div>
+            <textarea id="input-q1" rows="3" placeholder="Use information from the text to support your answer..."
+              class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-amber-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <span id="status-q1" class="text-xs font-bold text-slate-500">Not checked</span>
+              <button onclick="checkWrittenResponse('q1')"
+                class="px-3.5 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold shadow transition cursor-pointer">
+                ✓ Check Answer
+              </button>
+            </div>
+            <div id="feedback-q1" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-slate-800">
+              <strong class="text-emerald-800">✓ Key Text Evidence:</strong> It is important because it <strong>protects our bodies</strong> from germs and dirt that cause infection, <strong>excretes wastes</strong>, <strong>regulates body temperature</strong> (via sweat and widening/narrowing blood vessels), and lets us <strong>sense our environment</strong> (pain, pressure, and temperature).
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">2. How does the skin allow us to sense the environment around us?</h3>
+              <button onclick="speakText('Question 2: How does the skin allow us to sense the environment around us? Use information from the text to support your answer.')"
+                class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">🔊</button>
+            </div>
+            <textarea id="input-q2" rows="3" placeholder="Use information from the text to support your answer..."
+              class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-amber-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <span id="status-q2" class="text-xs font-bold text-slate-500">Not checked</span>
+              <button onclick="checkWrittenResponse('q2')"
+                class="px-3.5 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold shadow transition cursor-pointer">
+                ✓ Check Answer
+              </button>
+            </div>
+            <div id="feedback-q2" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-slate-800">
+              <strong class="text-emerald-800">✓ Key Text Evidence:</strong> The skin contains <strong>sensory receptors</strong> that detect <strong>pain, pressure, and temperature</strong> and send signals to the brain so we can react (such as moving away from something hot). Hands, feet, and lips have extra receptors!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7: TRUE OR FALSE ASSESSMENT (5 QUESTIONS)         -->
+    <!-- ========================================================= -->
+    <section id="section-quiz" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-emerald-200">Part 7 • Knowledge Check</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">True or False Assessment</h2>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-0.5">Circle whether each statement is True or False based on the Integumentary System text.</p>
+        </div>
+        <div class="bg-white/15 px-4 py-2 rounded-xl border border-white/25 text-right">
+          <div class="text-xs text-emerald-100">Quiz Score</div>
+          <div id="quiz-score-display" class="text-lg font-extrabold">0 / 5 (0%)</div>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="p-6 space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 text-center border-t border-slate-800 mt-10">
+    <p class="font-semibold text-slate-300">Grade 8 Science • Curriculum Connection B.3 — Human Integumentary System</p>
+    <p class="mt-1">Interactive Classroom Resource • Natural Female Web Speech TTS (Pitch 1.15) &amp; Local Progress Tracking</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC: TTS, SIMULATIONS, SKETCH PAD & QUIZ     -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. NATURAL FEMALE VOICE TTS ENGINE (PITCH 1.15 + INSTANT UNLOCK)
+    // ---------------------------------------------------------
+    const PREFERRED_FEMALE_VOICES = [
+      'Zira',
+      'Samantha',
+      'Google UK English Female',
+      'Victoria',
+      'Jenny',
+      'Aria',
+      'Karen',
+      'Moira',
+      'Tessa',
+      'Ava',
+      'Female'
+    ];
+
+    let selectedFemaleVoice = null;
+    let audioUnlocked = false;
+    let webAudioCtx = null;
+
+    function resolveBestFemaleVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+
+      for (const targetName of PREFERRED_FEMALE_VOICES) {
+        const match = voices.find(v =>
+          v.name && v.name.toLowerCase().includes(targetName.toLowerCase())
+        );
+        if (match) {
+          selectedFemaleVoice = match;
+          updateVoiceBadge(match.name);
+          return match;
+        }
+      }
+
+      const enFallback = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) || voices[0];
+      if (enFallback) {
+        selectedFemaleVoice = enFallback;
+        updateVoiceBadge(enFallback.name);
+      }
+      return selectedFemaleVoice;
+    }
+
+    function updateVoiceBadge(voiceName) {
+      const nameEl = document.getElementById('active-voice-name');
+      if (nameEl && voiceName) {
+        nameEl.textContent = voiceName.replace(/Microsoft |Google |Apple /g, '');
+        nameEl.title = voiceName;
+      }
+    }
+
+    function unlockAudioOnFirstInteraction() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          if (!webAudioCtx) webAudioCtx = new AudioContextClass();
+          if (webAudioCtx.state === 'suspended') {
+            webAudioCtx.resume();
+          }
+          const buffer = webAudioCtx.createBuffer(1, 1, 22050);
+          const source = webAudioCtx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(webAudioCtx.destination);
+          source.start(0);
+        }
+      } catch (e) {}
+
+      if ('speechSynthesis' in window) {
+        resolveBestFemaleVoice();
+        try {
+          const primer = new SpeechSynthesisUtterance(' ');
+          primer.volume = 0;
+          primer.rate = 10;
+          if (selectedFemaleVoice) primer.voice = selectedFemaleVoice;
+          window.speechSynthesis.speak(primer);
+        } catch (e) {}
+      }
+
+      const dot = document.getElementById('audio-unlock-dot');
+      if (dot) {
+        dot.classList.remove('bg-amber-400');
+        dot.classList.add('bg-emerald-400');
+      }
+    }
+
+    document.addEventListener('pointerdown', unlockAudioOnFirstInteraction, { once: true, passive: true });
+    document.addEventListener('click', unlockAudioOnFirstInteraction, { once: true, passive: true });
+    document.addEventListener('keydown', unlockAudioOnFirstInteraction, { once: true, passive: true });
+
+    if ('speechSynthesis' in window) {
+      resolveBestFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = resolveBestFemaleVoice;
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const wave = document.getElementById('tts-wave');
+      const label = document.getElementById('global-tts-label');
+      const icon = document.getElementById('global-tts-icon');
+      if (wave) { wave.classList.add('hidden'); wave.classList.remove('inline-flex'); }
+      if (label) label.textContent = 'Read Lesson';
+      if (icon) icon.textContent = '🔊';
+    }
+
+    function speakText(text) {
+      unlockAudioOnFirstInteraction();
+      if (!('speechSynthesis' in window)) {
+        showToast('⚠️', 'Text-to-Speech is not supported in this browser.');
+        return;
+      }
+      stopSpeech();
+
+      if (!selectedFemaleVoice) resolveBestFemaleVoice();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (selectedFemaleVoice) {
+        utterance.voice = selectedFemaleVoice;
+      }
+      utterance.pitch = 1.15;
+      utterance.rate = 0.96;
+
+      const wave = document.getElementById('tts-wave');
+      const label = document.getElementById('global-tts-label');
+      const icon = document.getElementById('global-tts-icon');
+
+      utterance.onstart = () => {
+        if (wave) { wave.classList.remove('hidden'); wave.classList.add('inline-flex'); }
+        if (label) label.textContent = 'Stop Audio';
+        if (icon) icon.textContent = '⏹️';
+      };
+      utterance.onend = () => stopSpeech();
+      utterance.onerror = () => stopSpeech();
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleGlobalSpeech() {
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopSpeech();
+      } else {
+        speakText(overviewSpeechText);
+      }
+    }
+
+    function testFemaleVoice() {
+      const vName = selectedFemaleVoice ? selectedFemaleVoice.name : 'Default Female Voice';
+      speakText(`Hello Grade 8 scientists! I am your integumentary system guide, speaking with ${vName} at pitch 1.15. Click any skin layer, simulation, or question to begin!`);
+    }
+
+    // ---------------------------------------------------------
+    // 2. CURRICULUM CONTENT DATA (INTEGUMENTARY SYSTEM B.3)
+    // ---------------------------------------------------------
+    const overviewSpeechText =
+      "What is the Integumentary System? The integumentary system is the external covering of the body, including the skin, hair, nails, and sweat glands. " +
+      "It is responsible for excreting wastes and regulating the temperature of our bodies. Our integumentary system also has sensory receptors throughout the system to allow us to sense pain, pressure, and temperature. " +
+      "Protection: One of the basic functions of the skin is to protect our bodies. The skin around our body is on average 2 millimeters thick. " +
+      "The soles of our feet have a much thicker layer of skin than our eyelids because our feet need more protection as they are constantly in contact with rough and hard surfaces. " +
+      "The skin keeps bad stuff out of our bodies, like germs and dirt that can cause infection. " +
+      "Sense of Touch: Some parts of our skin have more sensory receptors than others. Our hands, feet, and lips have more receptors than our arms and legs. " +
+      "Temperature Control: When we get too hot, our skin sweats, which cools us down, and widens blood vessels. When we get too cold, our body narrows blood vessels to help warm us up.";
+
+    const componentDetails = {
+      skin: "🧴 Skin: The body's largest organ (~2 mm thick on average), forming a waterproof shield against germs and dirt while housing sensory receptors and blood vessels.",
+      hair: "💇‍♀️ Hair: Grows out of follicles in the dermis to trap warmth, protect the scalp from sunburn, and filter dust particles around eyes and nostrils.",
+      nails: "💅 Nails: Hard protective plates at the tips of fingers and toes that guard delicate nerve endings and help us grip small objects.",
+      sweat: "💦 Sweat Glands: Coiled glands in the dermis that excrete water, salts, and wastes onto the skin surface so evaporation cools the body down."
+    };
+
+    const skinStructuresData = {
+      epidermis: {
+        title: "Epidermis (Outer Layer)",
+        tag: "Layer 1 • Waterproof Shield",
+        badgeClass: "bg-orange-100 text-orange-900",
+        cardBorder: "border-orange-300 bg-orange-50/40",
+        speech: "Epidermis. The epidermis is the outermost layer of skin that you can see and touch. It acts as a tough waterproof barrier that keeps germs and dirt out of the body, and is much thicker on the soles of our feet than on our eyelids.",
+        html: `
+          <p class="text-slate-800 font-medium">The <strong class="text-orange-800">epidermis</strong> is the outer layer of skin that directly faces the outside world.</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>Forms a tight, protective shield blocking <strong>germs and dirt</strong> from causing infection.</li>
+            <li>Constantly renews itself by shedding dead outer skin cells and making fresh cells underneath.</li>
+            <li>Much thicker on the <strong>soles of your feet</strong> than on your delicate <strong>eyelids</strong>.</li>
+          </ul>
+        `
+      },
+      dermis: {
+        title: "Dermis (Middle Layer)",
+        tag: "Layer 2 • Living Support Layer",
+        badgeClass: "bg-pink-100 text-pink-900",
+        cardBorder: "border-pink-300 bg-pink-50/40",
+        speech: "Dermis. Located right beneath the epidermis, the dermis is the thick middle layer of skin containing blood vessels, sweat glands, oil glands, hair follicles, and sensory receptors for pain, pressure, and temperature.",
+        html: `
+          <p class="text-slate-800 font-medium">Located directly under the epidermis, the <strong class="text-pink-800">dermis</strong> is the thick, strong middle layer where most skin structures live.</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>Contains <strong>sensory receptors</strong> that detect pain, pressure, and temperature.</li>
+            <li>Houses <strong>blood vessels</strong>, <strong>sweat glands</strong>, <strong>oil glands</strong>, and <strong>hair follicles</strong>.</li>
+            <li>Gives skin its strength and elasticity so it stretches and bounces back.</li>
+          </ul>
+        `
+      },
+      fatty: {
+        title: "Fatty Tissue (Subcutaneous Layer)",
+        tag: "Layer 3 • Insulation & Cushioning",
+        badgeClass: "bg-yellow-100 text-yellow-900",
+        cardBorder: "border-yellow-300 bg-yellow-50/40",
+        speech: "Fatty Tissue. Found at the bottom beneath the dermis, fatty tissue insulates the body to keep heat in, cushions muscles and bones against bumps, and stores energy.",
+        html: `
+          <p class="text-slate-800 font-medium">Sitting beneath the dermis, <strong class="text-yellow-800">fatty tissue</strong> connects skin to underlying muscles and bones.</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>Acts as natural <strong>thermal insulation</strong> to help keep body heat inside.</li>
+            <li>Provides soft <strong>shock-absorbing padding</strong> to protect internal organs and bones.</li>
+          </ul>
+        `
+      },
+      melanocytes: {
+        title: "Melanocytes",
+        tag: "Pigment & UV Protection Cells",
+        badgeClass: "bg-amber-100 text-amber-950",
+        cardBorder: "border-amber-300 bg-amber-50/40",
+        speech: "Melanocytes. Melanocytes are specialized cells at the base of the epidermis that produce melanin, the natural pigment that gives skin its color and helps protect deeper cells from ultraviolet rays.",
+        html: `
+          <p class="text-slate-800 font-medium"><strong class="text-amber-900">Melanocytes</strong> are specialized pigment-producing cells located along the bottom of the epidermis.</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>Produce <strong>melanin</strong>, which determines human skin tone and freckles.</li>
+            <li>Absorbs harmful ultraviolet (UV) sunlight to protect living skin cells beneath.</li>
+          </ul>
+        `
+      },
+      vessels: {
+        title: "Blood Vessels",
+        tag: "Thermoregulation & Nutrient Delivery",
+        badgeClass: "bg-rose-100 text-rose-900",
+        cardBorder: "border-rose-300 bg-rose-50/40",
+        speech: "Blood Vessels. Blood vessels in the dermis bring oxygen and nutrients to skin cells and control body temperature by widening when we are too hot and narrowing when we are too cold.",
+        html: `
+          <p class="text-slate-800 font-medium"><strong class="text-rose-800">Blood vessels</strong> wind through the dermis to nourish skin cells and control heat loss.</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li><strong>Too Hot:</strong> Vessels <strong>widen</strong> so more warm blood flows near the skin surface to cool off.</li>
+            <li><strong>Too Cold:</strong> Vessels <strong>narrow</strong> to keep warm blood deeper inside the body.</li>
+          </ul>
+        `
+      },
+      follicle: {
+        title: "Hair Follicle",
+        tag: "Hair Root & Growth Pocket",
+        badgeClass: "bg-stone-200 text-stone-900",
+        cardBorder: "border-stone-400 bg-stone-100/70",
+        speech: "Hair Follicle. A hair follicle is a tiny pocket in the dermis from which each strand of hair grows. Hair helps trap warmth and protect the skin.",
+        html: `
+          <p class="text-slate-800 font-medium">A <strong class="text-stone-900">hair follicle</strong> is a tube-like pocket extending from the epidermis deep into the dermis.</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>Anchors the hair root and grows new hair strands outward through the skin.</li>
+            <li>Tiny nerve endings around follicles let you feel even a light breeze or insect landing on your arm.</li>
+          </ul>
+        `
+      },
+      oil: {
+        title: "Oil Gland (Sebaceous Gland)",
+        tag: "Waterproofing & Skin Softener",
+        badgeClass: "bg-amber-100 text-amber-900",
+        cardBorder: "border-amber-300 bg-amber-50/50",
+        speech: "Oil Gland. Attached to hair follicles in the dermis, oil glands release natural oils that keep skin and hair soft, flexible, and waterproof.",
+        html: `
+          <p class="text-slate-800 font-medium"><strong class="text-amber-800">Oil glands</strong> sit beside hair follicles in the dermis and release natural skin oil (sebum).</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>Keeps the outer epidermis and hair soft, smooth, and water-resistant so skin doesn't crack.</li>
+          </ul>
+        `
+      },
+      sweat: {
+        title: "Sweat Gland",
+        tag: "Cooling & Waste Excretion",
+        badgeClass: "bg-sky-100 text-sky-900",
+        cardBorder: "border-sky-300 bg-sky-50/50",
+        speech: "Sweat Gland. Sweat glands are coiled tubes in the dermis that release sweat onto the skin surface through pores. Sweat cools our bodies down when we get too hot and helps excrete wastes.",
+        html: `
+          <p class="text-slate-800 font-medium"><strong class="text-sky-800">Sweat glands</strong> are coiled structures in the dermis connected to tiny surface pores.</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>Releases <strong>sweat</strong> when we get too hot—as sweat evaporates, it pulls heat away and <strong>cools us down</strong>.</li>
+            <li>Helps <strong>excrete wastes</strong> (water, salts, and small waste molecules) from the body.</li>
+          </ul>
+        `
+      }
+    };
+
+    // ---------------------------------------------------------
+    // 3. FILL-IN-THE-BLANK DATA (8 QUESTIONS)
+    // ---------------------------------------------------------
+    const fitbQuestions = [
+      {
+        id: 1,
+        prefix: "The ",
+        suffix: " system is the external covering of the body, including the skin, hair, nails, and sweat glands.",
+        answer: "integumentary",
+        hint: "The title of this science unit — starts with 'i'."
+      },
+      {
+        id: 2,
+        prefix: "The skin around our body is on average ",
+        suffix: " mm thick.",
+        answer: "2",
+        hint: "A single-digit number mentioned in the Protection paragraph."
+      },
+      {
+        id: 3,
+        prefix: "The soles of our feet have thicker skin than our ",
+        suffix: " because our feet contact rough and hard surfaces.",
+        answer: "eyelids",
+        hint: "The thin skin covering your eyes when you blink."
+      },
+      {
+        id: 4,
+        prefix: "The skin keeps bad stuff out of our bodies, like ",
+        suffix: " and dirt that can cause infection.",
+        answer: "germs",
+        hint: "Microscopic bacteria/viruses shown in the green cartoon on Page 1."
+      },
+      {
+        id: 5,
+        prefix: "Sensory ",
+        suffix: " in the skin allow us to sense pain, pressure, and temperature.",
+        answer: "receptors",
+        hint: "Hands, feet, and lips have more of these than arms and legs."
+      },
+      {
+        id: 6,
+        prefix: "When we get too hot, our skin releases ",
+        suffix: ", which cools us down as it evaporates.",
+        answer: "sweat",
+        hint: "Watery fluid produced by sweat glands."
+      },
+      {
+        id: 7,
+        prefix: "When we get too hot, the skin can ",
+        suffix: " blood vessels to bring more blood near the skin where it can cool off.",
+        answer: "widen",
+        hint: "Opposite of narrow — opens wider."
+      },
+      {
+        id: 8,
+        prefix: "When we get too cold, our body can ",
+        suffix: " blood vessels to help warm us up.",
+        answer: "narrow",
+        hint: "Opposite of widen — makes the blood vessels smaller."
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 4. MATCHING ACTIVITY DATA (7 PAIRS)
+    // ---------------------------------------------------------
+    const matchingPairs = [
+      {
+        id: "m1",
+        term: "Epidermis",
+        definition: "Outermost protective layer of skin that blocks germs and dirt from entering the body."
+      },
+      {
+        id: "m2",
+        term: "Dermis",
+        definition: "Thick middle skin layer containing blood vessels, sweat glands, oil glands, and hair follicles."
+      },
+      {
+        id: "m3",
+        term: "Fatty Tissue",
+        definition: "Bottom subcutaneous layer that insulates body heat and cushions muscles and bones."
+      },
+      {
+        id: "m4",
+        term: "Sweat Gland",
+        definition: "Coiled gland that excretes wastes and releases sweat to cool the body down when hot."
+      },
+      {
+        id: "m5",
+        term: "Blood Vessels",
+        definition: "Widen near the skin to cool us down when hot, and narrow to warm us up when cold."
+      },
+      {
+        id: "m6",
+        term: "Sensory Receptors",
+        definition: "Detect pain, pressure, and temperature; found in highest numbers on hands, feet, and lips."
+      },
+      {
+        id: "m7",
+        term: "Melanocytes",
+        definition: "Specialized cells in the epidermis that produce melanin pigment for UV protection."
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 5. TRUE OR FALSE QUIZ DATA (5 QUESTIONS FROM PDF PAGE 2)
+    // ---------------------------------------------------------
+    const quizQuestions = [
+      {
+        id: 1,
+        statement: 'The skin is always 2mm thick throughout the body',
+        answer: false,
+        explanation: 'False! The skin is on average 2mm thick, but it varies—for example, the soles of our feet have much thicker skin than our eyelids.'
+      },
+      {
+        id: 2,
+        statement: 'The foot has thicker skin than our eyelids',
+        answer: true,
+        explanation: 'True! The soles of our feet have a much thicker layer of skin than our eyelids because our feet constantly contact rough and hard surfaces.'
+      },
+      {
+        id: 3,
+        statement: 'Sweat helps keep us warm',
+        answer: false,
+        explanation: 'False! Sweat cools us down when we get too hot. Narrowing blood vessels (and fatty tissue insulation) helps keep us warm.'
+      },
+      {
+        id: 4,
+        statement: 'The integumentary system is made up of the skin, sweat, hair, and nails',
+        answer: true,
+        explanation: 'True! The integumentary system is the external covering of the body, including the skin, hair, nails, and sweat glands.'
+      },
+      {
+        id: 5,
+        statement: 'The skin protects us from germs',
+        answer: true,
+        explanation: 'True! One of the basic functions of the skin is to keep bad stuff out of our bodies, like germs and dirt that can cause infection.'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 6. STUDENT PROGRESS STATE (PERSISTED IN LOCALSTORAGE)
+    // ---------------------------------------------------------
+    const STORAGE_KEY = 'sci8_integumentary_progress_v1';
+
+    let progressState = {
+      exploredItems: [],
+      fitbAnswers: {},
+      matchedIds: [],
+      shuffledRightOrder: [],
+      writtenCompleted: { visualizing: false, q1: false, q2: false },
+      writtenTexts: { visualizing: '', q1: '', q2: '' },
+      quizAnswers: {}
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          progressState = {
+            exploredItems: Array.isArray(parsed.exploredItems) ? parsed.exploredItems : [],
+            fitbAnswers: parsed.fitbAnswers || {},
+            matchedIds: Array.isArray(parsed.matchedIds) ? parsed.matchedIds : [],
+            shuffledRightOrder: Array.isArray(parsed.shuffledRightOrder) ? parsed.shuffledRightOrder : [],
+            writtenCompleted: parsed.writtenCompleted || { visualizing: false, q1: false, q2: false },
+            writtenTexts: parsed.writtenTexts || { visualizing: '', q1: '', q2: '' },
+            quizAnswers: parsed.quizAnswers || {}
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function markExplored(itemKey, toastMsg) {
+      if (!progressState.exploredItems.includes(itemKey)) {
+        progressState.exploredItems.push(itemKey);
+        saveProgress();
+        if (toastMsg) showToast('🧬', toastMsg);
+      }
+    }
+
+    function resetProgress() {
+      progressState = {
+        exploredItems: [],
+        fitbAnswers: {},
+        matchedIds: [],
+        shuffledRightOrder: [],
+        writtenCompleted: { visualizing: false, q1: false, q2: false },
+        writtenTexts: { visualizing: '', q1: '', q2: '' },
+        quizAnswers: {}
+      };
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      ['visualizing', 'q1', 'q2'].forEach(key => {
+        const inp = document.getElementById('input-' + key);
+        const fb = document.getElementById('feedback-' + key);
+        const st = document.getElementById('status-' + key);
+        if (inp) inp.value = '';
+        if (fb) fb.classList.add('hidden');
+        if (st) {
+          st.textContent = key === 'visualizing' ? 'Not saved yet' : 'Not checked';
+          st.className = 'text-xs font-bold text-slate-500';
+        }
+      });
+      clearSketchCanvas();
+      renderFillInBlanks();
+      resetMatchingGame(true);
+      renderQuiz();
+      updateProgressUI();
+      showToast('🔄', 'All student progress has been reset.');
+    }
+
+    function updateProgressUI() {
+      const exploredCount = progressState.exploredItems.length;
+
+      let fitbCorrect = 0;
+      fitbQuestions.forEach(q => {
+        const val = (progressState.fitbAnswers[q.id] || '').trim().toLowerCase();
+        if (val === q.answer.toLowerCase()) fitbCorrect++;
+      });
+
+      const matchedCount = progressState.matchedIds.length;
+      const writtenCount = Object.values(progressState.writtenCompleted).filter(Boolean).length;
+
+      let quizCorrect = 0;
+      quizQuestions.forEach(q => {
+        if (progressState.quizAnswers[q.id] === q.answer) quizCorrect++;
+      });
+
+      document.getElementById('counter-labs').textContent = `${exploredCount} / 9`;
+      document.getElementById('counter-fitb').textContent = `${fitbCorrect} / 8`;
+      document.getElementById('counter-matching').textContent = `${matchedCount} / 7`;
+      document.getElementById('counter-written').textContent = `${writtenCount} / 3`;
+      document.getElementById('counter-quiz').textContent = `${quizCorrect} / 5`;
+
+      const skinKeys = ['epidermis', 'dermis', 'fatty', 'melanocytes', 'vessels', 'follicle', 'oil', 'sweat'];
+      let skinExplored = 0;
+      skinKeys.forEach(k => {
+        const chk = document.getElementById('chk-' + k);
+        const done = progressState.exploredItems.includes(k);
+        if (done) skinExplored++;
+        if (chk) {
+          chk.textContent = done ? '✓' : '○';
+          chk.className = done ? 'font-extrabold text-emerald-600' : 'text-slate-400';
+        }
+      });
+      document.getElementById('anatomy-badge-count').textContent = `${skinExplored} of 8`;
+
+      document.getElementById('fitb-score-display').textContent = `${fitbCorrect} / 8`;
+      document.getElementById('matching-score-display').textContent = `${matchedCount} / 7`;
+      document.getElementById('written-badge-count').textContent = `${writtenCount} of 3`;
+      const quizPct = Math.round((quizCorrect / 5) * 100);
+      document.getElementById('quiz-score-display').textContent = `${quizCorrect} / 5 (${quizPct}%)`;
+
+      const totalPoints = exploredCount + fitbCorrect + matchedCount + writtenCount + quizCorrect;
+      const totalPercent = Math.round((totalPoints / 32) * 100);
+      document.getElementById('mastery-bar').style.width = `${totalPercent}%`;
+      document.getElementById('mastery-percent').textContent = `${totalPercent}%`;
+
+      const rankEl = document.getElementById('student-rank');
+      if (totalPercent === 100) rankEl.textContent = '🏆 Skin Specialist';
+      else if (totalPercent >= 75) rankEl.textContent = '🔬 Dermis Expert';
+      else if (totalPercent >= 40) rankEl.textContent = '🧪 Lab Explorer';
+      else rankEl.textContent = '🌱 Novice';
+    }
+
+    // ---------------------------------------------------------
+    // 7. INTERACTIVE LABS (COMPONENTS, THICKNESS, GERMS, SKIN, THERMO)
+    // ---------------------------------------------------------
+    let currentSelectedSkinPart = null;
+
+    function showComponentDetail(key) {
+      const box = document.getElementById('component-detail-box');
+      if (box && componentDetails[key]) {
+        box.textContent = componentDetails[key];
+        speakText(componentDetails[key]);
+      }
+    }
+
+    function compareThickness(zone) {
+      const label = document.getElementById('thickness-label');
+      const reason = document.getElementById('thickness-reason');
+      const bar = document.getElementById('thickness-visual-bar');
+      if (!label || !reason || !bar) return;
+
+      if (zone === 'eyelid') {
+        label.textContent = '👁️ Eyelids (~0.5 mm — Thinnest)';
+        reason.textContent = 'Allows fast blinking & light flexibility';
+        bar.style.width = '18%';
+      } else if (zone === 'sole') {
+        label.textContent = '🦶 Soles of Feet (~4.0+ mm — Thickest)';
+        reason.textContent = 'Extra armor for rough & hard ground!';
+        bar.style.width = '96%';
+      } else {
+        label.textContent = '💪 Average Body Skin (~2.0 mm)';
+        reason.textContent = 'Balanced protection & flexibility';
+        bar.style.width = '50%';
+      }
+    }
+
+    function testGermShield(mode) {
+      const gap = document.getElementById('epidermis-scrape-gap');
+      const status = document.getElementById('germ-inside-status');
+      const caption = document.getElementById('germ-shield-caption');
+      const animLayer = document.getElementById('germ-anim-layer');
+      if (!gap || !status || !caption || !animLayer) return;
+
+      animLayer.innerHTML = '';
+
+      if (mode === 'intact') {
+        gap.classList.add('hidden');
+        status.textContent = '✅ Safe & Clean! 0 Germs Entered.';
+        status.setAttribute('fill', '#6ee7b7');
+        caption.textContent = '🛡️ Intact Skin Shield: Unbroken epidermis cells lock tightly together, bouncing germs and dirt off the surface!';
+
+        const germ = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        germ.setAttribute('r', '8');
+        germ.setAttribute('fill', '#84cc16');
+        germ.setAttribute('stroke', '#ffffff');
+        germ.setAttribute('stroke-width', '1.5');
+        const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+        anim.setAttribute('dur', '1.1s');
+        anim.setAttribute('fill', 'freeze');
+        anim.setAttribute('path', 'M 190 35 L 190 95 L 245 45');
+        germ.appendChild(anim);
+        animLayer.appendChild(germ);
+      } else {
+        gap.classList.remove('hidden');
+        status.textContent = '⚠️ Germs Entered Cut! Infection Risk!';
+        status.setAttribute('fill', '#fca5a5');
+        caption.textContent = '🩹 Cut / Scraped Skin: When the epidermis barrier is broken, germs and dirt can slip inside—that is why cleaning cuts and wearing a bandage protects you!';
+
+        const germ = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        germ.setAttribute('r', '8');
+        germ.setAttribute('fill', '#84cc16');
+        germ.setAttribute('stroke', '#ef4444');
+        germ.setAttribute('stroke-width', '2');
+        const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+        anim.setAttribute('dur', '1.2s');
+        anim.setAttribute('fill', 'freeze');
+        anim.setAttribute('path', 'M 190 35 L 190 152');
+        germ.appendChild(anim);
+        animLayer.appendChild(germ);
+      }
+      markExplored('germShield', 'Explored the Germ & Dirt Barrier Defense Lab!');
+    }
+
+    function selectSkinPart(partKey) {
+      const data = skinStructuresData[partKey];
+      if (!data) return;
+      currentSelectedSkinPart = partKey;
+
+      document.querySelectorAll('.skin-hotspot').forEach(el => el.classList.remove('active-part'));
+      const activeSvg = document.getElementById('svg-part-' + partKey);
+      if (activeSvg) activeSvg.classList.add('active-part');
+
+      document.querySelectorAll('.skin-tab').forEach(btn => btn.classList.remove('ring-2', 'ring-slate-900', 'scale-[1.02]'));
+      const activeBtn = document.getElementById('btn-skin-' + partKey);
+      if (activeBtn) activeBtn.classList.add('ring-2', 'ring-slate-900', 'scale-[1.02]');
+
+      const card = document.getElementById('skin-detail-card');
+      card.className = `rounded-2xl border-2 p-5 sm:p-6 shadow-sm transition-all ${data.cardBorder}`;
+      const tagEl = document.getElementById('skin-part-tag');
+      tagEl.textContent = data.tag;
+      tagEl.className = `inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${data.badgeClass}`;
+      document.getElementById('skin-part-title').textContent = data.title;
+      document.getElementById('skin-part-body').innerHTML = data.html;
+
+      markExplored(partKey, `Inspected ${data.title}! Progress updated.`);
+    }
+
+    function speakCurrentSkinPart() {
+      if (currentSelectedSkinPart && skinStructuresData[currentSelectedSkinPart]) {
+        speakText(skinStructuresData[currentSelectedSkinPart].speech);
+      } else {
+        speakText('Please click one of the 8 structures on the skin diagram first to hear its description.');
+      }
+    }
+
+    function setThermoMode(mode) {
+      const hotEffects = document.getElementById('thermo-hot-effects');
+      const coldEffects = document.getElementById('thermo-cold-effects');
+      const vesselLine = document.getElementById('thermo-vessel-line');
+      const vesselLabel = document.getElementById('thermo-vessel-label');
+      const expBox = document.getElementById('thermo-explanation-box');
+      if (!hotEffects || !coldEffects || !vesselLine || !vesselLabel || !expBox) return;
+
+      if (mode === 'hot') {
+        hotEffects.classList.remove('hidden');
+        coldEffects.classList.add('hidden');
+        vesselLine.setAttribute('stroke-width', '20');
+        vesselLabel.textContent = 'WIDENED Blood Vessels (More blood near skin to cool off)';
+        expBox.innerHTML = '☀️ <strong>Too Hot Mode:</strong> When we get too hot, our skin <strong>sweats</strong>, which cools us down. It also <strong>widens</strong> the skin\'s blood vessels to get more blood near the skin where it can cool off!';
+      } else {
+        hotEffects.classList.add('hidden');
+        coldEffects.classList.remove('hidden');
+        vesselLine.setAttribute('stroke-width', '6');
+        vesselLabel.textContent = 'NARROWED Blood Vessels (Keeps warm blood deep inside)';
+        expBox.innerHTML = '❄️ <strong>Too Cold Mode:</strong> When we get too cold, our sweat glands pause and our body <strong>narrows</strong> the skin\'s blood vessels so less heat escapes at the surface, helping warm us up!';
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 8. FILL-IN-THE-BLANK INTERACTIVE ACTIVITY (8 QUESTIONS)
+    // ---------------------------------------------------------
+    let activeFitbInputId = 1;
+
+    function renderFillInBlanks() {
+      const bankContainer = document.getElementById('fitb-word-bank');
+      const listContainer = document.getElementById('fitb-questions-list');
+      if (!bankContainer || !listContainer) return;
+
+      const usedWords = Object.values(progressState.fitbAnswers).map(w => (w || '').trim().toLowerCase());
+      const displayWords = ['sweat', 'eyelids', 'integumentary', 'narrow', 'germs', 'receptors', '2', 'widen'];
+
+      bankContainer.innerHTML = displayWords.map(word => {
+        const isUsed = usedWords.includes(word.toLowerCase());
+        return `
+          <button type="button" onclick="fillWordFromBank('${word}')"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
+              isUsed
+                ? 'bg-slate-200 text-slate-500 border-slate-300 line-through'
+                : 'bg-white hover:bg-sky-600 hover:text-white text-sky-950 border-sky-300 shadow-sm'
+            }">
+            ${word}
+          </button>
+        `;
+      }).join('');
+
+      listContainer.innerHTML = fitbQuestions.map(q => {
+        const savedVal = progressState.fitbAnswers[q.id] || '';
+        const isCorrect = savedVal.trim().toLowerCase() === q.answer.toLowerCase();
+        const isWrong = savedVal.trim().length > 0 && !isCorrect;
+
+        const borderClass = isCorrect
+          ? 'border-emerald-400 bg-emerald-50/60'
+          : isWrong
+            ? 'border-rose-300 bg-rose-50/50'
+            : activeFitbInputId === q.id
+              ? 'border-sky-500 bg-sky-50/40 ring-2 ring-sky-200'
+              : 'border-slate-200 bg-slate-50/70';
+
+        const fullSentenceSpeech = `${q.prefix} blank ${q.suffix}`;
+
+        return `
+          <div onclick="setActiveFitb(${q.id})" class="p-4 rounded-2xl border-2 transition ${borderClass}">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold">#${q.id}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="event.stopPropagation(); speakText('${fullSentenceSpeech.replace(/"/g, '')}')"
+                  class="text-xs font-bold text-sky-700 hover:text-sky-900 cursor-pointer" title="Listen to sentence">🔊</button>
+                <button type="button" onclick="event.stopPropagation(); showToast('💡', '${q.hint.replace(/'/g, "\\'")}')"
+                  class="text-xs font-bold text-amber-700 hover:text-amber-900 cursor-pointer" title="Show Hint">💡 Hint</button>
+              </div>
+            </div>
+            <div class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+              ${q.prefix}
+              <input id="fitb-input-${q.id}" type="text" value="${savedVal}"
+                onfocus="setActiveFitb(${q.id})"
+                oninput="handleFitbTyping(${q.id}, this.value)"
+                placeholder="________"
+                class="inline-block w-36 px-2.5 py-1 mx-1 rounded-lg border-2 font-bold text-center text-sm outline-none transition ${
+                  isCorrect
+                    ? 'border-emerald-500 bg-white text-emerald-800'
+                    : isWrong
+                      ? 'border-rose-400 bg-white text-rose-700'
+                      : 'border-sky-300 bg-white text-slate-900 focus:border-sky-600'
+                }" />
+              ${q.suffix}
+            </div>
+            <div class="mt-2 flex items-center justify-between text-xs">
+              <span class="font-bold ${isCorrect ? 'text-emerald-700' : isWrong ? 'text-rose-600' : 'text-slate-400'}">
+                ${isCorrect ? '✓ Correct!' : isWrong ? '✗ Try another word' : 'Tap box or type answer'}
+              </span>
+              ${savedVal ? `<button type="button" onclick="event.stopPropagation(); clearFitb(${q.id})" class="text-slate-400 hover:text-slate-700 underline cursor-pointer">Clear</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setActiveFitb(id) {
+      activeFitbInputId = id;
+    }
+
+    function fillWordFromBank(word) {
+      let targetId = activeFitbInputId;
+      const currentVal = (progressState.fitbAnswers[targetId] || '').trim().toLowerCase();
+      const targetQ = fitbQuestions.find(q => q.id === targetId);
+      if (!targetQ || currentVal === targetQ.answer.toLowerCase()) {
+        const nextOpen = fitbQuestions.find(q => (progressState.fitbAnswers[q.id] || '').trim().toLowerCase() !== q.answer.toLowerCase());
+        if (nextOpen) targetId = nextOpen.id;
+      }
+
+      progressState.fitbAnswers[targetId] = word;
+      saveProgress();
+      renderFillInBlanks();
+
+      const matchedQ = fitbQuestions.find(q => q.id === targetId);
+      if (matchedQ && matchedQ.answer.toLowerCase() === word.toLowerCase()) {
+        showToast('🎉', `Correct! "${word}" fits blank #${targetId}.`);
+        const nextUnanswered = fitbQuestions.find(q => (progressState.fitbAnswers[q.id] || '').trim().toLowerCase() !== q.answer.toLowerCase());
+        if (nextUnanswered) activeFitbInputId = nextUnanswered.id;
+      } else {
+        showToast('🤔', `"${word}" placed in #${targetId} — check if it matches the clue!`);
+      }
+    }
+
+    function handleFitbTyping(id, value) {
+      progressState.fitbAnswers[id] = value;
+      saveProgress();
+      const q = fitbQuestions.find(item => item.id === id);
+      if (q && value.trim().toLowerCase() === q.answer.toLowerCase()) {
+        renderFillInBlanks();
+        showToast('🎉', `Blank #${id} solved!`);
+      }
+    }
+
+    function clearFitb(id) {
+      delete progressState.fitbAnswers[id];
+      activeFitbInputId = id;
+      saveProgress();
+      renderFillInBlanks();
+    }
+
+    function checkAllFillInBlanks() {
+      renderFillInBlanks();
+      let correct = 0;
+      fitbQuestions.forEach(q => {
+        if ((progressState.fitbAnswers[q.id] || '').trim().toLowerCase() === q.answer.toLowerCase()) correct++;
+      });
+      showToast('📊', `Fill-in-the-Blank Score: ${correct} out of 8 correct!`);
+    }
+
+    // ---------------------------------------------------------
+    // 9. INTERACTIVE MATCHING ACTIVITY (7 PAIRS + SVG LINES)
+    // ---------------------------------------------------------
+    let selectedLeftMatchId = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function ensureShuffledMatchingOrder() {
+      if (!progressState.shuffledRightOrder || progressState.shuffledRightOrder.length !== matchingPairs.length) {
+        progressState.shuffledRightOrder = shuffleArray(matchingPairs.map(p => p.id));
+      }
+    }
+
+    function renderMatchingGame() {
+      ensureShuffledMatchingOrder();
+      const leftCol = document.getElementById('matching-left-col');
+      const rightCol = document.getElementById('matching-right-col');
+      if (!leftCol || !rightCol) return;
+
+      leftCol.innerHTML = matchingPairs.map(pair => {
+        const isMatched = progressState.matchedIds.includes(pair.id);
+        const isSelected = selectedLeftMatchId === pair.id;
+
+        const btnStyle = isMatched
+          ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+          : isSelected
+            ? 'bg-purple-600 border-purple-700 text-white shadow-md scale-[1.02]'
+            : 'bg-slate-50 hover:bg-purple-50 border-slate-300 text-slate-900';
+
+        return `
+          <div id="match-left-${pair.id}" onclick="selectMatchingLeft('${pair.id}')"
+            class="p-3.5 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer ${btnStyle}">
+            <span>${pair.term}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="event.stopPropagation(); speakText('${pair.term}')"
+                class="px-1.5 py-0.5 rounded bg-black/10 hover:bg-black/20 text-xs cursor-pointer" title="Listen">🔊</button>
+              <span class="text-xs font-extrabold">${isMatched ? '✓' : '●'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      rightCol.innerHTML = progressState.shuffledRightOrder.map(pairId => {
+        const pair = matchingPairs.find(p => p.id === pairId);
+        if (!pair) return '';
+        const isMatched = progressState.matchedIds.includes(pair.id);
+
+        const btnStyle = isMatched
+          ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+          : 'bg-white hover:bg-purple-50 border-slate-300 text-slate-700';
+
+        return `
+          <div id="match-right-${pair.id}" onclick="selectMatchingRight('${pair.id}')"
+            class="p-3 rounded-2xl border-2 text-xs sm:text-sm font-medium leading-snug flex items-center justify-between gap-2 transition cursor-pointer ${btnStyle}">
+            <span>${pair.definition}</span>
+            <button type="button" onclick="event.stopPropagation(); speakText('${pair.definition.replace(/'/g, "\\'")}')"
+              class="px-1.5 py-0.5 rounded bg-slate-200/70 hover:bg-slate-300 text-xs shrink-0 cursor-pointer" title="Listen">🔊</button>
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(drawMatchingLines);
+    }
+
+    function selectMatchingLeft(id) {
+      if (progressState.matchedIds.includes(id)) {
+        showToast('✓', 'That structure is already matched!');
+        return;
+      }
+      selectedLeftMatchId = id;
+      const pair = matchingPairs.find(p => p.id === id);
+      const banner = document.getElementById('matching-status-banner');
+      if (banner && pair) {
+        banner.innerHTML = `<span>🎯 Selected <strong>${pair.term}</strong> — now tap its matching function on the right!</span>`;
+      }
+      renderMatchingGame();
+    }
+
+    function selectMatchingRight(rightId) {
+      if (progressState.matchedIds.includes(rightId)) {
+        showToast('✓', 'That description is already matched!');
+        return;
+      }
+      if (!selectedLeftMatchId) {
+        showToast('👈', 'First tap a Skin Structure / Term on the left column!');
+        return;
+      }
+
+      if (selectedLeftMatchId === rightId) {
+        progressState.matchedIds.push(rightId);
+        const matchedPair = matchingPairs.find(p => p.id === rightId);
+        selectedLeftMatchId = null;
+        saveProgress();
+        renderMatchingGame();
+        const banner = document.getElementById('matching-status-banner');
+        if (banner && matchedPair) {
+          banner.innerHTML = `<span>🎉 Matched <strong>${matchedPair.term}</strong>! (${progressState.matchedIds.length}/7 complete)</span>`;
+        }
+        showToast('🎉', `Matched ${matchedPair.term}!`);
+      } else {
+        const leftPair = matchingPairs.find(p => p.id === selectedLeftMatchId);
+        showToast('💡', `Not quite! Re-read what ${leftPair ? leftPair.term : 'that structure'} does and try again.`);
+      }
+    }
+
+    function drawMatchingLines() {
+      const svg = document.getElementById('matching-svg-lines');
+      const board = document.getElementById('matching-board');
+      if (!svg || !board) return;
+
+      const svgRect = svg.getBoundingClientRect();
+      if (svgRect.width === 0) return;
+
+      svg.innerHTML = '';
+      progressState.matchedIds.forEach(id => {
+        const leftEl = document.getElementById('match-left-' + id);
+        const rightEl = document.getElementById('match-right-' + id);
+        if (!leftEl || !rightEl) return;
+
+        const lRect = leftEl.getBoundingClientRect();
+        const rRect = rightEl.getBoundingClientRect();
+
+        const x1 = lRect.right - svgRect.left;
+        const y1 = lRect.top + lRect.height / 2 - svgRect.top;
+        const x2 = rRect.left - svgRect.left;
+        const y2 = rRect.top + rRect.height / 2 - svgRect.top;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const midX = (x1 + x2) / 2;
+        path.setAttribute('d', `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#10b981');
+        path.setAttribute('stroke-width', '3.5');
+        path.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(path);
+      });
+    }
+
+    function resetMatchingGame(reshuffle) {
+      progressState.matchedIds = [];
+      selectedLeftMatchId = null;
+      if (reshuffle) {
+        progressState.shuffledRightOrder = shuffleArray(matchingPairs.map(p => p.id));
+      }
+      saveProgress();
+      renderMatchingGame();
+      const banner = document.getElementById('matching-status-banner');
+      if (banner) {
+        banner.innerHTML = `<span>👉 Step 1: Click any <strong>Skin Structure / Term</strong> on the left column to begin pairing.</span>`;
+      }
+    }
+
+    window.addEventListener('resize', drawMatchingLines);
+
+    // ---------------------------------------------------------
+    // 10. VISUALIZING SKETCH CANVAS, WRITTEN TASKS, QUIZ & DOWNLOAD
+    // ---------------------------------------------------------
+    let sketchBrushColor = '#d97706';
+    let isDrawing = false;
+
+    function initSketchCanvas() {
+      const canvas = document.getElementById('visualizing-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 3.5;
+        }
+      }
+      resizeCanvas();
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function startDraw(e) {
+        isDrawing = true;
+        const pos = getCoords(e);
+        ctx.strokeStyle = sketchBrushColor;
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getCoords(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        isDrawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      canvas.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('mouseleave', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+    }
+
+    function setBrushColor(hex) {
+      sketchBrushColor = hex;
+    }
+
+    function clearSketchCanvas() {
+      const canvas = document.getElementById('visualizing-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function stampQuickIcon(type) {
+      const canvas = document.getElementById('visualizing-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.font = '26px sans-serif';
+      const x = 30 + Math.random() * Math.max(40, canvas.width - 80);
+      const y = 35 + Math.random() * Math.max(40, canvas.height - 60);
+      ctx.fillText(type === 'sweat' ? '💦' : '🦠', x, y);
+    }
+
+    function checkWrittenResponse(key) {
+      const inputEl = document.getElementById('input-' + key);
+      const feedbackEl = document.getElementById('feedback-' + key);
+      const statusEl = document.getElementById('status-' + key);
+      if (!inputEl) return;
+
+      const text = inputEl.value.trim();
+      if (text.length < 8) {
+        showToast('✍️', 'Please write a complete sentence before saving your answer!');
+        return;
+      }
+
+      progressState.writtenTexts[key] = text;
+      progressState.writtenCompleted[key] = true;
+      saveProgress();
+
+      if (feedbackEl) feedbackEl.classList.remove('hidden');
+      if (statusEl) {
+        statusEl.textContent = '✓ Saved & Checked';
+        statusEl.className = 'text-xs font-extrabold text-emerald-700';
+      }
+      showToast('🌟', 'Great work! Your response has been saved to your progress counter.');
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = quizQuestions.map(q => {
+        const userAns = progressState.quizAnswers[q.id];
+        const hasAnswered = typeof userAns === 'boolean';
+        const isCorrect = hasAnswered && userAns === q.answer;
+
+        const cardBorder = !hasAnswered
+          ? 'border-slate-200 bg-slate-50/70'
+          : isCorrect
+            ? 'border-emerald-400 bg-emerald-50/70'
+            : 'border-rose-300 bg-rose-50/60';
+
+        const trueBtnClass = hasAnswered && userAns === true
+          ? (q.answer === true
+              ? 'bg-emerald-600 text-white border-emerald-700 shadow'
+              : 'bg-rose-600 text-white border-rose-700 shadow')
+          : 'bg-white hover:bg-emerald-50 text-slate-800 border-slate-300';
+
+        const falseBtnClass = hasAnswered && userAns === false
+          ? (q.answer === false
+              ? 'bg-emerald-600 text-white border-emerald-700 shadow'
+              : 'bg-rose-600 text-white border-rose-700 shadow')
+          : 'bg-white hover:bg-rose-50 text-slate-800 border-slate-300';
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border-2 transition ${cardBorder}">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-start gap-3 flex-1">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-extrabold shrink-0">${q.id}</span>
+                <p class="text-sm sm:text-base font-bold text-slate-900">${q.statement}.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="speakText('${q.statement.replace(/'/g, "\\'")}')"
+                  class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer" title="Read statement">
+                  🔊
+                </button>
+                <button type="button" onclick="answerQuiz(${q.id}, true)"
+                  class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${trueBtnClass}">
+                  True
+                </button>
+                <button type="button" onclick="answerQuiz(${q.id}, false)"
+                  class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${falseBtnClass}">
+                  False
+                </button>
+              </div>
+            </div>
+            ${hasAnswered ? `
+              <div class="mt-3 pt-2.5 border-t border-slate-200/80 text-xs sm:text-sm font-semibold ${isCorrect ? 'text-emerald-800' : 'text-rose-800'} flex items-center justify-between gap-2">
+                <span>${isCorrect ? '✅' : '❌'} ${q.explanation}</span>
+                <button type="button" onclick="speakText('${q.explanation.replace(/'/g, "\\'")}')" class="text-xs underline shrink-0 cursor-pointer">🔊 Listen</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(questionId, selectedBool) {
+      progressState.quizAnswers[questionId] = selectedBool;
+      saveProgress();
+      renderQuiz();
+
+      const q = quizQuestions.find(item => item.id === questionId);
+      if (q) {
+        if (selectedBool === q.answer) {
+          showToast('✅', `Correct on Question #${questionId}!`);
+        } else {
+          showToast('💡', `Review the explanation for Question #${questionId} and try again!`);
+        }
+      }
+    }
+
+    function showToast(icon, message) {
+      let toast = document.getElementById('sci8-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'sci8-toast';
+        toast.className = 'fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-semibold transition-all duration-300';
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `<span class="text-lg shrink-0">${icon}</span><span>${message}</span>`;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+
+      clearTimeout(window._sci8ToastTimer);
+      window._sci8ToastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(12px)';
+      }, 3600);
+    }
+
+    function downloadStandaloneHTML() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'sci8_ub_4_9_integumentary_system.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('📥', 'Downloaded sci8_ub_4_9_integumentary_system.html!');
+      } catch (err) {
+        showToast('⚠️', 'Unable to trigger download in this preview window.');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 11. INITIALIZATION ON PAGE LOAD
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      resolveBestFemaleVoice();
+      initSketchCanvas();
+
+      ['visualizing', 'q1', 'q2'].forEach(key => {
+        if (progressState.writtenTexts[key]) {
+          const inp = document.getElementById('input-' + key);
+          if (inp) inp.value = progressState.writtenTexts[key];
+        }
+        if (progressState.writtenCompleted[key]) {
+          const st = document.getElementById('status-' + key);
+          if (st) {
+            st.textContent = '✓ Saved & Checked';
+            st.className = 'text-xs font-extrabold text-emerald-700';
+          }
+        }
+      });
+
+      renderFillInBlanks();
+      renderMatchingGame();
+      renderQuiz();
+      updateProgressUI();
+
+      const firstExploredPart = ['epidermis', 'dermis', 'fatty', 'melanocytes', 'vessels', 'follicle', 'oil', 'sweat'].find(p =>
+        progressState.exploredItems.includes(p)
+      );
+      if (firstExploredPart) {
+        selectSkinPart(firstExploredPart);
+      }
+    });
+  </script>
+</body>
+</html>
