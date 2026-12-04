@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2 Organization of Living Things | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-light);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #475569;
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #1e1b18;
+      border-color: var(--warning);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #1e293b 70%);
+      border: 1px solid #047857;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: #6ee7b7;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Hierarchy Ladder */
+    .hierarchy-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-pill {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .step-pill.active {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .hierarchy-display {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .hierarchy-display {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .visual-stage {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px dashed #475569;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .stage-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .stage-scale {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .detail-box h3 {
+      font-size: 1.3rem;
+      color: #6ee7b7;
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-box p {
+      color: #cbd5e1;
+      margin-bottom: 0.85rem;
+      font-size: 0.96rem;
+    }
+
+    .example-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ex-tag {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    /* Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .compare-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .compare-card h3 {
+      color: var(--accent);
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .compare-card ul {
+      padding-left: 1.2rem;
+      color: #cbd5e1;
+      font-size: 0.93rem;
+    }
+
+    .compare-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Interactive Ordering Challenge */
+    .sorter-container {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .order-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .slot-box {
+      background: var(--surface);
+      border: 1px dashed #64748b;
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slot-num {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .bank-btn {
+      background: var(--surface-light);
+      color: var(--text);
+      padding: 0.55rem 0.95rem;
+      border: 1px solid #475569;
+      font-size: 0.9rem;
+    }
+
+    .bank-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+
+    .bank-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.93rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #26354d;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+
+    .option-btn.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      display: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #06281e;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .btn-secondary {
+      background: var(--surface-light);
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      font-size: 0.88rem;
+      border: 1px solid #475569;
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero -->
+    <div class="hero">
+      <span class="badge">Unit B • Topic 1.2</span>
+      <h1>Organization of Living Things</h1>
+      <p>
+        Complex organisms like humans, eagles, and spruce trees are not just random piles of cells. Instead, living things are organized into five structural levels—from microscopic cells up to a complete functioning organism.
+      </p>
+      <div class="outcomes-box">
+        <strong>Alberta Science 8 Outcome (B.STS-K.1 / K.2):</strong> Describe the structural organization of multicellular organisms from cells to tissues, organs, and organ systems.
+      </div>
+    </div>
+
+    <!-- Section 1: Interactive 5-Level Hierarchy Explorer -->
+    <section>
+      <h2>🏗️ The 5 Levels of Biological Organization</h2>
+      <p class="section-intro">
+        Click through each level from smallest to largest to inspect how specialized parts build a living organism.
+      </p>
+
+      <div class="hierarchy-steps" id="levelPills"></div>
+      <div class="hierarchy-display" id="levelDisplay"></div>
+    </section>
+
+    <!-- Section 2: Unicellular vs Multicellular -->
+    <section>
+      <h2>🔬 Unicellular vs. Multicellular Organization</h2>
+      <p class="section-intro">
+        Not every organism has tissues, organs, or organ systems. Compare how single-celled and many-celled organisms stay alive.
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h3>🦠 Unicellular Organisms (1 Cell)</h3>
+          <ul>
+            <li><strong>Structure:</strong> Consist of only a single cell (e.g., <em>Paramecium</em>, <em>Amoeba</em>, bacteria, yeast).</li>
+            <li><strong>Organization Level:</strong> Stops at Level 1 (Cell). They do <em>not</em> have tissues, organs, or organ systems.</li>
+            <li><strong>Survival Strategy:</strong> That single cell must perform every life job on its own—moving, capturing food, digesting, and removing waste.</li>
+          </ul>
+        </div>
+
+        <div class="compare-card">
+          <h3>🦌 Multicellular Organisms (Many Cells)</h3>
+          <ul>
+            <li><strong>Structure:</strong> Made of millions or trillions of specialized cells working together (e.g., elk, maple trees, humans).</li>
+            <li><strong>Organization Level:</strong> Uses all 5 levels: Cells → Tissues → Organs → Organ Systems → Organism.</li>
+            <li><strong>Survival Strategy:</strong> Division of labour—muscle cells contract, nerve cells send signals, and root cells absorb water.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Level Builder -->
+    <section>
+      <h2>🧩 Interactive Challenge: Build the Hierarchy</h2>
+      <p class="section-intro">
+        Click the biological structures below in order from <strong>1 (Smallest / Simplest)</strong> to <strong>5 (Largest / Most Complex)</strong>.
+      </p>
+
+      <div class="sorter-container">
+        <div class="order-slots" id="orderSlots"></div>
+        <div class="word-bank" id="wordBank"></div>
+        <div id="sorterFeedback" class="feedback"></div>
+        <div style="margin-top:1rem;">
+          <button class="btn-secondary" onclick="resetSorter()">↻ Clear &amp; Try Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Test your knowledge of biological organization with these 4 questions.</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#6ee7b7;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="lesson-footer">
+      <a href="sci8_ub_1_1_characteristics_living_organisms.html" class="nav-link-btn">← Previous: 1.1 Characteristics of Living Organisms</a>
+      <a href="sci8_ub_1_3_basic_needs_living_things.html" class="nav-link-btn">Next: 1.3 Basic Needs of Living Things →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. 5-Level Hierarchy Data
+    const levels = [
+      {
+        step: "Level 1: Cell",
+        emoji: "🧫",
+        scale: "Smallest Living Unit",
+        title: "1. Cells — The Basic Building Blocks",
+        desc: "A cell is the smallest unit of life capable of carrying out life processes. In multicellular organisms, cells become specialized in shape and function.",
+        examples: ["Cardiac muscle cell", "Red blood cell", "Root hair cell", "Neuron (nerve cell)"]
+      },
+      {
+        step: "Level 2: Tissue",
+        emoji: "🧶",
+        scale: "Group of Similar Cells",
+        title: "2. Tissues — Working Teams of Cells",
+        desc: "A tissue is a group of similar specialized cells that work together to perform one specific job.",
+        examples: ["Muscle tissue (contracts)", "Nervous tissue (carries signals)", "Xylem tissue in plants (transports water)"]
+      },
+      {
+        step: "Level 3: Organ",
+        emoji: "🫀",
+        scale: "Group of Different Tissues",
+        title: "3. Organs — Multi-Tissue Structures",
+        desc: "An organ is a distinct structure made of two or more different types of tissues working together to carry out a major function.",
+        examples: ["Heart (muscle + nerve + connective tissue)", "Stomach", "Lungs", "Plant leaf"]
+      },
+      {
+        step: "Level 4: Organ System",
+        emoji: "🩻",
+        scale: "Group of Cooperating Organs",
+        title: "4. Organ Systems — Body Networks",
+        desc: "An organ system is a group of organs that work closely together to perform a vital body process.",
+        examples: ["Circulatory system (heart + blood vessels)", "Digestive system", "Respiratory system", "Plant shoot system"]
+      },
+      {
+        step: "Level 5: Organism",
+        emoji: "🐺",
+        scale: "Complete Living Thing",
+        title: "5. Organism — The Complete Living Being",
+        desc: "An organism is a complete, independent living thing formed by all of its organ systems working in harmony.",
+        examples: ["Timber wolf", "Human being", "Alberta wild rose", "Golden eagle"]
+      }
+    ];
+
+    let currentLevel = 0;
+
+    function renderHierarchy() {
+      const pills = document.getElementById('levelPills');
+      pills.innerHTML = levels.map((lvl, idx) => `
+        <button class="step-pill ${idx === currentLevel ? 'active' : ''}" onclick="selectLevel(${idx})">
+          ${lvl.emoji} ${lvl.step}
+        </button>
+      `).join('');
+
+      const item = levels[currentLevel];
+      document.getElementById('levelDisplay').innerHTML = `
+        <div class="visual-stage">
+          <span class="stage-emoji">${item.emoji}</span>
+          <span class="stage-scale">${item.scale}</span>
+        </div>
+        <div class="detail-box">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="example-pills">
+            ${item.examples.map(ex => `<span class="ex-tag">${ex}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectLevel(idx) {
+      currentLevel = idx;
+      renderHierarchy();
+    }
+
+    // 2. Interactive Hierarchy Ordering Challenge
+    const correctOrder = [
+      { id: "cell", label: "Smooth Muscle Cell", rank: 1 },
+      { id: "tissue", label: "Smooth Muscle Tissue", rank: 2 },
+      { id: "organ", label: "Stomach", rank: 3 },
+      { id: "system", label: "Digestive System", rank: 4 },
+      { id: "organism", label: "Grizzly Bear", rank: 5 }
+    ];
+
+    let shuffledBank = [];
+    let placedItems = [];
+
+    function initSorter() {
+      shuffledBank = [...correctOrder].sort(() => Math.random() - 0.5);
+      placedItems = [];
+      renderSorter();
+    }
+
+    function renderSorter() {
+      const slotsDiv = document.getElementById('orderSlots');
+      slotsDiv.innerHTML = [1, 2, 3, 4, 5].map(num => {
+        const item = placedItems[num - 1];
+        return `
+          <div class="slot-box" style="${item ? 'border-style:solid; border-color:#10b981;' : ''}">
+            <span class="slot-num">Level ${num}</span>
+            <strong>${item ? item.label : '—'}</strong>
+          </div>
+        `;
+      }).join('');
+
+      const bankDiv = document.getElementById('wordBank');
+      bankDiv.innerHTML = shuffledBank.map(item => {
+        const used = placedItems.some(p => p.id === item.id);
+        return `
+          <button class="bank-btn" ${used ? 'disabled' : ''} onclick="pickItem('${item.id}')">
+            ${item.label}
+          </button>
+        `;
+      }).join('');
+
+      const fb = document.getElementById('sorterFeedback');
+      if (placedItems.length === 5) {
+        const isCorrect = placedItems.every((item, idx) => item.rank === idx + 1);
+        fb.classList.add('show');
+        if (isCorrect) {
+          fb.style.background = 'rgba(16, 185, 129, 0.15)';
+          fb.style.color = '#6ee7b7';
+          fb.innerHTML = '<strong>Spot on!</strong> Smooth Muscle Cell → Smooth Muscle Tissue → Stomach → Digestive System → Grizzly Bear.';
+        } else {
+          fb.style.background = 'rgba(239, 68, 68, 0.15)';
+          fb.style.color = '#fca5a5';
+          fb.innerHTML = '<strong>Not quite in order.</strong> Remember: Cell (1) → Tissue (2) → Organ (3) → Organ System (4) → Organism (5). Click "Clear & Try Again"!';
+        }
+      } else {
+        fb.classList.remove('show');
+      }
+    }
+
+    function pickItem(id) {
+      if (placedItems.length >= 5) return;
+      const found = shuffledBank.find(i => i.id === id);
+      if (found) {
+        placedItems.push(found);
+        renderSorter();
+      }
+    }
+
+    function resetSorter() {
+      initSorter();
+    }
+
+    // 3. Quiz
+    const quizData = [
+      {
+        q: "1. Which sequence correctly orders the levels of organization from simplest to most complex?",
+        options: [
+          "Tissue → Cell → Organ → Organism → Organ System",
+          "Cell → Tissue → Organ → Organ System → Organism",
+          "Organ → Tissue → Cell → Organ System → Organism",
+          "Cell → Organ → Tissue → Organ System → Organism"
+        ],
+        answer: 1,
+        explanation: "Cells combine to form tissues, tissues form organs, organs form organ systems, and organ systems make up the entire organism."
+      },
+      {
+        q: "2. The human heart is composed of cardiac muscle tissue, nerve tissue, and connective tissue working together to pump blood. What level of organization is the heart?",
+        options: [
+          "A specialized cell",
+          "A single tissue",
+          "An organ",
+          "An entire organism"
+        ],
+        answer: 2,
+        explanation: "Because the heart is made of multiple different tissues performing a specific job together, it is classified as an organ."
+      },
+      {
+        q: "3. Which level of biological organization is present in a single-celled Amoeba?",
+        options: [
+          "Cell only",
+          "Cell and tissue",
+          "Tissue and organ",
+          "Organ system and organism"
+        ],
+        answer: 0,
+        explanation: "Unicellular organisms consist of just one cell; tissues and organs require many specialized cells working together."
+      },
+      {
+        q: "4. In a green plant, the leaf carries out photosynthesis using several different layers of plant tissues. A leaf is an example of:",
+        options: [
+          "An organelle",
+          "A plant organ",
+          "A unicellular organism",
+          "An organ system"
+        ],
+        answer: 1,
+        explanation: "Just like the heart or stomach in animals, roots, stems, and leaves are plant organs made of multiple plant tissues."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = 'rgba(16, 185, 129, 0.15)';
+        fb.style.color = '#6ee7b7';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#fca5a5';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 4. Text-to-Speech
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    renderHierarchy();
+    initSorter();
+    renderQuiz();
+  </script>
+</body>
+</html>
