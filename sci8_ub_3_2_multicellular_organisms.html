@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2 Multicellular Organisms | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --primary: #059669;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --purple: #7c3aed;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--border);
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #ffffff;
+      border-color: var(--warning);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Bright Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 60%, #ffffff 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.2;
+      color: #0f172a;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: #ffffff;
+      border-left: 4px solid var(--primary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero-visual {
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.5rem auto;
+    }
+
+    .caption-sm {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.9rem;
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: #065f46;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.98rem;
+    }
+
+    /* Big Ideas Strip */
+    .pillars-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .pillar-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border-top: 4px solid var(--accent);
+    }
+
+    .pillar-box h3 {
+      font-size: 1.08rem;
+      color: #0369a1;
+      margin-bottom: 0.45rem;
+    }
+
+    .pillar-box p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* Illustrated Specialized Cells Cards */
+    .cell-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .cell-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cell-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      border-color: var(--primary);
+    }
+
+    .cell-illus {
+      background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
+      padding: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .cell-illus svg {
+      width: 100%;
+      max-width: 240px;
+      height: 150px;
+    }
+
+    .cell-body {
+      padding: 1.3rem;
+      flex: 1;
+    }
+
+    .cell-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .cell-body h3 {
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .cell-body ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .cell-body li {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .cell-body li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Interactive Levels of Organization Explorer */
+    .org-explorer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .level-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .level-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .level-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .level-stage {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    @media (max-width: 720px) {
+      .level-stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .level-visual {
+      background: #f0fdf4;
+      border: 2px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .level-info h3 {
+      font-size: 1.25rem;
+      color: #0369a1;
+      margin-bottom: 0.5rem;
+    }
+
+    .level-info p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .example-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .ex-pill {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .ex-pill strong {
+      color: #059669;
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    /* Comparison Table */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .comp-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #ffffff;
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f0f9ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.incorrect {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.91rem;
+      display: none;
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #047857;
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <span class="badge">Unit B • Topic 3.2</span>
+        <h1>Multicellular Organisms</h1>
+        <p>
+          Trees, mushrooms, birds, and humans are <strong>multicellular organisms</strong>—living things built from millions or trillions of cells working together as a coordinated team. Instead of every cell doing every job, cells specialize and organize into tissues, organs, and systems!
+        </p>
+        <div class="outcomes-box">
+          <strong>Alberta Science 8 Outcome (B.STS-K.2 &amp; K.3):</strong> Explain how cell specialization and levels of cellular organization (cells → tissues → organs → organ systems → organism) allow multicellular organisms to survive and grow large.
+        </div>
+      </div>
+
+      <!-- Light-theme Hero Illustration -->
+      <div class="hero-visual">
+        <svg viewBox="0 0 260 185" xmlns="http://www.w3.org/2000/svg" aria-label="Hierarchy from cell to tissue to organ to system">
+          <!-- Step 1: Cell -->
+          <circle cx="42" cy="52" r="22" fill="#dcfce7" stroke="#059669" stroke-width="2.5"/>
+          <circle cx="42" cy="52" r="7" fill="#059669"/>
+          <text x="42" y="88" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="bold">1. Cell</text>
+
+          <!-- Arrow 1 -->
+          <path d="M72 52 L92 52" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="92,47 100,52 92,57" fill="#0284c7"/>
+
+          <!-- Step 2: Tissue -->
+          <g transform="translate(108, 30)">
+            <rect x="0" y="0" width="22" height="20" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+            <rect x="24" y="0" width="22" height="20" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+            <rect x="0" y="22" width="22" height="20" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+            <rect x="24" y="22" width="22" height="20" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+          </g>
+          <text x="131" y="88" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="bold">2. Tissue</text>
+
+          <!-- Arrow 2 -->
+          <path d="M162 52 L182 52" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="182,47 190,52 182,57" fill="#0284c7"/>
+
+          <!-- Step 3: Organ (Leaf / Heart icon) -->
+          <path d="M222 26 C244 36 244 66 222 76 C200 66 200 36 222 26 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <line x1="222" y1="30" x2="222" y2="74" stroke="#d97706" stroke-width="1.8"/>
+          <text x="222" y="88" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="bold">3. Organ</text>
+
+          <!-- Bottom Banner: System -> Organism -->
+          <rect x="24" y="112" width="212" height="54" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="130" y="135" font-size="11.5" fill="#0369a1" text-anchor="middle" font-weight="bold">4. Organ System → 5. Organism</text>
+          <text x="130" y="153" font-size="10.5" fill="#475569" text-anchor="middle">Specialized teams keep large bodies alive!</text>
+        </svg>
+        <div class="caption-sm">Teamwork across 5 levels lets multicellular life grow large and complex.</div>
+      </div>
+    </div>
+
+    <!-- Section 1: Why Be Multicellular? -->
+    <section>
+      <h2>🌟 Advantages of Being Multicellular</h2>
+      <p class="section-intro">
+        Why aren't all living things single-celled? Dividing tasks among specialized cells gives multicellular organisms three huge advantages:
+      </p>
+
+      <div class="pillars-row">
+        <div class="pillar-box">
+          <h3>1. Larger Size &amp; Protection</h3>
+          <p>
+            A single cell cannot grow very large because nutrients take too long to diffuse across it. Millions of small cells working together can form tall trees, whales, and humans.
+          </p>
+        </div>
+        <div class="pillar-box">
+          <h3>2. Cell Specialization (Division of Labour)</h3>
+          <p>
+            Instead of every cell doing everything, cells develop unique shapes and structures for one specific job—like carrying oxygen, sending nerve signals, or absorbing sunlight.
+          </p>
+        </div>
+        <div class="pillar-box">
+          <h3>3. Longer Lifespan</h3>
+          <p>
+            If one single-celled organism gets damaged, it dies. In a multicellular organism, damaged cells can be replaced by new cells without harming the whole living thing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Illustrated Specialized Cells Gallery -->
+    <section>
+      <h2>🧬 Form Fits Function: Specialized Cells</h2>
+      <p class="section-intro">
+        In multicellular organisms, a cell's <strong>shape (form)</strong> matches its <strong>job (function)</strong>. Inspect these four specialized cells:
+      </p>
+
+      <div class="cell-cards">
+        <!-- Card 1: Red Blood Cell -->
+        <div class="cell-card">
+          <div class="cell-illus">
+            <svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+              <!-- Blood vessel background -->
+              <rect x="15" y="25" width="210" height="100" rx="14" fill="#fee2e2" stroke="#fca5a5" stroke-width="2"/>
+              <!-- Red blood cells -->
+              <ellipse cx="75" cy="65" rx="26" ry="18" fill="#ef4444" stroke="#b91c1c" stroke-width="2.5"/>
+              <ellipse cx="75" cy="65" rx="12" ry="7" fill="#dc2626"/>
+              <ellipse cx="145" cy="85" rx="26" ry="18" fill="#ef4444" stroke="#b91c1c" stroke-width="2.5"/>
+              <ellipse cx="145" cy="85" rx="12" ry="7" fill="#dc2626"/>
+              <text x="120" y="116" font-size="10" fill="#991b1b" text-anchor="middle" font-weight="bold">Flexible disc shape squeezes through capillaries</text>
+            </svg>
+          </div>
+          <div class="cell-body">
+            <span class="cell-tag" style="background:#fee2e2; color:#991b1b;">Animal Cell • Transport</span>
+            <h3>1. Red Blood Cell</h3>
+            <ul>
+              <li><strong>Job:</strong> Carries oxygen from the lungs to every cell in the body.</li>
+              <li><strong>Special Design:</strong> Smooth, flexible disc shape with dimpled centers maximizes surface area and squeezes through tiny blood vessels.</li>
+              <li><strong>Extra Space:</strong> Mature human red blood cells have no nucleus so they can pack in more oxygen-carrying hemoglobin!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 2: Nerve Cell (Neuron) -->
+        <div class="cell-card">
+          <div class="cell-illus">
+            <svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+              <!-- Cell body + dendrites -->
+              <circle cx="62" cy="75" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
+              <circle cx="62" cy="75" r="7" fill="#4f46e5"/>
+              <!-- Dendrite branches -->
+              <path d="M45 62 L24 44 M42 75 L18 75 M46 88 L25 106 M62 55 L58 32 M62 95 L58 118" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Long Axon -->
+              <line x1="82" y1="75" x2="195" y2="75" stroke="#4f46e5" stroke-width="4"/>
+              <rect x="96" y="68" width="22" height="14" rx="5" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+              <rect x="128" y="68" width="22" height="14" rx="5" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+              <rect x="160" y="68" width="22" height="14" rx="5" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+              <!-- Axon terminals -->
+              <path d="M195 75 L218 58 M195 75 L220 75 M195 75 L218 92" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="120" y="132" font-size="10" fill="#3730a3" text-anchor="middle" font-weight="bold">Long insulated wire sends fast electrical signals</text>
+            </svg>
+          </div>
+          <div class="cell-body">
+            <span class="cell-tag" style="background:#e0e7ff; color:#3730a3;">Animal Cell • Communication</span>
+            <h3>2. Nerve Cell (Neuron)</h3>
+            <ul>
+              <li><strong>Job:</strong> Sends rapid electrical messages between your brain, spinal cord, and body.</li>
+              <li><strong>Special Design:</strong> Tree-like branches (<em>dendrites</em>) receive signals, while a long cable (<em>axon</em>) carries messages up to a metre away!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 3: Palisade Leaf Cell -->
+        <div class="cell-card">
+          <div class="cell-illus">
+            <svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+              <!-- Rectangular plant cells side by side -->
+              <rect x="52" y="24" width="42" height="96" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+              <rect x="98" y="24" width="42" height="96" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+              <rect x="144" y="24" width="42" height="96" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+              <!-- Vacuoles -->
+              <rect x="64" y="42" width="18" height="58" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+              <rect x="110" y="42" width="18" height="58" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+              <rect x="156" y="42" width="18" height="58" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+              <!-- Chloroplasts lining edges -->
+              <circle cx="58" cy="36" r="4" fill="#16a34a"/><circle cx="88" cy="48" r="4" fill="#16a34a"/>
+              <circle cx="58" cy="70" r="4" fill="#16a34a"/><circle cx="88" cy="92" r="4" fill="#16a34a"/>
+              <circle cx="104" cy="36" r="4" fill="#16a34a"/><circle cx="134" cy="66" r="4" fill="#16a34a"/>
+              <circle cx="150" cy="44" r="4" fill="#16a34a"/><circle cx="180" cy="82" r="4" fill="#16a34a"/>
+              <text x="120" y="138" font-size="10" fill="#166534" text-anchor="middle" font-weight="bold">Packed with chloroplasts to trap sunlight</text>
+            </svg>
+          </div>
+          <div class="cell-body">
+            <span class="cell-tag" style="background:#dcfce7; color:#166534;">Plant Cell • Energy Capture</span>
+            <h3>3. Palisade Leaf Cell</h3>
+            <ul>
+              <li><strong>Job:</strong> Captures sunlight to make sugar through photosynthesis.</li>
+              <li><strong>Special Design:</strong> Tall, brick-like shape packs tightly near the upper surface of a leaf and is loaded with green <em>chloroplasts</em>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 4: Root Hair Cell -->
+        <div class="cell-card">
+          <div class="cell-illus">
+            <svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+              <!-- Soil particles -->
+              <circle cx="175" cy="42" r="8" fill="#d6d3d1"/><circle cx="198" cy="60" r="10" fill="#a8a29e"/>
+              <circle cx="185" cy="105" r="9" fill="#d6d3d1"/><circle cx="205" cy="90" r="7" fill="#a8a29e"/>
+              <!-- Root cell body + long finger extension -->
+              <path d="M35 45 L105 45 L105 64 L192 64 Q202 72 192 80 L105 80 L105 105 L35 105 Z"
+                    fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+              <circle cx="66" cy="75" r="11" fill="#d97706"/>
+              <text x="120" y="132" font-size="10" fill="#92400e" text-anchor="middle" font-weight="bold">Long hair-like finger increases water absorption</text>
+            </svg>
+          </div>
+          <div class="cell-body">
+            <span class="cell-tag" style="background:#fef3c7; color:#92400e;">Plant Cell • Absorption</span>
+            <h3>4. Root Hair Cell</h3>
+            <ul>
+              <li><strong>Job:</strong> Absorbs water and dissolved minerals from the soil.</li>
+              <li><strong>Special Design:</strong> Has a long, thin finger-like extension that reaches between soil grains, greatly increasing surface area (and has no chloroplasts since it lives underground!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive 5 Levels of Organization Explorer -->
+    <section>
+      <h2>🏗️ Interactive Ladder: From Cell to Organism</h2>
+      <p class="section-intro">
+        Click each level below to see how specialized cells build larger structures in both <strong>animals</strong> and <strong>plants</strong>:
+      </p>
+
+      <div class="org-explorer">
+        <div class="level-tabs" id="levelTabs"></div>
+        <div class="level-stage" id="levelStage"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Unicellular vs Multicellular Comparison -->
+    <section>
+      <h2>⚖️ Unicellular vs. Multicellular Organisms</h2>
+      <p class="section-intro">Compare how single-celled and multi-celled organisms carry out life processes:</p>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Unicellular (Single-Celled)</th>
+            <th>Multicellular (Many-Celled)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Number of Cells</strong></td>
+            <td>1 single cell</td>
+            <td>Hundreds to trillions of cells</td>
+          </tr>
+          <tr>
+            <td><strong>Division of Labour</strong></td>
+            <td>One cell performs every life job using organelles</td>
+            <td>Specialized cells, tissues, and organs share specific jobs</td>
+          </tr>
+          <tr>
+            <td><strong>Body Size</strong></td>
+            <td>Microscopic (limited by diffusion speed)</td>
+            <td>Usually visible to the naked eye; can grow very large</td>
+          </tr>
+          <tr>
+            <td><strong>Effect of Cell Injury</strong></td>
+            <td>Damaging the cell usually kills the organism</td>
+            <td>Lost cells are replaced by cell division without killing the organism</td>
+          </tr>
+          <tr>
+            <td><strong>Examples</strong></td>
+            <td>Amoeba, Paramecium, Euglena, Bacteria, Yeast</td>
+            <td>Humans, Spruce Trees, Grizzly Bears, Mushrooms</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 5: Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Answer these 4 questions to check your mastery of Topic 3.2.</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#059669;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="lesson-footer">
+      <a href="sci8_ub_3_1_single_celled_organisms.html" class="nav-link-btn">← Previous: 3.1 Single-Celled Organisms</a>
+      <a href="sci8_ub_4_1_plant_animal_cell_structures.html" class="nav-link-btn">Next: 4.1 Plant &amp; Animal Cell Structures →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. Levels of Organization Interactive Explorer
+    const levels = [
+      {
+        tab: "1. Specialized Cell",
+        title: "Level 1: Specialized Cell (The Basic Unit)",
+        desc: "A specialized cell is uniquely shaped and structured to perform one specific job efficiently.",
+        animalEx: "Muscle cell (long fibers that contract) or Red blood cell (carries oxygen)",
+        plantEx: "Palisade leaf cell (traps sunlight) or Root hair cell (absorbs water)",
+        svg: `
+          <svg viewBox="0 0 180 140" width="170" height="130" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="90" cy="70" rx="58" ry="26" fill="#dcfce7" stroke="#059669" stroke-width="3"/>
+            <circle cx="90" cy="70" r="11" fill="#059669"/>
+            <text x="90" y="122" font-size="11" fill="#065f46" text-anchor="middle" font-weight="bold">Single Specialized Cell</text>
+          </svg>
+        `
+      },
+      {
+        tab: "2. Tissue",
+        title: "Level 2: Tissue (A Team of Similar Cells)",
+        desc: "A tissue is a group of similar specialized cells working together to perform the same function.",
+        animalEx: "Muscle tissue (contracts to move bones) or Nervous tissue",
+        plantEx: "Xylem tissue (water-transport tubes) or Epidermal leaf skin",
+        svg: `
+          <svg viewBox="0 0 180 140" width="170" height="130" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(30, 22)">
+              <rect x="0" y="0" width="38" height="36" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="19" cy="18" r="5" fill="#0284c7"/>
+              <rect x="42" y="0" width="38" height="36" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="61" cy="18" r="5" fill="#0284c7"/>
+              <rect x="84" y="0" width="38" height="36" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="103" cy="18" r="5" fill="#0284c7"/>
+              <rect x="0" y="40" width="38" height="36" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="19" cy="58" r="5" fill="#0284c7"/>
+              <rect x="42" y="40" width="38" height="36" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="61" cy="58" r="5" fill="#0284c7"/>
+              <rect x="84" y="40" width="38" height="36" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="103" cy="58" r="5" fill="#0284c7"/>
+            </g>
+            <text x="90" y="122" font-size="11" fill="#0369a1" text-anchor="middle" font-weight="bold">Sheet of Similar Cells</text>
+          </svg>
+        `
+      },
+      {
+        tab: "3. Organ",
+        title: "Level 3: Organ (Different Tissues Working Together)",
+        desc: "An organ is made of two or more different types of tissues combined to carry out a major task.",
+        animalEx: "Heart (muscle + nerve + blood tissues), Stomach, Lungs, Brain",
+        plantEx: "Leaf (photosynthetic + vascular + protective tissues), Root, Flower",
+        svg: `
+          <svg viewBox="0 0 180 140" width="170" height="130" xmlns="http://www.w3.org/2000/svg">
+            <path d="M90 18 C132 34 132 82 90 98 C48 82 48 34 90 18 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+            <line x1="90" y1="22" x2="90" y2="104" stroke="#15803d" stroke-width="2.5"/>
+            <path d="M90 48 L112 36 M90 66 L68 54 M90 78 L110 66" stroke="#15803d" stroke-width="2"/>
+            <text x="90" y="125" font-size="11" fill="#166534" text-anchor="middle" font-weight="bold">Plant Leaf Organ</text>
+          </svg>
+        `
+      },
+      {
+        tab: "4. Organ System",
+        title: "Level 4: Organ System (Organs Linked for a Vital Role)",
+        desc: "An organ system is a group of organs that cooperate to perform a major body function.",
+        animalEx: "Digestive System (mouth, esophagus, stomach, intestines) or Circulatory System",
+        plantEx: "Shoot System (stems, leaves, flowers) & Root System (roots + root hairs)",
+        svg: `
+          <svg viewBox="0 0 180 140" width="170" height="130" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="52" cy="45" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <circle cx="128" cy="45" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <circle cx="90" cy="86" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <line x1="70" y1="45" x2="110" y2="45" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="62" y1="60" x2="80" y2="73" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="118" y1="60" x2="100" y2="73" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="90" y="125" font-size="11" fill="#92400e" text-anchor="middle" font-weight="bold">Cooperating Organs</text>
+          </svg>
+        `
+      },
+      {
+        tab: "5. Organism",
+        title: "Level 5: Multicellular Organism (The Complete Living Thing)",
+        desc: "All organ systems work in harmony to keep the entire living organism alive, healthy, and able to reproduce.",
+        animalEx: "Human, Bighorn Sheep, Bald Eagle, Lake Trout",
+        plantEx: "Lodgepole Pine, Wild Rose, Prairie Crocus",
+        svg: `
+          <svg viewBox="0 0 180 140" width="170" height="130" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="90,14 55,62 74,62 46,98 134,98 106,62 125,62" fill="#86efac" stroke="#15803d" stroke-width="2.5"/>
+            <rect x="82" y="98" width="16" height="16" fill="#92400e"/>
+            <text x="90" y="130" font-size="11" fill="#065f46" text-anchor="middle" font-weight="bold">Complete Living Organism</text>
+          </svg>
+        `
+      }
+    ];
+
+    let activeLevel = 0;
+
+    function renderLevels() {
+      document.getElementById('levelTabs').innerHTML = levels.map((lvl, idx) => `
+        <button class="level-btn ${idx === activeLevel ? 'active' : ''}" onclick="setLevel(${idx})">
+          ${lvl.tab}
+        </button>
+      `).join('');
+
+      const item = levels[activeLevel];
+      document.getElementById('levelStage').innerHTML = `
+        <div class="level-visual">${item.svg}</div>
+        <div class="level-info">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="example-row">
+            <div class="ex-pill"><strong>Animal Example</strong>${item.animalEx}</div>
+            <div class="ex-pill"><strong>Plant Example</strong>${item.plantEx}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setLevel(idx) {
+      activeLevel = idx;
+      renderLevels();
+    }
+
+    // 2. Quiz
+    const quizData = [
+      {
+        q: "1. Which sequence shows the correct order of organization in a multicellular organism from simplest to most complex?",
+        options: [
+          "Organ → Tissue → Cell → Organ System → Organism",
+          "Cell → Tissue → Organ → Organ System → Organism",
+          "Tissue → Cell → Organ System → Organ → Organism",
+          "Organism → Organ System → Organ → Tissue → Cell"
+        ],
+        answer: 1,
+        explanation: "Similar specialized cells form tissues, tissues combine into organs, organs form organ systems, and organ systems make up the whole organism."
+      },
+      {
+        q: "2. How does a root hair cell's shape help a plant survive?",
+        options: [
+          "Its green chloroplasts capture sunlight underground",
+          "Its long finger-like extension increases surface area to absorb water and minerals from soil",
+          "It pumps blood through the stem",
+          "It allows the plant to swim through water"
+        ],
+        answer: 1,
+        explanation: "Root hair cells reach into spaces between soil particles, maximizing surface area for absorbing water and dissolved minerals."
+      },
+      {
+        q: "3. Why is a leaf classified as an ORGAN rather than a tissue?",
+        options: [
+          "Because it is made of only one single cell",
+          "Because it combines several different tissues (photosynthetic, vascular, protective) working together",
+          "Because it is green",
+          "Because it does not need water"
+        ],
+        answer: 1,
+        explanation: "An organ consists of two or more different types of tissues cooperating to perform a specific function."
+      },
+      {
+        q: "4. What is one major advantage multicellular organisms have over single-celled organisms?",
+        options: [
+          "They never need energy or nutrients",
+          "Cell specialization allows them to grow large and replace damaged cells without dying",
+          "Every cell in their body is identical in shape and job",
+          "They do not follow cell theory"
+        ],
+        answer: 1,
+        explanation: "Division of labour among specialized cells lets multicellular organisms grow much larger and repair injured tissues."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#7f1d1d';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 3. Text-to-Speech
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    renderLevels();
+    renderQuiz();
+  </script>
+</body>
+</html>
