@@ -102,6 +102,37 @@
       margin-bottom: 1.35rem;
     }
 
+    /* Fast, high-energy wiggle + glowing pulse animation */
+    @keyframes attention-wiggle-glow {
+      0%, 35%, 100% {
+        transform: translateX(0) rotate(0deg) scale(1);
+        box-shadow: 0 8px 20px rgba(217, 119, 6, 0.45), 0 0 0 0 rgba(251, 191, 36, 0.75);
+        filter: brightness(1);
+      }
+      42% {
+        transform: translateX(-6px) rotate(-2.5deg) scale(1.05);
+        box-shadow: 0 10px 28px rgba(245, 158, 11, 0.8), 0 0 0 8px rgba(251, 191, 36, 0.35);
+        filter: brightness(1.15);
+      }
+      49% {
+        transform: translateX(6px) rotate(2.5deg) scale(1.05);
+      }
+      56% {
+        transform: translateX(-5px) rotate(-2deg) scale(1.05);
+      }
+      63% {
+        transform: translateX(5px) rotate(2deg) scale(1.05);
+      }
+      70% {
+        transform: translateX(-3px) rotate(-1deg) scale(1.03);
+        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.85), 0 0 0 16px rgba(251, 191, 36, 0);
+        filter: brightness(1.18);
+      }
+      77% {
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+    }
+
     .practice-cta {
       display: inline-flex;
       align-items: center;
@@ -114,15 +145,17 @@
       font-size: 0.96rem;
       padding: 0.72rem 1.4rem;
       border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.55);
       box-shadow: 0 8px 20px rgba(217, 119, 6, 0.38);
+      animation: attention-wiggle-glow 1.25s ease-in-out infinite;
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
 
     .practice-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(217, 119, 6, 0.48);
-      filter: brightness(1.05);
+      animation: none;
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 26px rgba(217, 119, 6, 0.6);
+      filter: brightness(1.1);
     }
 
     .practice-cta span.arrow {
@@ -326,19 +359,7 @@
       font-size: 1.25rem;
       font-weight: 800;
       color: var(--navy);
-      margin-bottom: 0.35rem;
-    }
-
-    .unit-banner {
-      display: inline-block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--green);
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      padding: 0.25rem 0.65rem;
-      border-radius: 8px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.75rem;
     }
 
     /* Accordion Unit Boxes */
@@ -371,7 +392,7 @@
       cursor: pointer;
       list-style: none;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #0f766e;
       display: flex;
       justify-content: space-between;
@@ -399,6 +420,30 @@
       transform: rotate(90deg);
     }
 
+    /* Outer Unit Dropdowns for Science 7-9 */
+    details.unit-box.sci.unit-level {
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      margin-bottom: 0.75rem;
+    }
+
+    details.unit-box.sci.unit-level[open] {
+      background: #ffffff;
+      border-color: #22c55e;
+    }
+
+    details.unit-box.sci.unit-level > summary {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #14532d;
+    }
+
+    .unit-topics-wrap {
+      margin-top: 0.65rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed #bbf7d0;
+    }
+
     .unit-meta {
       font-size: 0.78rem;
       color: var(--muted);
@@ -409,11 +454,11 @@
 
     .lesson-list {
       list-style: none;
-      margin: 0.25rem 0 0;
+      margin: 0.55rem 0 0;
     }
 
     .lesson-list li {
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
     }
 
     .lesson-link {
@@ -421,12 +466,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.55rem 0.75rem;
+      padding: 0.52rem 0.72rem;
       background: #eff6ff;
       color: #1e40af;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       border-radius: 8px;
       border: 1px solid #bfdbfe;
       transition: all 0.15s ease;
@@ -437,6 +482,7 @@
       font-weight: 800;
       opacity: 0.65;
       transition: transform 0.15s ease, opacity 0.15s ease;
+      flex-shrink: 0;
     }
 
     .lesson-link:hover {
@@ -469,7 +515,7 @@
       border: 1px dashed #cbd5e1;
       padding: 0.75rem 1rem;
       border-radius: 8px;
-      margin-top: 0.4rem;
+      margin-top: 0.25rem;
     }
 
     footer {
@@ -533,7 +579,7 @@
           type="text"
           id="lessonSearch"
           class="search-input"
-          placeholder="Search any lesson (e.g., WHMIS, Ionic, Photosynthesis, Pythagorean, Slope)..."
+          placeholder="Search any lesson (e.g., WHMIS, Ionic, Photosynthesis, Digestive, Slope)..."
           oninput="filterLessons()"
         />
       </div>
@@ -570,7 +616,7 @@
             <h3>Grade 8 Math</h3>
 
             <!-- MATH 8 UNIT 4 -->
-            <details class="unit-box" open>
+            <details class="unit-box">
               <summary>Unit 4 – Algebra Foundations &amp; Polynomials</summary>
               <p class="unit-meta">Symbolic &amp; Algebra-Tile Models</p>
               <ul class="lesson-list">
@@ -847,102 +893,486 @@
               <span class="badge sci">Science 7</span>
             </div>
             <h3>Grade 7 Science</h3>
-            <p class="unit-banner">🌱 Unit B – Plants for Food and Fibre</p>
 
-            <!-- TOPIC 1: WHAT DO PLANTS NEED TO GROW? -->
-            <details class="unit-box sci" open>
-              <summary>1. What do plants need to grow?</summary>
-              <p class="unit-meta">Growth Requirements, Soil &amp; Hydroponics</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci7_ub_1_1_requirements_plant_growth.html">1.1 Requirements for Plant Growth</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_1_2_water_mineral_nutrients.html">1.2 Water and Mineral Nutrients</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_1_3_soil_types_characteristics.html">1.3 Soil Types and Characteristics</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_1_4_plant_needs_growing_conditions.html">1.4 Plant Needs and Growing Conditions</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_1_5_plant_tolerance.html">1.5 Plant Tolerance: Drought, Salinity and Short Growing Seasons</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_1_6_improving_plant_growth_yield.html">1.6 Improving Plant Growth and Yield</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_1_7_artificial_growing_hydroponics.html">1.7 Artificial Growing Environments and Hydroponics</a></li>
-              </ul>
+            <!-- UNIT A -->
+            <details class="unit-box sci unit-level">
+              <summary>🌿 Unit A – Interactions and Ecosystems</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Introduction to Ecosystems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ua_1_1_meaning_of_ecosystem.html">Meaning of an ecosystem</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_1_2_biotic_abiotic_components.html">Biotic and abiotic components</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_1_3_ecosystem_characteristics.html">Ecosystem characteristics</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_1_4_interactions_living_nonliving.html">Interactions between living and non-living things</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 2: Ecosystem Interactions and Interdependence</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ua_2_1_relationships_among_organisms.html">Relationships among organisms</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_2_2_interdependence_ecosystems.html">Interdependence within ecosystems</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_2_3_competition_cooperation.html">Competition and cooperation</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_2_4_predator_prey_relationships.html">Predator-prey relationships</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_2_5_adaptations_survival.html">Adaptations and survival</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 3: Energy Flow in Ecosystems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ua_3_1_producers_consumers_decomposers.html">Producers, consumers and decomposers</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_3_2_food_chains_food_webs.html">Food chains and food webs</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_3_3_energy_transfer_organisms.html">Energy transfer between organisms</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_3_4_trophic_levels.html">Trophic levels</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_3_5_role_decomposers.html">Role of decomposers in ecosystems</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Nutrient Cycles</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ua_4_1_movement_nutrients.html">Movement of nutrients through ecosystems</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_4_2_nutrient_recycling.html">Nutrient recycling</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_4_3_decomposition_soil_nutrients.html">Decomposition and soil nutrients</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_4_4_importance_nutrients.html">Importance of nutrients for living organisms</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Species Distribution and Population Changes</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ua_5_1_species_populations.html">Species and populations</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_5_2_factors_species_distribution.html">Factors affecting species distribution</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_5_3_population_size_changes.html">Population size and changes</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_5_4_limiting_factors.html">Limiting factors</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_5_5_populations_resources.html">Relationships between populations and resources</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 6: Monitoring Local Environments</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ua_6_1_observing_local_ecosystems.html">Observing and studying local ecosystems</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_6_2_environmental_sampling.html">Environmental sampling and data collection</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_6_3_monitoring_population_changes.html">Monitoring population changes</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_6_4_examining_habitat_conditions.html">Examining habitat conditions</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_6_5_recording_interpreting_observations.html">Recording and interpreting observations</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 7: Ecological Succession</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ua_7_1_meaning_ecological_succession.html">Meaning of ecological succession</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_7_2_primary_secondary_succession.html">Primary and secondary succession</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_7_3_changes_ecosystems_time.html">Changes in ecosystems over time</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_7_4_factors_ecosystem_recovery.html">Factors influencing ecosystem recovery</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 8: Human Impacts on Ecosystems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ua_8_1_habitat_loss_destruction.html">Habitat loss and destruction</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_8_2_pollution_contamination.html">Pollution and environmental contamination</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_8_3_invasive_species.html">Invasive species</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_8_4_endangered_extinct_species.html">Endangered and extinct species</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_8_5_human_activities_ecosystem_changes.html">Human activities and ecosystem changes</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 9: Protecting Healthy Ecosystems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ua_9_1_environmental_issues_concerns.html">Environmental issues and concerns</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_9_2_scientific_evidence_ecosystem_health.html">Using scientific evidence to evaluate ecosystem health</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_9_3_conservation_habitat_protection.html">Conservation and habitat protection</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_9_4_responsible_environmental_actions.html">Responsible environmental actions</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ua_9_5_maintaining_sustainable_ecosystems.html">Maintaining healthy and sustainable ecosystems</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 2: HOW DO PLANTS MAKE FOOD? -->
-            <details class="unit-box sci">
-              <summary>2. How do plants make food?</summary>
-              <p class="unit-meta">Photosynthesis, Transport &amp; Gas Exchange</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci7_ub_2_1_intro_photosynthesis.html">2.1 Introduction to Photosynthesis</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_2_2_photosynthesis_energy_transformation.html">2.2 Photosynthesis and Energy Transformation</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_2_3_diffusion_in_plants.html">2.3 Diffusion in Plants</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_2_4_osmosis_in_plants.html">2.4 Osmosis in Plants</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_2_5_conduction_of_fluids.html">2.5 Conduction of Fluids in Plants</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_2_6_transpiration.html">2.6 Transpiration</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_2_7_gas_exchange_in_plants.html">2.7 Gas Exchange in Plants</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_2_8_plant_processes_working_together.html">2.8 How Plant Processes Work Together</a></li>
-              </ul>
+            <!-- UNIT B -->
+            <details class="unit-box sci unit-level">
+              <summary>🌱 Unit B – Plants for Food and Fibre</summary>
+              <div class="unit-topics-wrap">
+                <!-- TOPIC 1 -->
+                <details class="unit-box sci">
+                  <summary>1. What do plants need to grow?</summary>
+                  <p class="unit-meta">Growth Requirements, Soil &amp; Hydroponics</p>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ub_1_1_requirements_plant_growth.html">1.1 Requirements for Plant Growth</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_1_2_water_mineral_nutrients.html">1.2 Water and Mineral Nutrients</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_1_3_soil_types_characteristics.html">1.3 Soil Types and Characteristics</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_1_4_plant_needs_growing_conditions.html">1.4 Plant Needs and Growing Conditions</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_1_5_plant_tolerance.html">1.5 Plant Tolerance: Drought, Salinity and Short Growing Seasons</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_1_6_improving_plant_growth_yield.html">1.6 Improving Plant Growth and Yield</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_1_7_artificial_growing_hydroponics.html">1.7 Artificial Growing Environments and Hydroponics</a></li>
+                  </ul>
+                </details>
+
+                <!-- TOPIC 2 -->
+                <details class="unit-box sci">
+                  <summary>2. How do plants make food?</summary>
+                  <p class="unit-meta">Photosynthesis, Transport &amp; Gas Exchange</p>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ub_2_1_intro_photosynthesis.html">2.1 Introduction to Photosynthesis</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_2_2_photosynthesis_energy_transformation.html">2.2 Photosynthesis and Energy Transformation</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_2_3_diffusion_in_plants.html">2.3 Diffusion in Plants</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_2_4_osmosis_in_plants.html">2.4 Osmosis in Plants</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_2_5_conduction_of_fluids.html">2.5 Conduction of Fluids in Plants</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_2_6_transpiration.html">2.6 Transpiration</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_2_7_gas_exchange_in_plants.html">2.7 Gas Exchange in Plants</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_2_8_plant_processes_working_together.html">2.8 How Plant Processes Work Together</a></li>
+                  </ul>
+                </details>
+
+                <!-- TOPIC 3 -->
+                <details class="unit-box sci">
+                  <summary>3. How are plant structures related to their functions?</summary>
+                  <p class="unit-meta">Roots, Stems, Leaves &amp; Flowers</p>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ub_3_1_general_structure_seed_plants.html">3.1 General Structure of Seed Plants</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_3_2_roots_structure_function.html">3.2 Roots: Structure and Function</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_3_3_stems_structure_function.html">3.3 Stems: Structure and Function</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_3_4_leaves_structure_function.html">3.4 Leaves: Structure and Function</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_3_5_flowers_structure_function.html">3.5 Flowers: Structure and Function</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_3_6_variations_plant_structures.html">3.6 Variations in Plant Structures</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_3_7_plant_structural_adaptations.html">3.7 Plant Structural Adaptations</a></li>
+                  </ul>
+                </details>
+
+                <!-- TOPIC 4 -->
+                <details class="unit-box sci">
+                  <summary>4. How do plants reproduce?</summary>
+                  <p class="unit-meta">Life Cycles, Pollination &amp; Propagation</p>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ub_4_1_plant_reproduction.html">4.1 Plant Reproduction</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_4_2_life_cycles_seed_plants.html">4.2 Life Cycles of Seed Plants</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_4_3_angiosperms_flowering_plants.html">4.3 Angiosperms (Flowering Plants)</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_4_4_conifers.html">4.4 Conifers</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_4_5_pollination_seed_formation.html">4.5 Pollination and Seed Formation</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_4_6_seed_germination.html">4.6 Seed Germination</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_4_7_growing_plants_from_seeds.html">4.7 Growing Plants from Seeds</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_4_8_vegetative_reproduction_cuttings.html">4.8 Vegetative Reproduction and Plant Cuttings</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ub_4_9_supporting_plant_reproduction_pollination.html">4.9 Supporting Plant Reproduction Through Pollination</a></li>
+                  </ul>
+                </details>
+
+                <!-- TOPIC 5 -->
+                <details class="unit-box sci">
+                  <summary>5. How are plants adapted to their environments?</summary>
+                  <p class="unit-meta">Structural &amp; Environmental Adaptations</p>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ub_5_1_plant_adaptations.html">5.1 Plant Adaptations</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 3: HOW ARE PLANT STRUCTURES RELATED TO THEIR FUNCTIONS? -->
-            <details class="unit-box sci">
-              <summary>3. How are plant structures related to their functions?</summary>
-              <p class="unit-meta">Roots, Stems, Leaves &amp; Flowers</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci7_ub_3_1_general_structure_seed_plants.html">3.1 General Structure of Seed Plants</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_3_2_roots_structure_function.html">3.2 Roots: Structure and Function</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_3_3_stems_structure_function.html">3.3 Stems: Structure and Function</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_3_4_leaves_structure_function.html">3.4 Leaves: Structure and Function</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_3_5_flowers_structure_function.html">3.5 Flowers: Structure and Function</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_3_6_variations_plant_structures.html">3.6 Variations in Plant Structures</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_3_7_plant_structural_adaptations.html">3.7 Plant Structural Adaptations</a></li>
-              </ul>
+            <!-- UNIT C -->
+            <details class="unit-box sci unit-level">
+              <summary>🌡️ Unit C – Heat and Temperature</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Introduction to Heat and Temperature</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_uc_1_1_meaning_heat_temperature.html">Meaning of heat and temperature</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_1_2_differences_heat_temperature.html">Differences between heat and temperature</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_1_3_thermal_energy.html">Thermal energy</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_1_4_measuring_temperature.html">Measuring temperature</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_1_5_sources_thermal_energy.html">Sources of thermal energy</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 2: Particle Model of Matter</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_uc_2_1_matter_particles.html">Matter and particles</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_2_2_particle_movement_temperature.html">Particle movement and temperature</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_2_3_thermal_energy_particle_motion.html">Relationship between thermal energy and particle motion</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_2_4_solids_liquids_gases.html">Solids, liquids and gases</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 3: Changes of State</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_uc_3_1_melting_freezing.html">Melting and freezing</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_3_2_evaporation_condensation.html">Evaporation and condensation</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_3_3_sublimation.html">Sublimation</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_3_4_energy_changes_state.html">Energy changes during changes of state</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_3_5_heating_cooling_curves.html">Heating and cooling curves</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Heat Transfer</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_uc_4_1_conduction.html">Conduction</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_4_2_convection.html">Convection</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_4_3_radiation.html">Radiation</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_4_4_comparing_heat_transfer.html">Comparing methods of heat transfer</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_4_5_examples_heat_transfer.html">Examples of heat transfer in everyday life</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Thermal Expansion</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_uc_5_1_expansion_contraction.html">Expansion and contraction of materials</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_5_2_temperature_solids_liquids_gases.html">Effects of temperature changes on solids, liquids and gases</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_5_3_applications_thermal_expansion.html">Everyday applications of thermal expansion</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_5_4_problems_thermal_expansion.html">Problems caused by thermal expansion</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 6: Thermal Properties of Materials</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_uc_6_1_conductors_insulators_heat.html">Conductors and insulators of heat</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_6_2_comparing_thermal_properties.html">Comparing thermal properties</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_6_3_materials_insulation.html">Materials used for insulation</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_6_4_selecting_materials.html">Selecting materials for specific purposes</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 7: Heat-Related Technologies</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_uc_7_1_technologies_generate_heat.html">Technologies that generate heat</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_7_2_transfer_control_heat.html">Systems that transfer and control heat</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_7_3_heating_cooling_devices.html">Heating and cooling devices</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_7_4_household_heating_systems.html">Household heating systems</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_7_5_thermal_energy_conservation.html">Thermal energy conservation</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 8: Energy Use and Sustainability</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_uc_8_1_energy_sources_thermal.html">Energy sources and thermal energy</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_8_2_household_energy_use.html">Household energy use</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_8_3_energy_conservation_methods.html">Energy conservation methods</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_8_4_environmental_impacts_energy.html">Environmental impacts of energy use</a></li>
+                    <li><a class="lesson-link sci" href="sci7_uc_8_5_sustainable_energy_choices.html">Sustainable energy choices</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 4: HOW DO PLANTS REPRODUCE? -->
-            <details class="unit-box sci">
-              <summary>4. How do plants reproduce?</summary>
-              <p class="unit-meta">Life Cycles, Pollination &amp; Propagation</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci7_ub_4_1_plant_reproduction.html">4.1 Plant Reproduction</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_4_2_life_cycles_seed_plants.html">4.2 Life Cycles of Seed Plants</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_4_3_angiosperms_flowering_plants.html">4.3 Angiosperms (Flowering Plants)</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_4_4_conifers.html">4.4 Conifers</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_4_5_pollination_seed_formation.html">4.5 Pollination and Seed Formation</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_4_6_seed_germination.html">4.6 Seed Germination</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_4_7_growing_plants_from_seeds.html">4.7 Growing Plants from Seeds</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_4_8_vegetative_reproduction_cuttings.html">4.8 Vegetative Reproduction and Plant Cuttings</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_4_9_supporting_plant_reproduction_pollination.html">4.9 Supporting Plant Reproduction Through Pollination</a></li>
-              </ul>
+            <!-- UNIT D -->
+            <details class="unit-box sci unit-level">
+              <summary>🌉 Unit D – Structures and Forces</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Introduction to Structures</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ud_1_1_meaning_purpose_structures.html">Meaning and purpose of structures</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_1_2_natural_humanmade_structures.html">Natural and human-made structures</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_1_3_structural_forms_functions.html">Structural forms and functions</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_1_4_internal_external_structures.html">Internal and external structures</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_1_5_stability_strength.html">Stability and strength</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 2: Forces Acting on Structures</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ud_2_1_meaning_of_force.html">Meaning of force</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_2_2_tension_compression.html">Tension and compression</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_2_3_shearing_bending.html">Shearing and bending</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_2_4_loads_stresses.html">Loads and stresses</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_2_5_effects_forces_structures.html">Effects of forces on structures</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 3: Structural Stability</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ud_3_1_centre_of_gravity.html">Centre of gravity</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_3_2_balance_stability.html">Balance and stability</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_3_3_factors_structural_stability.html">Factors affecting structural stability</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_3_4_supports_reinforcements.html">Supports and reinforcements</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_3_5_preventing_structural_failure.html">Preventing structural failure</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Materials and Their Properties</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ud_4_1_types_structural_materials.html">Types of structural materials</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_4_2_strength_flexibility.html">Strength and flexibility</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_4_3_hardness_durability.html">Hardness and durability</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_4_4_comparing_material_properties.html">Comparing material properties</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_4_5_selecting_materials_structures.html">Selecting materials for different structures</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Joints and Structural Design</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ud_5_1_types_structural_joints.html">Types of structural joints</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_5_2_connections_structural_components.html">Connections between structural components</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_5_3_role_joints_strength_stability.html">Role of joints in strength and stability</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_5_4_design_considerations.html">Design considerations</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_5_5_improving_structural_performance.html">Improving structural performance</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 6: Friction and Structural Forces</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ud_6_1_meaning_of_friction.html">Meaning of friction</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_6_2_factors_affecting_friction.html">Factors affecting friction</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_6_3_friction_structures_materials.html">Friction in structures and materials</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_6_4_advantages_disadvantages_friction.html">Advantages and disadvantages of friction</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_6_5_reducing_increasing_friction.html">Reducing or increasing friction</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 7: Designing and Building Structures</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ud_7_1_identifying_design_problem.html">Identifying a design problem</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_7_2_establishing_design_requirements.html">Establishing design requirements</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_7_3_developing_structural_designs.html">Developing structural designs</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_7_4_selecting_materials_construction.html">Selecting materials and construction methods</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_7_5_building_testing_prototypes.html">Building and testing prototypes</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 8: Testing and Improving Structures</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ud_8_1_testing_strength_stability.html">Testing strength and stability</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_8_2_evaluating_structural_performance.html">Evaluating structural performance</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_8_3_identifying_weaknesses.html">Identifying weaknesses</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_8_4_improving_designs.html">Improving designs</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_8_5_safety_and_efficiency.html">Safety and efficiency</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 9: Structures and Sustainability</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ud_9_1_environmental_factors_structures.html">Environmental factors affecting structures</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_9_2_costs_benefits_construction.html">Costs and benefits of construction</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_9_3_sustainable_building_materials.html">Sustainable building materials</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_9_4_environmental_impacts_construction.html">Environmental impacts of construction</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ud_9_5_safety_efficiency_sustainability.html">Safety, efficiency and sustainability in design</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 5: HOW ARE PLANTS ADAPTED TO THEIR ENVIRONMENTS? -->
-            <details class="unit-box sci">
-              <summary>5. How are plants adapted to their environments?</summary>
-              <p class="unit-meta">Structural &amp; Environmental Adaptations</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci7_ub_5_1_plant_adaptations.html">5.1 Plant Adaptations</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_5_2_root_adaptations.html">5.2 Root Adaptations</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_5_3_leaf_adaptations.html">5.3 Leaf Adaptations</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_5_4_flower_variations_adaptations.html">5.4 Flower Variations and Adaptations</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_5_5_adaptations_growing_conditions.html">5.5 Adaptations to Different Growing Conditions</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_5_6_plant_adaptations_local_environments.html">5.6 Plant Adaptations to Local Environments</a></li>
-              </ul>
-            </details>
+            <!-- UNIT E -->
+            <details class="unit-box sci unit-level">
+              <summary>🌍 Unit E – Planet Earth</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Earth's Structure and Surface</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ue_1_1_earths_major_layers.html">Earth's major layers</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_1_2_earths_surface_features.html">Earth's surface features</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_1_3_earths_interior.html">Earth's interior</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_1_4_geological_structures.html">Geological structures</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_1_5_observing_earths_features.html">Observing and describing Earth's features</a></li>
+                  </ul>
+                </details>
 
-            <!-- TOPIC 6: HOW DO HUMANS USE PLANTS? -->
-            <details class="unit-box sci">
-              <summary>6. How do humans use plants?</summary>
-              <p class="unit-meta">Food, Fibre, Management &amp; Sustainability</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci7_ub_6_1_plants_sources_food.html">6.1 Plants as Sources of Food</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_6_2_plants_fibre_raw_materials.html">6.2 Plants as Sources of Fibre and Raw Materials</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_6_3_medicinal_other_uses.html">6.3 Medicinal and Other Uses of Plants</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_6_4_plants_natural_environments.html">6.4 Plants in Natural Environments: Forests and Grasslands</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_6_5_plants_managed_environments.html">6.5 Plants in Managed Environments: Farms, Gardens and Greenhouses</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_6_6_improving_plant_production.html">6.6 Improving Plant Production</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_6_7_fertilizers_soil_management.html">6.7 Fertilizers and Soil Management</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_6_8_herbicides_pesticides.html">6.8 Herbicides and Pesticides</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_6_9_biological_controls.html">6.9 Biological Controls in Agriculture and Forestry</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_6_10_sustainable_plant_production.html">6.10 Sustainable Plant Production</a></li>
-                <li><a class="lesson-link sci" href="sci7_ub_6_11_human_impacts_plant_environments.html">6.11 Human Impacts on Plant Environments</a></li>
-              </ul>
+                <details class="unit-box sci">
+                  <summary>Lesson 2: Rocks and Minerals</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ue_2_1_characteristics_rocks_minerals.html">Characteristics of rocks and minerals</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_2_2_physical_properties_minerals.html">Physical properties of minerals</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_2_3_identifying_classifying_minerals.html">Identifying and classifying minerals</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_2_4_types_of_rocks.html">Types of rocks</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_2_5_uses_rocks_minerals.html">Uses of rocks and minerals</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 3: The Rock Cycle</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ue_3_1_igneous_rocks.html">Igneous rocks</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_3_2_sedimentary_rocks.html">Sedimentary rocks</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_3_3_metamorphic_rocks.html">Metamorphic rocks</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_3_4_processes_change_rocks.html">Processes that change rocks</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_3_5_movement_rock_cycle.html">Movement of materials through the rock cycle</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Weathering, Erosion and Sedimentation</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ue_4_1_mechanical_chemical_weathering.html">Mechanical and chemical weathering</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_4_2_erosion_water_wind_ice.html">Erosion by water, wind and ice</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_4_3_transportation_sediments.html">Transportation of sediments</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_4_4_deposition_sedimentation.html">Deposition and sedimentation</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_4_5_formation_landforms.html">Formation of landforms</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Plate Tectonics</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ue_5_1_earths_tectonic_plates.html">Earth's tectonic plates</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_5_2_movement_earths_crust.html">Movement of the Earth's crust</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_5_3_plate_boundaries.html">Plate boundaries</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_5_4_continental_movement.html">Continental movement</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_5_5_evidence_plate_tectonics.html">Evidence supporting plate tectonics</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 6: Earthquakes and Volcanoes</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ue_6_1_causes_of_earthquakes.html">Causes of earthquakes</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_6_2_seismic_activity.html">Seismic activity</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_6_3_causes_formation_volcanoes.html">Causes and formation of volcanoes</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_6_4_types_volcanic_activity.html">Types of volcanic activity</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_6_5_effects_earthquakes_volcanoes.html">Effects of earthquakes and volcanoes</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 7: Folding and Faulting</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ue_7_1_movement_deformation_rocks.html">Movement and deformation of rocks</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_7_2_folding_rock_layers.html">Folding of rock layers</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_7_3_faults_and_fractures.html">Faults and fractures</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_7_4_formation_geological_structures.html">Formation of geological structures</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_7_5_effects_earths_surface.html">Effects on Earth's surface</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 8: Fossils and Geological Time</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ue_8_1_formation_preservation_fossils.html">Formation and preservation of fossils</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_8_2_types_of_fossils.html">Types of fossils</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_8_3_fossils_evidence_past_life.html">Fossils as evidence of past life</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_8_4_geological_time_scale.html">Geological time scale</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_8_5_changes_earths_history.html">Changes in Earth's history and the history of life</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 9: Scientific Models and Geological Evidence</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci7_ue_9_1_developing_scientific_models.html">Developing scientific models of Earth</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_9_2_using_observations_evidence.html">Using observations and evidence</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_9_3_explaining_geological_processes.html">Explaining geological processes</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_9_4_making_scientific_predictions.html">Making scientific predictions</a></li>
+                    <li><a class="lesson-link sci" href="sci7_ue_9_5_uncertainty_limitations.html">Uncertainty and limitations in scientific interpretations</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
           </div>
         </div>
@@ -954,89 +1384,555 @@
               <span class="badge sci">Science 8</span>
             </div>
             <h3>Grade 8 Science</h3>
-            <p class="unit-banner">🧬 Unit B – Cells and Systems</p>
 
-            <!-- TOPIC 1: CELLS -->
-            <details class="unit-box sci" open>
-              <summary>1. Cells (B.STS-K.2)</summary>
-              <p class="unit-meta">Role of Cells Within Living Things</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci8_ub_1_1_intro_living_things.html">1.1 Introduction to Living Things</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_1_2_cell_basic_unit.html">1.2 The Cell: Basic Unit of Life</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_1_3_animal_cells.html">1.3 Animal Cells</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_1_4_plant_cells.html">1.4 Plant Cells</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_1_5_comparing_plant_animal_cells.html">1.5 Comparing Plant and Animal Cells</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_1_6_specialized_cells.html">1.6 Specialized Cells</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_1_7_movement_across_membranes.html">1.7 Movement Across Cell Membranes</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_1_8_unicellular_multicellular.html">1.8 Unicellular and Multicellular Organisms</a></li>
-              </ul>
+            <!-- UNIT A -->
+            <details class="unit-box sci unit-level">
+              <summary>🧪 Unit A – Mix and Flow of Matter</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Introduction to Fluids</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ua_1_1_meaning_of_fluids.html">Meaning of fluids</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_1_2_properties_liquids_gases.html">Properties of liquids and gases</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_1_3_differences_liquids_gases.html">Differences between liquids and gases</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_1_4_examples_fluids_everyday.html">Examples of fluids in everyday life</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_1_5_importance_uses_fluids.html">Importance and uses of fluids</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 2: The Particle Model of Matter</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ua_2_1_arrangement_particles.html">Arrangement of particles in solids, liquids and gases</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_2_2_movement_of_particles.html">Movement of particles</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_2_3_particle_spacing_attraction.html">Particle spacing and attraction</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_2_4_particle_model_states.html">Particle model and states of matter</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_2_5_explaining_fluid_behaviour.html">Explaining fluid behaviour using the particle model</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 3: Density</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ua_3_1_meaning_of_density.html">Meaning of density</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_3_2_mass_volume_density.html">Relationship between mass, volume and density</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_3_3_calculating_density.html">Calculating density</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_3_4_comparing_densities.html">Comparing the densities of different substances</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_3_5_applications_density.html">Applications of density in everyday life</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Buoyancy</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ua_4_1_meaning_of_buoyancy.html">Meaning of buoyancy</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_4_2_buoyant_force_gravity.html">Buoyant force and gravity</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_4_3_floating_and_sinking.html">Floating and sinking</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_4_4_density_and_buoyancy.html">Relationship between density and buoyancy</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_4_5_factors_float_sink.html">Factors affecting whether objects float or sink</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Viscosity</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ua_5_1_meaning_of_viscosity.html">Meaning of viscosity</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_5_2_fluid_resistance_flow.html">Fluid resistance to flow</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_5_3_comparing_thick_thin_fluids.html">Comparing thick and thin fluids</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_5_4_factors_affecting_viscosity.html">Factors affecting viscosity</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_5_5_applications_viscosity.html">Applications of viscosity in everyday life</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 6: Compressibility and Pressure</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ua_6_1_meaning_of_compressibility.html">Meaning of compressibility</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_6_2_comparing_compressibility.html">Comparing the compressibility of liquids and gases</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_6_3_meaning_of_pressure.html">Meaning of pressure</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_6_4_pressure_in_fluids.html">Pressure in fluids</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_6_5_factors_fluid_pressure.html">Factors affecting fluid pressure</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_6_6_applications_pressure.html">Applications of pressure in liquids and gases</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 7: Solutions and Mixtures</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ua_7_1_mixtures_and_solutions.html">Meaning of mixtures and solutions</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_7_2_solutes_and_solvents.html">Solutes and solvents</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_7_3_soluble_insoluble.html">Soluble and insoluble substances</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_7_4_factors_affecting_dissolving.html">Factors affecting dissolving</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_7_5_concentration_solutions.html">Concentration of solutions</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_7_6_separating_mixtures.html">Separating mixtures and solutions</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 8: Fluid Technologies and Applications</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ua_8_1_technologies_use_fluids.html">Technologies that use fluids</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_8_2_hydraulic_systems.html">Hydraulic systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_8_3_pneumatic_systems.html">Pneumatic systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_8_4_applications_fluid_pressure.html">Applications of fluid pressure</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_8_5_fluid_technologies_everyday.html">Fluid technologies in everyday life</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ua_8_6_advantages_limitations_fluids.html">Advantages and limitations of fluid systems</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 2: MICROSCOPY -->
-            <details class="unit-box sci">
-              <summary>2. Microscopy (Investigation &amp; Observation)</summary>
-              <p class="unit-meta">Collecting &amp; Interpreting Scientific Observations</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci8_ub_2_1_intro_microscopes.html">2.1 Introduction to Microscopes</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_2_2_parts_compound_microscope.html">2.2 Parts of a Compound Microscope</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_2_3_microscope_safety_handling.html">2.3 Microscope Safety and Handling</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_2_4_magnification.html">2.4 Magnification</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_2_5_focusing_microscope.html">2.5 Focusing a Microscope</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_2_6_preparing_observing_slides.html">2.6 Preparing and Observing Slides</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_2_7_scientific_drawings.html">2.7 Scientific Drawings</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_2_8_field_of_view.html">2.8 Field of View</a></li>
-              </ul>
+            <!-- UNIT B -->
+            <details class="unit-box sci unit-level">
+              <summary>🔬 Unit B – Cells and Systems</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>1. Characteristics of Living Things</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_1_1_characteristics_living_organisms.html">Characteristics of living organisms</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_1_2_organization_living_things.html">Organization of living things</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_1_3_basic_needs_living_things.html">Basic needs of living things</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_1_4_cells_basic_units_life.html">Cells as the basic units of life</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>2. Cell Theory</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_2_1_development_cell_theory.html">Development of cell theory</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_2_2_main_principles_cell_theory.html">Main principles of cell theory</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_2_3_evidence_cell_theory.html">Evidence supporting cell theory</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_2_4_importance_cell_theory.html">Importance of cell theory</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>3. Plant and Animal Cells</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_3_1_similarities_differences_cells.html">Similarities and differences between plant and animal cells</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_3_2_structures_plant_cells.html">Structures of plant cells</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_3_3_structures_animal_cells.html">Structures of animal cells</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_3_4_cell_structures_functions.html">Cell structures and their functions</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>4. Microscopes and Scientific Observation</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_4_1_parts_compound_microscope.html">Parts and functions of a compound microscope</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_4_2_microscope_safety_handling.html">Microscope safety and proper handling</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_4_3_magnification_focusing.html">Magnification and focusing</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_4_4_observing_recording_cells.html">Observing and recording cells</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_4_5_scientific_drawings_cells.html">Scientific drawings of cells</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>5. Diffusion and Osmosis</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_5_1_movement_of_particles.html">Movement of particles</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_5_2_concentration_gradients.html">Concentration and concentration gradients</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_5_3_diffusion_cell_membranes.html">Diffusion across cell membranes</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_5_4_osmosis_water_movement.html">Osmosis and water movement</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_5_5_importance_diffusion_osmosis.html">Importance of diffusion and osmosis in cells</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>6. Cell Specialization</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_6_1_specialized_cells.html">Specialized cells</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_6_2_structures_functions_specialized.html">Structures and functions of specialized cells</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_6_3_how_cells_become_specialized.html">How cells become specialized</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_6_4_importance_cell_specialization.html">Importance of cell specialization</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>7. Tissues and Organs</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_7_1_levels_organization.html">Levels of organization in living things</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_7_2_animal_tissues_functions.html">Animal tissues and their functions</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_7_3_plant_tissues_functions.html">Plant tissues and their functions</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_7_4_organs_and_functions.html">Organs and their functions</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_7_5_tissues_form_organs.html">How tissues work together to form organs</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>8. Organ Systems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_8_1_organization_organ_systems.html">Organization of organ systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_8_2_how_organs_work_together.html">How organs work together</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_4_8_systems_working_together.html">Interdependence &amp; Systems Working Together</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_8_4_maintaining_life_body_systems.html">Maintaining life through body systems</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>9. Circulatory System</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_9_1_structures_circulatory_system.html">Main structures of the circulatory system</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_9_2_heart_blood_vessels.html">Heart and blood vessels</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_9_3_components_functions_blood.html">Components and functions of blood</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_9_4_circulation_of_blood.html">Circulation of blood</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_9_5_transport_oxygen_nutrients_wastes.html">Transport of oxygen, nutrients and wastes</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>10. Respiratory System</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_4_3_respiratory_system.html">Respiratory System Overview &amp; Interactive Lab</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_10_1_structures_respiratory_system.html">Main structures of the respiratory system</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_10_2_breathing_gas_exchange.html">Breathing and gas exchange</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_10_3_movement_oxygen_co2.html">Movement of oxygen and carbon dioxide</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_10_4_respiratory_circulatory_relationship.html">Relationship between respiratory and circulatory systems</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>11. Digestive System</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_4_2_digestive_system.html">Digestive System Overview &amp; Interactive Lab</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_11_1_structures_digestive_system.html">Main structures of the digestive system</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_11_2_mechanical_chemical_digestion.html">Mechanical and chemical digestion</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_11_3_breakdown_of_food.html">Breakdown of food</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_11_4_absorption_of_nutrients.html">Absorption of nutrients</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_11_5_digestion_circulation_relationship.html">Relationship between digestion and circulation</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>12. Excretory System</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_4_5_excretory_system.html">Excretory System Overview &amp; Interactive Lab</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_12_1_structures_excretory_system.html">Main structures of the excretory system</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_12_2_removal_wastes_body.html">Removal of wastes from the body</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_12_3_kidneys_urine_production.html">Kidneys and urine production</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_12_4_water_chemical_balance.html">Maintaining water and chemical balance</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_12_5_excretion_other_systems.html">Relationship between excretion and other body systems</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>13. Muscular and Skeletal Systems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_4_7_muscular_skeletal_systems.html">Muscular and Skeletal Systems Overview &amp; Interactive Lab</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_13_1_structures_skeletal_system.html">Main structures and functions of the skeletal system</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_13_2_structures_muscular_system.html">Types and functions of muscles</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_13_3_muscles_bones_movement.html">How muscles, bones and joints work together for movement</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>14. Responses to Stimuli</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_14_1_stimuli_and_responses.html">Stimuli and responses</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_14_2_sense_organs_sensory_info.html">Sense organs and sensory information</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_14_3_nervous_system_communication.html">Nervous system and communication</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_14_4_how_body_responds_changes.html">How the body responds to changes</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_14_5_coordination_body_systems.html">Coordination between body systems</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>15. Health and Body Systems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_15_1_maintaining_healthy_systems.html">Maintaining healthy body systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_15_2_factors_body_system_health.html">Factors affecting body-system health</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_15_3_lifestyle_choices_effects.html">Lifestyle choices and their effects</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_15_4_interactions_body_systems.html">Interactions between body systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_15_5_preventing_illness.html">Preventing illness and supporting body functions</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>16. Medical Technologies</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ub_16_1_technologies_study_body.html">Technologies used to study the human body</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_16_2_medical_imaging_diagnostic.html">Medical imaging and diagnostic tools</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_16_3_technologies_monitor_functions.html">Technologies used to monitor body functions</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_16_4_medical_treatments_advances.html">Medical treatments and advances</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ub_16_5_benefits_limitations_medical_tech.html">Benefits and limitations of medical technologies</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 3: TISSUES AND ORGANS -->
-            <details class="unit-box sci">
-              <summary>3. Tissues and Organs (B.STS-K.2.e)</summary>
-              <p class="unit-meta">Plant &amp; Animal Structures and Organization</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci8_ub_3_1_levels_of_organization.html">3.1 Levels of Organization</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_3_2_what_are_tissues.html">3.2 What Are Tissues?</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_3_3_types_human_tissues.html">3.3 Types of Human Tissues</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_3_4_what_are_organs.html">3.4 What Are Organs?</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_3_5_heart_as_organ.html">3.5 The Heart as an Organ</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_3_6_plant_tissues_organs.html">3.6 Plant Tissues and Organs</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_3_7_structure_and_function.html">3.7 Structure and Function</a></li>
-              </ul>
+            <!-- UNIT C -->
+            <details class="unit-box sci unit-level">
+              <summary>🔦 Unit C – Light and Optical Systems</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>1. Nature and Behaviour of Light</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_uc_1_1_nature_of_light.html">Nature of light</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_1_2_properties_of_light.html">Properties of light</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_1_3_how_light_travels.html">How light travels</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_1_4_sources_of_light.html">Sources of light</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_1_5_natural_artificial_light.html">Natural and artificial light sources</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>2. Transmission, Reflection and Absorption</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_uc_2_1_transmission_of_light.html">Transmission of light</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_2_2_transparent_translucent_opaque.html">Transparent, translucent and opaque materials</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_2_3_reflection_of_light.html">Reflection of light</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_2_4_regular_diffuse_reflection.html">Regular and diffuse reflection</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_2_5_absorption_of_light.html">Absorption of light</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_2_6_interaction_light_materials.html">Interaction of light with different materials</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>3. The Geometric Ray Model</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_uc_3_1_light_rays_diagrams.html">Light rays and ray diagrams</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_3_2_representing_direction_light.html">Representing the direction of light</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_3_3_light_straight_lines.html">How light travels in straight lines</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_3_4_ray_diagrams_explain_light.html">Using ray diagrams to explain light behaviour</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>4. Mirrors</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_uc_4_1_plane_mirrors.html">Plane mirrors</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_4_2_reflection_plane_mirrors.html">Reflection in plane mirrors</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_4_3_image_characteristics.html">Image characteristics</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_4_4_concave_convex_mirrors.html">Concave and convex mirrors</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_4_5_uses_mirrors_everyday.html">Uses of mirrors in everyday life</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>5. Refraction</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_uc_5_1_meaning_of_refraction.html">Meaning of refraction</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_5_2_bending_light_medium.html">Bending of light as it changes medium</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_5_3_factors_affecting_refraction.html">Factors affecting refraction</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_5_4_everyday_examples_refraction.html">Everyday examples of refraction</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>6. Lenses and Image Formation</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_uc_6_1_types_of_lenses.html">Types of lenses</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_6_2_convex_concave_lenses.html">Convex and concave lenses</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_6_3_how_lenses_bend_light.html">How lenses bend light</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_6_4_image_formation_lenses.html">Image formation using lenses</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_6_5_applications_of_lenses.html">Applications of lenses</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>7. Human Vision</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_uc_7_1_structure_human_eye.html">Structure of the human eye</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_7_2_how_eye_detects_light.html">How the eye detects light</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_7_3_image_formation_eye.html">Image formation in the eye</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_7_4_common_vision_problems.html">Common vision problems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_7_5_correcting_vision_lenses.html">Correcting vision with lenses</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>8. Optical Technologies</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_uc_8_1_optical_instruments_devices.html">Optical instruments and devices</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_8_2_cameras_and_projectors.html">Cameras and projectors</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_8_3_magnifying_glasses_microscopes.html">Magnifying glasses and microscopes</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_8_4_telescopes_optical_tech.html">Telescopes and other optical technologies</a></li>
+                    <li><a class="lesson-link sci" href="sci8_uc_8_5_applications_optical_systems.html">Applications of optical systems</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 4: BODY SYSTEMS -->
-            <details class="unit-box sci">
-              <summary>4. Body Systems (B.STS-K.3)</summary>
-              <p class="unit-meta">Healthy Function &amp; Responses to Stimuli</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci8_ub_4_1_intro_body_systems.html">4.1 Introduction to Body Systems</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_4_2_digestive_system.html">4.2 Digestive System</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_4_3_respiratory_system.html">4.3 Respiratory System</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_4_4_circulatory_system.html">4.4 Circulatory System</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_4_5_excretory_system.html">4.5 Excretory System</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_4_6_nervous_system_sensory.html">4.6 Nervous System and Sensory Awareness</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_4_7_muscular_skeletal_systems.html">4.7 Muscular and Skeletal Systems</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_4_8_systems_working_together.html">4.8 Systems Working Together</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_4_9_responses_changing_conditions.html">4.9 Responses to Changing Conditions</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_4_10_maintaining_healthy_systems.html">4.10 Maintaining Healthy Body Systems</a></li>
-              </ul>
+            <!-- UNIT D -->
+            <details class="unit-box sci unit-level">
+              <summary>⚙️ Unit D – Mechanical Systems</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Mechanical Systems and the Development of Machines</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ud_1_1_what_is_mechanical_system.html">What is a mechanical system?</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_1_2_systems_subsystems_components.html">Systems, subsystems and components</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_1_3_sources_energy_mechanical.html">Sources of energy in mechanical devices</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_1_4_mechanical_devices_past.html">Mechanical devices used in the past</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_1_5_development_improvement_machines.html">Development and improvement of machines over time</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_1_6_scientific_knowledge_trial_error.html">The role of scientific knowledge and trial and error in technological development</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 2: Simple Machines – Structures and Functions</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ud_2_1_intro_simple_machines.html">Introduction to simple machines</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_2_2_levers_fulcrum_load_effort.html">Levers: fulcrum, load and effort</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_2_3_classes_of_levers.html">Classes of levers</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_2_4_pulleys_pulley_systems.html">Pulleys and pulley systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_2_5_inclined_planes.html">Inclined planes</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_2_6_wheel_and_axle.html">Wheel and axle</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_2_7_wedges_and_screws.html">Wedges and screws</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_2_8_combining_simple_machines.html">Combining simple machines in mechanical systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_2_9_mechanical_advantage_simple.html">Mechanical advantage of simple machines</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 3: Transmission of Force and Energy</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ud_3_1_force_energy_transferred.html">How force and energy are transferred through machines</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_3_2_linkages_power_transmissions.html">Linkages and power transmissions</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_3_3_gears_and_gear_systems.html">Gears and gear systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_3_4_belts_and_chains.html">Belts and chains</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_3_5_driving_driven_components.html">Driving and driven components</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_3_6_speed_force_ratios.html">Speed ratios and force ratios</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_3_7_work_input_work_output.html">Work input and work output</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_3_8_measuring_work_joules.html">Measuring work in joules</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_3_9_friction_mechanical_systems.html">Friction and its effect on mechanical systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_3_10_theoretical_actual_ma.html">Comparing theoretical and actual mechanical advantage</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_3_11_efficiency_mechanical_systems.html">Efficiency of mechanical systems</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Fluid Systems – Hydraulics and Pneumatics</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ud_4_1_fluid_pressure.html">Fluid pressure</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_4_2_force_area_pressure.html">Relationship between force, area and pressure</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_4_3_pressure_transmitted_fluids.html">How pressure is transmitted through fluids</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_4_4_hydraulic_systems.html">Hydraulic systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_4_5_hydraulic_pressure_ma.html">Hydraulic pressure and mechanical advantage</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_4_6_hydraulic_jacks_lifts.html">Hydraulic jacks and lifts</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_4_7_pneumatic_systems.html">Pneumatic systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_4_8_applications_hydraulic_pneumatic.html">Applications of hydraulic and pneumatic technologies</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_4_9_comparing_hydraulic_pneumatic.html">Comparing hydraulic and pneumatic systems</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Design, Evaluation and Impact of Mechanical Systems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ud_5_1_identifying_practical_problems.html">Identifying practical problems involving mechanical devices</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_5_2_designing_constructing_systems.html">Designing and constructing mechanical systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_5_3_building_modifying_models.html">Building and modifying mechanical models</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_5_4_testing_troubleshooting.html">Testing and troubleshooting prototypes</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_5_5_evaluating_function_reliability_safety.html">Evaluating function, reliability and safety</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_5_6_evaluating_efficiency_effectiveness.html">Evaluating efficiency and effectiveness</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_5_7_social_environmental_impacts.html">Social and environmental impacts of mechanical devices</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ud_5_8_improving_mechanical_designs.html">Improving mechanical designs to meet human and environmental needs</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 5: SCIENTIFIC INVESTIGATION -->
-            <details class="unit-box sci">
-              <summary>5. Scientific Investigation (Foundation 3 – Skills)</summary>
-              <p class="unit-meta">Inquiry, Fair Testing &amp; Scientific Communication</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci8_ub_5_1_asking_scientific_questions.html">5.1 Asking Scientific Questions</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_5_2_testable_questions_hypotheses.html">5.2 Testable Questions and Hypotheses</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_5_3_variables_investigation.html">5.3 Variables in an Investigation</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_5_4_planning_investigation.html">5.4 Planning an Investigation</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_5_5_collecting_scientific_data.html">5.5 Collecting Scientific Data</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_5_6_analyzing_results.html">5.6 Analyzing Results</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_5_7_drawing_conclusions.html">5.7 Drawing Conclusions</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_5_8_scientific_communication.html">5.8 Scientific Communication</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_5_9_evaluating_investigations.html">5.9 Evaluating Investigations</a></li>
-                <li><a class="lesson-link sci" href="sci8_ub_5_10_science_technology_medicine.html">5.10 Science, Technology and Medicine</a></li>
-              </ul>
+            <!-- UNIT E -->
+            <details class="unit-box sci unit-level">
+              <summary>🌊 Unit E – Freshwater and Saltwater Systems</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Water on Earth</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ue_1_1_distribution_water_earth.html">Distribution of water on Earth</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_1_2_freshwater_and_saltwater.html">Freshwater and saltwater</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_1_3_sources_of_freshwater.html">Sources of freshwater</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_1_4_oceans_lakes_rivers_groundwater.html">Oceans, lakes, rivers and groundwater</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_1_5_importance_water_living_things.html">Importance of water to living things</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 2: Water Quality and Treatment</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ue_2_1_characteristics_clean_water.html">Characteristics of clean water</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_2_2_water_quality_indicators.html">Water quality indicators</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_2_3_dissolved_materials_particulates.html">Dissolved materials and particulates</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_2_4_potable_water_standards.html">Potable water and drinking-water standards</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_2_5_sources_water_contamination.html">Sources of water contamination</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_2_6_water_treatment_processes.html">Water treatment processes</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_2_7_filtration_and_disinfection.html">Filtration and disinfection</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_2_8_evaporation_and_distillation.html">Evaporation and distillation</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_2_9_reverse_osmosis.html">Reverse osmosis</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 3: Watersheds and the Movement of Water</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ue_3_1_what_is_a_watershed.html">What is a watershed?</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_3_2_parts_of_a_watershed.html">Parts of a watershed</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_3_3_how_water_moves_watershed.html">How water moves through a watershed</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_3_4_landforms_water_systems.html">Relationship between landforms and water systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_3_5_human_activities_watershed.html">Human activities and watershed health</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Erosion and Deposition</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ue_4_1_weathering_erosion_deposition.html">Weathering, erosion and deposition</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_4_2_movement_sediments_water.html">Movement of sediments by water</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_4_3_effects_erosion_rivers_shorelines.html">Effects of erosion on rivers and shorelines</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_4_4_formation_landforms_erosion.html">Formation of landforms through erosion and deposition</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_4_5_human_influences_erosion.html">Human influences on erosion and sediment movement</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Freshwater Systems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ue_5_1_characteristics_streams_rivers.html">Characteristics of streams and rivers</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_5_2_river_flow_drainage_patterns.html">River flow and drainage patterns</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_5_3_lakes_and_wetlands.html">Lakes and wetlands</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_5_4_glaciers_and_icecaps.html">Glaciers and icecaps</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_5_5_formation_movement_glaciers.html">Formation and movement of glaciers</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_5_6_importance_freshwater_systems.html">Importance of freshwater systems</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 6: Saltwater Systems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ue_6_1_characteristics_ocean_basins.html">Characteristics of ocean basins</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_6_2_ocean_floor_features.html">Ocean-floor features</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_6_3_ocean_currents.html">Ocean currents</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_6_4_factors_ocean_currents.html">Factors influencing ocean currents</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_6_5_effects_ocean_currents_climate.html">Effects of ocean currents on climate</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_6_6_interactions_oceans_atmosphere.html">Interactions between oceans and the atmosphere</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 7: Aquatic Ecosystems</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ue_7_1_characteristics_aquatic_ecosystems.html">Characteristics of aquatic ecosystems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_7_2_freshwater_marine_habitats.html">Freshwater and marine habitats</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_7_3_producers_consumers_decomposers.html">Producers, consumers and decomposers</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_7_4_food_chains_food_webs.html">Food chains and food webs</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_7_5_adaptations_aquatic_organisms.html">Adaptations of aquatic organisms</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_7_6_interactions_organisms_environment.html">Interactions between organisms and their environment</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 8: Human Impacts and Water Management</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci8_ue_8_1_human_activities_aquatic.html">Human activities affecting aquatic systems</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_8_2_pollution_habitat_destruction.html">Pollution and habitat destruction</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_8_3_effects_human_water_quality.html">Effects of human activities on water quality</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_8_4_environmental_monitoring.html">Environmental monitoring</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_8_5_science_tech_water_issues.html">Science and technology in addressing water issues</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_8_6_sustainable_water_management.html">Sustainable water management</a></li>
+                    <li><a class="lesson-link sci" href="sci8_ue_8_7_responsibility_water_resources.html">Individual and community responsibility for protecting water resources</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
           </div>
         </div>
@@ -1048,138 +1944,449 @@
               <span class="badge sci">Science 9</span>
             </div>
             <h3>Grade 9 Science</h3>
-            <p class="unit-banner">⚗️ Unit 2 – Matter and Chemical Change</p>
 
-            <!-- TOPIC 1: MATTER, MATERIALS AND LABORATORY SAFETY -->
-            <details class="unit-box sci" open>
-              <summary>1. Matter, Materials and Laboratory Safety</summary>
-              <p class="unit-meta">WHMIS, Physical Properties &amp; Observations</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci9_u2_1_1_intro_matter_materials.html">1.1 Introduction to Matter and Materials</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_1_2_lab_safety_whmis.html">1.2 Laboratory Safety and WHMIS</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_1_3_physical_properties_matter.html">1.3 Physical Properties of Matter</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_1_4_qualitative_quantitative_observations.html">1.4 Qualitative and Quantitative Observations</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_1_5_classification_of_materials.html">1.5 Classification of Materials</a></li>
-              </ul>
+            <!-- UNIT A -->
+            <details class="unit-box sci unit-level">
+              <summary>🧬 Unit A – Biological Diversity</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>1.1 Diversity of Living Things</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ua_1_1_diversity_among_species.html">Diversity among species</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_1_2_variation_within_species.html">Variation within species</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_1_3_importance_of_biodiversity.html">Importance of biodiversity</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_1_4_adaptations_species_survival.html">Adaptations and species survival</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>1.2 Reproduction and Inheritance</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ua_2_1_reproductive_processes.html">Reproductive processes</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_2_2_sexual_asexual_reproduction.html">Sexual and asexual reproduction</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_2_3_transmission_characteristics.html">Transmission of species characteristics</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_2_4_reproduction_species_continuity.html">Reproduction and species continuity</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>1.3 Genetic Materials</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ua_3_1_intro_genetic_materials.html">Introduction to genetic materials</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_3_2_how_characteristics_inherited.html">How characteristics are inherited</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_3_3_genetic_variation.html">Genetic variation</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_3_4_technologies_genetic_materials.html">Technologies related to genetic materials</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>1.4 Human Impact on Biological Diversity</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ua_4_1_human_activities_species_survival.html">Human activities affecting species survival</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_4_2_human_impact_variation.html">Human impact on variation within species</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_4_3_threats_to_biodiversity.html">Threats to biodiversity</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ua_4_4_personal_public_decisions.html">Personal and public decisions about species survival</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 2: PURE SUBSTANCES AND MIXTURES -->
-            <details class="unit-box sci">
-              <summary>2. Pure Substances and Mixtures</summary>
-              <p class="unit-meta">Elements, Compounds, Solutions &amp; Separation</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci9_u2_2_1_pure_substances.html">2.1 Pure Substances</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_2_2_elements_and_compounds.html">2.2 Elements and Compounds</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_2_3_mechanical_mixtures.html">2.3 Mechanical Mixtures</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_2_4_solutions_properties.html">2.4 Solutions and Their Properties</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_2_5_metals_and_nonmetals.html">2.5 Metals and Non-Metals</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_2_6_classifying_separating_materials.html">2.6 Classifying and Separating Materials</a></li>
-              </ul>
+            <!-- UNIT B -->
+            <details class="unit-box sci unit-level">
+              <summary>⚗️ Unit B – Matter &amp; Chemical Change</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Matter, Materials and Laboratory Safety</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ub_1_1_intro_matter_materials.html">Introduction to matter and materials</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_1_2_physical_properties_matter.html">Physical properties of matter</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_1_3_chemical_properties_matter.html">Chemical properties of matter</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_1_4_lab_safety_whmis.html">Laboratory safety and WHMIS</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_1_5_safe_handling_chemicals.html">Safe handling of chemicals</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 2: Physical Properties and Classification of Materials</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ub_2_1_qualitative_observations.html">Qualitative observations</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_2_2_quantitative_observations.html">Quantitative observations</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_2_3_physical_properties_materials.html">Physical properties of materials</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_2_4_classification_of_materials.html">Classification of materials</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_2_5_comparing_describing_materials.html">Comparing and describing materials</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 3: Pure Substances and Mixtures</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ub_3_1_pure_substances.html">Pure substances</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_3_2_elements_and_compounds.html">Elements and compounds</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_3_3_solutions.html">Solutions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_3_4_mechanical_mixtures.html">Mechanical mixtures</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_3_5_metals_and_nonmetals.html">Metals and nonmetals</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_3_6_classification_substances_mixtures.html">Classification of pure substances and mixtures</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Physical and Chemical Changes</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ub_4_1_physical_changes_matter.html">Physical changes in matter</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_4_2_chemical_changes_matter.html">Chemical changes in matter</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_4_3_differences_physical_chemical.html">Differences between physical and chemical changes</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_4_4_evidence_chemical_change.html">Evidence of chemical change</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_4_5_formation_new_substances.html">Formation of new substances</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Chemical Reactions</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ub_5_1_intro_chemical_reactions.html">Introduction to chemical reactions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_5_2_reactants_and_products.html">Reactants and products</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_5_3_evidence_chemical_reactions.html">Evidence of chemical reactions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_5_4_combustion_reactions.html">Combustion reactions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_5_5_corrosion_and_oxidation.html">Corrosion and oxidation</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_5_6_reactivity_of_materials.html">Reactivity of materials</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_5_7_chemical_reaction_safety.html">Chemical reaction safety</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 6: Energy Changes and Reaction Rates</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ub_6_1_energy_changes_reactions.html">Energy changes during chemical reactions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_6_2_exothermic_reactions.html">Exothermic reactions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_6_3_endothermic_reactions.html">Endothermic reactions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_6_4_factors_reaction_rates.html">Factors affecting reaction rates</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_6_5_temperature_reaction_rate.html">Temperature and reaction rate</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_6_6_concentration_reaction_rate.html">Concentration and reaction rate</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_6_7_surface_area_reaction_rate.html">Surface area and reaction rate</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_6_8_catalysts_reaction_rate.html">Catalysts and reaction rate</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 7: Conservation of Mass</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ub_7_1_law_conservation_mass.html">Law of conservation of mass</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_7_2_atoms_chemical_reactions.html">Atoms and chemical reactions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_7_3_conservation_mass_changes.html">Conservation of mass in chemical changes</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_7_4_open_and_closed_systems.html">Open and closed systems</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_7_5_collecting_recording_data.html">Collecting and recording experimental data</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_7_6_organizing_interpreting_evidence.html">Organizing and interpreting evidence from reactions</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 8: Periodic Table and Elements</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ub_8_1_organization_periodic_table.html">Organization of the periodic table</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_8_2_atomic_numbers_symbols.html">Atomic numbers and chemical symbols</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_8_3_first_18_elements.html">First 18 elements</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_8_4_metals_nonmetals_metalloids.html">Metals, nonmetals and metalloids</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_8_5_groups_and_periods.html">Groups and periods</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_8_6_patterns_elemental_properties.html">Patterns in elemental properties</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_8_7_classification_of_elements.html">Classification of elements</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 9: Ionic and Molecular Compounds</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ub_9_1_formation_of_compounds.html">Formation of compounds</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_9_2_atoms_and_ions.html">Atoms and ions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_9_3_ionic_compounds.html">Ionic compounds</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_9_4_molecular_compounds.html">Molecular compounds</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_9_5_chemical_formulas.html">Chemical formulas</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_9_6_combining_ratios.html">Combining ratios in compounds</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_9_7_properties_ionic_molecular.html">Properties of ionic and molecular compounds</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 10: Chemical Nomenclature and Equations</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ub_10_1_chemical_symbols_formulas.html">Chemical symbols and formulas</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_10_2_naming_ionic_compounds.html">Naming ionic compounds</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_10_3_naming_molecular_compounds.html">Naming molecular compounds</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_10_4_common_chemical_names.html">Common chemical names and formulas</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_10_5_writing_word_equations.html">Writing word equations</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_10_6_identifying_reactants_products.html">Identifying reactants and products</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ub_10_7_chemical_reactions_everyday.html">Chemical reactions in everyday applications</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 3: PHYSICAL AND CHEMICAL CHANGES -->
-            <details class="unit-box sci">
-              <summary>3. Physical and Chemical Changes</summary>
-              <p class="unit-meta">Evidence &amp; Formation of New Substances</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci9_u2_3_1_physical_changes.html">3.1 Physical Changes</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_3_2_chemical_changes.html">3.2 Chemical Changes</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_3_3_evidence_chemical_change.html">3.3 Evidence of Chemical Change</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_3_4_formation_new_substances.html">3.4 Formation of New Substances</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_3_5_comparing_physical_chemical_changes.html">3.5 Comparing Physical and Chemical Changes</a></li>
-              </ul>
+            <!-- UNIT C -->
+            <details class="unit-box sci unit-level">
+              <summary>♻️ Unit C – Environmental Chemistry</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Introduction to Environmental Chemistry</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_uc_1_1_meaning_environmental_chemistry.html">Meaning and importance of environmental chemistry</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_1_2_chemicals_essential_life.html">Chemicals essential to life</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_1_3_substances_support_organisms.html">Substances that support living organisms</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_1_4_substrates_and_nutrients.html">Substrates and nutrients</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_1_5_environmental_systems.html">Environmental systems and interactions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_1_6_natural_humanmade_substances.html">Natural and human-made substances in the environment</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 2: Air and Water Quality</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_uc_2_1_characteristics_clean_air_water.html">Characteristics of clean air and water</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_2_2_air_quality_indicators.html">Air quality indicators</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_2_3_water_quality_indicators.html">Water quality indicators</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_2_4_measuring_air_quality.html">Methods of measuring air quality</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_2_5_measuring_water_quality.html">Methods of measuring water quality</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_2_6_environmental_monitoring_tech.html">Environmental monitoring technologies</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 3: Organic and Inorganic Substances</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_uc_3_1_organic_substances.html">Organic substances</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_3_2_inorganic_substances.html">Inorganic substances</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_3_3_chemical_characteristics_materials.html">Chemical characteristics of environmental materials</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_3_4_acids_and_bases.html">Acids and bases</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_3_5_properties_uses_acids_bases.html">Properties and uses of acids and bases</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_3_6_effects_acids_bases_environment.html">Effects of acids and bases on the environment</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Concentration and Movement of Substances</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_uc_4_1_meaning_of_concentration.html">Meaning of concentration</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_4_2_measuring_concentration.html">Measuring concentration</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_4_3_dispersal_of_substances.html">Dispersal of substances</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_4_4_absorption_of_substances.html">Absorption of substances</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_4_5_movement_air_water_soil.html">Movement of substances through air, water and soil</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_4_6_factors_distribution_substances.html">Factors affecting the distribution of substances</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Toxicity and Environmental Risk</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_uc_5_1_toxic_substances_toxicity.html">Toxic substances and toxicity</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_5_2_biodegradable_nonbiodegradable.html">Biodegradable and non-biodegradable substances</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_5_3_persistence_substances.html">Persistence of substances in the environment</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_5_4_environmental_hazards.html">Environmental hazards</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_5_5_exposure_and_risk.html">Exposure and risk</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_5_6_effects_harmful_organisms.html">Effects of harmful substances on living organisms</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 6: Environmental Sampling and Data Analysis</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_uc_6_1_environmental_sampling_methods.html">Environmental sampling methods</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_6_2_collecting_air_water_soil.html">Collecting air, water and soil samples</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_6_3_measuring_environmental_substances.html">Measuring environmental substances</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_6_4_recording_organizing_data.html">Recording and organizing data</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_6_5_presenting_data_tables_graphs.html">Presenting data using tables and graphs</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_6_6_interpreting_evaluating_data.html">Interpreting and evaluating environmental data</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 7: Human Activities and Environmental Change</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_uc_7_1_human_activities_environment.html">Human activities affecting the environment</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_7_2_chemical_changes_air_water_soil.html">Chemical changes in air, water and soil</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_7_3_sources_contamination.html">Sources of environmental contamination</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_7_4_local_environmental_issues.html">Local environmental issues and case studies</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_7_5_effects_changes_living_things.html">Effects of environmental changes on living things</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_7_6_monitoring_managing_impacts.html">Monitoring and managing environmental impacts</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 8: Environmental Decision Making</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_uc_8_1_evaluating_environmental_evidence.html">Evaluating environmental evidence</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_8_2_comparing_solutions.html">Comparing solutions to environmental problems</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_8_3_science_tech_protection.html">Science and technology in environmental protection</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_8_4_individual_community_responsibility.html">Individual and community responsibility</a></li>
+                    <li><a class="lesson-link sci" href="sci9_uc_8_5_evidence_based_decisions.html">Evidence-based environmental decisions</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 4: CHEMICAL REACTIONS -->
-            <details class="unit-box sci">
-              <summary>4. Chemical Reactions</summary>
-              <p class="unit-meta">Reactants, Products, Combustion &amp; Corrosion</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci9_u2_4_1_intro_chemical_reactions.html">4.1 Introduction to Chemical Reactions</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_4_2_reactants_and_products.html">4.2 Reactants and Products</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_4_3_signs_chemical_reactions.html">4.3 Signs of Chemical Reactions</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_4_4_combustion_reactions.html">4.4 Combustion Reactions</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_4_5_corrosion_and_oxidation.html">4.5 Corrosion and Oxidation</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_4_6_chemical_reactivity.html">4.6 Chemical Reactivity</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_4_7_chemical_reaction_safety.html">4.7 Chemical Reaction Safety</a></li>
-              </ul>
+            <!-- UNIT D -->
+            <details class="unit-box sci unit-level">
+              <summary>⚡ Unit D – Electrical Principles &amp; Technology</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Introduction to Electricity and Electrical Safety</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ud_1_1_meaning_importance_electricity.html">Meaning and importance of electricity</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_1_2_static_electricity.html">Static electricity</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_1_3_current_electricity.html">Current electricity</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_1_4_differences_static_current.html">Differences between static and current electricity</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_1_5_electrical_safety_rules.html">Electrical safety rules and precautions</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 2: Conductors, Insulators and Resistance</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ud_2_1_conductors_and_insulators.html">Electrical conductors and insulators</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_2_2_examples_uses_conductors.html">Examples and uses of conductors and insulators</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_2_3_electrical_resistance.html">Electrical resistance</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_2_4_factors_affecting_resistance.html">Factors affecting resistance</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_2_5_movement_electric_charge.html">Movement and flow of electric charge</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_2_6_basic_circuit_components.html">Basic electrical circuit components</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 3: Series Circuits</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ud_3_1_components_series_circuit.html">Components of a series circuit</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_3_2_current_flow_series.html">Current flow in a series circuit</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_3_3_switches_resistors_loads.html">Switches, resistors and electrical loads</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_3_4_drawing_circuit_diagrams.html">Drawing and interpreting circuit diagrams</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_3_5_predicting_changes_series.html">Predicting changes in series circuits</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_3_6_advantages_limitations_series.html">Advantages and limitations of series circuits</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Parallel Circuits</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ud_4_1_components_parallel_circuit.html">Components of a parallel circuit</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_4_2_current_flow_parallel.html">Current flow through parallel branches</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_4_3_drawing_parallel_diagrams.html">Drawing and interpreting parallel circuit diagrams</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_4_4_comparing_series_parallel.html">Comparing series and parallel circuits</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_4_5_applications_parallel_circuits.html">Applications of parallel circuits</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Current, Voltage and Resistance</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ud_5_1_meaning_electric_current.html">Meaning of electric current</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_5_2_meaning_of_voltage.html">Meaning of voltage</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_5_3_meaning_of_resistance.html">Meaning of resistance</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_5_4_measuring_current_voltage.html">Measuring current and voltage using meters</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_5_5_measuring_resistance.html">Measuring resistance</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_5_6_relationships_current_voltage_resistance.html">Relationships between current, voltage and resistance</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_5_7_ohms_law.html">Ohm’s law</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 6: Electrical Power and Energy</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ud_6_1_meaning_electrical_power.html">Meaning of electrical power</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_6_2_calculating_electrical_power.html">Calculating electrical power using P = IV</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_6_3_meaning_electrical_energy.html">Meaning of electrical energy</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_6_4_calculating_electrical_energy.html">Calculating electrical energy using E = Pt</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_6_5_units_power_energy.html">Units of power and energy</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_6_6_energy_transformations_devices.html">Energy transformations in electrical devices</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 7: Electrical Efficiency and Energy Conservation</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ud_7_1_meaning_electrical_efficiency.html">Meaning of electrical efficiency</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_7_2_useful_and_wasted_energy.html">Useful and wasted energy</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_7_3_energy_losses_devices.html">Energy losses in electrical devices</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_7_4_factors_affecting_efficiency.html">Factors affecting efficiency</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_7_5_improving_electrical_efficiency.html">Improving electrical efficiency</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_7_6_reducing_energy_waste.html">Reducing electrical energy waste</a></li>
+                  </ul>
+                </details>
+
+                <details class="unit-box sci">
+                  <summary>Lesson 8: Electrical Technologies and Applications</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ud_8_1_electrical_tech_everyday.html">Electrical technologies in everyday life</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_8_2_household_electrical_devices.html">Household electrical devices</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_8_3_microelectronic_circuits.html">Microelectronic circuits</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_8_4_applications_electrical_circuits.html">Applications of electrical circuits</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_8_5_designing_low_voltage_systems.html">Designing low-voltage electrical systems</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_8_6_testing_electrical_designs.html">Testing electrical designs</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ud_8_7_troubleshooting_circuit_problems.html">Identifying and troubleshooting circuit problems</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
 
-            <!-- TOPIC 5: ENERGY AND RATES OF CHEMICAL REACTIONS -->
-            <details class="unit-box sci">
-              <summary>5. Energy and Rates of Chemical Reactions</summary>
-              <p class="unit-meta">Exothermic, Endothermic &amp; Reaction Speeds</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci9_u2_5_1_energy_changes_reactions.html">5.1 Energy Changes During Chemical Reactions</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_5_2_exothermic_reactions.html">5.2 Exothermic Reactions</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_5_3_endothermic_reactions.html">5.3 Endothermic Reactions</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_5_4_factors_affecting_reaction_rates.html">5.4 Factors Affecting Reaction Rates</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_5_5_temperature_reaction_rates.html">5.5 Temperature and Reaction Rates</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_5_6_concentration_reaction_rates.html">5.6 Concentration and Reaction Rates</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_5_7_surface_area_reaction_rates.html">5.7 Surface Area and Reaction Rates</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_5_8_catalysts_chemical_reactions.html">5.8 Catalysts and Chemical Reactions</a></li>
-              </ul>
-            </details>
+            <!-- UNIT E -->
+            <details class="unit-box sci unit-level">
+              <summary>🚀 Unit E – Space Exploration</summary>
+              <div class="unit-topics-wrap">
+                <details class="unit-box sci">
+                  <summary>Lesson 1: Understanding Earth and Space</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ue_1_1_human_understanding_space.html">Human understanding of Earth and space</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_1_2_early_ideas_models_universe.html">Early ideas and historical models of the universe</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_1_3_observation_earth_space.html">Observation of Earth and space</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_1_4_scientific_models_development.html">Scientific models and their development</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_1_5_new_evidence_understanding.html">How new evidence changes scientific understanding</a></li>
+                  </ul>
+                </details>
 
-            <!-- TOPIC 6: CONSERVATION OF MASS -->
-            <details class="unit-box sci">
-              <summary>6. Conservation of Mass</summary>
-              <p class="unit-meta">Open vs. Closed Systems &amp; Lab Evidence</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci9_u2_6_1_law_conservation_mass.html">6.1 Law of Conservation of Mass</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_6_2_atoms_in_chemical_reactions.html">6.2 Atoms in Chemical Reactions</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_6_3_conservation_mass_reactions.html">6.3 Conservation of Mass in Chemical Reactions</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_6_4_open_and_closed_systems.html">6.4 Open and Closed Systems</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_6_5_collecting_recording_data.html">6.5 Collecting and Recording Experimental Data</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_6_6_interpreting_evidence_reactions.html">6.6 Interpreting Evidence from Chemical Reactions</a></li>
-              </ul>
-            </details>
+                <details class="unit-box sci">
+                  <summary>Lesson 2: Telescopes and Space Observation</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ue_2_1_development_of_telescopes.html">Development of telescopes</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_2_2_optical_tech_astronomy.html">Optical technologies used in astronomy</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_2_3_reflecting_refracting_telescopes.html">Reflecting and refracting telescopes</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_2_4_observing_distant_objects.html">Observing distant objects in space</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_2_5_spectral_analysis.html">Spectral analysis and the study of celestial objects</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_2_6_tech_advances_understanding.html">How technology advances our understanding of space</a></li>
+                  </ul>
+                </details>
 
-            <!-- TOPIC 7: THE PERIODIC TABLE AND ELEMENTS -->
-            <details class="unit-box sci">
-              <summary>7. The Periodic Table and Elements</summary>
-              <p class="unit-meta">Atomic Number, Groups, Periods &amp; Patterns</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci9_u2_7_1_intro_periodic_table.html">7.1 Introduction to the Periodic Table</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_7_2_organization_periodic_table.html">7.2 Organization of the Periodic Table</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_7_3_atomic_number_element_symbols.html">7.3 Atomic Number and Element Symbols</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_7_4_first_18_elements.html">7.4 The First 18 Elements</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_7_5_metals_nonmetals_metalloids.html">7.5 Metals, Non-Metals and Metalloids</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_7_6_groups_and_periods.html">7.6 Groups and Periods</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_7_7_patterns_chemical_properties.html">7.7 Patterns in Chemical Properties</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_7_8_predicting_element_behaviour.html">7.8 Predicting Element Behaviour</a></li>
-              </ul>
-            </details>
+                <details class="unit-box sci">
+                  <summary>Lesson 3: The Solar System and the Universe</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ue_3_1_characteristics_solar_system.html">Characteristics and composition of solar system bodies</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_3_2_planets_moons_asteroids_comets.html">Planets, moons, asteroids and comets</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_3_3_stars_characteristics.html">Stars and their characteristics</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_3_4_galaxies_and_nebulae.html">Galaxies and nebulae</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_3_5_distribution_matter_space.html">Distribution of matter in space</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_3_6_comparing_objects_universe.html">Comparing objects and structures in the universe</a></li>
+                  </ul>
+                </details>
 
-            <!-- TOPIC 8: IONIC AND MOLECULAR COMPOUNDS -->
-            <details class="unit-box sci">
-              <summary>8. Ionic and Molecular Compounds</summary>
-              <p class="unit-meta">Electron Transfer, Sharing &amp; Formulas</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci9_u2_8_1_intro_chemical_compounds.html">8.1 Introduction to Chemical Compounds</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_8_2_atoms_ions_electron_transfer.html">8.2 Atoms, Ions and Electron Transfer</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_8_3_formation_ionic_compounds.html">8.3 Formation of Ionic Compounds</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_8_4_formation_molecular_compounds.html">8.4 Formation of Molecular Compounds</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_8_5_ionic_molecular_properties.html">8.5 Ionic and Molecular Properties</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_8_6_chemical_symbols_formulas.html">8.6 Chemical Symbols and Formulas</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_8_7_combining_ratios_compounds.html">8.7 Combining Ratios in Chemical Compounds</a></li>
-              </ul>
-            </details>
+                <details class="unit-box sci">
+                  <summary>Lesson 4: Motion and Position in Space</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ue_4_1_position_motion_celestial.html">Position and motion of celestial objects</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_4_2_satellites_and_uses.html">Satellites and their uses</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_4_3_natural_artificial_satellites.html">Natural and artificial satellites</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_4_4_orbits_orbital_motion.html">Orbits and orbital motion</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_4_5_parallax_measuring_distances.html">Parallax and measuring distances in space</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_4_6_doppler_effect_celestial.html">Doppler effect and the motion of celestial objects</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_4_7_space_observation_comm_tech.html">Space observation and communication technologies</a></li>
+                  </ul>
+                </details>
 
-            <!-- TOPIC 9: CHEMICAL NOMENCLATURE AND EQUATIONS -->
-            <details class="unit-box sci">
-              <summary>9. Chemical Nomenclature and Equations</summary>
-              <p class="unit-meta">Naming Compounds, Formulas &amp; Word Equations</p>
-              <ul class="lesson-list">
-                <li><a class="lesson-link sci" href="sci9_u2_9_1_naming_ionic_compounds.html">9.1 Naming Ionic Compounds</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_9_2_naming_molecular_compounds.html">9.2 Naming Molecular Compounds</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_9_3_writing_chemical_formulas.html">9.3 Writing Chemical Formulas</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_9_4_common_chemical_names_formulas.html">9.4 Common Chemical Names and Formulas</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_9_5_chemical_word_equations.html">9.5 Chemical Word Equations</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_9_6_identifying_reactants_products.html">9.6 Identifying Reactants and Products</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_9_7_applications_chemical_compounds.html">9.7 Applications of Chemical Compounds</a></li>
-                <li><a class="lesson-link sci" href="sci9_u2_9_8_unit_review_assessment.html">9.8 Unit Review and Assessment</a></li>
-              </ul>
+                <details class="unit-box sci">
+                  <summary>Lesson 5: Space Exploration Technologies and Missions</summary>
+                  <ul class="lesson-list">
+                    <li><a class="lesson-link sci" href="sci9_ue_5_1_life_support_technologies.html">Life-support technologies for space exploration</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_5_2_canadian_contributions_space.html">Canadian contributions to space exploration</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_5_3_risks_benefits_space.html">Risks and benefits of space exploration</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_5_4_costs_ethical_considerations.html">Costs and ethical considerations</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_5_5_technologies_space_missions.html">Technologies used in space missions</a></li>
+                    <li><a class="lesson-link sci" href="sci9_ue_5_6_planning_designing_mission.html">Planning and designing a space exploration mission</a></li>
+                  </ul>
+                </details>
+              </div>
             </details>
           </div>
         </div>
@@ -1188,8 +2395,10 @@
   </main>
 
   <footer>
-    STEM Interactive Lessons • Need extra practice? Visit the
-    <a href="https://123learn-alberta.pages.dev/" target="_blank" rel="noopener noreferrer">Practice Hub →</a>
+    <p>
+      Interactive Visual Lessons &amp; Practice Labs • Need extra practice? Visit the
+      <a href="https://123learn-alberta.pages.dev/" target="_blank" rel="noopener noreferrer">Practice Hub</a>.
+    </p>
   </footer>
 
   <script>
@@ -1199,7 +2408,7 @@
 
       document.querySelectorAll(".section-block").forEach((sec) => {
         if (category === "all" || sec.dataset.category === category) {
-          sec.style.display = "block";
+          sec.style.display = "";
         } else {
           sec.style.display = "none";
         }
@@ -1207,33 +2416,42 @@
     }
 
     function filterLessons() {
-      const q = document.getElementById("lessonSearch").value.trim().toLowerCase();
-      const cards = document.querySelectorAll(".card");
+      const query = document.getElementById("lessonSearch").value.trim().toLowerCase();
+      const allItems = document.querySelectorAll(".lesson-list li");
+      const allDetails = document.querySelectorAll("details.unit-box");
 
-      cards.forEach((card) => {
-        const unitBoxes = card.querySelectorAll("details.unit-box");
-        if (unitBoxes.length === 0) {
-          card.style.display = q === "" ? "flex" : "none";
-          return;
+      if (!query) {
+        allItems.forEach((li) => (li.style.display = ""));
+        allDetails.forEach((detail) => (detail.open = false));
+        return;
+      }
+
+      allItems.forEach((li) => {
+        const text = li.textContent.toLowerCase();
+        li.style.display = text.includes(query) ? "" : "none";
+      });
+
+      document.querySelectorAll("details.unit-box:not(.unit-level)").forEach((detail) => {
+        const summaryText = detail.querySelector("summary").textContent.toLowerCase();
+        const visibleItems = detail.querySelectorAll('li:not([style*="display: none"])');
+        if (visibleItems.length > 0 || summaryText.includes(query)) {
+          if (summaryText.includes(query)) {
+            detail.querySelectorAll("li").forEach((li) => (li.style.display = ""));
+          }
+          detail.open = true;
+        } else {
+          detail.open = false;
         }
+      });
 
-        let cardHasMatch = false;
-        unitBoxes.forEach((box) => {
-          const items = box.querySelectorAll(".lesson-list li");
-          let boxHasMatch = false;
-
-          items.forEach((li) => {
-            const match = li.textContent.toLowerCase().includes(q);
-            li.style.display = match ? "block" : "none";
-            if (match) boxHasMatch = true;
-          });
-
-          box.style.display = boxHasMatch ? "block" : "none";
-          if (q !== "" && boxHasMatch) box.open = true;
-          if (boxHasMatch) cardHasMatch = true;
-        });
-
-        card.style.display = cardHasMatch ? "flex" : "none";
+      document.querySelectorAll("details.unit-box.unit-level").forEach((unitDetail) => {
+        const summaryText = unitDetail.querySelector("summary").textContent.toLowerCase();
+        const hasOpenChild = unitDetail.querySelector("details.unit-box[open]");
+        if (hasOpenChild || summaryText.includes(query)) {
+          unitDetail.open = true;
+        } else {
+          unitDetail.open = false;
+        }
       });
     }
   </script>
