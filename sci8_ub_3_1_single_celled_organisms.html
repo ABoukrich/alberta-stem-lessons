@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.1 Single-Celled Organisms | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --purple: #a78bfa;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-light);
+      color: var(--text);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #475569;
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #1e1b18;
+      border-color: var(--warning);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f2942 55%, #1e293b 100%);
+      border: 1px solid #059669;
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 4px solid var(--primary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.93rem;
+    }
+
+    .hero-visual {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.5rem auto;
+    }
+
+    .caption-sm {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.9rem;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: #6ee7b7;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.98rem;
+    }
+
+    /* Key Takeaways Strip */
+    .pillars-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .pillar-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border-top: 3px solid var(--accent);
+    }
+
+    .pillar-box h3 {
+      font-size: 1.08rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .pillar-box p {
+      font-size: 0.93rem;
+      color: #cbd5e1;
+    }
+
+    /* Illustrated Organism Cards */
+    .org-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .org-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .org-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .org-illus {
+      background: radial-gradient(circle at center, #172a45 0%, #0b1220 100%);
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .org-illus svg {
+      width: 100%;
+      max-width: 240px;
+      height: 155px;
+    }
+
+    .org-body {
+      padding: 1.3rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .org-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      width: fit-content;
+    }
+
+    .org-body h3 {
+      font-size: 1.22rem;
+      color: #f8fafc;
+      margin-bottom: 0.5rem;
+    }
+
+    .org-body ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .org-body li {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 0.45rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .org-body li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Interactive Microscope Viewer */
+    .scope-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .scope-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .scope-tab {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .scope-tab.active {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .scope-stage {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    @media (max-width: 720px) {
+      .scope-stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .eyepiece {
+      width: 230px;
+      height: 230px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1e3a5f 0%, #09111e 85%);
+      border: 5px solid #475569;
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.85), 0 0 20px rgba(56, 189, 248, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mag-badge {
+      position: absolute;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .scope-details h3 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .scope-details p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .fact-pill {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .fact-pill strong {
+      color: #6ee7b7;
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    /* Comparison Table */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    .comp-table th {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--accent);
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #26354d;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+
+    .option-btn.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.91rem;
+      display: none;
+      padding: 0.65rem 0.95rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #06281e;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <span class="badge">Unit B • Topic 3.1</span>
+        <h1>Single-Celled Organisms</h1>
+        <p>
+          Most living things on Earth are invisible to the naked eye. A <strong>unicellular (single-celled) organism</strong> is made of just <strong>one cell</strong>—yet that single microscopic cell eats, breathes, moves, responds to light, and reproduces all on its own!
+        </p>
+        <div class="outcomes-box">
+          <strong>Alberta Science 8 Outcome (B.STS-K.2):</strong> Compare single-celled and multi-celled organisms and describe how specialized structures inside single-celled organisms carry out vital life functions.
+        </div>
+      </div>
+
+      <!-- Custom Scientific Vector Illustration -->
+      <div class="hero-visual">
+        <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg" aria-label="Pond water drop showing unicellular organisms">
+          <defs>
+            <radialGradient id="dropGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.18"/>
+            </radialGradient>
+          </defs>
+          <!-- Water droplet -->
+          <path d="M120 12 C120 12 185 82 185 125 A65 65 0 1 1 55 125 C55 82 120 12 120 12 Z" fill="url(#dropGrad)" stroke="#38bdf8" stroke-width="2.5"/>
+          <!-- Paramecium inside -->
+          <ellipse cx="105" cy="115" rx="28" ry="12" transform="rotate(-25 105 115)" fill="#10b981" fill-opacity="0.35" stroke="#6ee7b7" stroke-width="2"/>
+          <circle cx="102" cy="115" r="5" fill="#34d399"/>
+          <!-- Amoeba inside -->
+          <path d="M135 135 Q148 122 156 134 Q165 145 150 152 Q138 160 130 148 Q122 140 135 135 Z" fill="#a78bfa" fill-opacity="0.35" stroke="#c4b5fd" stroke-width="2"/>
+          <circle cx="144" cy="143" r="4" fill="#c4b5fd"/>
+          <!-- Euglena inside -->
+          <ellipse cx="122" cy="78" rx="18" ry="7" transform="rotate(15 122 78)" fill="#facc15" fill-opacity="0.35" stroke="#fde047" stroke-width="1.8"/>
+          <path d="M139 82 Q154 76 162 85" fill="none" stroke="#fde047" stroke-width="1.8"/>
+        </svg>
+        <div class="caption-sm">One drop of pond water can hold thousands of single-celled organisms!</div>
+      </div>
+    </div>
+
+    <!-- Section 1: Big Ideas -->
+    <section>
+      <h2>🔬 What Makes a Single-Celled Organism Special?</h2>
+      <p class="section-intro">
+        Unlike humans—who have trillions of specialized cells working together—a single-celled organism has <strong>no organs or tissues</strong>. Instead, tiny internal parts called <strong>organelles</strong> act like miniature organs inside one cell.
+      </p>
+
+      <div class="pillars-row">
+        <div class="pillar-box">
+          <h3>1. Complete Independence</h3>
+          <p>
+            Every job needed for life—capturing food, releasing energy, pumping out excess water, and dividing to reproduce—happens inside a single cell membrane.
+          </p>
+        </div>
+        <div class="pillar-box">
+          <h3>2. Specialized Movement</h3>
+          <p>
+            Single-celled organisms travel through water or soil using clever structures: <strong>pseudopods</strong> ("false feet"), hair-like <strong>cilia</strong>, or whip-like <strong>flagella</strong>.
+          </p>
+        </div>
+        <div class="pillar-box">
+          <h3>3. Huge Ecological Role</h3>
+          <p>
+            Single-celled bacteria, algae, and protists produce much of Earth's oxygen, recycle dead matter into soil nutrients, and form the base of aquatic food webs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Visual Field Guide to 4 Famous Unicellular Organisms -->
+    <section>
+      <h2>🦠 Visual Field Guide: 4 Famous Single-Celled Organisms</h2>
+      <p class="section-intro">
+        Study the diagrams below to compare how four different unicellular organisms move, eat, and survive:
+      </p>
+
+      <div class="org-cards">
+        <!-- Card 1: Amoeba -->
+        <div class="org-card">
+          <div class="org-illus">
+            <svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg">
+              <!-- Amoeba irregular body -->
+              <path d="M65 65 Q45 45 75 35 Q105 22 125 42 Q155 25 175 48 Q195 72 172 95 Q185 122 152 125 Q122 138 95 120 Q60 132 50 102 Q38 82 65 65 Z"
+                    fill="#312e81" stroke="#a78bfa" stroke-width="3"/>
+              <!-- Nucleus -->
+              <circle cx="115" cy="78" r="14" fill="#7c3aed" stroke="#ddd6fe" stroke-width="2"/>
+              <text x="115" y="82" font-size="9" fill="#fff" text-anchor="middle" font-weight="bold">Nucleus</text>
+              <!-- Food vacuole -->
+              <circle cx="148" cy="65" r="9" fill="#10b981" fill-opacity="0.6" stroke="#6ee7b7" stroke-width="1.5"/>
+              <text x="155" y="48" font-size="9" fill="#6ee7b7">Food vacuole</text>
+              <!-- Contractile vacuole -->
+              <circle cx="82" cy="95" r="8" fill="#38bdf8" fill-opacity="0.4" stroke="#38bdf8" stroke-width="1.5"/>
+              <!-- Pseudopod label -->
+              <text x="22" y="42" font-size="10" fill="#c4b5fd" font-weight="bold">Pseudopod →</text>
+            </svg>
+          </div>
+          <div class="org-body">
+            <div>
+              <span class="org-tag" style="background:rgba(167,139,250,0.18); color:#c4b5fd;">Protist • Shapeshifter</span>
+              <h3>1. Amoeba</h3>
+              <ul>
+                <li><strong>Movement:</strong> Flows forward by extending blob-like arms of cytoplasm called <em>pseudopods</em> ("false feet").</li>
+                <li><strong>Feeding:</strong> Wraps pseudopods around bacteria or algae and traps them inside a <em>food vacuole</em>.</li>
+                <li><strong>Water Balance:</strong> Uses a <em>contractile vacuole</em> like a tiny bilge pump to squeeze out extra water.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Paramecium -->
+        <div class="org-card">
+          <div class="org-illus">
+            <svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg">
+              <!-- Slipper body -->
+              <ellipse cx="120" cy="78" rx="76" ry="34" transform="rotate(-10 120 78)" fill="#064e3b" stroke="#34d399" stroke-width="3"/>
+              <!-- Cilia hairs around edge -->
+              <g stroke="#6ee7b7" stroke-width="1.8">
+                <line x1="55" y1="62" x2="46" y2="56"/><line x1="75" y1="48" x2="70" y2="39"/>
+                <line x1="100" y1="42" x2="98" y2="32"/><line x1="128" y1="40" x2="128" y2="30"/>
+                <line x1="155" y1="44" x2="159" y2="35"/><line x1="180" y1="54" x2="188" y2="47"/>
+                <line x1="60" y1="102" x2="52" y2="110"/><line x1="88" y1="114" x2="84" y2="124"/>
+                <line x1="120" y1="115" x2="120" y2="125"/><line x1="152" y1="110" x2="156" y2="120"/>
+                <line x1="180" y1="96" x2="188" y2="103"/>
+              </g>
+              <!-- Oral groove -->
+              <path d="M88 64 Q115 78 128 84" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+              <text x="95" y="60" font-size="9" fill="#38bdf8" font-weight="bold">Oral groove</text>
+              <!-- Nucleus -->
+              <ellipse cx="142" cy="74" rx="13" ry="9" fill="#10b981" stroke="#a7f3d0" stroke-width="1.8"/>
+              <text x="142" y="77" font-size="8" fill="#06281e" text-anchor="middle" font-weight="bold">Nucleus</text>
+              <text x="20" y="34" font-size="10" fill="#6ee7b7" font-weight="bold">Cilia (tiny oars)</text>
+            </svg>
+          </div>
+          <div class="org-body">
+            <div>
+              <span class="org-tag" style="background:rgba(16,185,129,0.18); color:#6ee7b7;">Protist • Fast Swimmer</span>
+              <h3>2. Paramecium</h3>
+              <ul>
+                <li><strong>Movement:</strong> Covered in thousands of tiny beating hairs called <em>cilia</em> that row like synchronized oars.</li>
+                <li><strong>Feeding:</strong> Cilia sweep bacteria into a funnel-shaped <em>oral groove</em> to form food vacuoles.</li>
+                <li><strong>Shape:</strong> Keeps a firm, slipper-like shape thanks to a flexible outer membrane coating (pellicle).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Euglena -->
+        <div class="org-card">
+          <div class="org-illus">
+            <svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg">
+              <!-- Spindle body -->
+              <path d="M40 82 Q105 38 172 78 Q105 118 40 82 Z" fill="#14532d" stroke="#84cc16" stroke-width="3"/>
+              <!-- Flagellum whip -->
+              <path d="M172 78 Q192 60 205 78 Q218 96 232 76" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="180" y="54" font-size="10" fill="#fde047" font-weight="bold">Flagellum</text>
+              <!-- Eyespot -->
+              <circle cx="152" cy="74" r="4.5" fill="#ef4444" stroke="#fca5a5" stroke-width="1.2"/>
+              <text x="132" y="62" font-size="9" fill="#fca5a5" font-weight="bold">Eyespot</text>
+              <!-- Chloroplasts -->
+              <ellipse cx="92" cy="74" rx="11" ry="5" fill="#22c55e"/>
+              <ellipse cx="116" cy="86" rx="11" ry="5" fill="#22c55e"/>
+              <ellipse cx="76" cy="86" rx="10" ry="4.5" fill="#22c55e"/>
+              <text x="58" y="112" font-size="9" fill="#86efac" font-weight="bold">Chloroplasts</text>
+            </svg>
+          </div>
+          <div class="org-body">
+            <div>
+              <span class="org-tag" style="background:rgba(132,204,22,0.18); color:#bef264;">Protist • Plant &amp; Animal Traits</span>
+              <h3>3. Euglena</h3>
+              <ul>
+                <li><strong>Movement:</strong> Pulls itself forward using a long whip-like tail called a <em>flagellum</em>.</li>
+                <li><strong>Dual Feeding:</strong> Contains green <em>chloroplasts</em> to make sugar from sunlight, or absorbs nutrients in the dark!</li>
+                <li><strong>Light Sensor:</strong> A red <em>eyespot</em> detects light so Euglena can swim toward sunny water.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Bacterium (E. coli / Cyanobacteria) -->
+        <div class="org-card">
+          <div class="org-illus">
+            <svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg">
+              <!-- Capsule rod -->
+              <rect x="62" y="54" width="106" height="48" rx="24" fill="#0c4a6e" stroke="#38bdf8" stroke-width="3"/>
+              <!-- Tangled DNA (no nucleus!) -->
+              <path d="M88 78 Q98 64 108 78 T128 78 T144 74" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+              <text x="115" y="44" font-size="9.5" fill="#fcd34d" text-anchor="middle" font-weight="bold">DNA loop (No Nucleus)</text>
+              <!-- Flagella tails -->
+              <path d="M168 70 Q192 58 216 70" fill="none" stroke="#38bdf8" stroke-width="2"/>
+              <path d="M168 84 Q194 96 218 84" fill="none" stroke="#38bdf8" stroke-width="2"/>
+              <text x="115" y="122" font-size="9.5" fill="#7dd3fc" text-anchor="middle">Cell wall + membrane</text>
+            </svg>
+          </div>
+          <div class="org-body">
+            <div>
+              <span class="org-tag" style="background:rgba(56,189,248,0.18); color:#7dd3fc;">Prokaryote • Simplest Cell</span>
+              <h3>4. Bacteria</h3>
+              <ul>
+                <li><strong>No Nucleus:</strong> Unlike protists, bacteria lack a membrane-bound nucleus—their DNA floats freely in the cytoplasm.</li>
+                <li><strong>Rapid Growth:</strong> Can split in two every 20 minutes under ideal warmth and food conditions.</li>
+                <li><strong>Everywhere:</strong> Live in soil, oceans, yogurt cultures, and inside our digestive tract helping digest food.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Virtual Microscope Lab -->
+    <section>
+      <h2>🔬 Interactive Lab: Pond Water Microscope Slide</h2>
+      <p class="section-intro">
+        Click each specimen tab below to inspect it under the virtual microscope and compare how each cell solves survival challenges.
+      </p>
+
+      <div class="scope-box">
+        <div class="scope-tabs" id="scopeTabs"></div>
+        <div class="scope-stage" id="scopeStage"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Quick Comparison Table -->
+    <section>
+      <h2>📊 Quick Summary: Comparing Single-Celled Organisms</h2>
+      <p class="section-intro">Use this table as a fast study guide for quizzes and unit reviews:</p>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Organism</th>
+            <th>How It Moves</th>
+            <th>How It Gets Energy</th>
+            <th>Has a Nucleus?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Amoeba</strong></td>
+            <td>Pseudopods (cytoplasmic extensions)</td>
+            <td>Engulfs food particles into vacuoles</td>
+            <td>Yes (Eukaryote)</td>
+          </tr>
+          <tr>
+            <td><strong>Paramecium</strong></td>
+            <td>Cilia (thousands of beating hairs)</td>
+            <td>Sweeps bacteria into oral groove</td>
+            <td>Yes (Eukaryote)</td>
+          </tr>
+          <tr>
+            <td><strong>Euglena</strong></td>
+            <td>Flagellum (whip-like tail)</td>
+            <td>Photosynthesis (chloroplasts) + absorbs nutrients</td>
+            <td>Yes (Eukaryote)</td>
+          </tr>
+          <tr>
+            <td><strong>Bacterium</strong></td>
+            <td>Flagella or gliding</td>
+            <td>Absorbs nutrients or photosynthesis</td>
+            <td>No (Prokaryote)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 5: Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Answer these 4 questions to check your mastery of Topic 3.1.</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#6ee7b7;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="lesson-footer">
+      <a href="sci8_ub_2_3_evidence_cell_theory.html" class="nav-link-btn">← Previous: 2.3 Evidence for Cell Theory</a>
+      <a href="sci8_ub_3_2_multicellular_organisms.html" class="nav-link-btn">Next: 3.2 Multicellular Organisms →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. Virtual Microscope Viewer
+    const specimens = [
+      {
+        tab: "🟣 Amoeba (400×)",
+        mag: "400× Magnification",
+        title: "Amoeba proteus — Master of Shape-Shifting",
+        desc: "Notice how the amoeba has no fixed outline. Its cytoplasm streams forward into finger-like pseudopods, pulling the rest of the cell along and surrounding smaller microbes to digest them.",
+        movement: "Pseudopods ('false feet')",
+        feeding: "Phagocytosis (engulfing food)",
+        special: "Contractile vacuole pumps out water",
+        svg: `
+          <svg viewBox="0 0 200 200" width="185" height="185" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 72 Q35 48 68 38 Q98 24 116 46 Q146 28 164 52 Q182 78 158 102 Q170 132 138 134 Q108 148 82 128 Q48 138 40 108 Q28 88 52 72 Z"
+                  fill="#4c1d95" fill-opacity="0.7" stroke="#c4b5fd" stroke-width="3"/>
+            <circle cx="102" cy="86" r="16" fill="#8b5cf6" stroke="#ede9fe" stroke-width="2"/>
+            <circle cx="136" cy="70" r="10" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>
+            <circle cx="72" cy="105" r="9" fill="#38bdf8" fill-opacity="0.5" stroke="#7dd3fc" stroke-width="1.5"/>
+          </svg>
+        `
+      },
+      {
+        tab: "🟢 Paramecium (400×)",
+        mag: "400× Magnification",
+        title: "Paramecium caudatum — High-Speed Ciliate",
+        desc: "Under the microscope, a Paramecium darts rapidly across the slide. Waves of beating cilia propel it forward in a spiral path while sweeping bacteria straight down its oral groove.",
+        movement: "Thousands of hair-like cilia",
+        feeding: "Oral groove & food vacuoles",
+        special: "Two nuclei (macro & micro)",
+        svg: `
+          <svg viewBox="0 0 200 200" width="185" height="185" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="100" rx="70" ry="30" transform="rotate(-25 100 100)" fill="#065f46" stroke="#6ee7b7" stroke-width="3"/>
+            <path d="M72 95 Q96 105 108 108" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="118" cy="92" rx="13" ry="9" fill="#34d399" stroke="#ecfdf5" stroke-width="1.5"/>
+            <circle cx="65" cy="116" r="7" fill="#38bdf8" fill-opacity="0.6"/>
+            <circle cx="136" cy="82" r="7" fill="#38bdf8" fill-opacity="0.6"/>
+          </svg>
+        `
+      },
+      {
+        tab: "🟡 Euglena (400×)",
+        mag: "400× Magnification",
+        title: "Euglena gracilis — Light-Seeking Swimmer",
+        desc: "Bright green chloroplasts fill the inside of Euglena so it can capture sunlight for photosynthesis. Its red eyespot shields a light detector, guiding the flagellum toward bright water.",
+        movement: "Long whip-like flagellum",
+        feeding: "Photosynthesis + nutrient absorption",
+        special: "Light-detecting red eyespot",
+        svg: `
+          <svg viewBox="0 0 200 200" width="185" height="185" xmlns="http://www.w3.org/2000/svg">
+            <path d="M35 112 Q95 58 152 84 Q105 138 35 112 Z" fill="#166534" stroke="#a3e635" stroke-width="3"/>
+            <path d="M152 84 Q168 64 178 78 Q188 92 194 70" fill="none" stroke="#fde047" stroke-width="2.5"/>
+            <circle cx="136" cy="84" r="5" fill="#ef4444"/>
+            <ellipse cx="82" cy="102" rx="12" ry="5" transform="rotate(-15 82 102)" fill="#4ade80"/>
+            <ellipse cx="106" cy="96" rx="12" ry="5" transform="rotate(-15 106 96)" fill="#4ade80"/>
+          </svg>
+        `
+      },
+      {
+        tab: "🔵 Yeast & Bacteria (1000×)",
+        mag: "1000× Oil Immersion",
+        title: "Microscopic Decomposers & Fermenters",
+        desc: "Bacteria are tiny prokaryotic cells without a nucleus, while brewer's yeast is a single-celled fungus that buds off daughter cells and produces CO₂ gas that makes bread rise!",
+        movement: "Flagella or non-motile",
+        feeding: "External digestion & absorption",
+        special: "Essential decomposers & food makers",
+        svg: `
+          <svg viewBox="0 0 200 200" width="185" height="185" xmlns="http://www.w3.org/2000/svg">
+            <rect x="42" y="65" width="76" height="32" rx="16" transform="rotate(-15 80 81)" fill="#0369a1" stroke="#7dd3fc" stroke-width="2.5"/>
+            <path d="M116 71 Q142 60 162 72" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+            <circle cx="88" cy="132" r="22" fill="#b45309" fill-opacity="0.65" stroke="#fcd34d" stroke-width="2.5"/>
+            <circle cx="114" cy="122" r="11" fill="#b45309" fill-opacity="0.65" stroke="#fcd34d" stroke-width="2"/>
+          </svg>
+        `
+      }
+    ];
+
+    let activeSpec = 0;
+
+    function renderScope() {
+      document.getElementById('scopeTabs').innerHTML = specimens.map((s, idx) => `
+        <button class="scope-tab ${idx === activeSpec ? 'active' : ''}" onclick="setSpec(${idx})">
+          ${s.tab}
+        </button>
+      `).join('');
+
+      const item = specimens[activeSpec];
+      document.getElementById('scopeStage').innerHTML = `
+        <div class="eyepiece">
+          ${item.svg}
+          <span class="mag-badge">${item.mag}</span>
+        </div>
+        <div class="scope-details">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="fact-grid">
+            <div class="fact-pill"><strong>Movement</strong>${item.movement}</div>
+            <div class="fact-pill"><strong>Nutrition</strong>${item.feeding}</div>
+            <div class="fact-pill"><strong>Key Feature</strong>${item.special}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setSpec(idx) {
+      activeSpec = idx;
+      renderScope();
+    }
+
+    // 2. Quiz
+    const quizData = [
+      {
+        q: "1. How does an Amoeba move across a surface and capture food particles?",
+        options: [
+          "By beating thousands of tiny cilia",
+          "By extending cytoplasm arms called pseudopods ('false feet')",
+          "By spinning a long whip-like flagellum",
+          "By using chloroplasts to absorb sunlight"
+        ],
+        answer: 1,
+        explanation: "An amoeba flows forward using pseudopods and wraps them around food particles to trap them in a food vacuole."
+      },
+      {
+        q: "2. Why is Euglena unique compared to an Amoeba or Paramecium?",
+        options: [
+          "It is made of millions of specialized tissue cells",
+          "It has chloroplasts to make food from sunlight AND a flagellum to swim",
+          "It has no cell membrane",
+          "It can only survive in solid ice"
+        ],
+        answer: 1,
+        explanation: "Euglena combines plant-like photosynthesis (using chloroplasts and a light-sensing eyespot) with animal-like swimming via its flagellum."
+      },
+      {
+        q: "3. What is the key structural difference between bacterial cells and protists like Paramecium?",
+        options: [
+          "Bacteria do not have a membrane-bound nucleus",
+          "Bacteria are larger than houseflies",
+          "Paramecia do not carry out life functions",
+          "Bacteria have lungs and blood vessels"
+        ],
+        answer: 0,
+        explanation: "Bacteria are prokaryotes—their genetic material floats in the cytoplasm rather than being enclosed inside a nucleus."
+      },
+      {
+        q: "4. How can a single-celled organism survive without a stomach, lungs, or kidneys?",
+        options: [
+          "It does not need energy, gases, or water balance",
+          "Specialized internal organelles perform all those functions inside one cell",
+          "It borrows organs from nearby fish",
+          "It stays completely inactive for its entire life"
+        ],
+        answer: 1,
+        explanation: "Organelles such as food vacuoles, contractile vacuoles, and mitochondria carry out vital life processes inside a single cell."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = 'rgba(16, 185, 129, 0.15)';
+        fb.style.color = '#6ee7b7';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#fca5a5';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 3. Text-to-Speech
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    renderScope();
+    renderQuiz();
+  </script>
+</body>
+</html>
