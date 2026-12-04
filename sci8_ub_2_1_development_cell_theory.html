@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.1 Development of Cell Theory | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-light);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #475569;
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #1e1b18;
+      border-color: var(--warning);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #1e293b 70%);
+      border: 1px solid #047857;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: #6ee7b7;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Scientist Timeline */
+    .timeline-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .time-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    .time-btn.active {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .scientist-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .scientist-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .portrait-box {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .portrait-emoji {
+      font-size: 3.4rem;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .year-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .scientist-details h3 {
+      font-size: 1.28rem;
+      color: #6ee7b7;
+      margin-bottom: 0.35rem;
+    }
+
+    .role-sub {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .scientist-details p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .breakthrough-note {
+      background: rgba(16, 185, 129, 0.12);
+      border-left: 3px solid var(--primary);
+      padding: 0.65rem 0.9rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: #a7f3d0;
+    }
+
+    /* Technology & Science Connection */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .tech-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .tech-card h3 {
+      color: var(--accent);
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .tech-card p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    /* Interactive Who Discovered What Matcher */
+    .matcher-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-row:last-child {
+      border-bottom: none;
+    }
+
+    select {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.93rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #26354d;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+
+    .option-btn.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      display: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #06281e;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero -->
+    <div class="hero">
+      <span class="badge">Unit B • Topic 2.1</span>
+      <h1>Development of Cell Theory</h1>
+      <p>
+        Before microscopes were invented, people had no idea that living organisms were made of microscopic cells. Over nearly 200 years, improvements in lens technology allowed scientists across Europe to uncover the hidden cellular world.
+      </p>
+      <div class="outcomes-box">
+        <strong>Alberta Science 8 Outcome (B.STS-K.1 / STS):</strong> Trace the historical development of cell theory and explain how advances in microscope technology enabled new scientific discoveries.
+      </div>
+    </div>
+
+    <!-- Section 1: Interactive Historical Timeline -->
+    <section>
+      <h2>⏳ Interactive Timeline: Pioneers of Cell Theory</h2>
+      <p class="section-intro">
+        Select each date and scientist below to explore what they observed and how their discovery shaped modern biology.
+      </p>
+
+      <div class="timeline-tabs" id="timelineTabs"></div>
+      <div class="scientist-card" id="scientistCard"></div>
+    </section>
+
+    <!-- Section 2: How Technology Drove Discovery -->
+    <section>
+      <h2>🔭 How Technology &amp; Science Work Together</h2>
+      <p class="section-intro">
+        Cell theory did not happen overnight—each new scientific idea depended on better tools and better preparation techniques:
+      </p>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>1. Early Compound Microscopes (1590s–1665)</h3>
+          <p>
+            Dutch eyeglass makers (such as Hans and Zacharias Janssen) combined two lenses in a tube. Robert Hooke improved this design with a built-in oil lamp, allowing him to see empty cell walls in cork.
+          </p>
+        </div>
+
+        <div class="tech-card">
+          <h3>2. High-Precision Single Lenses (1674)</h3>
+          <p>
+            Antonie van Leeuwenhoek ground tiny, ultra-smooth glass beads that magnified up to ~270×—far clearer than early blurry compound lenses—revealing living single-celled organisms for the first time.
+          </p>
+        </div>
+
+        <div class="tech-card">
+          <h3>3. Achromatic Lenses &amp; Stains (1830s–1850s)</h3>
+          <p>
+            New lenses eliminated colour distortion, and chemical dyes stained transparent nuclei and dividing cells, enabling Schleiden, Schwann, and Virchow to connect cells across all plants and animals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Scientist Discovery Matcher -->
+    <section>
+      <h2>🧩 Interactive Match: Who Made the Discovery?</h2>
+      <p class="section-intro">
+        Match each historic scientific breakthrough with the scientist responsible for it.
+      </p>
+
+      <div class="matcher-box" id="matcherContainer"></div>
+      <div style="margin-top:1rem; display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="checkMatches()">✔ Check Matches</button>
+        <span id="matchResult" style="font-weight:600; font-size:0.93rem;"></span>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Answer these 4 questions to check your understanding of Topic 2.1.</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#6ee7b7;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="lesson-footer">
+      <a href="sci8_ub_1_4_cells_basic_units_life.html" class="nav-link-btn">← Previous: 1.4 Cells as the Basic Units of Life</a>
+      <a href="sci8_ub_2_2_main_principles_cell_theory.html" class="nav-link-btn">Next: 2.2 Main Principles of Cell Theory →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. Timeline Data
+    const timeline = [
+      {
+        tab: "1665 • Hooke",
+        year: "1665",
+        emoji: "🔬",
+        name: "Robert Hooke",
+        role: "English Physicist & Microscopist",
+        desc: "Using a three-lens compound microscope he built himself, Hooke examined a thin slice of cork (dead oak bark). He saw hundreds of tiny, empty honeycomb-like compartments.",
+        note: "Key Contribution: Coined the term 'cells' because the tiny box-like spaces reminded him of small rooms (cellulae) in a monastery."
+      },
+      {
+        tab: "1674 • van Leeuwenhoek",
+        year: "1674",
+        emoji: "💧",
+        name: "Antonie van Leeuwenhoek",
+        role: "Dutch Cloth Merchant & Lens Maker",
+        desc: "Crafting tiny, powerful single-lens microscopes, van Leeuwenhoek examined pond water, blood, and tooth scrapings—becoming the first human to see living microorganisms swimming around.",
+        note: "Key Contribution: First to observe living single-celled organisms (which he called 'animalcules'), including bacteria and protozoa."
+      },
+      {
+        tab: "1838 • Schleiden",
+        year: "1838",
+        emoji: "🌿",
+        name: "Matthias Schleiden",
+        role: "German Botanist",
+        desc: "After studying many different plant species under improved 19th-century microscopes, Schleiden concluded that every part of every plant—roots, stems, leaves, and flowers—is made of cells.",
+        note: "Key Contribution: Proposed that all plants are composed of cells and that cells are the basic building blocks of plant life."
+      },
+      {
+        tab: "1839 • Schwann",
+        year: "1839",
+        emoji: "🐾",
+        name: "Theodor Schwann",
+        role: "German Zoologist",
+        desc: "Comparing animal tissues with Schleiden's plant observations, Schwann realized that even though animal cells lack thick cell walls, all animal tissues are also built entirely out of cells.",
+        note: "Key Contribution: Extended cell theory to animals, proving that ALL living organisms—both plants and animals—are made of cells."
+      },
+      {
+        tab: "1855 • Virchow",
+        year: "1855",
+        emoji: "🧫",
+        name: "Rudolf Virchow",
+        role: "German Physician & Pathologist",
+        desc: "Previously, some scientists thought cells formed spontaneously out of non-living fluid. By observing living cells dividing under the microscope, Virchow proved new cells only come from existing cells.",
+        note: "Key Contribution: Added the third pillar of cell theory: 'Omnis cellula e cellula' — all cells arise from pre-existing cells."
+      }
+    ];
+
+    let currentStep = 0;
+
+    function renderTimeline() {
+      document.getElementById('timelineTabs').innerHTML = timeline.map((item, idx) => `
+        <button class="time-btn ${idx === currentStep ? 'active' : ''}" onclick="setStep(${idx})">
+          ${item.tab}
+        </button>
+      `).join('');
+
+      const s = timeline[currentStep];
+      document.getElementById('scientistCard').innerHTML = `
+        <div class="portrait-box">
+          <span class="portrait-emoji">${s.emoji}</span>
+          <span class="year-pill">${s.year}</span>
+        </div>
+        <div class="scientist-details">
+          <h3>${s.name}</h3>
+          <div class="role-sub">${s.role}</div>
+          <p>${s.desc}</p>
+          <div class="breakthrough-note">${s.note}</div>
+        </div>
+      `;
+    }
+
+    function setStep(idx) {
+      currentStep = idx;
+      renderTimeline();
+    }
+
+    // 2. Scientist Matcher
+    const matchItems = [
+      {
+        prompt: "1. Observed dead cork slices in 1665 and coined the name 'cells'",
+        correct: "hooke"
+      },
+      {
+        prompt: "2. Used handcrafted single lenses to observe living 'animalcules' in pond water",
+        correct: "leeuwenhoek"
+      },
+      {
+        prompt: "3. Concluded that all plants are made of cells (1838)",
+        correct: "schleiden"
+      },
+      {
+        prompt: "4. Concluded that all animals are made of cells (1839)",
+        correct: "schwann"
+      },
+      {
+        prompt: "5. Proved that all new cells come from pre-existing cells dividing (1855)",
+        correct: "virchow"
+      }
+    ];
+
+    const scientistChoices = [
+      { value: "", text: "-- Select Scientist --" },
+      { value: "hooke", text: "Robert Hooke" },
+      { value: "leeuwenhoek", text: "Antonie van Leeuwenhoek" },
+      { value: "schleiden", text: "Matthias Schleiden" },
+      { value: "schwann", text: "Theodor Schwann" },
+      { value: "virchow", text: "Rudolf Virchow" }
+    ];
+
+    function renderMatcher() {
+      document.getElementById('matcherContainer').innerHTML = matchItems.map((m, idx) => `
+        <div class="match-row">
+          <div>${m.prompt}</div>
+          <div>
+            <select id="match-${idx}">
+              ${scientistChoices.map(o => `<option value="${o.value}">${o.text}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkMatches() {
+      let right = 0;
+      matchItems.forEach((m, idx) => {
+        const sel = document.getElementById(`match-${idx}`);
+        if (sel.value === m.correct) {
+          right++;
+          sel.style.borderColor = '#10b981';
+        } else {
+          sel.style.borderColor = '#ef4444';
+        }
+      });
+      const res = document.getElementById('matchResult');
+      if (right === matchItems.length) {
+        res.style.color = '#6ee7b7';
+        res.textContent = `🎉 Perfect! ${right}/${matchItems.length} scientists matched accurately.`;
+      } else {
+        res.style.color = '#fcd34d';
+        res.textContent = `You matched ${right}/${matchItems.length}. Check the red-outlined dropdowns and try again!`;
+      }
+    }
+
+    // 3. Quiz
+    const quizData = [
+      {
+        q: "1. What did Robert Hooke actually see when he looked at cork under his microscope in 1665?",
+        options: [
+          "Living bacteria swimming in sap",
+          "Empty cell walls of dead plant cells",
+          "Animal blood cells",
+          "Dividing nuclei"
+        ],
+        answer: 1,
+        explanation: "Cork comes from dead oak bark, so Hooke saw the hollow, box-like cell walls left behind by dead plant cells."
+      },
+      {
+        q: "2. Why was Antonie van Leeuwenhoek able to see living single-celled organisms when other scientists could not?",
+        options: [
+          "He used an electron microscope",
+          "He ground superior single lenses with much higher magnification and clarity",
+          "He only studied large animal organs",
+          "He invented digital cameras"
+        ],
+        answer: 1,
+        explanation: "Van Leeuwenhoek's tiny, precision-ground glass lenses magnified up to ~270× without the colour blur of early compound microscopes."
+      },
+      {
+        q: "3. Which two scientists teamed up in 1838–1839 to establish that BOTH plants and animals are composed of cells?",
+        options: [
+          "Hooke and Virchow",
+          "Schleiden and Schwann",
+          "Janssen and van Leeuwenhoek",
+          "Darwin and Hooke"
+        ],
+        answer: 1,
+        explanation: "Botanist Matthias Schleiden (plants) and zoologist Theodor Schwann (animals) showed that all living organisms are made of cells."
+      },
+      {
+        q: "4. How did Rudolf Virchow's 1855 discovery change scientists' understanding of where cells come from?",
+        options: [
+          "He showed cells form spontaneously from non-living mud",
+          "He demonstrated that all cells arise from pre-existing living cells",
+          "He proved only animal cells can divide",
+          "He discovered that cork is made of metal"
+        ],
+        answer: 1,
+        explanation: "Virchow overturned spontaneous generation at the cellular level by showing that new cells are produced when existing cells divide."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = 'rgba(16, 185, 129, 0.15)';
+        fb.style.color = '#6ee7b7';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#fca5a5';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 4. Text-to-Speech
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    renderTimeline();
+    renderMatcher();
+    renderQuiz();
+  </script>
+</body>
+</html>
