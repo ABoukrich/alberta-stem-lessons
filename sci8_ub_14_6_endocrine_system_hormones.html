@@ -3,43 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Endocrine System &amp; Hormones — Grade 8 Science (Curriculum Connection B.3)</title>
-  <!-- Tailwind CSS for responsive layout & utility styling -->
+  <title>The Endocrine System &amp; Hormones — Grade 8 Science (B.3)</title>
+  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter & Plus Jakarta Sans -->
+  <!-- Load Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #f0f4f8;
-      color: #0f172a;
       scroll-behavior: smooth;
     }
 
-    /* Animated Hormone Vesicles & Bloodstream Flow */
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(6deg); }
-    }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.22); opacity: 1; }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
     @keyframes bloodFlow {
-      0% { stroke-dashoffset: 240; }
+      0% { stroke-dashoffset: 48; }
       100% { stroke-dashoffset: 0; }
-    }
-    @keyframes hormoneTravel {
-      0% { offset-distance: 0%; opacity: 0; transform: scale(0.6); }
-      15% { opacity: 1; transform: scale(1); }
-      85% { opacity: 1; transform: scale(1); }
-      100% { offset-distance: 100%; opacity: 0; transform: scale(0.6); }
     }
     @keyframes soundWave {
       0%, 100% { height: 6px; }
       50% { height: 18px; }
+    }
+    @keyframes heartbeatPulse {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      50% { transform: scale(0.96); }
+      75% { transform: scale(1.14); }
+    }
+    @keyframes hotspotGlow {
+      0%, 100% { filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.4)); }
+      50% { filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.95)); }
     }
 
     .animate-float {
@@ -48,46 +45,47 @@
     .animate-float-delay {
       animation: floatSlow 5s ease-in-out 1.5s infinite;
     }
-    .gland-hotspot {
-      cursor: pointer;
-      transition: transform 0.25s ease, filter 0.25s ease;
+    .animate-heartbeat {
+      animation: heartbeatPulse 0.85s ease-in-out infinite;
       transform-origin: center;
       transform-box: fill-box;
     }
+    .bloodstream-line {
+      stroke-dasharray: 12 12;
+      animation: bloodFlow 1.4s linear infinite;
+    }
+    .gland-hotspot {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
     .gland-hotspot:hover {
-      transform: scale(1.18);
-      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85));
+      filter: brightness(1.12) drop-shadow(0 0 6px rgba(20, 184, 166, 0.7));
     }
     .gland-hotspot.active-gland {
-      animation: pulseGlow 1.8s ease-in-out infinite;
-      filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.95));
-    }
-    .bloodstream-line {
-      stroke-dasharray: 12 8;
-      animation: bloodFlow 4s linear infinite;
+      animation: hotspotGlow 1.6s ease-in-out infinite;
     }
     .speaking-bar {
       animation: soundWave 0.6s ease-in-out infinite;
     }
-    .speaking-bar:nth-child(2) { animation-delay: 0.15s; }
-    .speaking-bar:nth-child(3) { animation-delay: 0.3s; }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #e2e8f0; }
-    ::-webkit-scrollbar-thumb { background: #64748b; border-radius: 9999px; }
+    .speaking-bar:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .speaking-bar:nth-child(3) {
+      animation-delay: 0.4s;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-teal-200 selection:text-teal-950">
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- TOP STICKY HEADER & PROGRESS TRACKER DASHBOARD -->
-  <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md text-white shadow-lg border-b border-slate-700/80">
+  <!-- ========================================================= -->
+  <!-- STICKY TOP HEADER & STUDENT PROGRESS COUNTER BAR          -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
-      <!-- Top Row: Title, Curriculum Tag, TTS Global Control & Download HTML Button -->
       <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Title -->
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center shadow-md shrink-0">
-            <!-- Molecule SVG Icon -->
             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="3" />
               <circle cx="5" cy="6" r="2" />
@@ -105,12 +103,25 @@
                 Grade 8 Science • B.3
               </span>
             </div>
-            <p class="text-xs text-slate-300 hidden sm:block">Interactive Anatomy, Bloodstream Messenger Simulation &amp; Mastery Check</p>
+            <p class="text-xs text-slate-300 hidden sm:block">Interactive Anatomy, Lock-and-Key Lab, Fill-in-the-Blank, Matching &amp; Mastery Check</p>
           </div>
         </div>
 
-        <!-- Global Controls: Read Page TTS + Prominent Download HTML Button -->
+        <!-- Global Controls: Female Voice Badge, Test Voice, Read Page TTS & Download HTML -->
         <div class="flex items-center gap-2 flex-wrap">
+          <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-slate-300" title="Active Text-to-Speech Natural Female Voice (Pitch 1.15)">
+            <span id="audio-unlock-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>Voice:</span>
+            <strong id="active-voice-name" class="text-teal-300 max-w-[135px] truncate">Auto Female</strong>
+          </div>
+
+          <button onclick="testFemaleVoice()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-900/80 hover:bg-indigo-800 text-indigo-200 border border-indigo-600/50 transition shadow-sm cursor-pointer"
+            title="Test Natural Female Voice (Pitch 1.15)">
+            <span>🎙️</span>
+            <span class="hidden sm:inline">Test Voice</span>
+          </button>
+
           <button id="global-tts-btn" onclick="toggleGlobalSpeech()"
             class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-600 transition shadow-sm cursor-pointer"
             title="Listen to the full lesson overview">
@@ -128,30 +139,38 @@
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
             </svg>
-            <span>Download HTML (sci8_ub_14_6_endocrine_system_hormones.html)</span>
+            <span>Download HTML</span>
           </button>
         </div>
       </div>
 
       <!-- Student Progress Tracking Counter Bar -->
-      <div class="mt-3 pt-2.5 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-5 gap-2 items-center text-xs">
-        <div class="bg-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-700/60">
-          <span class="text-slate-400 font-medium">Glands Explored</span>
-          <span id="counter-glands" class="font-extrabold text-teal-400 text-sm">0 / 4</span>
+      <div class="mt-3 pt-2.5 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 items-center text-xs">
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Diagrams &amp; Glands</span>
+          <span id="counter-glands" class="font-extrabold text-teal-400 text-xs sm:text-sm">0 / 6</span>
         </div>
-        <div class="bg-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-700/60">
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Fill-in-Blank</span>
+          <span id="counter-fitb" class="font-extrabold text-cyan-400 text-xs sm:text-sm">0 / 8</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">Matching</span>
+          <span id="counter-matching" class="font-extrabold text-purple-400 text-xs sm:text-sm">0 / 7</span>
+        </div>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
           <span class="text-slate-400 font-medium">Written Tasks</span>
-          <span id="counter-written" class="font-extrabold text-amber-400 text-sm">0 / 3</span>
+          <span id="counter-written" class="font-extrabold text-amber-400 text-xs sm:text-sm">0 / 3</span>
         </div>
-        <div class="bg-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-700/60">
-          <span class="text-slate-400 font-medium">True/False Quiz</span>
-          <span id="counter-quiz" class="font-extrabold text-rose-400 text-sm">0 / 5</span>
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
+          <span class="text-slate-400 font-medium">True/False</span>
+          <span id="counter-quiz" class="font-extrabold text-rose-400 text-xs sm:text-sm">0 / 5</span>
         </div>
-        <div class="bg-slate-800/80 rounded-lg px-3 py-1.5 flex items-center justify-between border border-slate-700/60 col-span-2 sm:col-span-1">
+        <div class="bg-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between border border-slate-700/60">
           <span class="text-slate-400 font-medium">Rank</span>
           <span id="student-rank" class="font-extrabold text-emerald-300 truncate ml-1">🌱 Novice</span>
         </div>
-        <div class="col-span-2 sm:col-span-1 flex items-center gap-2">
+        <div class="col-span-2 sm:col-span-2 lg:col-span-1 flex items-center gap-1.5">
           <div class="flex-1 bg-slate-800 h-3 rounded-full overflow-hidden border border-slate-700">
             <div id="mastery-bar" class="h-full bg-gradient-to-r from-teal-400 via-emerald-400 to-amber-400 transition-all duration-500" style="width: 0%"></div>
           </div>
@@ -164,302 +183,509 @@
     </div>
   </header>
 
-  <!-- Toast Notification Banner (Replaces alert()) -->
-  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-teal-500/40 flex items-center gap-3 transition-all">
-    <span id="toast-icon" class="text-xl">✨</span>
-    <p id="toast-message" class="text-xs sm:text-sm font-medium"></p>
-  </div>
-
   <!-- MAIN CONTENT CONTAINER -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
 
     <!-- Quick Navigation Pills -->
     <nav class="flex flex-wrap gap-2 justify-center sm:justify-start">
-      <a href="#section-overview" class="px-4 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">1. System Overview</a>
-      <a href="#section-glands" class="px-4 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">2. Interactive Glands &amp; Body Map</a>
-      <a href="#section-practice" class="px-4 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">3. Making Connections &amp; Questions</a>
-      <a href="#section-quiz" class="px-4 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">4. True or False Quiz</a>
+      <a href="#section-overview" class="px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">1. Deep Overview &amp; Lock-and-Key Lab</a>
+      <a href="#section-glands" class="px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">2. Interactive Glands &amp; Stress Chain</a>
+      <a href="#section-fitb" class="px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">3. Fill-in-the-Blank</a>
+      <a href="#section-matching" class="px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">4. Gland Matching</a>
+      <a href="#section-practice" class="px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">5. Written Connections</a>
+      <a href="#section-quiz" class="px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 font-semibold text-xs sm:text-sm shadow-sm border border-slate-200 transition">6. True or False</a>
     </nav>
 
     <!-- ========================================================= -->
-    <!-- SECTION 1: OVERVIEW - HORMONAL (ENDOCRINE) SYSTEM         -->
+    <!-- SECTION 1: OVERVIEW, HOMEOSTASIS & LOCK-AND-KEY LAB       -->
     <!-- ========================================================= -->
     <section id="section-overview" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
       <div class="bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="text-xs uppercase tracking-wider font-bold text-teal-100">Part 1 • Core Concepts</span>
+          <span class="text-xs uppercase tracking-wider font-bold text-teal-100">Part 1 • Core Concepts &amp; Cellular Communication</span>
           <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Overview: The Hormonal (Endocrine) System</h2>
         </div>
-        <button onclick="speakText(overviewSpeechText, this)"
+        <button onclick="speakText(overviewSpeechText)"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm backdrop-blur-sm border border-white/25 transition cursor-pointer">
-          <span>🔊</span> Listen to Overview
+          <span>🔊</span> Listen to Full Overview
         </button>
       </div>
 
-      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <!-- Left Text & Interactive Concept Cards -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/80">
-            <h3 class="font-bold text-teal-950 text-base sm:text-lg flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-teal-600 text-white inline-flex items-center justify-center text-sm font-bold">?</span>
-              What is the Hormonal System?
-            </h3>
-            <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
-              The hormonal system is also called the <strong class="text-teal-800">endocrine system</strong>. This system is made up of <strong class="text-teal-800">glands</strong> that produce <strong class="text-teal-800">hormones</strong> in our bodies. Hormones are <span class="underline decoration-amber-400 decoration-2 font-semibold">chemical messages</span> sent by our bodies that carry information and instructions from one set of cells to another.
+      <div class="p-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Text & Interactive Concept Cards -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/80">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-teal-950 text-base sm:text-lg flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-teal-600 text-white inline-flex items-center justify-center text-sm font-bold">?</span>
+                  What is the Hormonal System?
+                </h3>
+                <button onclick="speakText('What is the Hormonal System? The hormonal system is also called the endocrine system. This system is made up of glands that produce hormones in our bodies. Hormones are chemical messages sent by our bodies that carry information and instructions from one set of cells to another.')"
+                  class="text-xs font-bold text-teal-800 bg-white px-2.5 py-1 rounded-lg border border-teal-200 hover:bg-teal-100 cursor-pointer">🔊 Read</button>
+              </div>
+              <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+                The hormonal system is also called the <strong class="text-teal-800">endocrine system</strong>. This system is made up of <strong class="text-teal-800">glands</strong>—specialized organs that produce and secrete <strong class="text-teal-800">hormones</strong> in our bodies. Hormones are <span class="underline decoration-amber-400 decoration-2 font-semibold">chemical messages</span> sent by our bodies that carry vital information and instructions from one set of cells to another.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-amber-950 text-base sm:text-lg flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-amber-500 text-white inline-flex items-center justify-center text-sm font-bold">⚡</span>
+                  What Does It Do? (4 Core Body Functions)
+                </h3>
+                <button onclick="speakText('What does the endocrine system do? The endocrine glands release hormones into our bloodstream. This allows the hormones to travel to other parts of the body. Hormones help control our mood, growth and development, metabolism, and reproduction.')"
+                  class="text-xs font-bold text-amber-900 bg-white px-2.5 py-1 rounded-lg border border-amber-200 hover:bg-amber-100 cursor-pointer">🔊 Read</button>
+              </div>
+              <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
+                Endocrine glands release hormones directly into our <strong class="text-rose-700">bloodstream</strong> so they can travel throughout the body. Hormones help control our:
+              </p>
+              <!-- 4 Interactive Function Badges -->
+              <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button onclick="showFunctionDetail('mood')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
+                  <div class="text-xl">😊</div>
+                  <div class="text-xs font-bold text-slate-800 mt-1">Mood</div>
+                </button>
+                <button onclick="showFunctionDetail('growth')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
+                  <div class="text-xl">📏</div>
+                  <div class="text-xs font-bold text-slate-800 mt-1">Growth &amp; Dev.</div>
+                </button>
+                <button onclick="showFunctionDetail('metabolism')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
+                  <div class="text-xl">🔥</div>
+                  <div class="text-xs font-bold text-slate-800 mt-1">Metabolism</div>
+                </button>
+                <button onclick="showFunctionDetail('reproduction')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
+                  <div class="text-xl">🧬</div>
+                  <div class="text-xs font-bold text-slate-800 mt-1">Reproduction</div>
+                </button>
+              </div>
+              <div id="function-detail-box" class="mt-2.5 text-xs sm:text-sm text-amber-900 bg-white/90 px-3 py-2 rounded-xl border border-amber-200">
+                👆 Click any of the 4 boxes above to hear and read how hormones guide your body!
+              </div>
+            </div>
+
+            <!-- Deep Dive Cards: Endocrine vs. Nervous & Homeostasis Balance -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">⚡ Nervous vs. 🧪 Endocrine</span>
+                  <button onclick="speakText('Endocrine versus Nervous System: The nervous system sends super-fast electrical signals along nerves, like pulling your hand away from a hot stove. The endocrine system sends slower chemical hormones through the bloodstream, creating longer-lasting changes like growth and metabolism.')"
+                    class="text-xs font-bold text-indigo-700 hover:underline cursor-pointer">🔊</button>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  While the <strong>nervous system</strong> sends fast electrical nerve impulses (milliseconds), the <strong>endocrine system</strong> sends chemical hormones through the blood—acting more slowly but producing <strong>longer-lasting effects</strong> across the whole body.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-rose-800">⚖️ Balance &amp; Medication</span>
+                  <button onclick="speakText('Hormone Balance: The release of these hormones is affected by stress, infection, and diet. If we have too much or too little of any hormone, it can be harmful for the body. Sometimes medication is necessary to balance our hormonal levels.')"
+                    class="text-xs font-bold text-rose-700 hover:underline cursor-pointer">🔊</button>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Hormone release is affected by <strong>stress</strong>, <strong>infection</strong>, and <strong>diet</strong>. Producing <em>too much</em> or <em>too little</em> of any hormone can be harmful for the body—so sometimes <strong>medication</strong> is necessary to balance hormonal levels.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Diagram 1 — Lock-and-Key Target Cell Simulator -->
+          <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 sm:p-5 text-white shadow-inner border border-slate-700 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Interactive Diagram 1</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-white">Lock-and-Key Target Cell Simulator</h3>
+              </div>
+              <button onclick="speakText('Lock and Key Target Cell Simulator: Hormones travel everywhere in the bloodstream, but each hormone only locks onto specific target cells that have matching receptor shapes, just like a key fitting into a lock! Click a hormone button to test which cell responds.')"
+                class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 text-xs font-bold border border-slate-600 cursor-pointer">
+                🔊 Explain
+              </button>
+            </div>
+
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Hormones travel everywhere in your blood, yet only affect specific <strong>Target Cells</strong> with matching <strong>receptor shapes</strong>. Click a hormone below to release it into the bloodstream:
             </p>
-          </div>
 
-          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80">
-            <h3 class="font-bold text-amber-950 text-base sm:text-lg flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-amber-500 text-white inline-flex items-center justify-center text-sm font-bold">⚡</span>
-              What Does It Do &amp; What Affects It?
-            </h3>
-            <p class="mt-2 text-slate-700 text-sm sm:text-base leading-relaxed">
-              Endocrine glands release hormones directly into our <strong class="text-rose-700">bloodstream</strong> so they can travel to other parts of the body. Hormones help control our:
-            </p>
-            <!-- 4 Interactive Function Badges -->
-            <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <button onclick="showFunctionDetail('mood')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
-                <div class="text-xl">😊</div>
-                <div class="text-xs font-bold text-slate-800 mt-1">Mood</div>
+            <!-- Hormone Release Buttons -->
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="simulateLockAndKey('thyroid')"
+                class="px-2.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold shadow transition cursor-pointer">
+                🔺 Thyroid (Energy)
               </button>
-              <button onclick="showFunctionDetail('growth')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
-                <div class="text-xl">📏</div>
-                <div class="text-xs font-bold text-slate-800 mt-1">Growth &amp; Dev.</div>
+              <button onclick="simulateLockAndKey('adrenaline')"
+                class="px-2.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow transition cursor-pointer">
+                🟡 Adrenaline (Heart)
               </button>
-              <button onclick="showFunctionDetail('metabolism')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
-                <div class="text-xl">🔥</div>
-                <div class="text-xs font-bold text-slate-800 mt-1">Metabolism</div>
-              </button>
-              <button onclick="showFunctionDetail('reproduction')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-center shadow-sm transition cursor-pointer">
-                <div class="text-xl">🧬</div>
-                <div class="text-xs font-bold text-slate-800 mt-1">Reproduction</div>
+              <button onclick="simulateLockAndKey('growth')"
+                class="px-2.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold shadow transition cursor-pointer">
+                ⬡ Growth (Bone)
               </button>
             </div>
-            <div id="function-detail-box" class="mt-2.5 text-xs sm:text-sm text-amber-900 bg-white/90 px-3 py-2 rounded-xl border border-amber-200">
-              👆 Click any of the 4 boxes above to see how hormones guide your body!
+
+            <!-- Interactive SVG Lock-and-Key Canvas -->
+            <svg id="lock-key-svg" viewBox="0 0 380 260" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800">
+              <!-- Bloodstream Channel -->
+              <rect x="10" y="16" width="360" height="72" rx="14" fill="#450a0a" stroke="#ef4444" stroke-width="2" />
+              <line x1="20" y1="52" x2="360" y2="52" stroke="#f87171" stroke-width="3" class="bloodstream-line" opacity="0.5" />
+              <text x="190" y="34" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="bold">BLOODSTREAM (Carries All Hormones Past Every Cell)</text>
+
+              <!-- Floating Background Hormones -->
+              <polygon points="65,48 57,62 73,62" fill="#2dd4bf" class="animate-float" />
+              <circle cx="190" cy="56" r="7" fill="#fbbf24" class="animate-float-delay" />
+              <polygon points="305,47 313,52 313,61 305,66 297,61 297,52" fill="#f472b6" class="animate-float" />
+
+              <!-- Cell 1: Muscle/Metabolism Cell (Triangle Receptor) -->
+              <g id="cell-thyroid" transform="translate(16, 122)">
+                <rect x="0" y="14" width="106" height="106" rx="16" fill="#134e4a" stroke="#2dd4bf" stroke-width="2" />
+                <polygon points="41,14 53,28 65,14" fill="#020617" stroke="#2dd4bf" stroke-width="2" />
+                <text x="53" y="54" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Body Cell A</text>
+                <text x="53" y="68" text-anchor="middle" fill="#99f6e4" font-size="9">Triangle Receptor</text>
+                <text id="status-cell-thyroid" x="53" y="96" text-anchor="middle" fill="#5eead4" font-size="9" font-weight="bold">Waiting...</text>
+              </g>
+
+              <!-- Cell 2: Heart Muscle Cell (Circle Receptor) -->
+              <g id="cell-adrenaline" transform="translate(137, 122)">
+                <rect x="0" y="14" width="106" height="106" rx="16" fill="#78350f" stroke="#fbbf24" stroke-width="2" />
+                <path d="M 41 14 A 12 12 0 0 0 65 14 Z" fill="#020617" stroke="#fbbf24" stroke-width="2" />
+                <text x="53" y="54" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Heart Cell B</text>
+                <text x="53" y="68" text-anchor="middle" fill="#fde68a" font-size="9">Circle Receptor</text>
+                <text id="status-cell-adrenaline" x="53" y="96" text-anchor="middle" fill="#fcd34d" font-size="9" font-weight="bold">Waiting...</text>
+              </g>
+
+              <!-- Cell 3: Bone Growth Cell (Hexagon Receptor) -->
+              <g id="cell-growth" transform="translate(258, 122)">
+                <rect x="0" y="14" width="106" height="106" rx="16" fill="#831843" stroke="#f472b6" stroke-width="2" />
+                <polygon points="41,14 45,27 61,27 65,14" fill="#020617" stroke="#f472b6" stroke-width="2" />
+                <text x="53" y="54" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">Bone Cell C</text>
+                <text x="53" y="68" text-anchor="middle" fill="#fbcfe8" font-size="9">Hexagon Receptor</text>
+                <text id="status-cell-growth" x="53" y="96" text-anchor="middle" fill="#f9a8d4" font-size="9" font-weight="bold">Waiting...</text>
+              </g>
+
+              <!-- Dynamic Animated Hormone Packet Layer -->
+              <g id="lock-key-anim-layer"></g>
+            </svg>
+
+            <div id="lock-key-caption" class="text-xs text-teal-200 bg-slate-800/90 px-3 py-2 rounded-xl border border-slate-700">
+              👆 Click any hormone button above to watch how only the matching receptor unlocks a cellular response!
             </div>
           </div>
-
-          <!-- Factors & Balance Alert -->
-          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 flex flex-col sm:flex-row gap-3 items-start">
-            <div class="text-2xl shrink-0">⚖️</div>
-            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <strong class="text-rose-900">Hormone Balance Matters:</strong> The release of hormones is affected by <strong class="text-rose-700">stress</strong>, <strong class="text-rose-700">infection</strong>, and <strong class="text-rose-700">diet</strong>. Having <em>too much</em> or <em>too little</em> of any hormone can be harmful for the body. Sometimes <strong>medication</strong> is necessary to balance hormonal levels.
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Animated SVG Simulation: Bloodstream Chemical Messengers -->
-        <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-4 text-white shadow-inner border border-slate-700">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Live Simulation: Chemical Messengers</span>
-            <button onclick="triggerHormonePulse()" class="px-3 py-1 rounded-lg bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold shadow transition cursor-pointer">
-              🚀 Release Hormones
-            </button>
-          </div>
-          <svg viewBox="0 0 360 250" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800">
-            <!-- Endocrine Gland Cell -->
-            <rect x="14" y="20" width="96" height="80" rx="16" fill="#0f766e" stroke="#2dd4bf" stroke-width="2" />
-            <text x="62" y="54" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Endocrine</text>
-            <text x="62" y="70" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="bold">Gland</text>
-
-            <!-- Target Cell -->
-            <rect x="250" y="150" width="96" height="80" rx="16" fill="#9f1239" stroke="#fb7185" stroke-width="2" />
-            <text x="298" y="184" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Target</text>
-            <text x="298" y="200" text-anchor="middle" fill="#fecdd3" font-size="11" font-weight="bold">Body Cells</text>
-
-            <!-- Blood Vessel Tube -->
-            <path d="M 62 100 C 62 155, 298 95, 298 150" fill="none" stroke="#450a0a" stroke-width="28" stroke-linecap="round" />
-            <path id="blood-path" d="M 62 100 C 62 155, 298 95, 298 150" fill="none" stroke="#ef4444" stroke-width="18" stroke-linecap="round" class="bloodstream-line" />
-            <text x="180" y="112" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="bold">BLOODSTREAM HIGHWAY</text>
-
-            <!-- Floating Hormone Molecules -->
-            <g class="animate-float">
-              <circle cx="115" cy="126" r="6" fill="#fbbf24" />
-              <circle cx="145" cy="123" r="5" fill="#34d399" />
-            </g>
-            <g class="animate-float-delay">
-              <circle cx="205" cy="126" r="6" fill="#fbbf24" />
-              <circle cx="245" cy="132" r="5" fill="#38bdf8" />
-            </g>
-
-            <!-- Stress / Infection / Diet Factors Badges -->
-            <g transform="translate(135, 18)">
-              <rect x="0" y="0" width="210" height="58" rx="10" fill="#1e293b" stroke="#475569" />
-              <text x="105" y="18" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="bold">FACTORS AFFECTING RELEASE:</text>
-              <text x="105" y="36" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="bold">⚡ Stress  •  🦠 Infection  •  🥗 Diet</text>
-              <text x="105" y="50" text-anchor="middle" fill="#94a3b8" font-size="8.5">Balance keeps the body healthy!</text>
-            </g>
-
-            <!-- Animated Pulse Packet Container -->
-            <g id="pulse-container"></g>
-          </svg>
-          <p class="mt-2 text-xs text-slate-300 text-center">
-            Glands secrete chemical messengers into the bloodstream to deliver instructions to distant cells.
-          </p>
         </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION 2: INTERACTIVE GLANDS EXPLORER & BODY DIAGRAM     -->
+    <!-- SECTION 2: INTERACTIVE GLANDS EXPLORER & STRESS CHAIN     -->
     <!-- ========================================================= -->
     <section id="section-glands" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
       <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-800 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="text-xs uppercase tracking-wider font-bold text-amber-300">Part 2 • Interactive Anatomy Lab</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Major Endocrine Glands Explorer</h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Click each gland on the human body map or selector buttons to inspect its functions and unlock progress.</p>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-300">Part 2 • Interactive Anatomy &amp; Pathway Lab</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Major Endocrine Glands &amp; Stress Response</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Explore all 4 key glands on the human body map and trace how hormones travel through the body.</p>
         </div>
         <div class="text-xs font-bold bg-white/10 px-3.5 py-2 rounded-xl border border-white/15">
-          Explored: <span id="gland-badge-count" class="text-amber-300">0 of 4</span> Glands
+          Lab Progress: <span id="gland-badge-count" class="text-amber-300">0 of 6</span> Explored
         </div>
       </div>
 
-      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left Column: Interactive SVG Human Body Diagram -->
-        <div class="lg:col-span-5 bg-gradient-to-b from-slate-50 to-teal-50/50 rounded-2xl p-4 border border-slate-200 flex flex-col items-center">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Tap a Glowing Gland on the Body</div>
-          <svg viewBox="0 0 300 420" class="w-full max-w-[300px] h-auto select-none">
-            <!-- Stylized Human Head & Torso Silhouette -->
-            <defs>
-              <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#94a3b8" />
-              </linearGradient>
-            </defs>
-            <!-- Head & Neck -->
-            <path d="M150 22 C112 22, 92 52, 94 90 C96 118, 112 136, 128 144 L128 168 L72 188 C52 195, 44 215, 48 245 L58 385 L242 385 L252 245 C256 215, 248 195, 228 188 L172 168 L172 144 C188 136, 204 118, 206 90 C208 52, 188 22, 150 22 Z"
-              fill="url(#bodyGrad)" opacity="0.45" stroke="#64748b" stroke-width="2" />
+      <div class="p-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Column: Interactive Diagram 2 — Full Human Body Endocrine Map -->
+          <div class="lg:col-span-5 bg-gradient-to-b from-slate-50 to-teal-50/50 rounded-2xl p-4 border border-slate-200 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Interactive Diagram 2: Body Map</span>
+              <button onclick="traceHormonePathway()"
+                class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow transition cursor-pointer">
+                ✨ Trace Pathway
+              </button>
+            </div>
+            <svg id="body-map-svg" viewBox="0 0 300 420" class="w-full max-w-[300px] h-auto select-none">
+              <defs>
+                <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+              </defs>
+              <!-- Head & Torso Silhouette -->
+              <path d="M150 22 C112 22, 92 52, 94 90 C96 118, 112 136, 128 144 L128 168 L72 188 C52 195, 44 215, 48 245 L58 385 L242 385 L252 245 C256 215, 248 195, 228 188 L172 168 L172 144 C188 136, 204 118, 206 90 C208 52, 188 22, 150 22 Z"
+                fill="url(#bodyGrad)" opacity="0.45" stroke="#64748b" stroke-width="2" />
 
-            <!-- Brain Outline -->
-            <path d="M112 78 C108 50, 130 34, 152 34 C176 34, 194 52, 190 78 C188 94, 174 102, 154 100 C134 102, 115 95, 112 78 Z"
-              fill="#fbcfe8" stroke="#db2777" stroke-width="1.5" opacity="0.7" />
+              <!-- Brain Outline -->
+              <path d="M112 78 C108 50, 130 34, 152 34 C176 34, 194 52, 190 78 C188 94, 174 102, 154 100 C134 102, 115 95, 112 78 Z"
+                fill="#fbcfe8" stroke="#db2777" stroke-width="1.5" opacity="0.7" />
 
-            <!-- Central Bloodstream Circulation Paths -->
-            <path d="M150 92 L150 285 M150 265 L118 282 M150 265 L182 282"
-              fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" class="bloodstream-line" opacity="0.75" />
+              <!-- Heart Icon in Chest -->
+              <path id="body-heart-icon" d="M158 206 C158 199, 149 199, 149 205 C149 199, 140 199, 140 206 C140 214, 149 220, 149 220 C149 220, 158 214, 158 206 Z"
+                fill="#e11d48" opacity="0.75" />
 
-            <!-- Kidneys (Background reference for Adrenals) -->
-            <ellipse cx="118" cy="298" rx="14" ry="22" fill="#991b1b" opacity="0.45" />
-            <ellipse cx="182" cy="298" rx="14" ry="22" fill="#991b1b" opacity="0.45" />
+              <!-- Central Bloodstream Circulation Paths -->
+              <path d="M150 92 L150 320 M150 212 L105 235 M150 212 L195 235 M150 265 L118 282 M150 265 L182 282"
+                fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" class="bloodstream-line" opacity="0.75" />
 
-            <!-- 1. HYPOTHALAMUS HOTSPOT -->
-            <g id="svg-hypothalamus" class="gland-hotspot" onclick="selectGland('hypothalamus')">
-              <circle cx="144" cy="76" r="14" fill="#8b5cf6" fill-opacity="0.25" />
-              <circle cx="144" cy="76" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" />
-              <line x1="137" y1="76" x2="72" y2="62" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="3 2" />
-              <rect x="8" y="48" width="76" height="22" rx="6" fill="#6d28d9" />
-              <text x="46" y="62" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">Hypothalamus</text>
-            </g>
+              <!-- Kidneys -->
+              <ellipse cx="118" cy="298" rx="14" ry="22" fill="#991b1b" opacity="0.45" />
+              <ellipse cx="182" cy="298" rx="14" ry="22" fill="#991b1b" opacity="0.45" />
 
-            <!-- 2. PITUITARY GLAND HOTSPOT -->
-            <g id="svg-pituitary" class="gland-hotspot" onclick="selectGland('pituitary')">
-              <circle cx="156" cy="91" r="13" fill="#ec4899" fill-opacity="0.28" />
-              <circle cx="156" cy="91" r="6" fill="#db2777" stroke="#ffffff" stroke-width="2" />
-              <line x1="162" y1="91" x2="218" y2="86" stroke="#be185d" stroke-width="1.5" stroke-dasharray="3 2" />
-              <rect x="212" y="73" width="80" height="22" rx="6" fill="#be185d" />
-              <text x="252" y="87" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">Pituitary Gland</text>
-            </g>
+              <!-- 1. HYPOTHALAMUS HOTSPOT -->
+              <g id="svg-hypothalamus" class="gland-hotspot" onclick="selectGland('hypothalamus')">
+                <circle cx="144" cy="76" r="14" fill="#8b5cf6" fill-opacity="0.25" />
+                <circle cx="144" cy="76" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" />
+                <line x1="137" y1="76" x2="72" y2="62" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="3 2" />
+                <rect x="8" y="48" width="76" height="22" rx="6" fill="#6d28d9" />
+                <text x="46" y="62" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">Hypothalamus</text>
+              </g>
 
-            <!-- 3. THYROID GLAND HOTSPOT (Butterfly shape on neck) -->
-            <g id="svg-thyroid" class="gland-hotspot" onclick="selectGland('thyroid')">
-              <circle cx="150" cy="156" r="18" fill="#0d9488" fill-opacity="0.22" />
-              <path d="M138 148 C134 148, 134 164, 140 164 C145 164, 147 159, 150 159 C153 159, 155 164, 160 164 C166 164, 166 148, 162 148 C157 148, 154 153, 150 153 C146 153, 143 148, 138 148 Z"
-                fill="#0d9488" stroke="#ffffff" stroke-width="1.8" />
-              <line x1="165" y1="156" x2="215" y2="152" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3 2" />
-              <rect x="212" y="139" width="76" height="22" rx="6" fill="#0f766e" />
-              <text x="250" y="153" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">Thyroid Gland</text>
-            </g>
+              <!-- 2. PITUITARY GLAND HOTSPOT -->
+              <g id="svg-pituitary" class="gland-hotspot" onclick="selectGland('pituitary')">
+                <circle cx="156" cy="91" r="13" fill="#ec4899" fill-opacity="0.28" />
+                <circle cx="156" cy="91" r="6" fill="#db2777" stroke="#ffffff" stroke-width="2" />
+                <line x1="162" y1="91" x2="218" y2="86" stroke="#be185d" stroke-width="1.5" stroke-dasharray="3 2" />
+                <rect x="212" y="73" width="80" height="22" rx="6" fill="#be185d" />
+                <text x="252" y="87" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">Pituitary Gland</text>
+              </g>
 
-            <!-- 4. ADRENAL GLANDS HOTSPOT (Triangular caps on top of kidneys) -->
-            <g id="svg-adrenal" class="gland-hotspot" onclick="selectGland('adrenal')">
-              <circle cx="118" cy="274" r="14" fill="#f59e0b" fill-opacity="0.25" />
-              <circle cx="182" cy="274" r="14" fill="#f59e0b" fill-opacity="0.25" />
-              <polygon points="118,264 107,280 129,280" fill="#d97706" stroke="#ffffff" stroke-width="1.6" />
-              <polygon points="182,264 171,280 193,280" fill="#d97706" stroke="#ffffff" stroke-width="1.6" />
-              <line x1="192" y1="274" x2="215" y2="274" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 2" />
-              <rect x="212" y="261" width="82" height="22" rx="6" fill="#b45309" />
-              <text x="253" y="275" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">Adrenal Glands</text>
-            </g>
-          </svg>
-        </div>
+              <!-- 3. THYROID GLAND HOTSPOT -->
+              <g id="svg-thyroid" class="gland-hotspot" onclick="selectGland('thyroid')">
+                <circle cx="150" cy="156" r="18" fill="#0d9488" fill-opacity="0.22" />
+                <path d="M138 148 C134 148, 134 164, 140 164 C145 164, 147 159, 150 159 C153 159, 155 164, 160 164 C166 164, 166 148, 162 148 C157 148, 154 153, 150 153 C146 153, 143 148, 138 148 Z"
+                  fill="#0d9488" stroke="#ffffff" stroke-width="1.8" />
+                <line x1="165" y1="156" x2="215" y2="152" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3 2" />
+                <rect x="212" y="139" width="76" height="22" rx="6" fill="#0f766e" />
+                <text x="250" y="153" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">Thyroid Gland</text>
+              </g>
 
-        <!-- Right Column: Selector Buttons + Detailed Gland Card -->
-        <div class="lg:col-span-7 space-y-4">
-          <!-- 4 Gland Selector Tabs -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <button id="btn-gland-hypothalamus" onclick="selectGland('hypothalamus')"
-              class="gland-tab p-3 rounded-2xl border-2 border-purple-200 bg-purple-50/60 hover:bg-purple-100 text-left transition cursor-pointer">
-              <div class="flex items-center justify-between">
-                <span class="text-lg">🧠</span>
-                <span id="check-hypothalamus" class="text-xs font-bold text-slate-400">○</span>
-              </div>
-              <div class="font-bold text-xs sm:text-sm text-purple-950 mt-1">Hypothalamus</div>
-            </button>
+              <!-- 4. ADRENAL GLANDS HOTSPOT -->
+              <g id="svg-adrenal" class="gland-hotspot" onclick="selectGland('adrenal')">
+                <circle cx="118" cy="274" r="14" fill="#f59e0b" fill-opacity="0.25" />
+                <circle cx="182" cy="274" r="14" fill="#f59e0b" fill-opacity="0.25" />
+                <polygon points="118,264 107,280 129,280" fill="#d97706" stroke="#ffffff" stroke-width="1.6" />
+                <polygon points="182,264 171,280 193,280" fill="#d97706" stroke="#ffffff" stroke-width="1.6" />
+                <line x1="192" y1="274" x2="215" y2="274" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 2" />
+                <rect x="212" y="261" width="82" height="22" rx="6" fill="#b45309" />
+                <text x="253" y="275" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">Adrenal Glands</text>
+              </g>
 
-            <button id="btn-gland-pituitary" onclick="selectGland('pituitary')"
-              class="gland-tab p-3 rounded-2xl border-2 border-pink-200 bg-pink-50/60 hover:bg-pink-100 text-left transition cursor-pointer">
-              <div class="flex items-center justify-between">
-                <span class="text-lg">👑</span>
-                <span id="check-pituitary" class="text-xs font-bold text-slate-400">○</span>
-              </div>
-              <div class="font-bold text-xs sm:text-sm text-pink-950 mt-1">Pituitary Gland</div>
-            </button>
-
-            <button id="btn-gland-thyroid" onclick="selectGland('thyroid')"
-              class="gland-tab p-3 rounded-2xl border-2 border-teal-200 bg-teal-50/60 hover:bg-teal-100 text-left transition cursor-pointer">
-              <div class="flex items-center justify-between">
-                <span class="text-lg">🦋</span>
-                <span id="check-thyroid" class="text-xs font-bold text-slate-400">○</span>
-              </div>
-              <div class="font-bold text-xs sm:text-sm text-teal-950 mt-1">Thyroid Gland</div>
-            </button>
-
-            <button id="btn-gland-adrenal" onclick="selectGland('adrenal')"
-              class="gland-tab p-3 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100 text-left transition cursor-pointer">
-              <div class="flex items-center justify-between">
-                <span class="text-lg">⚡</span>
-                <span id="check-adrenal" class="text-xs font-bold text-slate-400">○</span>
-              </div>
-              <div class="font-bold text-xs sm:text-sm text-amber-950 mt-1">Adrenal Glands</div>
-            </button>
+              <!-- Pathway Animation Layer -->
+              <g id="body-pathway-layer"></g>
+            </svg>
+            <p class="text-xs text-slate-500 text-center mt-1">Click any gland label or glowing organ, then click <strong>Trace Pathway</strong>!</p>
           </div>
 
-          <!-- Active Gland Information Card -->
-          <div id="gland-detail-card" class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-5 sm:p-6 shadow-sm transition-all">
-            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
-              <div>
-                <span id="gland-tag" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800">
-                  Brain-Hormone Bridge
-                </span>
-                <h3 id="gland-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
-                  Select a Gland to Begin Exploring
-                </h3>
-              </div>
-              <button id="gland-tts-btn" onclick="speakCurrentGland()"
-                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow transition cursor-pointer">
-                <span>🔊</span> Read Gland Info
+          <!-- Right Column: Selector Buttons + Detailed Gland Card -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button id="btn-gland-hypothalamus" onclick="selectGland('hypothalamus')"
+                class="gland-tab p-3 rounded-2xl border-2 border-purple-200 bg-purple-50/60 hover:bg-purple-100 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg">🧠</span>
+                  <span id="check-hypothalamus" class="text-xs font-bold text-slate-400">○</span>
+                </div>
+                <div class="font-bold text-xs sm:text-sm text-purple-950 mt-1">Hypothalamus</div>
+              </button>
+
+              <button id="btn-gland-pituitary" onclick="selectGland('pituitary')"
+                class="gland-tab p-3 rounded-2xl border-2 border-pink-200 bg-pink-50/60 hover:bg-pink-100 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg">👑</span>
+                  <span id="check-pituitary" class="text-xs font-bold text-slate-400">○</span>
+                </div>
+                <div class="font-bold text-xs sm:text-sm text-pink-950 mt-1">Pituitary Gland</div>
+              </button>
+
+              <button id="btn-gland-thyroid" onclick="selectGland('thyroid')"
+                class="gland-tab p-3 rounded-2xl border-2 border-teal-200 bg-teal-50/60 hover:bg-teal-100 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg">🦋</span>
+                  <span id="check-thyroid" class="text-xs font-bold text-slate-400">○</span>
+                </div>
+                <div class="font-bold text-xs sm:text-sm text-teal-950 mt-1">Thyroid Gland</div>
+              </button>
+
+              <button id="btn-gland-adrenal" onclick="selectGland('adrenal')"
+                class="gland-tab p-3 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-100 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <span class="text-lg">⚡</span>
+                  <span id="check-adrenal" class="text-xs font-bold text-slate-400">○</span>
+                </div>
+                <div class="font-bold text-xs sm:text-sm text-amber-950 mt-1">Adrenal Glands</div>
               </button>
             </div>
 
-            <div id="gland-body" class="mt-4 text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
-              <p>Click on the <strong>Hypothalamus</strong>, <strong>Pituitary Gland</strong>, <strong>Thyroid Gland</strong>, or <strong>Adrenal Glands</strong> on the body map to inspect what each gland does for your body!</p>
+            <!-- Active Gland Information Card -->
+            <div id="gland-detail-card" class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-5 sm:p-6 shadow-sm transition-all">
+              <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                  <span id="gland-tag" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800">
+                    Brain-Hormone Bridge
+                  </span>
+                  <h3 id="gland-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+                    Select a Gland to Begin Exploring
+                  </h3>
+                </div>
+                <button id="gland-tts-btn" onclick="speakCurrentGland()"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow transition cursor-pointer">
+                  <span>🔊</span> Read Gland Info
+                </button>
+              </div>
+
+              <div id="gland-body" class="mt-4 text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
+                <p>Click on the <strong>Hypothalamus</strong>, <strong>Pituitary Gland</strong>, <strong>Thyroid Gland</strong>, or <strong>Adrenal Glands</strong> on the body map to inspect how it works, see a real-life body example, and learn what happens if hormone levels go out of balance!</p>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Interactive Diagram 3: Fight-or-Flight Stress Response Chain Reaction -->
+        <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-rose-950 to-slate-900 p-5 sm:p-6 text-white border border-rose-800/60 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Interactive Diagram 3 • Chain Reaction</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white">How an "Adrenaline Rush" Works in Your Body</h3>
+              <p class="text-xs sm:text-sm text-rose-100/80">Click each step in the chain reaction to trace how your brain and endocrine glands respond to sudden stress or excitement!</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="playStressChainAnimation()"
+                class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow transition cursor-pointer">
+                ⚡ Trigger Stress Surge
+              </button>
+              <button onclick="speakText('Adrenaline Rush Chain Reaction: Step 1, your brain senses danger or excitement. Step 2, the hypothalamus signals the pituitary gland. Step 3, the adrenal medulla releases adrenaline into your bloodstream. Step 4, your heart rate and blood pressure increase to send extra oxygen to your muscles!')"
+                class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 cursor-pointer">
+                🔊 Listen
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button id="stress-step-1" onclick="highlightStressStep(1)"
+              class="stress-step-card text-left p-4 rounded-2xl bg-white/10 hover:bg-white/15 border-2 border-white/15 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-rose-500 text-white text-xs font-extrabold">Step 1</span>
+                <span class="text-2xl">👀</span>
+              </div>
+              <h4 class="font-extrabold text-sm sm:text-base text-white mt-2">1. Stress Stimulus</h4>
+              <p class="text-xs text-rose-100 mt-1">Your eyes &amp; ears detect a sudden threat, race start, or rollercoaster drop.</p>
+            </button>
+
+            <button id="stress-step-2" onclick="highlightStressStep(2)"
+              class="stress-step-card text-left p-4 rounded-2xl bg-white/10 hover:bg-white/15 border-2 border-white/15 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-purple-500 text-white text-xs font-extrabold">Step 2</span>
+                <span class="text-2xl">🧠</span>
+              </div>
+              <h4 class="font-extrabold text-sm sm:text-base text-white mt-2">2. Brain &rarr; Pituitary</h4>
+              <p class="text-xs text-rose-100 mt-1">The <strong>hypothalamus</strong> alerts the <strong>pituitary gland</strong> to send an emergency signal.</p>
+            </button>
+
+            <button id="stress-step-3" onclick="highlightStressStep(3)"
+              class="stress-step-card text-left p-4 rounded-2xl bg-white/10 hover:bg-white/15 border-2 border-white/15 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-xs font-extrabold">Step 3</span>
+                <span class="text-2xl">⚡</span>
+              </div>
+              <h4 class="font-extrabold text-sm sm:text-base text-white mt-2">3. Adrenal Medulla</h4>
+              <p class="text-xs text-rose-100 mt-1">The inner <strong>adrenal medulla</strong> pumps <strong>adrenaline</strong> into your bloodstream.</p>
+            </button>
+
+            <button id="stress-step-4" onclick="highlightStressStep(4)"
+              class="stress-step-card text-left p-4 rounded-2xl bg-white/10 hover:bg-white/15 border-2 border-white/15 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-emerald-500 text-slate-950 text-xs font-extrabold">Step 4</span>
+                <span id="stress-heart-emoji" class="text-2xl inline-block">💓</span>
+              </div>
+              <h4 class="font-extrabold text-sm sm:text-base text-white mt-2">4. Body Action</h4>
+              <p class="text-xs text-rose-100 mt-1"><strong>Heart rate</strong> &amp; <strong>blood pressure</strong> rise, delivering fast energy to muscles!</p>
+            </button>
+          </div>
+          <div id="stress-step-detail" class="mt-3 text-xs sm:text-sm text-amber-200 bg-black/30 px-4 py-2.5 rounded-xl border border-white/10">
+            👆 Click any step above or press <strong>Trigger Stress Surge</strong> to watch the nervous and endocrine systems team up!
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION 3: MAKING CONNECTIONS & WRITTEN PRACTICE          -->
+    <!-- SECTION 3: FILL-IN-THE-BLANK CHALLENGE (8 QUESTIONS)      -->
+    <!-- ========================================================= -->
+    <section id="section-fitb" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-cyan-700 via-sky-700 to-indigo-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-cyan-200">Part 3 • Vocabulary &amp; Concept Recall</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Fill-in-the-Blank Challenge</h2>
+          <p class="text-xs sm:text-sm text-cyan-100 mt-0.5">Click a word from the Word Bank to fill the active blank, or type your answer directly!</p>
+        </div>
+        <div class="bg-white/15 px-4 py-2 rounded-xl border border-white/25 text-right">
+          <div class="text-xs text-cyan-100">Blanks Mastered</div>
+          <div id="fitb-score-display" class="text-lg font-extrabold">0 / 8</div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Interactive Word Bank -->
+        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-900">📦 Word Bank (Click a blank below, then tap a word):</span>
+            <button onclick="checkAllFillInBlanks()"
+              class="px-3.5 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold shadow transition cursor-pointer">
+              ✓ Check All 8 Answers
+            </button>
+          </div>
+          <div id="fitb-word-bank" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 8 Fill-in-the-Blank Sentences -->
+        <div id="fitb-questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: INTERACTIVE GLAND-TO-FUNCTION MATCHING (7 PAIRS)-->
+    <!-- ========================================================= -->
+    <section id="section-matching" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-purple-700 via-violet-700 to-fuchsia-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-purple-200">Part 4 • Visual Connection Game</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Gland &amp; Hormone Matching Activity</h2>
+          <p class="text-xs sm:text-sm text-purple-100 mt-0.5">Tap a term on the left, then tap its matching function on the right to connect them!</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-white/15 px-3.5 py-1.5 rounded-xl border border-white/25 text-right">
+            <div class="text-xs text-purple-100">Matched</div>
+            <div id="matching-score-display" class="text-base font-extrabold">0 / 7</div>
+          </div>
+          <button onclick="resetMatchingGame(true)"
+            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition cursor-pointer">
+            🔀 Shuffle &amp; Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div id="matching-status-banner" class="mb-4 px-4 py-2.5 rounded-xl bg-purple-50 border border-purple-200 text-xs sm:text-sm font-semibold text-purple-950 flex items-center justify-between">
+          <span>👉 Step 1: Click any <strong>Term / Gland</strong> on the left column to begin pairing.</span>
+          <button onclick="speakText('Gland and Hormone Matching Activity: Tap a term on the left column, then tap its matching function on the right column to draw a connection line.')"
+            class="text-xs font-bold text-purple-700 hover:underline cursor-pointer shrink-0 ml-2">🔊 Instructions</button>
+        </div>
+
+        <div id="matching-board" class="relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-stretch">
+          <div id="matching-left-col" class="md:col-span-5 space-y-2.5 z-10"></div>
+          <div class="hidden md:block md:col-span-2 relative">
+            <svg id="matching-svg-lines" class="w-full h-full overflow-visible pointer-events-none"></svg>
+          </div>
+          <div id="matching-right-col" class="md:col-span-5 space-y-2.5 z-10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: MAKING CONNECTIONS & WRITTEN PRACTICE          -->
     <!-- ========================================================= -->
     <section id="section-practice" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
       <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="text-xs uppercase tracking-wider font-bold text-amber-100">Part 3 • Comprehension &amp; Critical Thinking</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Making Connections &amp; Practice Questions</h2>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-100">Part 5 • Comprehension &amp; Critical Thinking</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Making Connections &amp; Written Questions</h2>
         </div>
         <div class="text-xs font-bold bg-white/15 px-3.5 py-2 rounded-xl border border-white/25">
           Completed: <span id="written-badge-count">0 of 3</span> Tasks
@@ -468,94 +694,72 @@
 
       <div class="p-6 space-y-6">
         <!-- Task 1: Making Connections (Adrenaline Rush) -->
-        <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-5 space-y-3">
+        <div class="p-5 rounded-2xl bg-amber-50/70 border-2 border-amber-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-extrabold uppercase">Making Connections</span>
-            <button onclick="speakText('Making Connections: Have you ever felt an adrenaline rush? Explain what happened in your body.', this)"
-              class="text-xs font-bold text-amber-900 hover:text-amber-700 bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-300 cursor-pointer">
-              🔊 Listen
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-200 text-amber-950">Making Connections</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Have you ever felt an adrenaline rush? Explain what happened.</h3>
+            </div>
+            <button onclick="speakText('Making Connections: Have you ever felt an adrenaline rush? Explain what happened. Think about how your heart rate, breathing, and energy changed during an exciting or scary moment!')"
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold cursor-pointer">
+              🔊 Read Prompt
             </button>
           </div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
-            Have you ever felt an adrenaline rush? Explain what happened.
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-600">
-            💡 <strong>Hint:</strong> Think about a scary, exciting, or high-pressure moment (like a big race or roller coaster). Click a keyword chip below if you want to insert it into your answer:
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="insertKeyword('input-connections', 'heart rate increased')" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-xs font-semibold text-slate-700 cursor-pointer">+ heart rate increased</button>
-            <button type="button" onclick="insertKeyword('input-connections', 'blood pressure rose')" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-xs font-semibold text-slate-700 cursor-pointer">+ blood pressure rose</button>
-            <button type="button" onclick="insertKeyword('input-connections', 'adrenal medulla released adrenaline')" class="px-2.5 py-1 rounded-full bg-white hover:bg-amber-100 border border-amber-300 text-xs font-semibold text-slate-700 cursor-pointer">+ adrenal medulla released adrenaline</button>
-          </div>
-          <textarea id="input-connections" rows="3" placeholder="Describe your experience and how your body reacted..."
-            class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-800 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none"></textarea>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button onclick="checkWrittenAnswer('connections')"
-              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-              ✓ Save &amp; Check Science Connection
-            </button>
+          <textarea id="input-connections" rows="3" placeholder="Example: Before my championship track race, my adrenal medulla released adrenaline. My heart beat faster and my blood pressure rose so I felt energized..."
+            class="w-full p-3.5 rounded-xl border-2 border-amber-200 focus:border-amber-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="status-connections" class="text-xs font-bold text-slate-500">Not submitted yet</span>
+            <button onclick="checkWrittenResponse('connections')"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer">
+              ✓ Save &amp; Check Reflection
+            </button>
           </div>
-          <div id="feedback-connections" class="hidden p-3.5 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm text-slate-700"></div>
+          <div id="feedback-connections" class="hidden p-3.5 rounded-xl bg-white border border-emerald-300 text-xs sm:text-sm text-slate-700">
+            <strong class="text-emerald-700">✓ Sample Science Connection:</strong> During an adrenaline rush (such as riding a rollercoaster, playing a championship game, or getting startled), the <strong>adrenal medulla</strong> releases <strong>adrenaline</strong>, causing your <strong>heart rate</strong> and <strong>blood pressure</strong> to increase quickly!
+          </div>
         </div>
 
-        <!-- Short Answer Questions Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Question 1 & Question 2 Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Question 1 -->
-          <div class="rounded-2xl border border-teal-200 bg-teal-50/40 p-5 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-xs font-extrabold">Question 1</span>
-                <button onclick="speakText('Question 1: What are some important functions that our hormones have?', this)"
-                  class="text-xs font-bold text-teal-900 bg-teal-100 px-2.5 py-1 rounded-lg border border-teal-300 cursor-pointer">
-                  🔊 Listen
-                </button>
-              </div>
-              <h3 class="text-base font-extrabold text-slate-900">
-                What are some important functions that our hormones have?
-              </h3>
-              <p class="text-xs text-slate-600">Use information from the lesson overview to support your answer.</p>
-              <textarea id="input-q1" rows="3" placeholder="Type the key body functions controlled by hormones..."
-                class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-800 focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+          <div class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">1. What are some important functions that our hormones have?</h3>
+              <button onclick="speakText('Question 1: What are some important functions that our hormones have? Use information from the text to support your answer.')"
+                class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">🔊</button>
             </div>
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <button onclick="checkWrittenAnswer('q1')"
-                  class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-                  ✓ Check Answer
-                </button>
-                <span id="status-q1" class="text-xs font-bold text-slate-500">Not checked</span>
-              </div>
-              <div id="feedback-q1" class="hidden p-3 rounded-xl bg-white border border-teal-300 text-xs sm:text-sm text-slate-700"></div>
+            <textarea id="input-q1" rows="3" placeholder="Use information from the text to support your answer..."
+              class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-teal-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <span id="status-q1" class="text-xs font-bold text-slate-500">Not checked</span>
+              <button onclick="checkWrittenResponse('q1')"
+                class="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow transition cursor-pointer">
+                ✓ Check Answer
+              </button>
+            </div>
+            <div id="feedback-q1" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-slate-800">
+              <strong class="text-emerald-800">✓ Key Text Evidence:</strong> Hormones carry chemical messages from one set of cells to another and help control our <strong>mood</strong>, <strong>growth and development</strong>, <strong>metabolism</strong>, and <strong>reproduction</strong> (plus water balance, heart rate, and blood pressure).
             </div>
           </div>
 
           <!-- Question 2 -->
-          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">Question 2</span>
-                <button onclick="speakText('Question 2: What affects the release of hormones?', this)"
-                  class="text-xs font-bold text-indigo-900 bg-indigo-100 px-2.5 py-1 rounded-lg border border-indigo-300 cursor-pointer">
-                  🔊 Listen
-                </button>
-              </div>
-              <h3 class="text-base font-extrabold text-slate-900">
-                What affects the release of hormones?
-              </h3>
-              <p class="text-xs text-slate-600">List the three main factors mentioned in the text.</p>
-              <textarea id="input-q2" rows="3" placeholder="Type the factors that affect hormone release..."
-                class="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-800 focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+          <div class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">2. What affects the release of hormones?</h3>
+              <button onclick="speakText('Question 2: What affects the release of hormones? Use information from the text to support your answer.')"
+                class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-700 shrink-0 cursor-pointer">🔊</button>
             </div>
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <button onclick="checkWrittenAnswer('q2')"
-                  class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
-                  ✓ Check Answer
-                </button>
-                <span id="status-q2" class="text-xs font-bold text-slate-500">Not checked</span>
-              </div>
-              <div id="feedback-q2" class="hidden p-3 rounded-xl bg-white border border-indigo-300 text-xs sm:text-sm text-slate-700"></div>
+            <textarea id="input-q2" rows="3" placeholder="List the three factors mentioned in the overview text..."
+              class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-teal-500 bg-white text-sm text-slate-800 outline-none"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <span id="status-q2" class="text-xs font-bold text-slate-500">Not checked</span>
+              <button onclick="checkWrittenResponse('q2')"
+                class="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow transition cursor-pointer">
+                ✓ Check Answer
+              </button>
+            </div>
+            <div id="feedback-q2" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-slate-800">
+              <strong class="text-emerald-800">✓ Key Text Evidence:</strong> According to the text, the release of hormones is affected by <strong>stress</strong>, <strong>infection</strong>, and <strong>diet</strong>.
             </div>
           </div>
         </div>
@@ -563,12 +767,12 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION 4: TRUE OR FALSE MASTERY QUIZ                     -->
+    <!-- SECTION 6: TRUE OR FALSE MASTERY QUIZ                     -->
     <!-- ========================================================= -->
     <section id="section-quiz" class="bg-white rounded-3xl shadow-md border border-slate-200/80 overflow-hidden">
       <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-700 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="text-xs uppercase tracking-wider font-bold text-emerald-200">Part 4 • Knowledge Check</span>
+          <span class="text-xs uppercase tracking-wider font-bold text-emerald-200">Part 6 • Knowledge Check</span>
           <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">True or False Assessment</h2>
           <p class="text-xs sm:text-sm text-emerald-100 mt-0.5">Select whether each statement is True or False based on the Endocrine System text.</p>
         </div>
@@ -588,49 +792,210 @@
   <!-- FOOTER -->
   <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 text-center border-t border-slate-800 mt-10">
     <p class="font-semibold text-slate-300">Grade 8 Science • Curriculum Connection B.3 — Hormonal (Endocrine) System</p>
-    <p class="mt-1">Interactive Classroom Resource • Built with Web Speech API (Text-to-Speech) &amp; Local Progress Tracking</p>
+    <p class="mt-1">Interactive Classroom Resource • Natural Female Web Speech TTS (Pitch 1.15) &amp; Local Progress Tracking</p>
   </footer>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC: INTERACTIVITY, TTS, PROGRESS & DOWNLOAD -->
+  <!-- JAVASCRIPT LOGIC: TTS, DIAGRAMS, FITB, MATCHING & QUIZ    -->
   <!-- ========================================================= -->
   <script>
     // ---------------------------------------------------------
-    // 1. EDUCATIONAL DATA & CONTENT (FROM CURRICULUM PDF)
+    // 1. NATURAL FEMALE VOICE TTS ENGINE (PITCH 1.15 + INSTANT UNLOCK)
+    // ---------------------------------------------------------
+    const PREFERRED_FEMALE_VOICES = [
+      'Zira',
+      'Samantha',
+      'Google UK English Female',
+      'Victoria',
+      'Jenny',
+      'Aria',
+      'Karen',
+      'Moira',
+      'Tessa',
+      'Ava',
+      'Female'
+    ];
+
+    let selectedFemaleVoice = null;
+    let audioUnlocked = false;
+    let webAudioCtx = null;
+
+    function resolveBestFemaleVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+
+      for (const targetName of PREFERRED_FEMALE_VOICES) {
+        const match = voices.find(v =>
+          v.name && v.name.toLowerCase().includes(targetName.toLowerCase())
+        );
+        if (match) {
+          selectedFemaleVoice = match;
+          updateVoiceBadge(match.name);
+          return match;
+        }
+      }
+
+      const enFallback = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) || voices[0];
+      if (enFallback) {
+        selectedFemaleVoice = enFallback;
+        updateVoiceBadge(enFallback.name);
+      }
+      return selectedFemaleVoice;
+    }
+
+    function updateVoiceBadge(voiceName) {
+      const nameEl = document.getElementById('active-voice-name');
+      if (nameEl && voiceName) {
+        nameEl.textContent = voiceName.replace(/Microsoft |Google |Apple /g, '');
+        nameEl.title = voiceName;
+      }
+    }
+
+    function unlockAudioOnFirstInteraction() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          if (!webAudioCtx) webAudioCtx = new AudioContextClass();
+          if (webAudioCtx.state === 'suspended') {
+            webAudioCtx.resume();
+          }
+          const buffer = webAudioCtx.createBuffer(1, 1, 22050);
+          const source = webAudioCtx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(webAudioCtx.destination);
+          source.start(0);
+        }
+      } catch (e) {}
+
+      if ('speechSynthesis' in window) {
+        resolveBestFemaleVoice();
+        try {
+          const primer = new SpeechSynthesisUtterance(' ');
+          primer.volume = 0;
+          primer.rate = 10;
+          if (selectedFemaleVoice) primer.voice = selectedFemaleVoice;
+          window.speechSynthesis.speak(primer);
+        } catch (e) {}
+      }
+
+      const dot = document.getElementById('audio-unlock-dot');
+      if (dot) {
+        dot.classList.remove('bg-amber-400');
+        dot.classList.add('bg-emerald-400');
+      }
+    }
+
+    document.addEventListener('pointerdown', unlockAudioOnFirstInteraction, { once: true, passive: true });
+    document.addEventListener('click', unlockAudioOnFirstInteraction, { once: true, passive: true });
+    document.addEventListener('keydown', unlockAudioOnFirstInteraction, { once: true, passive: true });
+
+    if ('speechSynthesis' in window) {
+      resolveBestFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = resolveBestFemaleVoice;
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const wave = document.getElementById('tts-wave');
+      const label = document.getElementById('global-tts-label');
+      const icon = document.getElementById('global-tts-icon');
+      if (wave) { wave.classList.add('hidden'); wave.classList.remove('inline-flex'); }
+      if (label) label.textContent = 'Read Lesson';
+      if (icon) icon.textContent = '🔊';
+    }
+
+    function speakText(text) {
+      unlockAudioOnFirstInteraction();
+      if (!('speechSynthesis' in window)) {
+        showToast('⚠️', 'Text-to-Speech is not supported in this browser.');
+        return;
+      }
+      stopSpeech();
+
+      if (!selectedFemaleVoice) resolveBestFemaleVoice();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (selectedFemaleVoice) {
+        utterance.voice = selectedFemaleVoice;
+      }
+      utterance.pitch = 1.15;
+      utterance.rate = 0.96;
+
+      const wave = document.getElementById('tts-wave');
+      const label = document.getElementById('global-tts-label');
+      const icon = document.getElementById('global-tts-icon');
+
+      utterance.onstart = () => {
+        if (wave) { wave.classList.remove('hidden'); wave.classList.add('inline-flex'); }
+        if (label) label.textContent = 'Stop Audio';
+        if (icon) icon.textContent = '⏹️';
+      };
+      utterance.onend = () => stopSpeech();
+      utterance.onerror = () => stopSpeech();
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleGlobalSpeech() {
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopSpeech();
+      } else {
+        speakText(overviewSpeechText);
+      }
+    }
+
+    function testFemaleVoice() {
+      const vName = selectedFemaleVoice ? selectedFemaleVoice.name : 'Default Female Voice';
+      speakText(`Hello Grade 8 scientists! I am your endocrine system guide, speaking with ${vName} at pitch 1.15. Click any diagram, question, or gland to explore!`);
+    }
+
+    // ---------------------------------------------------------
+    // 2. EDUCATIONAL DATA & EXPANDED CONTENT (CURRICULUM B.3)
     // ---------------------------------------------------------
     const overviewSpeechText =
       "Overview: The Hormonal System. The hormonal system is also called the endocrine system. This system is made up of glands that produce hormones in our bodies. " +
       "Hormones are chemical messages sent by our bodies that carry information and instructions from one set of cells to another. " +
       "The endocrine glands release hormones into our bloodstream, allowing them to travel to other parts of the body. " +
       "Hormones help control our mood, growth and development, metabolism, and reproduction. " +
+      "While the nervous system sends rapid electrical nerve signals, the endocrine system sends chemical hormones through the blood for longer-lasting control. " +
       "The release of these hormones is affected by stress, infection, and diet. If we have too much or too little of any hormone, it can be harmful for the body, and sometimes medication is necessary to balance hormonal levels.";
 
     const functionDetails = {
-      mood: "😊 Mood: Hormones act as chemical messengers between the brain and body, influencing emotions, alertness, and stress responses.",
-      growth: "📏 Growth & Development: Controlled largely by growth hormone from the pituitary gland, guiding how bones, muscles, and tissues grow.",
-      metabolism: "🔥 Metabolism: Thyroid hormones and adrenal cortex hormones regulate how quickly your cells burn fuel from food to make energy.",
-      reproduction: "🧬 Reproduction: Hormones regulate reproductive development and essential processes like milk supply and labour contractions."
+      mood: "😊 Mood: Hormones act as chemical messengers between the brain and body, influencing emotions, alertness, sleep cycles, and stress responses.",
+      growth: "📏 Growth & Development: Controlled largely by growth hormone from the pituitary gland, guiding how bones, muscles, and tissues grow throughout childhood and adolescence.",
+      metabolism: "🔥 Metabolism: Thyroid hormones and adrenal cortex hormones regulate how quickly your cells burn fuel from food to make usable energy.",
+      reproduction: "🧬 Reproduction: Hormones regulate reproductive development and essential processes like milk supply for breastfeeding mothers and uterus contractions during labour."
     };
 
     const glandsData = {
       hypothalamus: {
         title: "Hypothalamus",
-        tag: "Nervous-Endocrine Link",
+        tag: "Nervous-Endocrine Bridge",
         badgeClass: "bg-purple-100 text-purple-800",
         cardBorder: "border-purple-300 bg-purple-50/40",
-        speech: "Hypothalamus. The hypothalamus connects the hormonal system to the nervous system so that our brain can help regulate the release of hormones.",
+        speech: "Hypothalamus. The hypothalamus connects the hormonal system to the nervous system so that our brain can help regulate the release of hormones. It acts like an air traffic controller in the brain, translating nerve signals into hormone instructions.",
         html: `
           <p class="text-slate-800 font-medium">
             The <strong class="text-purple-800">hypothalamus</strong> connects the hormonal system to the <strong>nervous system</strong> so that our brain can help regulate the release of hormones.
           </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
             <div class="p-3.5 rounded-xl bg-white border border-purple-200">
-              <div class="text-xs font-bold uppercase text-purple-700">Location</div>
-              <div class="text-sm font-semibold text-slate-800 mt-0.5">Deep inside the brain, just above the pituitary gland.</div>
+              <div class="text-xs font-extrabold uppercase text-purple-700">⚙️ How It Works</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">Monitors body temperature, stress, and brain signals, then tells the pituitary gland when to release or stop hormones.</p>
             </div>
             <div class="p-3.5 rounded-xl bg-white border border-purple-200">
-              <div class="text-xs font-bold uppercase text-purple-700">Key Role</div>
-              <div class="text-sm font-semibold text-slate-800 mt-0.5">Acts as the bridge between brain signals and hormone release.</div>
+              <div class="text-xs font-extrabold uppercase text-purple-700">🏃 Real-Life Example</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">When you spot a fast-approaching basketball, your brain alerts the hypothalamus to trigger an instant stress response.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-purple-200">
+              <div class="text-xs font-extrabold uppercase text-purple-700">⚖️ If Out of Balance</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">The body struggles to regulate temperature, thirst, sleep cycles, and pituitary hormone signals.</p>
             </div>
           </div>
         `
@@ -643,15 +1008,25 @@
         speech: "Pituitary Gland. The pituitary gland is a small pea-sized gland that is referred to as the master gland because it controls growth hormone, milk supply for breastfeeding mothers, thyroid hormones, adrenalin, water balance levels, and the contractions of the uterus during labour.",
         html: `
           <p class="text-slate-800 font-medium">
-            The <strong class="text-pink-800">pituitary gland</strong> is a small, <strong>pea-sized gland</strong> referred to as the <span class="px-2 py-0.5 rounded bg-pink-200 text-pink-950 font-bold">"master gland"</span> because it controls many other glands and vital body processes:
+            The <strong class="text-pink-800">pituitary gland</strong> is a small, <strong>pea-sized gland</strong> at the base of the brain referred to as the <span class="px-2 py-0.5 rounded bg-pink-200 text-pink-950 font-bold">"master gland"</span> because it directs other endocrine glands and controls:
           </p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
-            <div class="p-3 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">📏 Growth Hormone</div>
-            <div class="p-3 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">🍼 Milk Supply (Breastfeeding)</div>
-            <div class="p-3 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">🦋 Thyroid Hormones</div>
-            <div class="p-3 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">⚡ Adrenalin</div>
-            <div class="p-3 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">💧 Water Balance Levels</div>
-            <div class="p-3 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">🤰 Uterus Contractions (Labour)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+            <div class="p-2.5 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">📏 Growth Hormone</div>
+            <div class="p-2.5 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">🍼 Milk Supply (Breastfeeding)</div>
+            <div class="p-2.5 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">🦋 Thyroid Hormones</div>
+            <div class="p-2.5 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">⚡ Adrenalin</div>
+            <div class="p-2.5 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">💧 Water Balance Levels</div>
+            <div class="p-2.5 rounded-xl bg-white border border-pink-200 text-xs font-bold text-slate-800">🤰 Uterus Contractions (Labour)</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-white border border-pink-200">
+              <div class="text-xs font-extrabold uppercase text-pink-700">🏃 Real-Life Example</div>
+              <p class="text-xs text-slate-700 mt-1">During Grade 8 growth spurts, the pituitary gland releases extra growth hormone so bones and muscles lengthen.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-pink-200">
+              <div class="text-xs font-extrabold uppercase text-pink-700">⚖️ If Out of Balance</div>
+              <p class="text-xs text-slate-700 mt-1">Too little or too much growth hormone affects height and development; medication can help balance hormone levels.</p>
+            </div>
           </div>
         `
       },
@@ -660,15 +1035,23 @@
         tag: "Energy & Metabolism Regulator",
         badgeClass: "bg-teal-100 text-teal-800",
         cardBorder: "border-teal-300 bg-teal-50/40",
-        speech: "Thyroid Gland. Produces thyroid hormones that control the rate at which cells burn fuels from food to make energy.",
+        speech: "Thyroid Gland. Located in the front of the neck, the thyroid gland produces thyroid hormones that control the rate at which cells burn fuels from food to make energy.",
         html: `
           <p class="text-slate-800 font-medium">
-            The <strong class="text-teal-800">thyroid gland</strong> produces <strong>thyroid hormones</strong> that control the rate at which cells burn fuels from food to make energy.
+            Shaped like a butterfly in your neck, the <strong class="text-teal-800">thyroid gland</strong> produces <strong>thyroid hormones</strong> that control the rate at which cells burn fuels from food to make energy.
           </p>
-          <div class="p-4 rounded-xl bg-white border border-teal-200 flex items-center gap-4">
-            <div class="text-3xl">🔥</div>
-            <div class="text-xs sm:text-sm text-slate-700">
-              <strong>Cellular Fuel Engine:</strong> Just like a thermostat controls heat in a room, thyroid hormones control how fast or slow your cells convert food into usable body energy!
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="p-3.5 rounded-xl bg-white border border-teal-200">
+              <div class="text-xs font-extrabold uppercase text-teal-700">🔥 Cellular Engine</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">Sets your body's metabolic speed—how rapidly cells turn nutrients from meals into heat and energy.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-teal-200">
+              <div class="text-xs font-extrabold uppercase text-teal-700">🥗 Diet Connection</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">Needs healthy nutrients (like iodine from food) to manufacture balanced thyroid hormones.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-teal-200">
+              <div class="text-xs font-extrabold uppercase text-teal-700">⚖️ If Out of Balance</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">Too little hormone makes cells burn fuel slowly (feeling tired and cold); too much causes racing energy and weight loss.</p>
             </div>
           </div>
         `
@@ -681,7 +1064,7 @@
         speech: "Adrenal Glands. There are two parts: the adrenal cortex, which controls the salt and water balance, metabolism, and the immune system. Secondly, the adrenal medulla, which increases blood pressure and heart rate when the body is under stress. This is often called adrenaline.",
         html: `
           <p class="text-slate-800 font-medium">
-            Located on top of each kidney, the <strong class="text-amber-800">adrenal glands</strong> have <strong>two distinct parts</strong> with different jobs:
+            Sitting right on top of your two kidneys, the <strong class="text-amber-800">adrenal glands</strong> have <strong>two distinct parts</strong> with completely different jobs:
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div class="p-4 rounded-xl bg-white border-2 border-amber-300">
@@ -703,6 +1086,112 @@
       }
     };
 
+    // ---------------------------------------------------------
+    // 3. FILL-IN-THE-BLANK DATA (8 QUESTIONS)
+    // ---------------------------------------------------------
+    const fitbQuestions = [
+      {
+        id: 1,
+        prefix: "The hormonal system is also called the ",
+        suffix: " system.",
+        answer: "endocrine",
+        hint: "Starts with 'e' — made up of glands that release hormones."
+      },
+      {
+        id: 2,
+        prefix: "",
+        suffix: " are chemical messages sent by glands through the bloodstream to carry instructions from one set of cells to another.",
+        answer: "hormones",
+        hint: "Chemical messengers produced by endocrine glands."
+      },
+      {
+        id: 3,
+        prefix: "The release of hormones is affected by stress, ",
+        suffix: ", and diet.",
+        answer: "infection",
+        hint: "Happens when germs/illness enter the body."
+      },
+      {
+        id: 4,
+        prefix: "The ",
+        suffix: " connects the hormonal system to the nervous system so the brain can help regulate hormone release.",
+        answer: "hypothalamus",
+        hint: "Brain region located right above the pituitary gland."
+      },
+      {
+        id: 5,
+        prefix: "The pea-sized ",
+        suffix: " gland is called the \"master gland\" because it controls growth, water balance, milk supply, thyroid hormones, and labour contractions.",
+        answer: "pituitary",
+        hint: "Pea-sized 'master gland' at the base of the brain."
+      },
+      {
+        id: 6,
+        prefix: "The ",
+        suffix: " gland produces hormones that control the rate at which cells burn fuels from food to make energy.",
+        answer: "thyroid",
+        hint: "Butterfly-shaped gland in the front of your neck."
+      },
+      {
+        id: 7,
+        prefix: "The adrenal ",
+        suffix: " controls salt and water balance, metabolism, and the immune system.",
+        answer: "cortex",
+        hint: "The outer layer of the adrenal glands."
+      },
+      {
+        id: 8,
+        prefix: "The adrenal ",
+        suffix: " releases adrenaline, which increases blood pressure and heart rate when the body is under stress.",
+        answer: "medulla",
+        hint: "The inner core of the adrenal glands."
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 4. MATCHING ACTIVITY DATA (7 PAIRS)
+    // ---------------------------------------------------------
+    const matchingPairs = [
+      {
+        id: "m1",
+        term: "Hypothalamus",
+        definition: "Connects the hormonal system to the nervous system so the brain can regulate hormone release."
+      },
+      {
+        id: "m2",
+        term: "Pituitary Gland",
+        definition: "Pea-sized 'master gland' controlling growth hormone, milk supply, water balance, and labour contractions."
+      },
+      {
+        id: "m3",
+        term: "Thyroid Gland",
+        definition: "Produces hormones that control the rate at which cells burn fuels from food to make energy."
+      },
+      {
+        id: "m4",
+        term: "Adrenal Cortex",
+        definition: "Outer part of the adrenal gland that controls salt and water balance, metabolism, and the immune system."
+      },
+      {
+        id: "m5",
+        term: "Adrenal Medulla",
+        definition: "Inner part of the adrenal gland that releases adrenaline to increase heart rate and blood pressure under stress."
+      },
+      {
+        id: "m6",
+        term: "Hormones",
+        definition: "Chemical messages traveling in the bloodstream that carry instructions from one set of cells to another."
+      },
+      {
+        id: "m7",
+        term: "Medication",
+        definition: "Sometimes necessary to balance hormonal levels when the body produces too much or too little of a hormone."
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 5. TRUE OR FALSE QUIZ DATA (5 QUESTIONS)
+    // ---------------------------------------------------------
     const quizQuestions = [
       {
         id: 1,
@@ -737,15 +1226,18 @@
     ];
 
     // ---------------------------------------------------------
-    // 2. STUDENT PROGRESS STATE (PERSISTED IN LOCALSTORAGE)
+    // 6. STUDENT PROGRESS STATE (PERSISTED IN LOCALSTORAGE)
     // ---------------------------------------------------------
-    const STORAGE_KEY = 'sci8_endocrine_progress_v1';
+    const STORAGE_KEY = 'sci8_endocrine_progress_v3';
 
     let progressState = {
-      exploredGlands: [],
+      exploredItems: [],
+      fitbAnswers: {},
+      matchedIds: [],
+      shuffledRightOrder: [],
       writtenCompleted: { connections: false, q1: false, q2: false },
       writtenTexts: { connections: '', q1: '', q2: '' },
-      quizAnswers: {} // { 1: true/false, ... }
+      quizAnswers: {}
     };
 
     function loadProgress() {
@@ -754,34 +1246,46 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           progressState = {
-            exploredGlands: Array.isArray(parsed.exploredGlands) ? parsed.exploredGlands : [],
+            exploredItems: Array.isArray(parsed.exploredItems) ? parsed.exploredItems : [],
+            fitbAnswers: parsed.fitbAnswers || {},
+            matchedIds: Array.isArray(parsed.matchedIds) ? parsed.matchedIds : [],
+            shuffledRightOrder: Array.isArray(parsed.shuffledRightOrder) ? parsed.shuffledRightOrder : [],
             writtenCompleted: parsed.writtenCompleted || { connections: false, q1: false, q2: false },
             writtenTexts: parsed.writtenTexts || { connections: '', q1: '', q2: '' },
             quizAnswers: parsed.quizAnswers || {}
           };
         }
-      } catch (e) {
-        console.warn('Could not load saved progress:', e);
-      }
+      } catch (e) {}
     }
 
     function saveProgress() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
-      } catch (e) {
-        console.warn('Could not save progress:', e);
-      }
+      } catch (e) {}
       updateProgressUI();
+    }
+
+    function markExplored(itemKey, toastMsg) {
+      if (!progressState.exploredItems.includes(itemKey)) {
+        progressState.exploredItems.push(itemKey);
+        saveProgress();
+        if (toastMsg) showToast('🧬', toastMsg);
+      }
     }
 
     function resetProgress() {
       progressState = {
-        exploredGlands: [],
+        exploredItems: [],
+        fitbAnswers: {},
+        matchedIds: [],
+        shuffledRightOrder: [],
         writtenCompleted: { connections: false, q1: false, q2: false },
         writtenTexts: { connections: '', q1: '', q2: '' },
         quizAnswers: {}
       };
-      localStorage.removeItem(STORAGE_KEY);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
       ['connections', 'q1', 'q2'].forEach(key => {
         const inp = document.getElementById('input-' + key);
         const fb = document.getElementById('feedback-' + key);
@@ -793,35 +1297,47 @@
           st.className = 'text-xs font-bold text-slate-500';
         }
       });
+      renderFillInBlanks();
+      resetMatchingGame(true);
       renderQuiz();
       updateProgressUI();
-      showToast('🔄', 'Student progress has been reset.');
+      showToast('🔄', 'All student progress has been reset.');
     }
 
     function updateProgressUI() {
-      const glandsCount = progressState.exploredGlands.length;
+      const exploredCount = progressState.exploredItems.length;
+
+      let fitbCorrect = 0;
+      fitbQuestions.forEach(q => {
+        const val = (progressState.fitbAnswers[q.id] || '').trim().toLowerCase();
+        if (val === q.answer.toLowerCase()) fitbCorrect++;
+      });
+
+      const matchedCount = progressState.matchedIds.length;
       const writtenCount = Object.values(progressState.writtenCompleted).filter(Boolean).length;
+
       let quizCorrect = 0;
       quizQuestions.forEach(q => {
         if (progressState.quizAnswers[q.id] === q.answer) quizCorrect++;
       });
 
-      // Update Header Counters
-      document.getElementById('counter-glands').textContent = `${glandsCount} / 4`;
+      document.getElementById('counter-glands').textContent = `${exploredCount} / 6`;
+      document.getElementById('counter-fitb').textContent = `${fitbCorrect} / 8`;
+      document.getElementById('counter-matching').textContent = `${matchedCount} / 7`;
       document.getElementById('counter-written').textContent = `${writtenCount} / 3`;
       document.getElementById('counter-quiz').textContent = `${quizCorrect} / 5`;
 
-      // Update Section Badges
-      document.getElementById('gland-badge-count').textContent = `${glandsCount} of 4`;
+      document.getElementById('gland-badge-count').textContent = `${exploredCount} of 6`;
+      document.getElementById('fitb-score-display').textContent = `${fitbCorrect} / 8`;
+      document.getElementById('matching-score-display').textContent = `${matchedCount} / 7`;
       document.getElementById('written-badge-count').textContent = `${writtenCount} of 3`;
       const quizPct = Math.round((quizCorrect / 5) * 100);
       document.getElementById('quiz-score-display').textContent = `${quizCorrect} / 5 (${quizPct}%)`;
 
-      // Update Gland Checkmarks
       ['hypothalamus', 'pituitary', 'thyroid', 'adrenal'].forEach(g => {
         const chk = document.getElementById('check-' + g);
         if (chk) {
-          if (progressState.exploredGlands.includes(g)) {
+          if (progressState.exploredItems.includes(g)) {
             chk.textContent = '✓';
             chk.className = 'text-xs font-extrabold text-emerald-600';
           } else {
@@ -831,22 +1347,20 @@
         }
       });
 
-      // Total Mastery Percentage (4 glands + 3 written + 5 quiz = 12 points)
-      const totalPoints = glandsCount + writtenCount + quizCorrect;
-      const totalPercent = Math.round((totalPoints / 12) * 100);
+      const totalPoints = exploredCount + fitbCorrect + matchedCount + writtenCount + quizCorrect;
+      const totalPercent = Math.round((totalPoints / 29) * 100);
       document.getElementById('mastery-bar').style.width = `${totalPercent}%`;
       document.getElementById('mastery-percent').textContent = `${totalPercent}%`;
 
-      // Rank Badge
       const rankEl = document.getElementById('student-rank');
       if (totalPercent === 100) rankEl.textContent = '🏆 Endocrine Master';
-      else if (totalPercent >= 70) rankEl.textContent = '🔬 Hormone Expert';
-      else if (totalPercent >= 35) rankEl.textContent = '🧪 Lab Explorer';
+      else if (totalPercent >= 75) rankEl.textContent = '🔬 Hormone Expert';
+      else if (totalPercent >= 40) rankEl.textContent = '🧪 Lab Explorer';
       else rankEl.textContent = '🌱 Novice';
     }
 
     // ---------------------------------------------------------
-    // 3. INTERACTIVE ANATOMY & SIMULATION CONTROLS
+    // 7. INTERACTIVE DIAGRAMS (LOCK-AND-KEY, BODY MAP, STRESS CHAIN)
     // ---------------------------------------------------------
     let currentSelectedGland = null;
 
@@ -854,30 +1368,86 @@
       const box = document.getElementById('function-detail-box');
       if (box && functionDetails[key]) {
         box.textContent = functionDetails[key];
+        speakText(functionDetails[key]);
       }
     }
 
-    function triggerHormonePulse() {
-      const container = document.getElementById('pulse-container');
-      if (!container) return;
-      const colors = ['#fbbf24', '#34d399', '#38bdf8', '#f472b6'];
-      for (let i = 0; i < 6; i++) {
-        setTimeout(() => {
-          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          circle.setAttribute('r', '6');
-          circle.setAttribute('fill', colors[i % colors.length]);
-          circle.setAttribute('stroke', '#ffffff');
-          circle.setAttribute('stroke-width', '1.5');
-          const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
-          anim.setAttribute('dur', '1.8s');
-          anim.setAttribute('repeatCount', '1');
-          anim.setAttribute('path', 'M 62 100 C 62 155, 298 95, 298 150');
-          circle.appendChild(anim);
-          container.appendChild(circle);
-          setTimeout(() => circle.remove(), 1850);
-        }, i * 180);
+    function simulateLockAndKey(hormoneType) {
+      const layer = document.getElementById('lock-key-anim-layer');
+      const caption = document.getElementById('lock-key-caption');
+      if (!layer || !caption) return;
+
+      layer.innerHTML = '';
+
+      document.getElementById('status-cell-thyroid').textContent = 'No match';
+      document.getElementById('status-cell-adrenaline').textContent = 'No match';
+      document.getElementById('status-cell-growth').textContent = 'No match';
+
+      const configs = {
+        thyroid: {
+          targetX: 69,
+          color: '#2dd4bf',
+          shape: 'triangle',
+          statusId: 'status-cell-thyroid',
+          activeText: '⚡ ENERGY BOOST!',
+          msg: '🔺 Thyroid Hormone ignored Heart & Bone cells, locked onto Body Cell A\'s Triangle Receptor, and increased cellular energy production!'
+        },
+        adrenaline: {
+          targetX: 190,
+          color: '#fbbf24',
+          shape: 'circle',
+          statusId: 'status-cell-adrenaline',
+          activeText: '💓 HEART RATE UP!',
+          msg: '🟡 Adrenaline traveled past Body & Bone cells, locked onto Heart Cell B\'s Circle Receptor, and increased heart rate & blood pressure!'
+        },
+        growth: {
+          targetX: 311,
+          color: '#f472b6',
+          shape: 'hexagon',
+          statusId: 'status-cell-growth',
+          activeText: '📏 BONE GROWTH!',
+          msg: '⬡ Growth Hormone (from the Pituitary Gland) locked onto Bone Cell C\'s Hexagon Receptor, signaling tissue & bone growth!'
+        }
+      };
+
+      const cfg = configs[hormoneType];
+      if (!cfg) return;
+
+      let el;
+      if (cfg.shape === 'circle') {
+        el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        el.setAttribute('r', '9');
+        el.setAttribute('fill', cfg.color);
+        el.setAttribute('stroke', '#ffffff');
+        el.setAttribute('stroke-width', '2');
+      } else if (cfg.shape === 'triangle') {
+        el = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        el.setAttribute('points', '-10,-7 10,-7 0,9');
+        el.setAttribute('fill', cfg.color);
+        el.setAttribute('stroke', '#ffffff');
+        el.setAttribute('stroke-width', '2');
+      } else {
+        el = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        el.setAttribute('points', '-9,-6 9,-6 6,8 -6,8');
+        el.setAttribute('fill', cfg.color);
+        el.setAttribute('stroke', '#ffffff');
+        el.setAttribute('stroke-width', '2');
       }
-      showToast('🚀', 'Hormones released into the bloodstream to deliver chemical messages!');
+
+      const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+      anim.setAttribute('dur', '1.1s');
+      anim.setAttribute('fill', 'freeze');
+      anim.setAttribute('path', `M 30 52 L ${cfg.targetX} 52 L ${cfg.targetX} 138`);
+      el.appendChild(anim);
+      layer.appendChild(el);
+
+      setTimeout(() => {
+        const st = document.getElementById(cfg.statusId);
+        if (st) st.textContent = cfg.activeText;
+        caption.textContent = cfg.msg;
+      }, 1050);
+
+      markExplored('lockKeySim', 'Explored Lock-and-Key Target Cell Simulator!');
     }
 
     function selectGland(glandKey) {
@@ -885,17 +1455,14 @@
       if (!data) return;
       currentSelectedGland = glandKey;
 
-      // Highlight SVG hotspot
       document.querySelectorAll('.gland-hotspot').forEach(el => el.classList.remove('active-gland'));
       const activeSvg = document.getElementById('svg-' + glandKey);
       if (activeSvg) activeSvg.classList.add('active-gland');
 
-      // Highlight Tab Button
       document.querySelectorAll('.gland-tab').forEach(btn => btn.classList.remove('ring-2', 'ring-slate-900', 'scale-[1.02]'));
       const activeBtn = document.getElementById('btn-gland-' + glandKey);
       if (activeBtn) activeBtn.classList.add('ring-2', 'ring-slate-900', 'scale-[1.02]');
 
-      // Update Card Content
       const card = document.getElementById('gland-detail-card');
       card.className = `rounded-2xl border-2 p-5 sm:p-6 shadow-sm transition-all ${data.cardBorder}`;
       const tagEl = document.getElementById('gland-tag');
@@ -904,63 +1471,42 @@
       document.getElementById('gland-title').textContent = data.title;
       document.getElementById('gland-body').innerHTML = data.html;
 
-      // Track Progress
-      if (!progressState.exploredGlands.includes(glandKey)) {
-        progressState.exploredGlands.push(glandKey);
-        saveProgress();
-        showToast('🧬', `Explored ${data.title}! Progress updated.`);
-      }
+      markExplored(glandKey, `Explored ${data.title}! Progress updated.`);
     }
 
-    // ---------------------------------------------------------
-    // 4. TEXT-TO-SPEECH (WEB SPEECH API)
-    // ---------------------------------------------------------
-    let isSpeakingGlobal = false;
+    function traceHormonePathway() {
+      const layer = document.getElementById('body-pathway-layer');
+      if (!layer) return;
+      layer.innerHTML = '';
 
-    function stopSpeech() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      isSpeakingGlobal = false;
-      const wave = document.getElementById('tts-wave');
-      const label = document.getElementById('global-tts-label');
-      const icon = document.getElementById('global-tts-icon');
-      if (wave) { wave.classList.add('hidden'); wave.classList.remove('inline-flex'); }
-      if (label) label.textContent = 'Read Lesson';
-      if (icon) icon.textContent = '🔊';
-    }
-
-    function speakText(text) {
-      if (!('speechSynthesis' in window)) {
-        showToast('⚠️', 'Text-to-Speech is not supported in this browser.');
-        return;
-      }
-      stopSpeech();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.96;
-      utterance.pitch = 1.02;
-
-      const wave = document.getElementById('tts-wave');
-      const label = document.getElementById('global-tts-label');
-      const icon = document.getElementById('global-tts-icon');
-
-      utterance.onstart = () => {
-        if (wave) { wave.classList.remove('hidden'); wave.classList.add('inline-flex'); }
-        if (label) label.textContent = 'Stop Audio';
-        if (icon) icon.textContent = '⏹️';
+      const paths = {
+        hypothalamus: 'M 144 76 L 156 91',
+        pituitary: 'M 156 91 L 150 156 L 150 274',
+        thyroid: 'M 150 156 L 150 212 L 105 235',
+        adrenal: 'M 118 274 L 150 265 L 150 212'
       };
-      utterance.onend = () => stopSpeech();
-      utterance.onerror = () => stopSpeech();
 
-      window.speechSynthesis.speak(utterance);
-    }
+      const chosenPath = paths[currentSelectedGland] || 'M 156 91 L 150 156 L 150 274 L 150 212';
 
-    function toggleGlobalSpeech() {
-      if (window.speechSynthesis && window.speechSynthesis.speaking) {
-        stopSpeech();
-      } else {
-        speakText(overviewSpeechText);
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('r', '5.5');
+          dot.setAttribute('fill', '#fbbf24');
+          dot.setAttribute('stroke', '#ffffff');
+          dot.setAttribute('stroke-width', '1.5');
+          const anim = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+          anim.setAttribute('dur', '1.6s');
+          anim.setAttribute('repeatCount', '1');
+          anim.setAttribute('path', chosenPath);
+          dot.appendChild(anim);
+          layer.appendChild(dot);
+          setTimeout(() => dot.remove(), 1650);
+        }, i * 200);
       }
+
+      const label = currentSelectedGland ? glandsData[currentSelectedGland].title : 'Pituitary Master Gland';
+      showToast('✨', `Tracing hormone messengers from ${label} through the bloodstream!`);
     }
 
     function speakCurrentGland() {
@@ -971,110 +1517,414 @@
       }
     }
 
-    // ---------------------------------------------------------
-    // 5. WRITTEN PRACTICE & TRUE/FALSE QUIZ LOGIC
-    // ---------------------------------------------------------
-    function insertKeyword(inputId, phrase) {
-      const el = document.getElementById(inputId);
-      if (!el) return;
-      const current = el.value.trim();
-      el.value = current ? `${current}, ${phrase}` : `During an adrenaline rush, my ${phrase}`;
-      el.focus();
+    const stressStepDetails = {
+      1: "👀 Step 1 (Stimulus): Your sensory organs spot an exciting or stressful event and send electrical nerve impulses straight to your brain.",
+      2: "🧠 Step 2 (Hypothalamus & Pituitary): The hypothalamus links the nervous system to the endocrine system, alerting the pea-sized pituitary gland.",
+      3: "⚡ Step 3 (Adrenal Medulla): The inner core of the adrenal glands—the adrenal medulla—releases adrenaline rapidly into your bloodstream.",
+      4: "💓 Step 4 (Body Surge): Adrenaline increases your heart rate and blood pressure so extra oxygen and energy reach your muscles immediately!"
+    };
+
+    function highlightStressStep(stepNum) {
+      document.querySelectorAll('.stress-step-card').forEach(el => {
+        el.classList.remove('border-amber-400', 'bg-white/25', 'scale-[1.02]');
+        el.classList.add('border-white/15', 'bg-white/10');
+      });
+      const activeCard = document.getElementById('stress-step-' + stepNum);
+      if (activeCard) {
+        activeCard.classList.remove('border-white/15', 'bg-white/10');
+        activeCard.classList.add('border-amber-400', 'bg-white/25', 'scale-[1.02]');
+      }
+      const detailBox = document.getElementById('stress-step-detail');
+      if (detailBox) detailBox.textContent = stressStepDetails[stepNum];
+
+      const heartEmoji = document.getElementById('stress-heart-emoji');
+      if (heartEmoji) {
+        if (stepNum === 4) heartEmoji.classList.add('animate-heartbeat');
+        else heartEmoji.classList.remove('animate-heartbeat');
+      }
+
+      markExplored('stressChain', 'Explored the Fight-or-Flight Adrenaline Chain Reaction!');
     }
 
-    function checkWrittenAnswer(taskKey) {
-      const inputEl = document.getElementById('input-' + taskKey);
-      const feedbackEl = document.getElementById('feedback-' + taskKey);
-      const statusEl = document.getElementById('status-' + taskKey);
-      const val = (inputEl.value || '').trim();
+    function playStressChainAnimation() {
+      [1, 2, 3, 4].forEach((step, idx) => {
+        setTimeout(() => highlightStressStep(step), idx * 750);
+      });
+    }
 
-      if (val.length < 6) {
-        showToast('✍️', 'Please write a complete sentence or list of keywords first!');
-        inputEl.focus();
+    // ---------------------------------------------------------
+    // 8. FILL-IN-THE-BLANK INTERACTIVE ACTIVITY (8 QUESTIONS)
+    // ---------------------------------------------------------
+    let activeFitbInputId = 1;
+
+    function renderFillInBlanks() {
+      const bankContainer = document.getElementById('fitb-word-bank');
+      const listContainer = document.getElementById('fitb-questions-list');
+      if (!bankContainer || !listContainer) return;
+
+      const usedWords = Object.values(progressState.fitbAnswers).map(w => (w || '').trim().toLowerCase());
+      const displayWords = ['pituitary', 'medulla', 'endocrine', 'thyroid', 'infection', 'cortex', 'hormones', 'hypothalamus'];
+
+      bankContainer.innerHTML = displayWords.map(word => {
+        const isUsed = usedWords.includes(word.toLowerCase());
+        return `
+          <button type="button" onclick="fillWordFromBank('${word}')"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
+              isUsed
+                ? 'bg-slate-200 text-slate-500 border-slate-300 line-through'
+                : 'bg-white hover:bg-sky-600 hover:text-white text-sky-950 border-sky-300 shadow-sm'
+            }">
+            ${word}
+          </button>
+        `;
+      }).join('');
+
+      listContainer.innerHTML = fitbQuestions.map(q => {
+        const savedVal = progressState.fitbAnswers[q.id] || '';
+        const isCorrect = savedVal.trim().toLowerCase() === q.answer.toLowerCase();
+        const isWrong = savedVal.trim().length > 0 && !isCorrect;
+
+        const borderClass = isCorrect
+          ? 'border-emerald-400 bg-emerald-50/60'
+          : isWrong
+            ? 'border-rose-300 bg-rose-50/50'
+            : activeFitbInputId === q.id
+              ? 'border-sky-500 bg-sky-50/40 ring-2 ring-sky-200'
+              : 'border-slate-200 bg-slate-50/70';
+
+        const fullSentenceSpeech = `${q.prefix} blank ${q.suffix}`;
+
+        return `
+          <div onclick="setActiveFitb(${q.id})" class="p-4 rounded-2xl border-2 transition ${borderClass}">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold">#${q.id}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="event.stopPropagation(); speakText('${fullSentenceSpeech.replace(/"/g, '')}')"
+                  class="text-xs font-bold text-sky-700 hover:text-sky-900 cursor-pointer" title="Listen to sentence">🔊</button>
+                <button type="button" onclick="event.stopPropagation(); showToast('💡', '${q.hint.replace(/'/g, "\\'")}')"
+                  class="text-xs font-bold text-amber-700 hover:text-amber-900 cursor-pointer" title="Show Hint">💡 Hint</button>
+              </div>
+            </div>
+            <div class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+              ${q.prefix}
+              <input id="fitb-input-${q.id}" type="text" value="${savedVal}"
+                onfocus="setActiveFitb(${q.id})"
+                oninput="handleFitbTyping(${q.id}, this.value)"
+                placeholder="________"
+                class="inline-block w-36 px-2.5 py-1 mx-1 rounded-lg border-2 font-bold text-center text-sm outline-none transition ${
+                  isCorrect
+                    ? 'border-emerald-500 bg-white text-emerald-800'
+                    : isWrong
+                      ? 'border-rose-400 bg-white text-rose-700'
+                      : 'border-sky-300 bg-white text-slate-900 focus:border-sky-600'
+                }" />
+              ${q.suffix}
+            </div>
+            <div class="mt-2 flex items-center justify-between text-xs">
+              <span class="font-bold ${isCorrect ? 'text-emerald-700' : isWrong ? 'text-rose-600' : 'text-slate-400'}">
+                ${isCorrect ? '✓ Correct!' : isWrong ? '✗ Try another word' : 'Tap box or type answer'}
+              </span>
+              ${savedVal ? `<button type="button" onclick="event.stopPropagation(); clearFitb(${q.id})" class="text-slate-400 hover:text-slate-700 underline cursor-pointer">Clear</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setActiveFitb(id) {
+      activeFitbInputId = id;
+    }
+
+    function fillWordFromBank(word) {
+      let targetId = activeFitbInputId;
+      const currentVal = (progressState.fitbAnswers[targetId] || '').trim().toLowerCase();
+      const targetQ = fitbQuestions.find(q => q.id === targetId);
+      if (!targetQ || currentVal === targetQ.answer.toLowerCase()) {
+        const nextOpen = fitbQuestions.find(q => (progressState.fitbAnswers[q.id] || '').trim().toLowerCase() !== q.answer.toLowerCase());
+        if (nextOpen) targetId = nextOpen.id;
+      }
+
+      progressState.fitbAnswers[targetId] = word;
+      saveProgress();
+      renderFillInBlanks();
+
+      const matchedQ = fitbQuestions.find(q => q.id === targetId);
+      if (matchedQ && matchedQ.answer.toLowerCase() === word.toLowerCase()) {
+        showToast('🎉', `Correct! "${word}" fits blank #${targetId}.`);
+        const nextUnanswered = fitbQuestions.find(q => (progressState.fitbAnswers[q.id] || '').trim().toLowerCase() !== q.answer.toLowerCase());
+        if (nextUnanswered) activeFitbInputId = nextUnanswered.id;
+      } else {
+        showToast('🤔', `"${word}" placed in #${targetId} — check if it matches the clue!`);
+      }
+    }
+
+    function handleFitbTyping(id, value) {
+      progressState.fitbAnswers[id] = value;
+      saveProgress();
+      const q = fitbQuestions.find(item => item.id === id);
+      if (q && value.trim().toLowerCase() === q.answer.toLowerCase()) {
+        renderFillInBlanks();
+        showToast('🎉', `Blank #${id} solved!`);
+      }
+    }
+
+    function clearFitb(id) {
+      delete progressState.fitbAnswers[id];
+      activeFitbInputId = id;
+      saveProgress();
+      renderFillInBlanks();
+    }
+
+    function checkAllFillInBlanks() {
+      renderFillInBlanks();
+      let correct = 0;
+      fitbQuestions.forEach(q => {
+        if ((progressState.fitbAnswers[q.id] || '').trim().toLowerCase() === q.answer.toLowerCase()) correct++;
+      });
+      showToast('📊', `Fill-in-the-Blank Score: ${correct} out of 8 correct!`);
+    }
+
+    // ---------------------------------------------------------
+    // 9. INTERACTIVE MATCHING ACTIVITY (7 PAIRS + SVG LINES)
+    // ---------------------------------------------------------
+    let selectedLeftMatchId = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function ensureShuffledMatchingOrder() {
+      if (!progressState.shuffledRightOrder || progressState.shuffledRightOrder.length !== matchingPairs.length) {
+        progressState.shuffledRightOrder = shuffleArray(matchingPairs.map(p => p.id));
+      }
+    }
+
+    function renderMatchingGame() {
+      ensureShuffledMatchingOrder();
+      const leftCol = document.getElementById('matching-left-col');
+      const rightCol = document.getElementById('matching-right-col');
+      if (!leftCol || !rightCol) return;
+
+      leftCol.innerHTML = matchingPairs.map(pair => {
+        const isMatched = progressState.matchedIds.includes(pair.id);
+        const isSelected = selectedLeftMatchId === pair.id;
+
+        const btnStyle = isMatched
+          ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+          : isSelected
+            ? 'bg-purple-600 border-purple-700 text-white shadow-md scale-[1.02]'
+            : 'bg-slate-50 hover:bg-purple-50 border-slate-300 text-slate-900';
+
+        return `
+          <div id="match-left-${pair.id}" onclick="selectMatchingLeft('${pair.id}')"
+            class="p-3.5 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer ${btnStyle}">
+            <span>${pair.term}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="event.stopPropagation(); speakText('${pair.term}')"
+                class="px-1.5 py-0.5 rounded bg-black/10 hover:bg-black/20 text-xs cursor-pointer" title="Listen">🔊</button>
+              <span class="text-xs font-extrabold">${isMatched ? '✓' : '●'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      rightCol.innerHTML = progressState.shuffledRightOrder.map(pairId => {
+        const pair = matchingPairs.find(p => p.id === pairId);
+        if (!pair) return '';
+        const isMatched = progressState.matchedIds.includes(pair.id);
+
+        const btnStyle = isMatched
+          ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+          : 'bg-white hover:bg-purple-50 border-slate-300 text-slate-700';
+
+        return `
+          <div id="match-right-${pair.id}" onclick="selectMatchingRight('${pair.id}')"
+            class="p-3 rounded-2xl border-2 text-xs sm:text-sm font-medium leading-snug flex items-center justify-between gap-2 transition cursor-pointer ${btnStyle}">
+            <span>${pair.definition}</span>
+            <button type="button" onclick="event.stopPropagation(); speakText('${pair.definition.replace(/'/g, "\\'")}')"
+              class="px-1.5 py-0.5 rounded bg-slate-200/70 hover:bg-slate-300 text-xs shrink-0 cursor-pointer" title="Listen">🔊</button>
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(drawMatchingLines);
+    }
+
+    function selectMatchingLeft(id) {
+      if (progressState.matchedIds.includes(id)) {
+        showToast('✓', 'That gland is already matched!');
+        return;
+      }
+      selectedLeftMatchId = id;
+      const pair = matchingPairs.find(p => p.id === id);
+      const banner = document.getElementById('matching-status-banner');
+      if (banner && pair) {
+        banner.innerHTML = `<span>🎯 Selected <strong>${pair.term}</strong> — now tap its matching function on the right!</span>`;
+      }
+      renderMatchingGame();
+    }
+
+    function selectMatchingRight(rightId) {
+      if (progressState.matchedIds.includes(rightId)) {
+        showToast('✓', 'That description is already matched!');
+        return;
+      }
+      if (!selectedLeftMatchId) {
+        showToast('👈', 'First tap a Term / Gland on the left column!');
         return;
       }
 
-      const lower = val.toLowerCase();
-      let feedbackHTML = '';
+      if (selectedLeftMatchId === rightId) {
+        progressState.matchedIds.push(rightId);
+        const matchedPair = matchingPairs.find(p => p.id === rightId);
+        selectedLeftMatchId = null;
+        saveProgress();
+        renderMatchingGame();
+        const banner = document.getElementById('matching-status-banner');
+        if (banner && matchedPair) {
+          banner.innerHTML = `<span>🎉 Matched <strong>${matchedPair.term}</strong>! (${progressState.matchedIds.length}/7 complete)</span>`;
+        }
+        showToast('🎉', `Matched ${matchedPair.term}!`);
+      } else {
+        const leftPair = matchingPairs.find(p => p.id === selectedLeftMatchId);
+        showToast('💡', `Not quite! Re-read what ${leftPair ? leftPair.term : 'that gland'} does and try again.`);
+      }
+    }
 
-      if (taskKey === 'connections') {
-        const hasHeartOrAdrenaline = lower.includes('heart') || lower.includes('adrenalin') || lower.includes('blood') || lower.includes('fast') || lower.includes('stress');
-        feedbackHTML = `
-          <strong class="text-amber-900">Great reflection!</strong>
-          ${hasHeartOrAdrenaline ? 'You connected your experience to how the body reacts!' : 'Remember to connect your story to the science text:'}
-          When the body is under stress or excitement, the <strong>adrenal medulla</strong> releases <strong>adrenaline</strong>, which increases your <strong>heart rate</strong> and <strong>blood pressure</strong> to prepare your body for action.
-        `;
-      } else if (taskKey === 'q1') {
-        const keywords = ['mood', 'growth', 'development', 'metabolism', 'reproduction'];
-        const matched = keywords.filter(k => lower.includes(k));
-        feedbackHTML = `
-          <strong class="text-teal-900">Key Concepts Matched (${matched.length}/4):</strong> ${matched.length ? matched.join(', ') : 'None detected yet'}.<br/>
-          <strong>Model Answer from Text:</strong> Hormones help control our <strong>mood</strong>, <strong>growth and development</strong>, <strong>metabolism</strong>, and <strong>reproduction</strong>.
-        `;
-      } else if (taskKey === 'q2') {
-        const keywords = ['stress', 'infection', 'diet'];
-        const matched = keywords.filter(k => lower.includes(k));
-        feedbackHTML = `
-          <strong class="text-indigo-900">Key Factors Matched (${matched.length}/3):</strong> ${matched.length ? matched.join(', ') : 'None detected yet'}.<br/>
-          <strong>Model Answer from Text:</strong> The release of hormones is affected by <strong>stress</strong>, <strong>infection</strong>, and <strong>diet</strong>.
-        `;
+    function drawMatchingLines() {
+      const svg = document.getElementById('matching-svg-lines');
+      const board = document.getElementById('matching-board');
+      if (!svg || !board) return;
+
+      const svgRect = svg.getBoundingClientRect();
+      if (svgRect.width === 0) return;
+
+      svg.innerHTML = '';
+      progressState.matchedIds.forEach(id => {
+        const leftEl = document.getElementById('match-left-' + id);
+        const rightEl = document.getElementById('match-right-' + id);
+        if (!leftEl || !rightEl) return;
+
+        const lRect = leftEl.getBoundingClientRect();
+        const rRect = rightEl.getBoundingClientRect();
+
+        const x1 = lRect.right - svgRect.left;
+        const y1 = lRect.top + lRect.height / 2 - svgRect.top;
+        const x2 = rRect.left - svgRect.left;
+        const y2 = rRect.top + rRect.height / 2 - svgRect.top;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const midX = (x1 + x2) / 2;
+        path.setAttribute('d', `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#10b981');
+        path.setAttribute('stroke-width', '3.5');
+        path.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(path);
+      });
+    }
+
+    function resetMatchingGame(reshuffle) {
+      progressState.matchedIds = [];
+      selectedLeftMatchId = null;
+      if (reshuffle) {
+        progressState.shuffledRightOrder = shuffleArray(matchingPairs.map(p => p.id));
+      }
+      saveProgress();
+      renderMatchingGame();
+      const banner = document.getElementById('matching-status-banner');
+      if (banner) {
+        banner.innerHTML = `<span>👉 Step 1: Click any <strong>Term / Gland</strong> on the left column to begin pairing.</span>`;
+      }
+    }
+
+    window.addEventListener('resize', drawMatchingLines);
+
+    // ---------------------------------------------------------
+    // 10. WRITTEN PRACTICE QUESTIONS, QUIZ, TOAST & DOWNLOAD
+    // ---------------------------------------------------------
+    function checkWrittenResponse(key) {
+      const inputEl = document.getElementById('input-' + key);
+      const feedbackEl = document.getElementById('feedback-' + key);
+      const statusEl = document.getElementById('status-' + key);
+      if (!inputEl) return;
+
+      const text = inputEl.value.trim();
+      if (text.length < 8) {
+        showToast('✍️', 'Please write a complete sentence before checking your answer!');
+        return;
       }
 
-      feedbackEl.innerHTML = feedbackHTML;
-      feedbackEl.classList.remove('hidden');
-      statusEl.textContent = '✓ Saved & Checked';
-      statusEl.className = 'text-xs font-extrabold text-emerald-700';
-
-      progressState.writtenCompleted[taskKey] = true;
-      progressState.writtenTexts[taskKey] = val;
+      progressState.writtenTexts[key] = text;
+      progressState.writtenCompleted[key] = true;
       saveProgress();
-      showToast('✅', 'Answer saved and checked!');
+
+      if (feedbackEl) feedbackEl.classList.remove('hidden');
+      if (statusEl) {
+        statusEl.textContent = '✓ Saved & Checked';
+        statusEl.className = 'text-xs font-extrabold text-emerald-700';
+      }
+      showToast('🌟', 'Great job! Written response saved to your progress tracker.');
     }
 
     function renderQuiz() {
       const container = document.getElementById('quiz-container');
       if (!container) return;
+
       container.innerHTML = quizQuestions.map(q => {
         const userAns = progressState.quizAnswers[q.id];
         const hasAnswered = typeof userAns === 'boolean';
         const isCorrect = hasAnswered && userAns === q.answer;
 
+        const cardBorder = !hasAnswered
+          ? 'border-slate-200 bg-slate-50/70'
+          : isCorrect
+            ? 'border-emerald-400 bg-emerald-50/70'
+            : 'border-rose-300 bg-rose-50/60';
+
         const trueBtnClass = hasAnswered && userAns === true
-          ? (q.answer === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600')
-          : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300';
+          ? (q.answer === true
+              ? 'bg-emerald-600 text-white border-emerald-700 shadow'
+              : 'bg-rose-600 text-white border-rose-700 shadow')
+          : 'bg-white hover:bg-emerald-50 text-slate-800 border-slate-300';
 
         const falseBtnClass = hasAnswered && userAns === false
-          ? (q.answer === false ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600')
-          : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300';
+          ? (q.answer === false
+              ? 'bg-emerald-600 text-white border-emerald-700 shadow'
+              : 'bg-rose-600 text-white border-rose-700 shadow')
+          : 'bg-white hover:bg-rose-50 text-slate-800 border-slate-300';
 
         return `
-          <div class="rounded-2xl border ${hasAnswered ? (isCorrect ? 'border-emerald-300 bg-emerald-50/50' : 'border-rose-300 bg-rose-50/50') : 'border-slate-200 bg-slate-50/60'} p-4 sm:p-5 transition">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex items-start gap-3">
-                <span class="w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${q.id}</span>
-                <div>
-                  <p class="font-bold text-slate-900 text-sm sm:text-base">${q.statement}</p>
-                  <button onclick="speakText('Statement ${q.id}: ${q.statement.replace(/"/g, '')}. True or False?')"
-                    class="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900 cursor-pointer">
-                    🔊 Read Statement
-                  </button>
-                </div>
+          <div class="p-4 sm:p-5 rounded-2xl border-2 transition ${cardBorder}">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-start gap-3 flex-1">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-extrabold shrink-0">${q.id}</span>
+                <p class="text-sm sm:text-base font-bold text-slate-900">${q.statement}.</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <button onclick="answerQuiz(${q.id}, true)"
-                  class="px-4 py-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm transition cursor-pointer ${trueBtnClass}">
+                <button type="button" onclick="speakText('${q.statement.replace(/'/g, "\\'")}')"
+                  class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold cursor-pointer" title="Read statement">
+                  🔊
+                </button>
+                <button type="button" onclick="answerQuiz(${q.id}, true)"
+                  class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${trueBtnClass}">
                   True
                 </button>
-                <button onclick="answerQuiz(${q.id}, false)"
-                  class="px-4 py-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm transition cursor-pointer ${falseBtnClass}">
+                <button type="button" onclick="answerQuiz(${q.id}, false)"
+                  class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${falseBtnClass}">
                   False
                 </button>
               </div>
             </div>
             ${hasAnswered ? `
-              <div class="mt-3 pt-3 border-t ${isCorrect ? 'border-emerald-200 text-emerald-950' : 'border-rose-200 text-rose-950'} text-xs sm:text-sm font-medium flex items-start gap-2">
-                <span class="text-base">${isCorrect ? '🎉' : '💡'}</span>
-                <span>${q.explanation}</span>
+              <div class="mt-3 pt-2.5 border-t border-slate-200/80 text-xs sm:text-sm font-semibold ${isCorrect ? 'text-emerald-800' : 'text-rose-800'} flex items-center justify-between gap-2">
+                <span>${isCorrect ? '✅' : '❌'} ${q.explanation}</span>
+                <button type="button" onclick="speakText('${q.explanation.replace(/'/g, "\\'")}')" class="text-xs underline shrink-0 cursor-pointer">🔊 Listen</button>
               </div>
             ` : ''}
           </div>
@@ -1082,24 +1932,42 @@
       }).join('');
     }
 
-    function answerQuiz(questionId, choice) {
-      progressState.quizAnswers[questionId] = choice;
+    function answerQuiz(questionId, selectedBool) {
+      progressState.quizAnswers[questionId] = selectedBool;
       saveProgress();
       renderQuiz();
+
       const q = quizQuestions.find(item => item.id === questionId);
-      if (q && q.answer === choice) {
-        showToast('🎉', `Correct! Question ${questionId} mastered.`);
-      } else {
-        showToast('💡', `Check the explanation for Question ${questionId}.`);
+      if (q) {
+        if (selectedBool === q.answer) {
+          showToast('✅', `Correct on Question #${questionId}!`);
+        } else {
+          showToast('💡', `Review the explanation for Question #${questionId} and try again!`);
+        }
       }
     }
 
-    // ---------------------------------------------------------
-    // 6. DOWNLOAD STANDALONE HTML & TOAST HELPER
-    // ---------------------------------------------------------
+    function showToast(icon, message) {
+      let toast = document.getElementById('sci8-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'sci8-toast';
+        toast.className = 'fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-semibold transition-all duration-300';
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `<span class="text-lg shrink-0">${icon}</span><span>${message}</span>`;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+
+      clearTimeout(window._sci8ToastTimer);
+      window._sci8ToastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(12px)';
+      }, 3600);
+    }
+
     function downloadStandaloneHTML() {
       try {
-        stopSpeech();
         const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
         const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -1109,33 +1977,20 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('📥', 'Downloading sci8_ub_14_6_endocrine_system_hormones.html...');
+        URL.revokeObjectURL(url);
+        showToast('📥', 'Downloaded sci8_ub_14_6_endocrine_system_hormones.html!');
       } catch (err) {
-        showToast('⚠️', 'Download blocked by browser frame; use browser Save Page As.');
+        showToast('⚠️', 'Unable to trigger download in this preview window.');
       }
     }
 
-    let toastTimer = null;
-    function showToast(icon, message) {
-      const banner = document.getElementById('toast-banner');
-      const iconEl = document.getElementById('toast-icon');
-      const msgEl = document.getElementById('toast-message');
-      if (!banner) return;
-      iconEl.textContent = icon;
-      msgEl.textContent = message;
-      banner.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3400);
-    }
-
     // ---------------------------------------------------------
-    // 7. INITIALIZATION ON PAGE LOAD
+    // 11. INITIALIZATION ON PAGE LOAD
     // ---------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       loadProgress();
+      resolveBestFemaleVoice();
 
-      // Restore written responses if saved
       ['connections', 'q1', 'q2'].forEach(key => {
         if (progressState.writtenTexts[key]) {
           const inp = document.getElementById('input-' + key);
@@ -1150,12 +2005,16 @@
         }
       });
 
+      renderFillInBlanks();
+      renderMatchingGame();
       renderQuiz();
       updateProgressUI();
 
-      // Pre-select Hypothalamus visually without counting as explored until clicked, or restore last explored
-      if (progressState.exploredGlands.length > 0) {
-        selectGland(progressState.exploredGlands[progressState.exploredGlands.length - 1]);
+      const exploredGland = ['hypothalamus', 'pituitary', 'thyroid', 'adrenal'].find(g =>
+        progressState.exploredItems.includes(g)
+      );
+      if (exploredGland) {
+        selectGland(exploredGland);
       }
     });
   </script>
