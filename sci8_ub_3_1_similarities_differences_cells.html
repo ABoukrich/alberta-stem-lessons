@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.1 Similarities & Differences Between Plant & Animal Cells</title>
+
+<style>
+  :root {
+    --primary: #1b4332;
+    --primary-light: #2d6a4f;
+    --accent: #d90429;
+    --accent-soft: #fff0f3;
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --success: #15803d;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  header .badge {
+    background: rgba(255,255,255,0.18);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .container { max-width: 1200px; margin: 1.5rem auto; padding: 0 1.25rem; }
+  .mode-bar {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.92rem;
+  }
+  .btn:hover { background: #f3f4f6; }
+  .btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .btn-organelle {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn-organelle:hover { border-color: var(--primary-light); background: #f0fdf4; }
+  .btn-organelle.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .grid-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.25rem;
+  }
+  @media (max-width: 860px) {
+    .grid-main { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+  }
+  .viewer-box {
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+  }
+  svg.cell-svg { width: 100%; height: auto; display: block; }
+  .pin { cursor: pointer; transition: transform 0.15s; }
+  .pin:hover { filter: brightness(1.1); }
+  .info-panel {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+  }
+  .info-panel h3 { margin: 0 0 0.4rem 0; color: var(--primary); }
+  .challenge-banner {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    display: none;
+  }
+  .status-pill {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .present { background: #dcfce7; color: #166534; }
+  .absent { background: #fee2e2; color: #991b1b; }
+</style>
+
+</head>
+<body>
+<header>
+  <div>
+    <div class="badge">Grade 8 Science • Unit B: Cells & Systems</div>
+    <h1>3.1 Similarities & Differences Between Plant & Animal Cells</h1>
+  </div>
+  <div class="badge">400× Light Microscope Comparison</div>
+</header>
+
+<div class="container">
+  <div class="mode-bar">
+    <button class="btn active" id="btnExplore" onclick="setMode('explore')">Explore with SVG Arrows</button>
+    <button class="btn" id="btnChallenge" onclick="setMode('challenge')">Point-to-the-Structure Challenge</button>
+    <span id="scoreDisplay" style="font-weight:700; color:var(--primary); margin-left:auto;"></span>
+  </div>
+
+  <div id="challengeBanner" class="challenge-banner"></div>
+
+  <div class="grid-main">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-weight:700; font-size:0.95rem;">
+        <span>🌿 Elodea Leaf Cell (400× Wet Mount)</span>
+        <span>🧬 Human Cheek Cell (400× Methylene Blue)</span>
+      </div>
+      <div class="viewer-box">
+        <svg id="sceneSvg" class="cell-svg" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="microscopeBg" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="85%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </radialGradient>
+            <marker id="redArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d90429"/>
+            </marker>
+          </defs>
+
+          <!-- Left Microscope Field: Elodea Plant Cell -->
+          <rect x="0" y="0" width="398" height="420" fill="url(#microscopeBg)"/>
+          <circle cx="199" cy="210" r="185" fill="#ecfdf5" stroke="#334155" stroke-width="6"/>
+          <!-- Adjacent Elodea brick-like cells -->
+          <rect x="75" y="75" width="248" height="75" rx="6" fill="#d1fae5" stroke="#15803d" stroke-width="4" opacity="0.55"/>
+          <rect x="75" y="270" width="248" height="75" rx="6" fill="#d1fae5" stroke="#15803d" stroke-width="4" opacity="0.55"/>
+          <!-- Main Focal Elodea Cell -->
+          <rect x="68" y="148" width="262" height="124" rx="8" fill="#bbf7d0" stroke="#166534" stroke-width="7"/>
+          <rect x="76" y="156" width="246" height="108" rx="5" fill="#dcfce7" stroke="#eab308" stroke-width="2.5" stroke-dasharray="5,3"/>
+          <!-- Large Central Vacuole -->
+          <rect x="115" y="172" width="168" height="76" rx="22" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2" opacity="0.85"/>
+          <!-- Chloroplasts -->
+          <ellipse cx="95" cy="175" rx="11" ry="6" fill="#15803d" transform="rotate(-15 95 175)"/>
+          <ellipse cx="98" cy="240" rx="11" ry="6" fill="#15803d" transform="rotate(20 98 240)"/>
+          <ellipse cx="145" cy="164" rx="11" ry="6" fill="#15803d"/>
+          <ellipse cx="255" cy="164" rx="11" ry="6" fill="#15803d"/>
+          <ellipse cx="302" cy="182" rx="11" ry="6" fill="#15803d" transform="rotate(35 302 182)"/>
+          <ellipse cx="300" cy="238" rx="11" ry="6" fill="#15803d" transform="rotate(-25 300 238)"/>
+          <ellipse cx="195" cy="256" rx="11" ry="6" fill="#15803d"/>
+          <!-- Plant Nucleus -->
+          <circle cx="294" cy="210" r="14" fill="#6b7280" stroke="#374151" stroke-width="2"/>
+
+          <!-- Divider -->
+          <rect x="398" y="0" width="4" height="420" fill="#1e293b"/>
+
+          <!-- Right Microscope Field: Methylene-blue Human Cheek Cell -->
+          <rect x="402" y="0" width="398" height="420" fill="url(#microscopeBg)"/>
+          <circle cx="601" cy="210" r="185" fill="#eff6ff" stroke="#334155" stroke-width="6"/>
+          <!-- Irregular Cheek Cell Membrane -->
+          <path d="M 495 170 C 480 120, 560 95, 635 115 C 710 135, 725 215, 685 275 C 645 330, 535 315, 495 265 C 470 230, 505 205, 495 170 Z"
+                fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3.5" opacity="0.9"/>
+          <!-- Cytoplasm Granules -->
+          <circle cx="545" cy="165" r="2" fill="#3b82f6" opacity="0.5"/>
+          <circle cx="645" cy="175" r="2.5" fill="#3b82f6" opacity="0.5"/>
+          <circle cx="555" cy="255" r="2" fill="#3b82f6" opacity="0.5"/>
+          <circle cx="640" cy="245" r="2" fill="#3b82f6" opacity="0.5"/>
+          <!-- Dark Stained Cheek Cell Nucleus -->
+          <ellipse cx="602" cy="212" rx="22" ry="18" fill="#1e3a8a" stroke="#172554" stroke-width="2.5"/>
+          <circle cx="606" cy="209" r="5" fill="#60a5fa" opacity="0.6"/>
+
+          <!-- Interactive Pins Layer -->
+          <g id="pinsLayer"></g>
+          <!-- Dynamic Red SVG Pointer Arrows Layer -->
+          <g id="arrowsLayer"></g>
+        </svg>
+      </div>
+
+      <div class="info-panel" id="infoPanel">
+        <h3>Select an organelle or click a numbered pin</h3>
+        <p style="margin:0; color:var(--muted);">Compare how plant cells (<em>Elodea</em>) and animal cells (human cheek epithelium) share core structures while differing in rigid support and energy capture.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:var(--primary);">Cell Structures (3.1)</h3>
+      <div id="organelleButtons"></div>
+      <hr style="border:none; border-top:1px solid #e5e7eb; margin:1rem 0;">
+      <div style="font-size:0.88rem; color:var(--muted);">
+        <strong>Key Takeaway:</strong> Both plant and animal cells have a cell membrane, cytoplasm, and nucleus. Only plant cells have a rigid <strong>cell wall</strong>, <strong>chloroplasts</strong>, and a <strong>large central vacuole</strong>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const structures = [
+  {
+    id: 'nucleus',
+    num: 1,
+    name: 'Nucleus',
+    plant: { present: true, x: 294, y: 210, lx: 215, ly: 110 },
+    animal: { present: true, x: 602, y: 212, lx: 525, ly: 115 },
+    desc: 'The control center of both plant and animal cells. Contains DNA and directs all cellular activities. Stains dark blue with methylene blue in cheek cells.'
+  },
+  {
+    id: 'membrane',
+    num: 2,
+    name: 'Cell Membrane',
+    plant: { present: true, x: 160, y: 156, lx: 95, ly: 95 },
+    animal: { present: true, x: 685, y: 155, lx: 580, ly: 85 },
+    desc: 'A flexible, selectively permeable outer boundary that controls what enters and leaves the cell. In plant cells, it lies just inside the cell wall.'
+  },
+  {
+    id: 'cytoplasm',
+    num: 3,
+    name: 'Cytoplasm',
+    plant: { present: true, x: 102, y: 210, lx: 65, ly: 325 },
+    animal: { present: true, x: 545, y: 215, lx: 465, ly: 325 },
+    desc: 'Jelly-like fluid that fills the cell, suspends organelles, and serves as the site for many chemical reactions.'
+  },
+  {
+    id: 'cellwall',
+    num: 4,
+    name: 'Cell Wall',
+    plant: { present: true, x: 68, y: 210, lx: 65, ly: 100 },
+    animal: { present: false, lx: 500, ly: 95 },
+    desc: 'Rigid outer layer made of cellulose that gives Elodea plant cells their rectangular box shape and structural support. Absent in animal cells.'
+  },
+  {
+    id: 'chloroplast',
+    num: 5,
+    name: 'Chloroplasts',
+    plant: { present: true, x: 302, y: 182, lx: 235, ly: 100 },
+    animal: { present: false, lx: 500, ly: 95 },
+    desc: 'Green oval organelles containing chlorophyll that capture sunlight to make food (glucose) via photosynthesis. Absent in animal cells.'
+  },
+  {
+    id: 'vacuole',
+    num: 6,
+    name: 'Large Central Vacuole',
+    plant: { present: true, x: 195, y: 210, lx: 130, ly: 335 },
+    animal: { present: false, lx: 485, ly: 335 },
+    desc: 'Large water-filled sac in plant cells that stores water and nutrients and maintains turgor pressure. Animal cells have only tiny, temporary vacuoles.'
+  }
+];
+
+let mode = 'explore';
+let targetItem = null;
+let score = 0;
+let attempts = 0;
+
+function init() {
+  const btnContainer = document.getElementById('organelleButtons');
+  const pinsLayer = document.getElementById('pinsLayer');
+  btnContainer.innerHTML = '';
+  pinsLayer.innerHTML = '';
+
+  structures.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-organelle';
+    btn.id = 'btn-' + s.id;
+    btn.innerHTML = `${s.num}. ${s.name}`;
+    btn.onclick = () => handleSelect(s);
+    btnContainer.appendChild(btn);
+
+    if (s.plant.present) drawPin(pinsLayer, s.plant.x, s.plant.y, s.num, () => handleSelect(s));
+    if (s.animal.present) drawPin(pinsLayer, s.animal.x, s.animal.y, s.num, () => handleSelect(s));
+  });
+}
+
+function drawPin(parent, x, y, num, onClick) {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('class', 'pin');
+  g.onclick = onClick;
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', x);
+  c.setAttribute('cy', y);
+  c.setAttribute('r', '11');
+  c.setAttribute('fill', '#1b4332');
+  c.setAttribute('stroke', '#ffffff');
+  c.setAttribute('stroke-width', '2');
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  t.setAttribute('x', x);
+  t.setAttribute('y', y + 4);
+  t.setAttribute('text-anchor', 'middle');
+  t.setAttribute('fill', '#ffffff');
+  t.setAttribute('font-size', '11');
+  t.setAttribute('font-weight', 'bold');
+  t.textContent = num;
+  g.appendChild(c);
+  g.appendChild(t);
+  parent.appendChild(g);
+}
+
+function drawArrowAndLabel(layer, targetX, targetY, labelX, labelY, text) {
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  line.setAttribute('x1', labelX + 55);
+  line.setAttribute('y1', labelY + 12);
+  line.setAttribute('x2', targetX);
+  line.setAttribute('y2', targetY);
+  line.setAttribute('stroke', '#d90429');
+  line.setAttribute('stroke-width', '3');
+  line.setAttribute('marker-end', 'url(#redArrow)');
+  layer.appendChild(line);
+
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', labelX);
+  rect.setAttribute('y', labelY - 4);
+  rect.setAttribute('width', Math.max(115, text.length * 7.2));
+  rect.setAttribute('height', 26);
+  rect.setAttribute('rx', '6');
+  rect.setAttribute('fill', '#d90429');
+  rect.setAttribute('stroke', '#ffffff');
+  rect.setAttribute('stroke-width', '1.5');
+  layer.appendChild(rect);
+
+  const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  lbl.setAttribute('x', labelX + 8);
+  lbl.setAttribute('y', labelY + 13);
+  lbl.setAttribute('fill', '#ffffff');
+  lbl.setAttribute('font-size', '12');
+  lbl.setAttribute('font-weight', 'bold');
+  lbl.textContent = text;
+  layer.appendChild(lbl);
+}
+
+function drawAbsentBadge(layer, x, y, text) {
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', x);
+  rect.setAttribute('y', y);
+  rect.setAttribute('width', 195);
+  rect.setAttribute('height', 28);
+  rect.setAttribute('rx', '6');
+  rect.setAttribute('fill', '#991b1b');
+  rect.setAttribute('stroke', '#ffffff');
+  rect.setAttribute('stroke-width', '1.5');
+  layer.appendChild(rect);
+
+  const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  lbl.setAttribute('x', x + 10);
+  lbl.setAttribute('y', y + 18);
+  lbl.setAttribute('fill', '#ffffff');
+  lbl.setAttribute('font-size', '11.5');
+  lbl.setAttribute('font-weight', 'bold');
+  lbl.textContent = text;
+  layer.appendChild(lbl);
+}
+
+function renderArrows(s) {
+  const layer = document.getElementById('arrowsLayer');
+  layer.innerHTML = '';
+  if (s.plant.present) {
+    drawArrowAndLabel(layer, s.plant.x, s.plant.y, s.plant.lx, s.plant.ly, s.name);
+  }
+  if (s.animal.present) {
+    drawArrowAndLabel(layer, s.animal.x, s.animal.y, s.animal.lx, s.animal.ly, s.name);
+  } else {
+    drawAbsentBadge(layer, s.animal.lx, s.animal.ly, `Absent in Animal Cells`);
+  }
+}
+
+function handleSelect(s) {
+  document.querySelectorAll('.btn-organelle').forEach(b => b.classList.remove('selected'));
+  document.getElementById('btn-' + s.id).classList.add('selected');
+  renderArrows(s);
+
+  const info = document.getElementById('infoPanel');
+  const plantTag = s.plant.present ? '<span class="status-pill present">Present in Plant</span>' : '<span class="status-pill absent">Absent in Plant</span>';
+  const animalTag = s.animal.present ? '<span class="status-pill present">Present in Animal</span>' : '<span class="status-pill absent">Absent in Animal</span>';
+
+  if (mode === 'challenge' && targetItem) {
+    attempts++;
+    if (s.id === targetItem.id) {
+      score++;
+      info.innerHTML = `<h3>✅ Correct! ${s.name}</h3><p>${s.desc}</p>`;
+      nextChallenge();
+    } else {
+      info.innerHTML = `<h3>❌ Not quite — that is ${s.name}</h3><p>Try finding: <strong>${targetItem.name}</strong></p>`;
+    }
+    document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${attempts}`;
+  } else {
+    info.innerHTML = `
+      <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; margin-bottom:0.4rem;">
+        <h3 style="margin:0;">${s.num}. ${s.name}</h3>
+        ${plantTag} ${animalTag}
+      </div>
+      <p style="margin:0;">${s.desc}</p>
+    `;
+  }
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  document.getElementById('btnExplore').classList.toggle('active', mode === 'explore');
+  document.getElementById('btnChallenge').classList.toggle('active', mode === 'challenge');
+  document.getElementById('arrowsLayer').innerHTML = '';
+  document.querySelectorAll('.btn-organelle').forEach(b => b.classList.remove('selected'));
+
+  const banner = document.getElementById('challengeBanner');
+  if (mode === 'challenge') {
+    score = 0;
+    attempts = 0;
+    document.getElementById('scoreDisplay').textContent = 'Score: 0 / 0';
+    banner.style.display = 'block';
+    nextChallenge();
+  } else {
+    banner.style.display = 'none';
+    document.getElementById('scoreDisplay').textContent = '';
+  }
+}
+
+function nextChallenge() {
+  targetItem = structures[Math.floor(Math.random() * structures.length)];
+  document.getElementById('challengeBanner').innerHTML = `🎯 Challenge: Click the pin or button for <strong>${targetItem.name}</strong>!`;
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.3 Structures of Animal Cells</title>
+
+<style>
+  :root {
+    --primary: #1b4332;
+    --primary-light: #2d6a4f;
+    --accent: #d90429;
+    --accent-soft: #fff0f3;
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --success: #15803d;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  header .badge {
+    background: rgba(255,255,255,0.18);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .container { max-width: 1200px; margin: 1.5rem auto; padding: 0 1.25rem; }
+  .mode-bar {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.92rem;
+  }
+  .btn:hover { background: #f3f4f6; }
+  .btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .btn-organelle {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn-organelle:hover { border-color: var(--primary-light); background: #f0fdf4; }
+  .btn-organelle.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .grid-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.25rem;
+  }
+  @media (max-width: 860px) {
+    .grid-main { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+  }
+  .viewer-box {
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+  }
+  svg.cell-svg { width: 100%; height: auto; display: block; }
+  .pin { cursor: pointer; transition: transform 0.15s; }
+  .pin:hover { filter: brightness(1.1); }
+  .info-panel {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+  }
+  .info-panel h3 { margin: 0 0 0.4rem 0; color: var(--primary); }
+  .challenge-banner {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    display: none;
+  }
+  .status-pill {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .present { background: #dcfce7; color: #166534; }
+  .absent { background: #fee2e2; color: #991b1b; }
+</style>
+
+</head>
+<body>
+<header>
+  <div>
+    <div class="badge">Grade 8 Science • Unit B: Cells & Systems</div>
+    <h1>3.3 Structures of Animal Cells</h1>
+  </div>
+  <div class="badge">Interactive Cross-Section Diagram</div>
+</header>
+
+<div class="container">
+  <div class="mode-bar">
+    <button class="btn active" id="btnExplore" onclick="setMode('explore')">Explore with SVG Arrows</button>
+    <button class="btn" id="btnChallenge" onclick="setMode('challenge')">Find-the-Organelle Arrow Challenge</button>
+    <span id="scoreDisplay" style="font-weight:700; color:var(--primary); margin-left:auto;"></span>
+  </div>
+
+  <div id="challengeBanner" class="challenge-banner"></div>
+
+  <div class="grid-main">
+    <div class="card">
+      <div class="viewer-box">
+        <svg id="animalSvg" class="cell-svg" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="redArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d90429"/>
+            </marker>
+          </defs>
+          <rect width="760" height="480" fill="#f1f5f9"/>
+
+          <!-- Flexible Organic Animal Cell Membrane -->
+          <path d="M 190 135 C 245 75, 495 75, 565 135 C 635 195, 625 325, 550 385 C 475 445, 265 440, 195 375 C 125 310, 135 195, 190 135 Z"
+                fill="#dbeafe" stroke="#1d4ed8" stroke-width="5"/>
+          <!-- Cytoplasm Interior -->
+          <path d="M 200 145 C 250 90, 488 90, 553 145 C 618 200, 610 318, 540 374 C 470 430, 272 426, 206 365 C 140 305, 150 200, 200 145 Z"
+                fill="#eff6ff"/>
+
+          <!-- Central Nucleus & Nucleolus -->
+          <circle cx="380" cy="245" r="56" fill="#e9d5ff" stroke="#7e22ce" stroke-width="4"/>
+          <circle cx="380" cy="245" r="20" fill="#581c87"/>
+
+          <!-- Endoplasmic Reticulum -->
+          <path d="M 312 215 Q 290 245 312 275 Q 295 300 335 312 Q 380 326 425 310"
+                fill="none" stroke="#9333ea" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M 322 222 Q 304 245 322 268 Q 310 288 342 298"
+                fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Mitochondria -->
+          <g transform="translate(250, 185) rotate(-25)">
+            <ellipse cx="0" cy="0" rx="32" ry="15" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+            <path d="M -20 0 L -11 -6 L -3 6 L 5 -6 L 13 6 L 20 0" fill="none" stroke="#fff7ed" stroke-width="2"/>
+          </g>
+          <g transform="translate(505, 295) rotate(30)">
+            <ellipse cx="0" cy="0" rx="30" ry="14" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+            <path d="M -18 0 L -9 -6 L 0 6 L 9 -6 L 18 0" fill="none" stroke="#fff7ed" stroke-width="2"/>
+          </g>
+
+          <!-- Golgi Apparatus -->
+          <g transform="translate(495, 185) rotate(18)">
+            <path d="M -24 -12 Q 0 -22 24 -12" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+            <path d="M -28 -2 Q 0 -12 28 -2" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+            <path d="M -24 8 Q 0 -2 24 8" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+          </g>
+
+          <!-- Small Vacuoles & Lysosomes -->
+          <circle cx="255" cy="325" r="18" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="435" cy="365" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>
+
+          <!-- Centrioles (paired perpendicular cylinders) -->
+          <g transform="translate(445, 138)">
+            <rect x="-12" y="-6" width="22" height="9" rx="2" fill="#0d9488" stroke="#115e59" stroke-width="1.5"/>
+            <rect x="4" y="-14" width="9" height="22" rx="2" fill="#14b8a6" stroke="#115e59" stroke-width="1.5"/>
+          </g>
+
+          <!-- Ribosomes -->
+          <circle cx="290" cy="240" r="3.5" fill="#1e293b"/>
+          <circle cx="285" cy="255" r="3.5" fill="#1e293b"/>
+          <circle cx="340" cy="155" r="3.5" fill="#1e293b"/>
+          <circle cx="355" cy="162" r="3.5" fill="#1e293b"/>
+
+          <g id="pinsLayer"></g>
+          <g id="arrowsLayer"></g>
+        </svg>
+      </div>
+
+      <div class="info-panel" id="infoPanel">
+        <h3>Click any numbered pin or organelle button</h3>
+        <p style="margin:0; color:var(--muted);">Animal cells lack a rigid cell wall and chloroplasts, giving them flexible shapes specialized for movement, nerve signaling, and tissue repair.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:var(--primary);">Animal Cell Organelles (3.3)</h3>
+      <div id="organelleButtons"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const organelles = [
+  { id: 'membrane', num: 1, name: 'Cell Membrane', x: 162, y: 245, lx: 20, ly: 195, desc: 'Flexible outer phospholipid boundary that encloses the animal cell, protects its contents, and controls what enters and exits.' },
+  { id: 'nucleus', num: 2, name: 'Nucleus', x: 380, y: 245, lx: 315, ly: 32, desc: 'Control center containing DNA that regulates growth, metabolism, protein synthesis, and cell reproduction.' },
+  { id: 'mitochondria', num: 3, name: 'Mitochondria', x: 250, y: 185, lx: 65, ly: 90, desc: 'Converts chemical energy from food (glucose) into usable cellular energy (ATP) via cellular respiration. Muscle cells contain thousands!' },
+  { id: 'er', num: 4, name: 'Endoplasmic Reticulum', x: 312, y: 275, lx: 45, ly: 395, desc: 'Folded membrane network attached to the nuclear envelope that synthesizes and transports proteins and lipids.' },
+  { id: 'golgi', num: 5, name: 'Golgi Apparatus', x: 495, y: 185, lx: 550, ly: 95, desc: 'Receives proteins from the ER, modifies and packages them into membrane-bound vesicles for secretion or use inside the cell.' },
+  { id: 'vacuole', num: 6, name: 'Small Vacuoles', x: 255, y: 325, lx: 35, ly: 325, desc: 'Unlike plant cells with one huge central vacuole, animal cells have several small vacuoles that store water, nutrients, or waste.' },
+  { id: 'lysosome', num: 7, name: 'Lysosome', x: 435, y: 365, lx: 475, ly: 425, desc: 'Contains digestive enzymes that break down worn-out cell parts, food particles, and invading bacteria or viruses.' },
+  { id: 'centrioles', num: 8, name: 'Centrioles', x: 445, y: 138, lx: 475, ly: 32, desc: 'Paired cylindrical structures near the nucleus that organize spindle fibers to separate chromosomes during animal cell division.' },
+  { id: 'cytoplasm', num: 9, name: 'Cytoplasm', x: 348, y: 158, lx: 195, ly: 32, desc: 'Gel-like fluid filling the cell where organelles are suspended and metabolic reactions take place.' }
+];
+
+let mode = 'explore';
+let targetItem = null;
+let score = 0;
+let attempts = 0;
+
+function init() {
+  const btnContainer = document.getElementById('organelleButtons');
+  const pinsLayer = document.getElementById('pinsLayer');
+  btnContainer.innerHTML = '';
+  pinsLayer.innerHTML = '';
+
+  organelles.forEach(o => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-organelle';
+    btn.id = 'btn-' + o.id;
+    btn.innerHTML = `${o.num}. ${o.name}`;
+    btn.onclick = () => handleSelect(o);
+    btnContainer.appendChild(btn);
+
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'pin');
+    g.onclick = () => handleSelect(o);
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', o.x); c.setAttribute('cy', o.y); c.setAttribute('r', '12');
+    c.setAttribute('fill', '#1d4ed8'); c.setAttribute('stroke', '#ffffff'); c.setAttribute('stroke-width', '2');
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', o.x); t.setAttribute('y', o.y + 4);
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#ffffff');
+    t.setAttribute('font-size', '11.5'); t.setAttribute('font-weight', 'bold');
+    t.textContent = o.num;
+    g.appendChild(c); g.appendChild(t);
+    pinsLayer.appendChild(g);
+  });
+}
+
+function drawArrow(o) {
+  const layer = document.getElementById('arrowsLayer');
+  layer.innerHTML = '';
+  const boxW = Math.max(125, o.name.length * 7.6);
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  line.setAttribute('x1', o.lx + boxW / 2);
+  line.setAttribute('y1', o.ly + 13);
+  line.setAttribute('x2', o.x);
+  line.setAttribute('y2', o.y);
+  line.setAttribute('stroke', '#d90429');
+  line.setAttribute('stroke-width', '3.5');
+  line.setAttribute('marker-end', 'url(#redArrow)');
+  layer.appendChild(line);
+
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', o.lx);
+  rect.setAttribute('y', o.ly);
+  rect.setAttribute('width', boxW);
+  rect.setAttribute('height', 28);
+  rect.setAttribute('rx', '6');
+  rect.setAttribute('fill', '#d90429');
+  rect.setAttribute('stroke', '#ffffff');
+  rect.setAttribute('stroke-width', '2');
+  layer.appendChild(rect);
+
+  const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  lbl.setAttribute('x', o.lx + 10);
+  lbl.setAttribute('y', o.ly + 18);
+  lbl.setAttribute('fill', '#ffffff');
+  lbl.setAttribute('font-size', '12.5');
+  lbl.setAttribute('font-weight', 'bold');
+  lbl.textContent = o.name;
+  layer.appendChild(lbl);
+}
+
+function handleSelect(o) {
+  document.querySelectorAll('.btn-organelle').forEach(b => b.classList.remove('selected'));
+  document.getElementById('btn-' + o.id).classList.add('selected');
+  drawArrow(o);
+
+  const info = document.getElementById('infoPanel');
+  if (mode === 'challenge' && targetItem) {
+    attempts++;
+    if (o.id === targetItem.id) {
+      score++;
+      info.innerHTML = `<h3>✅ Correct! ${o.name}</h3><p style="margin:0;">${o.desc}</p>`;
+      nextChallenge();
+    } else {
+      info.innerHTML = `<h3>❌ That pin points to ${o.name}</h3><p style="margin:0;">Try finding: <strong>${targetItem.name}</strong></p>`;
+    }
+    document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${attempts}`;
+  } else {
+    info.innerHTML = `<h3>${o.num}. ${o.name}</h3><p style="margin:0;">${o.desc}</p>`;
+  }
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  document.getElementById('btnExplore').classList.toggle('active', mode === 'explore');
+  document.getElementById('btnChallenge').classList.toggle('active', mode === 'challenge');
+  document.getElementById('arrowsLayer').innerHTML = '';
+  document.querySelectorAll('.btn-organelle').forEach(b => b.classList.remove('selected'));
+  const banner = document.getElementById('challengeBanner');
+  if (mode === 'challenge') {
+    score = 0; attempts = 0;
+    document.getElementById('scoreDisplay').textContent = 'Score: 0 / 0';
+    banner.style.display = 'block';
+    nextChallenge();
+  } else {
+    banner.style.display = 'none';
+    document.getElementById('scoreDisplay').textContent = '';
+  }
+}
+
+function nextChallenge() {
+  targetItem = organelles[Math.floor(Math.random() * organelles.length)];
+  document.getElementById('challengeBanner').innerHTML = `🎯 Arrow Challenge: Locate and click on the <strong>${targetItem.name}</strong>!`;
+}
+
+init();
+</script>
+</body>
+</html>

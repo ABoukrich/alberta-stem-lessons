@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.2 Structures of Plant Cells</title>
+
+<style>
+  :root {
+    --primary: #1b4332;
+    --primary-light: #2d6a4f;
+    --accent: #d90429;
+    --accent-soft: #fff0f3;
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --success: #15803d;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  header .badge {
+    background: rgba(255,255,255,0.18);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .container { max-width: 1200px; margin: 1.5rem auto; padding: 0 1.25rem; }
+  .mode-bar {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.92rem;
+  }
+  .btn:hover { background: #f3f4f6; }
+  .btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .btn-organelle {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn-organelle:hover { border-color: var(--primary-light); background: #f0fdf4; }
+  .btn-organelle.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .grid-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.25rem;
+  }
+  @media (max-width: 860px) {
+    .grid-main { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+  }
+  .viewer-box {
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+  }
+  svg.cell-svg { width: 100%; height: auto; display: block; }
+  .pin { cursor: pointer; transition: transform 0.15s; }
+  .pin:hover { filter: brightness(1.1); }
+  .info-panel {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+  }
+  .info-panel h3 { margin: 0 0 0.4rem 0; color: var(--primary); }
+  .challenge-banner {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    display: none;
+  }
+  .status-pill {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .present { background: #dcfce7; color: #166534; }
+  .absent { background: #fee2e2; color: #991b1b; }
+</style>
+
+</head>
+<body>
+<header>
+  <div>
+    <div class="badge">Grade 8 Science • Unit B: Cells & Systems</div>
+    <h1>3.2 Structures of Plant Cells</h1>
+  </div>
+  <div class="badge">Interactive Cross-Section Diagram</div>
+</header>
+
+<div class="container">
+  <div class="mode-bar">
+    <button class="btn active" id="btnExplore" onclick="setMode('explore')">Explore with SVG Arrows</button>
+    <button class="btn" id="btnChallenge" onclick="setMode('challenge')">Find-the-Organelle Arrow Challenge</button>
+    <span id="scoreDisplay" style="font-weight:700; color:var(--primary); margin-left:auto;"></span>
+  </div>
+
+  <div id="challengeBanner" class="challenge-banner"></div>
+
+  <div class="grid-main">
+    <div class="card">
+      <div class="viewer-box">
+        <svg id="plantSvg" class="cell-svg" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="redArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d90429"/>
+            </marker>
+          </defs>
+          <rect width="760" height="480" fill="#f1f5f9"/>
+
+          <!-- 3D Cutaway Plant Cell Wall -->
+          <polygon points="120,60 640,60 690,110 690,410 170,410 120,360" fill="#15803d" stroke="#14532d" stroke-width="5"/>
+          <rect x="165" y="105" width="520" height="300" rx="18" fill="#86efac" stroke="#166534" stroke-width="6"/>
+          <!-- Cell Membrane -->
+          <rect x="180" y="120" width="490" height="270" rx="14" fill="#fef9c3" stroke="#ca8a04" stroke-width="3.5"/>
+          <!-- Cytoplasm -->
+          <rect x="184" y="124" width="482" height="262" rx="12" fill="#ecfdf5"/>
+
+          <!-- Large Central Vacuole -->
+          <path d="M 230 165 C 230 140, 440 140, 455 170 C 470 205, 455 320, 420 335 C 370 355, 240 345, 225 310 C 212 275, 230 190, 230 165 Z"
+                fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+          <text x="340" y="248" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="600" opacity="0.55">Cell Sap</text>
+
+          <!-- Nucleus & Nucleolus -->
+          <circle cx="565" cy="215" r="46" fill="#ddd6fe" stroke="#6d28d9" stroke-width="3.5"/>
+          <circle cx="565" cy="215" r="16" fill="#5b21b6"/>
+
+          <!-- Endoplasmic Reticulum (Rough/Smooth folded membranes around nucleus) -->
+          <path d="M 505 180 Q 485 215 505 250 Q 490 270 525 280 Q 565 295 605 275"
+                fill="none" stroke="#9333ea" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 513 188 Q 496 215 513 242 Q 502 258 530 268"
+                fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Chloroplasts (with grana stacks) -->
+          <g transform="translate(235, 355)">
+            <ellipse cx="0" cy="0" rx="34" ry="17" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+            <line x1="-16" y1="-5" x2="-16" y2="5" stroke="#bbf7d0" stroke-width="4"/>
+            <line x1="0" y1="-6" x2="0" y2="6" stroke="#bbf7d0" stroke-width="4"/>
+            <line x1="16" y1="-5" x2="16" y2="5" stroke="#bbf7d0" stroke-width="4"/>
+          </g>
+          <g transform="translate(595, 145) rotate(20)">
+            <ellipse cx="0" cy="0" rx="30" ry="15" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+            <line x1="-12" y1="-4" x2="-12" y2="4" stroke="#bbf7d0" stroke-width="3.5"/>
+            <line x1="0" y1="-5" x2="0" y2="5" stroke="#bbf7d0" stroke-width="3.5"/>
+            <line x1="12" y1="-4" x2="12" y2="4" stroke="#bbf7d0" stroke-width="3.5"/>
+          </g>
+
+          <!-- Mitochondria (with inner cristae) -->
+          <g transform="translate(490, 345) rotate(-12)">
+            <ellipse cx="0" cy="0" rx="28" ry="14" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+            <path d="M -18 0 L -10 -6 L -3 6 L 4 -6 L 11 6 L 18 0" fill="none" stroke="#fff7ed" stroke-width="2"/>
+          </g>
+          <g transform="translate(215, 142) rotate(-25)">
+            <ellipse cx="0" cy="0" rx="24" ry="12" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+            <path d="M -14 0 L -7 -5 L 0 5 L 7 -5 L 14 0" fill="none" stroke="#fff7ed" stroke-width="1.8"/>
+          </g>
+
+          <!-- Golgi Apparatus -->
+          <g transform="translate(605, 325)">
+            <path d="M -22 -12 Q 0 -20 22 -12" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+            <path d="M -26 -2 Q 0 -10 26 -2" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+            <path d="M -22 8 Q 0 0 22 8" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="28" cy="-14" r="3.5" fill="#db2777"/>
+            <circle cx="-28" cy="10" r="3.5" fill="#db2777"/>
+          </g>
+
+          <!-- Ribosomes (tiny dots) -->
+          <circle cx="465" cy="145" r="3.5" fill="#1e293b"/>
+          <circle cx="478" cy="152" r="3.5" fill="#1e293b"/>
+          <circle cx="458" cy="158" r="3.5" fill="#1e293b"/>
+          <circle cx="385" cy="365" r="3.5" fill="#1e293b"/>
+
+          <g id="pinsLayer"></g>
+          <g id="arrowsLayer"></g>
+        </svg>
+      </div>
+
+      <div class="info-panel" id="infoPanel">
+        <h3>Click any numbered pin or organelle button</h3>
+        <p style="margin:0; color:var(--muted);">Explore the 9 major organelles of a plant cell and learn how each structure keeps the plant alive.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:var(--primary);">Plant Cell Organelles (3.2)</h3>
+      <div id="organelleButtons"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const organelles = [
+  { id: 'cellwall', num: 1, name: 'Cell Wall', x: 168, y: 240, lx: 25, ly: 180, desc: 'Rigid outer layer composed of cellulose fibers that surrounds the cell membrane, providing strength, protection, and a fixed box-like shape.' },
+  { id: 'membrane', num: 2, name: 'Cell Membrane', x: 182, y: 315, lx: 25, ly: 340, desc: 'Thin, selectively permeable layer just inside the cell wall that regulates the movement of water, nutrients, and wastes in and out of the cell.' },
+  { id: 'vacuole', num: 3, name: 'Large Central Vacuole', x: 340, y: 215, lx: 220, ly: 35, desc: 'Fluid-filled storage sac occupying up to 80% of the mature plant cell. Stores water and minerals and pushes against the cell wall to keep stems upright (turgor pressure).' },
+  { id: 'chloroplast', num: 4, name: 'Chloroplast', x: 235, y: 355, lx: 85, ly: 430, desc: 'Contains green chlorophyll pigment that absorbs solar energy to convert carbon dioxide and water into glucose and oxygen (photosynthesis).' },
+  { id: 'nucleus', num: 5, name: 'Nucleus', x: 565, y: 215, lx: 565, ly: 35, desc: 'Houses the cell’s genetic material (chromosomes/DNA) and coordinates growth, metabolism, and cell division.' },
+  { id: 'er', num: 6, name: 'Endoplasmic Reticulum', x: 505, y: 250, lx: 385, ly: 35, desc: 'Network of folded membranes connected to the nucleus that manufactures and transports proteins and lipids throughout the cell.' },
+  { id: 'mitochondria', num: 7, name: 'Mitochondria', x: 490, y: 345, lx: 350, ly: 430, desc: 'The "powerhouse" of the cell where cellular respiration breaks down glucose to release usable energy (ATP) for cell functions.' },
+  { id: 'golgi', num: 8, name: 'Golgi Apparatus', x: 605, y: 325, lx: 565, ly: 430, desc: 'Flattened membrane sacs that modify, sort, and package proteins and other molecules into vesicles for delivery inside or outside the cell.' },
+  { id: 'cytoplasm', num: 9, name: 'Cytoplasm', x: 465, y: 155, lx: 410, ly: 75, desc: 'Watery, gel-like substance filling the space between the cell membrane and nucleus, suspending organelles and allowing materials to circulate.' }
+];
+
+let mode = 'explore';
+let targetItem = null;
+let score = 0;
+let attempts = 0;
+
+function init() {
+  const btnContainer = document.getElementById('organelleButtons');
+  const pinsLayer = document.getElementById('pinsLayer');
+  btnContainer.innerHTML = '';
+  pinsLayer.innerHTML = '';
+
+  organelles.forEach(o => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-organelle';
+    btn.id = 'btn-' + o.id;
+    btn.innerHTML = `${o.num}. ${o.name}`;
+    btn.onclick = () => handleSelect(o);
+    btnContainer.appendChild(btn);
+
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'pin');
+    g.onclick = () => handleSelect(o);
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', o.x); c.setAttribute('cy', o.y); c.setAttribute('r', '12');
+    c.setAttribute('fill', '#1b4332'); c.setAttribute('stroke', '#ffffff'); c.setAttribute('stroke-width', '2');
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', o.x); t.setAttribute('y', o.y + 4);
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#ffffff');
+    t.setAttribute('font-size', '11.5'); t.setAttribute('font-weight', 'bold');
+    t.textContent = o.num;
+    g.appendChild(c); g.appendChild(t);
+    pinsLayer.appendChild(g);
+  });
+}
+
+function drawArrow(o) {
+  const layer = document.getElementById('arrowsLayer');
+  layer.innerHTML = '';
+  const boxW = Math.max(125, o.name.length * 7.6);
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  line.setAttribute('x1', o.lx + boxW / 2);
+  line.setAttribute('y1', o.ly + 13);
+  line.setAttribute('x2', o.x);
+  line.setAttribute('y2', o.y);
+  line.setAttribute('stroke', '#d90429');
+  line.setAttribute('stroke-width', '3.5');
+  line.setAttribute('marker-end', 'url(#redArrow)');
+  layer.appendChild(line);
+
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', o.lx);
+  rect.setAttribute('y', o.ly);
+  rect.setAttribute('width', boxW);
+  rect.setAttribute('height', 28);
+  rect.setAttribute('rx', '6');
+  rect.setAttribute('fill', '#d90429');
+  rect.setAttribute('stroke', '#ffffff');
+  rect.setAttribute('stroke-width', '2');
+  layer.appendChild(rect);
+
+  const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  lbl.setAttribute('x', o.lx + 10);
+  lbl.setAttribute('y', o.ly + 18);
+  lbl.setAttribute('fill', '#ffffff');
+  lbl.setAttribute('font-size', '12.5');
+  lbl.setAttribute('font-weight', 'bold');
+  lbl.textContent = o.name;
+  layer.appendChild(lbl);
+}
+
+function handleSelect(o) {
+  document.querySelectorAll('.btn-organelle').forEach(b => b.classList.remove('selected'));
+  document.getElementById('btn-' + o.id).classList.add('selected');
+  drawArrow(o);
+
+  const info = document.getElementById('infoPanel');
+  if (mode === 'challenge' && targetItem) {
+    attempts++;
+    if (o.id === targetItem.id) {
+      score++;
+      info.innerHTML = `<h3>✅ Spot on! ${o.name}</h3><p style="margin:0;">${o.desc}</p>`;
+      nextChallenge();
+    } else {
+      info.innerHTML = `<h3>❌ That pin points to ${o.name}</h3><p style="margin:0;">Keep looking for: <strong>${targetItem.name}</strong></p>`;
+    }
+    document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${attempts}`;
+  } else {
+    info.innerHTML = `<h3>${o.num}. ${o.name}</h3><p style="margin:0;">${o.desc}</p>`;
+  }
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  document.getElementById('btnExplore').classList.toggle('active', mode === 'explore');
+  document.getElementById('btnChallenge').classList.toggle('active', mode === 'challenge');
+  document.getElementById('arrowsLayer').innerHTML = '';
+  document.querySelectorAll('.btn-organelle').forEach(b => b.classList.remove('selected'));
+  const banner = document.getElementById('challengeBanner');
+  if (mode === 'challenge') {
+    score = 0; attempts = 0;
+    document.getElementById('scoreDisplay').textContent = 'Score: 0 / 0';
+    banner.style.display = 'block';
+    nextChallenge();
+  } else {
+    banner.style.display = 'none';
+    document.getElementById('scoreDisplay').textContent = '';
+  }
+}
+
+function nextChallenge() {
+  targetItem = organelles[Math.floor(Math.random() * organelles.length)];
+  document.getElementById('challengeBanner').innerHTML = `🎯 Arrow Challenge: Locate and click on the <strong>${targetItem.name}</strong>!`;
+}
+
+init();
+</script>
+</body>
+</html>
