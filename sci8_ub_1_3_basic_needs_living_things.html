@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.3 Basic Needs of Living Things | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-light);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #475569;
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #1e1b18;
+      border-color: var(--warning);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #1e293b 70%);
+      border: 1px solid #047857;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: #6ee7b7;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      font-size: 0.96rem;
+    }
+
+    /* 4 Core Needs Cards */
+    .needs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .need-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .need-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .need-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .need-card h3 {
+      font-size: 1.12rem;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .need-card p {
+      font-size: 0.91rem;
+      color: #cbd5e1;
+    }
+
+    /* Interactive Habitat & Survival Simulator */
+    .sim-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .org-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .org-tab {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .org-tab.active {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .slider-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .sim-status {
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.7);
+    }
+
+    /* Gas Exchange & Energy Table */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .info-table th {
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.93rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #26354d;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+
+    .option-btn.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      display: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #06281e;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero -->
+    <div class="hero">
+      <span class="badge">Unit B • Topic 1.3</span>
+      <h1>Basic Needs of Living Things</h1>
+      <p>
+        Every living organism—whether a microscopic pond bacterium, a boreal black spruce, or a human being—depends on four essential resources from its environment to keep its cells alive and functioning.
+      </p>
+      <div class="outcomes-box">
+        <strong>Alberta Science 8 Outcome (B.STS-K.1):</strong> Identify the basic needs of living organisms (energy/nutrients, water, gases, and a suitable habitat/environment) and explain how specialized structures help meet those needs.
+      </div>
+    </div>
+
+    <!-- Section 1: Four Basic Needs -->
+    <section>
+      <h2>🌍 The 4 Basic Needs of All Organisms</h2>
+      <p class="section-intro">
+        While organisms look vastly different on the outside, all cells require the same four essentials to survive:
+      </p>
+
+      <div class="needs-grid">
+        <div class="need-card">
+          <span class="need-icon">⚡</span>
+          <h3>1. Energy &amp; Nutrients</h3>
+          <p>
+            Cells need chemical energy to grow, repair, and move. <strong>Producers</strong> (plants/algae) capture sunlight via photosynthesis; <strong>consumers</strong> (animals/fungi) obtain energy by eating or absorbing food.
+          </p>
+        </div>
+
+        <div class="need-card">
+          <span class="need-icon">💧</span>
+          <h3>2. Water</h3>
+          <p>
+            Water makes up ~70% of most cells. It dissolves nutrients, transports substances inside organisms, enables chemical reactions, and helps regulate body temperature.
+          </p>
+        </div>
+
+        <div class="need-card">
+          <span class="need-icon">🌬️</span>
+          <h3>3. Essential Gases</h3>
+          <p>
+            Most organisms need <strong>oxygen (O₂)</strong> to release energy from food (cellular respiration). Plants and algae also need <strong>carbon dioxide (CO₂)</strong> to make sugar during photosynthesis.
+          </p>
+        </div>
+
+        <div class="need-card">
+          <span class="need-icon">🏡</span>
+          <h3>4. Suitable Living Space</h3>
+          <p>
+            Organisms need a habitat with tolerable temperatures, shelter from predators or harsh weather, and enough space to find resources and reproduce.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: How Plants vs Animals Meet Needs -->
+    <section>
+      <h2>🌿 vs. 🦌 How Plants &amp; Animals Meet Their Needs</h2>
+      <p class="section-intro">
+        Different organisms have evolved specialized organs and systems to gather the exact same four basic needs:
+      </p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Basic Need</th>
+            <th>How Plants Meet This Need</th>
+            <th>How Animals Meet This Need</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Energy &amp; Nutrients</strong></td>
+            <td>Leaves trap sunlight to make glucose; roots absorb mineral nutrients from soil.</td>
+            <td>Digestive system breaks down ingested plants or other animals into absorbable nutrients.</td>
+          </tr>
+          <tr>
+            <td><strong>Water</strong></td>
+            <td>Root hairs absorb soil water; xylem tubes transport it up to leaves.</td>
+            <td>Drinking water or eating moist foods; kidneys conserve water in the body.</td>
+          </tr>
+          <tr>
+            <td><strong>Gases (O₂ &amp; CO₂)</strong></td>
+            <td>Microscopic leaf pores (<em>stomata</em>) exchange CO₂ and O₂ with the air.</td>
+            <td>Lungs, gills, or moist skin exchange O₂ and CO₂ with the circulatory system.</td>
+          </tr>
+          <tr>
+            <td><strong>Living Space &amp; Protection</strong></td>
+            <td>Waxy leaf coatings, deep roots, and bark protect against frost and drought.</td>
+            <td>Fur, feathers, burrows, migration, and shelter protect against extreme temperatures.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 3: Interactive Survival & Habitat Simulator -->
+    <section>
+      <h2>🎛️ Interactive Lab: Organism Survival Simulator</h2>
+      <p class="section-intro">
+        Choose an organism below and adjust its environmental conditions to see how changing even one basic need affects cellular health!
+      </p>
+
+      <div class="sim-box">
+        <div class="org-tabs" id="orgTabs"></div>
+        <div class="sliders-grid" id="slidersGrid"></div>
+        <div class="sim-status" id="simStatus"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Answer these 4 questions to check your understanding of Topic 1.3.</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#6ee7b7;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="lesson-footer">
+      <a href="sci8_ub_1_2_organization_living_things.html" class="nav-link-btn">← Previous: 1.2 Organization of Living Things</a>
+      <a href="sci8_ub_1_4_cells_basic_units_life.html" class="nav-link-btn">Next: 1.4 Cells as the Basic Units of Life →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. Survival Simulator
+    const simOrganisms = [
+      {
+        name: "🌲 Boreal Spruce Tree",
+        water: 70,
+        gas: 75,
+        energy: 80,
+        gasLabel: "Carbon Dioxide & Sunlight",
+        energyLabel: "Soil Nutrients",
+        evaluate(w, g, e) {
+          if (w < 30) return { ok: false, msg: "⚠️ Drought Stress: Without enough water, xylem transport stalls and stomata close to prevent drying out, halting photosynthesis." };
+          if (g < 35) return { ok: false, msg: "⚠️ Low Light / CO₂: The tree's leaves cannot produce enough glucose to power root and trunk growth." };
+          if (e < 30) return { ok: false, msg: "⚠️ Nutrient Deficiency: Lack of nitrogen and minerals slows needle growth and weakens defenses." };
+          return { ok: true, msg: "✅ Thriving: Roots supply water and minerals while needles capture sunlight and CO₂ to produce sugar and oxygen!" };
+        }
+      },
+      {
+        name: "🐟 Athabasca Rainbow Trout",
+        water: 90,
+        gas: 75,
+        energy: 70,
+        gasLabel: "Dissolved Oxygen in Water",
+        energyLabel: "Aquatic Insects (Food)",
+        evaluate(w, g, e) {
+          if (w < 40) return { ok: false, msg: "⚠️ Low Water Level / High Temp: Shallow, warm water stresses the fish and reduces habitat space." };
+          if (g < 40) return { ok: false, msg: "⚠️ Low Dissolved Oxygen: Trout need cold, oxygen-rich water flowing over their gills for cellular respiration." };
+          if (e < 35) return { ok: false, msg: "⚠️ Food Shortage: Without enough energy from food, the trout cannot swim against currents or repair tissues." };
+          return { ok: true, msg: "✅ Thriving: Cold, oxygenated river water and abundant insects support active swimming and healthy cells!" };
+        }
+      },
+      {
+        name: "🦠 Pond Amoeba",
+        water: 85,
+        gas: 70,
+        energy: 75,
+        gasLabel: "Dissolved Oxygen",
+        energyLabel: "Microscopic Algae / Bacteria",
+        evaluate(w, g, e) {
+          if (w < 45) return { ok: false, msg: "⚠️ Desiccation Risk: An amoeba has no skin or bark; if its pond dries up, water leaves its cell membrane and it cannot function." };
+          if (g < 35) return { ok: false, msg: "⚠️ Oxygen Depletion: Oxygen cannot diffuse across the cell membrane fast enough to power movement." };
+          if (e < 35) return { ok: false, msg: "⚠️ Starvation: Without engulfing food particles, the amoeba lacks energy to extend its pseudopods." };
+          return { ok: true, msg: "✅ Thriving: Water, oxygen, and nutrients move smoothly across the amoeba's cell membrane!" };
+        }
+      }
+    ];
+
+    let selectedOrg = 0;
+
+    function renderSim() {
+      const tabs = document.getElementById('orgTabs');
+      tabs.innerHTML = simOrganisms.map((org, idx) => `
+        <button class="org-tab ${idx === selectedOrg ? 'active' : ''}" onclick="chooseOrg(${idx})">
+          ${org.name}
+        </button>
+      `).join('');
+
+      const org = simOrganisms[selectedOrg];
+      document.getElementById('slidersGrid').innerHTML = `
+        <div class="slider-card">
+          <div class="slider-label"><span>💧 Water Supply</span><span id="valWater">${org.water}%</span></div>
+          <input type="range" min="0" max="100" value="${org.water}" oninput="updateSlider('water', this.value)" />
+        </div>
+        <div class="slider-card">
+          <div class="slider-label"><span>🌬️ ${org.gasLabel}</span><span id="valGas">${org.gas}%</span></div>
+          <input type="range" min="0" max="100" value="${org.gas}" oninput="updateSlider('gas', this.value)" />
+        </div>
+        <div class="slider-card">
+          <div class="slider-label"><span>⚡ ${org.energyLabel}</span><span id="valEnergy">${org.energy}%</span></div>
+          <input type="range" min="0" max="100" value="${org.energy}" oninput="updateSlider('energy', this.value)" />
+        </div>
+      `;
+      updateStatus();
+    }
+
+    function chooseOrg(idx) {
+      selectedOrg = idx;
+      renderSim();
+    }
+
+    function updateSlider(key, val) {
+      simOrganisms[selectedOrg][key] = Number(val);
+      if (key === 'water') document.getElementById('valWater').textContent = val + '%';
+      if (key === 'gas') document.getElementById('valGas').textContent = val + '%';
+      if (key === 'energy') document.getElementById('valEnergy').textContent = val + '%';
+      updateStatus();
+    }
+
+    function updateStatus() {
+      const org = simOrganisms[selectedOrg];
+      const res = org.evaluate(org.water, org.gas, org.energy);
+      const box = document.getElementById('simStatus');
+      box.textContent = res.msg;
+      box.style.borderColor = res.ok ? 'rgba(16, 185, 129, 0.5)' : 'rgba(245, 158, 11, 0.6)';
+      box.style.background = res.ok ? 'rgba(16, 185, 129, 0.14)' : 'rgba(245, 158, 11, 0.14)';
+      box.style.color = res.ok ? '#6ee7b7' : '#fcd34d';
+    }
+
+    // 2. Quiz
+    const quizData = [
+      {
+        q: "1. Which four basic needs are required by ALL living organisms to survive?",
+        options: [
+          "Soil, sunlight, lungs, and blood",
+          "Energy/nutrients, water, gases, and a suitable living space",
+          "Bones, muscles, oxygen, and shelter",
+          "Chlorophyll, carbon dioxide, roots, and warmth"
+        ],
+        answer: 1,
+        explanation: "Every living organism—whether unicellular or multicellular—requires energy/nutrients, water, essential gases, and a suitable habitat."
+      },
+      {
+        q: "2. Why is water critical inside every living cell?",
+        options: [
+          "It acts as the cell's genetic code",
+          "It dissolves nutrients, transports substances, and allows chemical reactions to occur",
+          "It replaces the need for oxygen and food",
+          "It prevents cells from ever dividing"
+        ],
+        answer: 1,
+        explanation: "Water is the primary solvent in cells, transporting dissolved materials and supporting vital metabolic reactions."
+      },
+      {
+        q: "3. Which gas do plants take in through their stomata specifically to produce sugar during photosynthesis?",
+        options: [
+          "Nitrogen",
+          "Helium",
+          "Carbon dioxide (CO₂)",
+          "Methane"
+        ],
+        answer: 2,
+        explanation: "Plants use carbon dioxide and water, powered by sunlight, to produce glucose (sugar) and release oxygen."
+      },
+      {
+        q: "4. How do fish obtain the oxygen gas needed by their cells?",
+        options: [
+          "They absorb dissolved oxygen from water passing over their gills",
+          "They perform photosynthesis in their scales",
+          "They break down water molecules into hydrogen and oxygen",
+          "Fish cells do not require oxygen"
+        ],
+        answer: 0,
+        explanation: "Fish gills have thin, blood-rich filaments that absorb dissolved oxygen directly from the surrounding water."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = 'rgba(16, 185, 129, 0.15)';
+        fb.style.color = '#6ee7b7';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#fca5a5';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 3. Text-to-Speech
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    renderSim();
+    renderQuiz();
+  </script>
+</body>
+</html>
