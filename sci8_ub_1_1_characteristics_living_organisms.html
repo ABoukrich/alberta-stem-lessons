@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.1 Characteristics of Living Organisms | Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tts {
+      background: var(--surface-light);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #475569;
+    }
+
+    .btn-tts:hover {
+      background: var(--primary);
+      color: #06281e;
+      border-color: var(--primary);
+    }
+
+    .btn-tts.active {
+      background: var(--warning);
+      color: #1e1b18;
+      border-color: var(--warning);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #1e293b 70%);
+      border: 1px solid #047857;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 1.05rem;
+    }
+
+    .outcomes-box {
+      margin-top: 1.25rem;
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    /* Section Styling */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: #6ee7b7;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      font-size: 0.96rem;
+    }
+
+    /* Interactive 6 Characteristics Explorer */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .char-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .char-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .char-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .char-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+    }
+
+    .char-icon {
+      font-size: 1.75rem;
+    }
+
+    .char-tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .char-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    .char-card p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .char-example {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: #a7f3d0;
+      display: none;
+    }
+
+    .char-card.selected .char-example {
+      display: block;
+    }
+
+    /* Interactive Living vs Non-Living Lab */
+    .lab-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .specimen-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .specimen-btn {
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .specimen-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    .checklist-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+    }
+
+    .checklist-table th,
+    .checklist-table td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .checklist-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      background: rgba(30, 41, 59, 0.6);
+    }
+
+    .status-yes {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .status-no {
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .verdict-banner {
+      margin-top: 1.1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .verdict-living {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .verdict-nonliving {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    /* Knowledge Check Quiz */
+    .quiz-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item p.q-text {
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.93rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #26354d;
+    }
+
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+
+    .option-btn.incorrect {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      display: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #06281e;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    /* Footer Navigation */
+    .lesson-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-link-btn:hover {
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="breadcrumb">
+        <a href="index.html">← Curriculum Home</a> &nbsp;/&nbsp; Grade 8 Science &nbsp;/&nbsp; Unit B: Cells &amp; Systems
+      </div>
+      <div class="tts-controls">
+        <button class="btn-tts" id="ttsPlayBtn" onclick="toggleSpeech()">🔊 Read Lesson Aloud</button>
+        <button class="btn-tts" id="ttsStopBtn" onclick="stopSpeech()" style="display:none;">⏹ Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lessonContent">
+    <!-- Hero Section -->
+    <div class="hero">
+      <span class="badge">Unit B • Topic 1.1</span>
+      <h1>Characteristics of Living Organisms</h1>
+      <p>
+        From towering Alberta lodgepole pines to microscopic pond bacteria, every living thing—called an <strong>organism</strong>—shares six essential characteristics that separate life from non-living matter.
+      </p>
+      <div class="outcomes-box">
+        <strong>Alberta Science 8 Outcome (B.STS-K.1):</strong> Investigate living things; and identify and apply scientific ideas used to interpret their general structure, function and organization.
+      </div>
+    </div>
+
+    <!-- Section 1: Interactive 6 Characteristics -->
+    <section>
+      <h2>🧬 The 6 Characteristics of All Living Things</h2>
+      <p class="section-intro">
+        Click on each characteristic card below to reveal real-world biological examples and see how scientists define life.
+      </p>
+
+      <div class="char-grid" id="charGrid">
+        <div class="char-card" onclick="toggleCard(this)">
+          <div class="char-header">
+            <span class="char-icon">🔬</span>
+            <span class="char-tag">Click to expand</span>
+          </div>
+          <h3>1. Made of Cells</h3>
+          <p>All living organisms are composed of one or more microscopic units called <strong>cells</strong>—the basic building blocks of life.</p>
+          <div class="char-example">
+            <strong>Example:</strong> An <em>Amoeba</em> is unicellular (made of 1 cell), while a human body is multicellular (made of ~37 trillion cells).
+          </div>
+        </div>
+
+        <div class="char-card" onclick="toggleCard(this)">
+          <div class="char-header">
+            <span class="char-icon">⚡</span>
+            <span class="char-tag">Click to expand</span>
+          </div>
+          <h3>2. Need Energy</h3>
+          <p>Organisms require energy to carry out life functions such as movement, repair, and cellular processes.</p>
+          <div class="char-example">
+            <strong>Example:</strong> Plants capture solar energy through photosynthesis, whereas grizzly bears obtain energy by eating berries and fish.
+          </div>
+        </div>
+
+        <div class="char-card" onclick="toggleCard(this)">
+          <div class="char-header">
+            <span class="char-icon">🌡️</span>
+            <span class="char-tag">Click to expand</span>
+          </div>
+          <h3>3. Respond to Stimuli</h3>
+          <p>Living things detect changes in their internal or external environment (<strong>stimuli</strong>) and react to maintain balance.</p>
+          <div class="char-example">
+            <strong>Example:</strong> A sunflower bends toward sunlight (phototropism), and your pupils shrink when a bright flashlight shines in your eyes.
+          </div>
+        </div>
+
+        <div class="char-card" onclick="toggleCard(this)">
+          <div class="char-header">
+            <span class="char-icon">🌱</span>
+            <span class="char-tag">Click to expand</span>
+          </div>
+          <h3>4. Grow and Develop</h3>
+          <p>Organisms increase in size (<strong>growth</strong>) and change in structure or complexity over their lifespan (<strong>development</strong>).</p>
+          <div class="char-example">
+            <strong>Example:</strong> A tadpole grows larger and develops legs and lungs as it transforms into an adult frog.
+          </div>
+        </div>
+
+        <div class="char-card" onclick="toggleCard(this)">
+          <div class="char-header">
+            <span class="char-icon">🐣</span>
+            <span class="char-tag">Click to expand</span>
+          </div>
+          <h3>5. Reproduce</h3>
+          <p>Living things produce new offspring of their own kind so the species continues to survive across generations.</p>
+          <div class="char-example">
+            <strong>Example:</strong> Bacteria divide by splitting into two identical cells, while spruce trees produce seeds inside cones.
+          </div>
+        </div>
+
+        <div class="char-card" onclick="toggleCard(this)">
+          <div class="char-header">
+            <span class="char-icon">♻️</span>
+            <span class="char-tag">Click to expand</span>
+          </div>
+          <h3>6. Produce Wastes &amp; Adapt</h3>
+          <p>Living organisms eliminate unwanted chemical wastes and possess inherited traits (<strong>adaptations</strong>) that help them survive in their habitat.</p>
+          <div class="char-example">
+            <strong>Example:</strong> Humans exhale carbon dioxide waste; snowshoe hares grow white winter fur to camouflage in Alberta snow.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Classification Lab -->
+    <section>
+      <h2>🧪 Virtual Lab: Living vs. Non-Living Tester</h2>
+      <p class="section-intro">
+        Some non-living things—like fire, rivers, or robots—seem "alive" because they move or use energy. Select a specimen below to test it against all six biological criteria!
+      </p>
+
+      <div class="lab-box">
+        <div class="specimen-selector" id="specimenBtns"></div>
+        <div id="specimenResult"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Self-Checking Practice Quiz -->
+    <section>
+      <h2>✅ Check Your Understanding</h2>
+      <p class="section-intro">Answer all 4 questions to verify your mastery of Topic 1.1.</p>
+
+      <div id="quizContainer"></div>
+
+      <div class="score-bar">
+        <div id="scoreDisplay" style="font-weight:700; color:#6ee7b7;">Score: 0 / 4</div>
+        <button class="btn-primary" onclick="resetQuiz()">↻ Reset Quiz</button>
+      </div>
+    </section>
+
+    <!-- Lesson Navigation Footer -->
+    <div class="lesson-footer">
+      <a href="index.html" class="nav-link-btn">← Back to Unit B Menu</a>
+      <a href="sci8_ub_1_2_organization_living_things.html" class="nav-link-btn">Next: 1.2 Organization of Living Things →</a>
+    </div>
+  </main>
+
+  <script>
+    // 1. Expandable Characteristic Cards
+    function toggleCard(card) {
+      card.classList.toggle('selected');
+      const tag = card.querySelector('.char-tag');
+      tag.textContent = card.classList.contains('selected') ? 'Expanded ✓' : 'Click to expand';
+    }
+
+    // 2. Virtual Lab Data & Renderer
+    const specimens = [
+      {
+        name: "🔥 Campfire",
+        living: false,
+        summary: "NON-LIVING — Even though fire consumes fuel (energy), grows larger, and produces smoke waste, it is NOT made of cells and does not reproduce biologically.",
+        checks: [
+          ["Made of cells?", false, "No — fire is hot gases and plasma, not cells."],
+          ["Uses energy?", true, "Yes — releases chemical energy from wood."],
+          ["Responds to stimuli?", true, "Yes — flickers and spreads with wind."],
+          ["Grows & develops?", true, "Yes — spreads when given more fuel."],
+          ["Reproduces?", false, "No — sparks can start fires, but there is no DNA or biological reproduction."],
+          ["Produces waste / adapts?", true, "Produces ash and CO₂, but cannot evolve adaptations."]
+        ]
+      },
+      {
+        name: "🍄 Wild Mushroom",
+        living: true,
+        summary: "LIVING ORGANISM — A fungus meets every single characteristic of life, including cellular structure, reproduction via spores, and nutrient absorption.",
+        checks: [
+          ["Made of cells?", true, "Yes — composed of eukaryotic fungal cells."],
+          ["Uses energy?", true, "Yes — absorbs nutrients from decaying wood/soil."],
+          ["Responds to stimuli?", true, "Yes — grows upward away from gravity."],
+          ["Grows & develops?", true, "Yes — develops from microscopic hyphae into a fruiting cap."],
+          ["Reproduces?", true, "Yes — releases millions of reproductive spores."],
+          ["Produces waste / adapts?", true, "Yes — releases gases/chemicals and adapts to forest habitats."]
+        ]
+      },
+      {
+        name: "🤖 Autonomous Rover",
+        living: false,
+        summary: "NON-LIVING — A robot uses battery energy and responds to sensors, but it is built from metal and silicon rather than living cells.",
+        checks: [
+          ["Made of cells?", false, "No — constructed from circuits, wires, and metal."],
+          ["Uses energy?", true, "Yes — powered by solar panels or batteries."],
+          ["Responds to stimuli?", true, "Yes — cameras and sensors detect obstacles."],
+          ["Grows & develops?", false, "No — stays the exact same size unless rebuilt by humans."],
+          ["Reproduces?", false, "No — cannot create baby rovers on its own."],
+          ["Produces waste / adapts?", false, "Emits heat, but adaptations must be programmed by engineers."]
+        ]
+      },
+      {
+        name: "🦠 Pond Euglena",
+        living: true,
+        summary: "LIVING ORGANISM — Even though it is invisible to the naked eye, this single-celled organism performs every life function inside one cell.",
+        checks: [
+          ["Made of cells?", true, "Yes — it is a single, complete cell (unicellular)."],
+          ["Uses energy?", true, "Yes — photosynthesizes in sunlight and absorbs food in the dark."],
+          ["Responds to stimuli?", true, "Yes — uses a red eyespot to swim toward light."],
+          ["Grows & develops?", true, "Yes — grows in size before dividing."],
+          ["Reproduces?", true, "Yes — splits into two daughter cells."],
+          ["Produces waste / adapts?", true, "Yes — expels excess water and wastes through its membrane."]
+        ]
+      }
+    ];
+
+    let activeSpecimen = 0;
+
+    function renderLab() {
+      const btnContainer = document.getElementById('specimenBtns');
+      btnContainer.innerHTML = specimens.map((s, idx) => `
+        <button class="specimen-btn ${idx === activeSpecimen ? 'active' : ''}" onclick="selectSpecimen(${idx})">
+          ${s.name}
+        </button>
+      `).join('');
+
+      const spec = specimens[activeSpecimen];
+      const rows = spec.checks.map(([label, pass, note]) => `
+        <tr>
+          <td><strong>${label}</strong></td>
+          <td class="${pass ? 'status-yes' : 'status-no'}">${pass ? '✔ Yes' : '✘ No'}</td>
+          <td>${note}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('specimenResult').innerHTML = `
+        <table class="checklist-table">
+          <thead>
+            <tr>
+              <th>Characteristic</th>
+              <th>Result</th>
+              <th>Scientific Observation</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="verdict-banner ${spec.living ? 'verdict-living' : 'verdict-nonliving'}">
+          ${spec.summary}
+        </div>
+      `;
+    }
+
+    function selectSpecimen(index) {
+      activeSpecimen = index;
+      renderLab();
+    }
+
+    // 3. Practice Quiz
+    const quizData = [
+      {
+        q: "1. Why is a fast-moving river NOT considered a living organism even though it moves and carries energy?",
+        options: [
+          "Because water does not contain oxygen",
+          "Because it is not made of cells and cannot reproduce biologically",
+          "Because rivers never change over time",
+          "Because living things never move"
+        ],
+        answer: 1,
+        explanation: "To be classified as living, an object must meet ALL six characteristics of life, starting with being composed of one or more cells."
+      },
+      {
+        q: "2. A houseplant placed near a sunny window bends its leaves toward the light. Which characteristic of life does this best demonstrate?",
+        options: [
+          "Producing waste",
+          "Cellular respiration",
+          "Responding to a stimulus",
+          "Asexual reproduction"
+        ],
+        answer: 2,
+        explanation: "Sunlight acts as an external stimulus, and the plant responds by growing toward the light source."
+      },
+      {
+        q: "3. Which statement is true about ALL living organisms on Earth?",
+        options: [
+          "They are all multicellular and visible without a microscope",
+          "They are all made of at least one cell",
+          "They all make their own food using sunlight",
+          "They all breathe using lungs"
+        ],
+        answer: 1,
+        explanation: "Every organism is made of one or more cells—some are unicellular (like bacteria), while others are multicellular (like plants and animals)."
+      },
+      {
+        q: "4. Snowshoe hares turn white in winter and brown in summer to blend in with their surroundings. This trait is an example of:",
+        options: [
+          "An adaptation for survival",
+          "A chemical waste product",
+          "A non-living stimulus",
+          "Cell division"
+        ],
+        answer: 0,
+        explanation: "Adaptations are inherited characteristics that help an organism survive and reproduce in its environment."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="quiz-item" id="q-${qIdx}">
+          <p class="q-text">${item.q}</p>
+          <div class="options">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="feedback" id="fb-${qIdx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkAnswer(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const qDiv = document.getElementById(`q-${qIdx}`);
+      const buttons = qDiv.querySelectorAll('.option-btn');
+      const fb = document.getElementById(`fb-${qIdx}`);
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.style.background = 'rgba(16, 185, 129, 0.15)';
+        fb.style.color = '#6ee7b7';
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        btn.classList.add('incorrect');
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#fca5a5';
+        fb.innerHTML = `<strong>Not quite.</strong> ${item.explanation}`;
+      }
+
+      fb.classList.add('show');
+      document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    function resetQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById('scoreDisplay').textContent = `Score: 0 / ${quizData.length}`;
+      renderQuiz();
+    }
+
+    // 4. Text-to-Speech Narration
+    let speaking = false;
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = document.getElementById('lessonContent').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.98;
+      utterance.onend = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      speaking = true;
+      document.getElementById('ttsPlayBtn').classList.add('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Reading...';
+      document.getElementById('ttsStopBtn').style.display = 'inline-flex';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      document.getElementById('ttsPlayBtn').classList.remove('active');
+      document.getElementById('ttsPlayBtn').textContent = '🔊 Read Lesson Aloud';
+      document.getElementById('ttsStopBtn').style.display = 'none';
+    }
+
+    // Initialize
+    renderLab();
+    renderQuiz();
+  </script>
+</body>
+</html>
