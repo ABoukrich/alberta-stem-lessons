@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra Tiles &amp; Combining Like Terms — Interactive Grade 8 Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#18365b',
+                            dark: '#10243e',
+                            light: '#274d7d'
+                        },
+                        teal: {
+                            DEFAULT: '#007a87',
+                            light: '#e6f4f5',
+                            border: '#0093a3'
+                        },
+                        amber: {
+                            DEFAULT: '#d97706',
+                            light: '#fef3c7',
+                            soft: '#fffbeb'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        math: ['"STIX Two Text"', 'Georgia', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f3f6fa;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        .math-expr {
+            font-family: 'STIX Two Text', Georgia, serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* Sound wave animation for UK Male TTS Coach */
+        .sound-bar {
+            display: inline-block;
+            width: 3px;
+            height: 12px;
+            background-color: #38bdf8;
+            border-radius: 9999px;
+            animation: soundWave 0.8s infinite ease-in-out;
+        }
+        .sound-bar:nth-child(2) { animation-delay: 0.15s; height: 16px; }
+        .sound-bar:nth-child(3) { animation-delay: 0.3s; height: 10px; }
+        .sound-bar:nth-child(4) { animation-delay: 0.45s; height: 14px; }
+
+        @keyframes soundWave {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(1.15); }
+        }
+
+        /* Tactile Algebra Tiles Styling */
+        .alg-tile {
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, opacity 0.3s ease;
+            user-select: none;
+            position: relative;
+        }
+        .alg-tile:hover {
+            transform: translateY(-3px) scale(1.03);
+            z-index: 10;
+        }
+        .alg-tile.selected-for-pair {
+            outline: 3px solid #f59e0b;
+            outline-offset: 2px;
+            transform: scale(1.07);
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
+        }
+
+        /* Zero Pair Slash & Zap Animation */
+        @keyframes zeroZap {
+            0% { transform: scale(1); opacity: 1; }
+            45% { transform: scale(1.12) rotate(3deg); opacity: 0.95; filter: brightness(1.15); }
+            100% { transform: scale(0.2); opacity: 0; }
+        }
+        .tile-zapping {
+            animation: zeroZap 0.65s forwards cubic-bezier(0.55, 0.055, 0.675, 0.19);
+            pointer-events: none;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.75); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .tile-pop-in {
+            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Realistic Classroom Desk Surface */
+        .classroom-desk {
+            background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 55%, #e2e8f0 100%);
+            box-shadow: inset 0 2px 8px rgba(255,255,255,0.9), inset 0 -4px 12px rgba(15, 23, 42, 0.08), 0 8px 20px -6px rgba(24, 54, 91, 0.14);
+        }
+
+        .zero-slash-line {
+            position: absolute;
+            top: 50%;
+            left: -6%;
+            width: 112%;
+            height: 3.5px;
+            background-color: #ea580c;
+            transform: rotate(-22deg);
+            border-radius: 999px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+            pointer-events: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Sticky Section Header & UK Male Voice Coach Bar -->
+    <header class="bg-white border-b-4 border-teal shadow-sm sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="bg-navy text-white font-bold text-lg sm:text-xl px-3.5 py-1 rounded shadow-sm select-none">3</span>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-navy tracking-tight font-math">Algebra Tiles &amp; Combining Like Terms</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 hidden sm:block">Grade 8 Visual Guide &bull; Geometric Shapes, Zero Pairs &amp; Simplifying</p>
+                </div>
+            </div>
+            <nav class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium">
+                <a href="#tile-key" class="px-2.5 py-1.5 rounded-lg bg-sky-50 text-navy hover:bg-navy hover:text-white transition">1. Tile Key &amp; Zero Pairs</a>
+                <a href="#desk-lab" class="px-2.5 py-1.5 rounded-lg bg-teal-light text-teal hover:bg-teal hover:text-white transition">2. Desk Mat Lab</a>
+                <a href="#practice-arena" class="px-2.5 py-1.5 rounded-lg bg-amber-light text-amber-800 hover:bg-amber hover:text-white transition">3. Practice Challenge</a>
+            </nav>
+        </div>
+
+        <!-- UK MALE VOICE AUDIO COACH BAR -->
+        <div class="bg-navy-dark text-white border-t border-white/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 bg-sky-500/20 border border-sky-400/40 text-sky-200 px-2.5 py-1 rounded-full font-semibold shrink-0">
+                        <span>🇬🇧</span>
+                        <span>UK Math Coach</span>
+                    </span>
+                    <div id="ttsWaveIndicator" class="hidden items-center gap-0.5 h-4 px-1 shrink-0" aria-hidden="true">
+                        <span class="sound-bar"></span>
+                        <span class="sound-bar"></span>
+                        <span class="sound-bar"></span>
+                        <span class="sound-bar"></span>
+                    </div>
+                    <span id="ttsStatusLabel" class="text-slate-300 truncate max-w-[200px] sm:max-w-md">
+                        Click any 🔊 Listen button to hear clear Grade 8 explanations
+                    </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="ttsReadBigIdeaBtn" class="px-2.5 py-1 rounded-lg bg-teal hover:bg-teal-border text-white font-semibold transition cursor-pointer flex items-center gap-1">
+                        <span>🔊 Read Big Idea</span>
+                    </button>
+
+                    <button type="button" id="ttsPauseResumeBtn" class="hidden px-2.5 py-1 rounded-lg bg-amber hover:bg-amber-600 text-white font-semibold transition cursor-pointer">
+                        ⏸ Pause
+                    </button>
+                    <button type="button" id="ttsStopBtn" class="hidden px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold transition cursor-pointer">
+                        ⏹ Stop
+                    </button>
+
+                    <label class="inline-flex items-center gap-1 bg-white/10 px-2 py-1 rounded-lg">
+                        <span class="text-slate-300 hidden sm:inline">Speed:</span>
+                        <select id="ttsSpeedSelect" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
+                            <option value="0.85" class="text-slate-900">0.85x (Slow)</option>
+                            <option value="1" selected class="text-slate-900">1.0x (Normal)</option>
+                            <option value="1.15" class="text-slate-900">1.15x (Fast)</option>
+                        </select>
+                    </label>
+
+                    <select id="ttsVoiceSelect" aria-label="Select UK Male Voice" class="bg-white/10 text-sky-200 font-medium px-2 py-1 rounded-lg max-w-[155px] sm:max-w-[210px] truncate focus:outline-none cursor-pointer">
+                        <option value="" class="text-slate-900">Loading UK Male Voice...</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 space-y-10 flex-grow">
+
+        <!-- SECTION 1: ALGEBRA TILE KEY & THE ZERO PRINCIPLE -->
+        <section id="tile-key" class="bg-white rounded-2xl border-2 border-navy/25 shadow-md overflow-hidden">
+            <div class="bg-navy text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-math text-lg sm:text-xl font-bold tracking-wide">Algebra Tile Key &amp; The Zero Principle</h2>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="colorThemeToggleBtn" class="text-xs bg-sky-500/25 hover:bg-sky-500/40 border border-sky-300/40 text-sky-100 px-3 py-1.5 rounded-full font-semibold transition cursor-pointer">
+                        🎨 Style: Textbook Shaded vs. White
+                    </button>
+                    <button type="button" id="listenTileKeyIntroBtn" class="text-xs bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full font-semibold transition cursor-pointer flex items-center gap-1">
+                        <span>🔊 Listen</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-6">
+                <!-- Grade 8 Friendly Analogy Intro -->
+                <div class="bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center gap-4">
+                    <div class="text-4xl sm:text-5xl bg-white p-3.5 rounded-2xl shadow-xs border border-sky-100 select-none">
+                        🧱
+                    </div>
+                    <div class="space-y-1.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                        <h3 class="font-bold text-navy text-base sm:text-lg">
+                            Think of Algebra Tiles as <span class="text-teal">"Math LEGOs"</span>!
+                        </h3>
+                        <p>
+                            Algebra tiles show algebra using real geometric shapes and area!
+                            <strong class="text-navy">Shaded / Colored tiles</strong> represent <strong class="text-teal">positive (+)</strong> amounts, while <strong class="text-rose-700">White / Unshaded tiles (with red outlines)</strong> represent <strong class="text-rose-700">negative (&minus;)</strong> amounts.
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            💡 <strong>The Zero Principle:</strong> Whenever you put <strong>1 positive tile</strong> and <strong>1 negative tile</strong> of the <em>exact same shape</em> together, they cancel each other out to make <strong>0</strong>!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Algebra Tile Key & Zero Principle Table -->
+                <div class="overflow-x-auto rounded-xl border-2 border-navy/30 shadow-xs">
+                    <table class="w-full text-left border-collapse min-w-[680px]">
+                        <thead>
+                            <tr class="bg-slate-200/80 text-navy font-math text-sm sm:text-base border-b-2 border-navy/30">
+                                <th class="py-3 px-4 border-r border-slate-300">Tile Shape</th>
+                                <th class="py-3 px-4 border-r border-slate-300 text-center">Dimensions</th>
+                                <th class="py-3 px-4 border-r border-slate-300 text-center">Positive (+)</th>
+                                <th class="py-3 px-4 border-r border-slate-300 text-center">Negative (&minus;)</th>
+                                <th class="py-3 px-4 text-center">Zero Pair (<span class="math-expr">= 0</span>) &mdash; <span class="font-sans text-xs font-semibold text-teal">Click to Test!</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tileKeyTableBody" class="divide-y divide-slate-300 text-sm sm:text-base">
+                            <!-- Populated by JavaScript so color themes & Zero Pair animations work interactively -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Interactive Zero Principle Live Callout Box -->
+                <div id="zeroPrincipleFeedback" class="bg-amber-soft border border-amber/40 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-800">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">⚡</span>
+                        <span id="zeroPrincipleMsg">
+                            Click any <strong>Zero Pair</strong> in the last column of the table above to watch a positive and negative tile cancel out to <strong>0</strong>!
+                        </span>
+                    </div>
+                    <button type="button" id="resetTableZapsBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-amber/40 text-amber-900 hover:bg-amber-100 transition cursor-pointer">
+                        ↺ Restore Zero Pairs
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CONNECTING CONCRETE CLASSROOM TILES TO SYMBOLS (VIRTUAL DESK MAT LAB) -->
+        <section id="desk-lab" class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-math text-xl sm:text-2xl font-bold text-teal tracking-tight">
+                    Connecting Concrete Classroom Tiles to Symbols
+                </h2>
+                <button type="button" id="listenDeskExplanationBtn" class="text-xs bg-navy hover:bg-navy-light text-white px-3.5 py-1.5 rounded-full font-semibold transition cursor-pointer flex items-center gap-1.5 shadow-xs">
+                    <span>🔊 Listen to Desk Model Lesson</span>
+                </button>
+            </div>
+
+            <!-- Two-Column Layout: Virtual Classroom Desk Mat (Left) + Reading the Desk Model & Controls (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- LEFT 7 COLUMNS: INTERACTIVE CLASSROOM DESK MAT -->
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="classroom-desk rounded-3xl border-4 border-slate-300 p-4 sm:p-6 relative">
+                        <!-- Desk Top Label & Quick Action Buttons -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b border-slate-300/80">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold uppercase tracking-wider bg-navy text-white px-2.5 py-1 rounded-md">
+                                    Classroom Desk Mat
+                                </span>
+                                <span id="deskPairHint" class="text-xs text-slate-600 hidden sm:inline">
+                                    Tip: Click a tile to remove it, or click a <strong>+</strong> then a <strong>&minus;</strong> tile to make a Zero Pair!
+                                </span>
+                            </div>
+                            <button type="button" id="zapAllZeroPairsBtn" class="px-3.5 py-1.5 rounded-xl bg-amber hover:bg-amber-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                                <span>✨ Zap Zero Pairs &amp; Combine</span>
+                            </button>
+                        </div>
+
+                        <!-- Three Distinct Rows on the Desk Mat (Matching the Photo!) -->
+                        <div class="space-y-4">
+                            <!-- TOP ROW: x² Large Squares -->
+                            <div class="bg-white/75 rounded-2xl border border-slate-300/90 p-3 min-h-[112px] flex flex-col justify-between">
+                                <div class="flex items-center justify-between text-xs mb-2">
+                                    <span class="font-bold text-navy uppercase tracking-wider">Top Row: Large Squares (<span class="math-expr lowercase">x<sup>2</sup></span>)</span>
+                                    <span id="rowX2CountBadge" class="font-mono font-bold text-navy bg-sky-100 px-2 py-0.5 rounded">+2x²</span>
+                                </div>
+                                <div id="deskRowX2" class="flex flex-wrap items-center justify-center gap-3 py-1 min-h-[68px]">
+                                    <!-- Large Square tiles rendered here -->
+                                </div>
+                            </div>
+
+                            <!-- MIDDLE ROW: x Rods -->
+                            <div class="bg-white/75 rounded-2xl border border-slate-300/90 p-3 min-h-[104px] flex flex-col justify-between">
+                                <div class="flex items-center justify-between text-xs mb-2">
+                                    <span class="font-bold text-teal uppercase tracking-wider">Middle Row: Rectangles / Rods (<span class="math-expr lowercase">x</span>)</span>
+                                    <span id="rowXCountBadge" class="font-mono font-bold text-teal bg-teal-light px-2 py-0.5 rounded">+3x</span>
+                                </div>
+                                <div id="deskRowX" class="flex flex-wrap items-center justify-center gap-3 py-1 min-h-[64px]">
+                                    <!-- Rod tiles rendered here -->
+                                </div>
+                            </div>
+
+                            <!-- BOTTOM ROW: 1 Small Squares -->
+                            <div class="bg-white/75 rounded-2xl border border-slate-300/90 p-3 min-h-[84px] flex flex-col justify-between">
+                                <div class="flex items-center justify-between text-xs mb-2">
+                                    <span class="font-bold text-amber-800 uppercase tracking-wider">Bottom Row: Small Unit Squares (<span class="math-expr">1</span>)</span>
+                                    <span id="row1CountBadge" class="font-mono font-bold text-amber-900 bg-amber-light px-2 py-0.5 rounded">+4</span>
+                                </div>
+                                <div id="deskRow1" class="flex flex-wrap items-center justify-center gap-2.5 py-1 min-h-[44px]">
+                                    <!-- Small Square tiles rendered here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Status / Toast inside the Desk -->
+                        <div id="deskLiveToast" class="mt-3 text-center text-xs sm:text-sm font-medium text-navy bg-white/90 border border-slate-200 rounded-xl py-2 px-3">
+                            Currently showing the textbook desk photo: <strong class="math-expr text-base">2x<sup>2</sup> + 3x + 4</strong>
+                        </div>
+                    </div>
+
+                    <!-- Caption Directly Under Desk (Matching Textbook Figure Caption) -->
+                    <div class="text-center font-math text-sm sm:text-base font-bold text-navy">
+                        Classroom Algebra Tile Model: <span id="deskCaptionExpr" class="text-teal text-lg">2x<sup>2</sup> + 3x + 4</span>
+                    </div>
+
+                    <!-- Interactive Tile Tray (Add Tiles & Load Presets) -->
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 p-4 shadow-xs space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                ➕ Click to Add Tiles onto the Desk:
+                            </span>
+                            <button type="button" id="clearDeskBtn" class="text-xs text-rose-600 hover:underline font-semibold cursor-pointer">
+                                Clear Desk
+                            </button>
+                        </div>
+
+                        <!-- 6 Tile Spawner Buttons -->
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                            <button type="button" data-add-type="x2" data-add-sign="1" class="add-tile-btn py-2 px-2 rounded-xl border-2 border-blue-600 bg-blue-600 text-white font-math font-bold text-sm hover:bg-blue-700 transition cursor-pointer shadow-xs">
+                                +x<sup>2</sup>
+                            </button>
+                            <button type="button" data-add-type="x2" data-add-sign="-1" class="add-tile-btn py-2 px-2 rounded-xl border-2 border-red-600 bg-white text-red-600 font-math font-bold text-sm hover:bg-red-50 transition cursor-pointer shadow-xs">
+                                &minus;x<sup>2</sup>
+                            </button>
+                            <button type="button" data-add-type="x" data-add-sign="1" class="add-tile-btn py-2 px-2 rounded-xl border-2 border-emerald-700 bg-emerald-600 text-white font-math font-bold text-sm hover:bg-emerald-700 transition cursor-pointer shadow-xs">
+                                +x
+                            </button>
+                            <button type="button" data-add-type="x" data-add-sign="-1" class="add-tile-btn py-2 px-2 rounded-xl border-2 border-red-600 bg-white text-red-600 font-math font-bold text-sm hover:bg-red-50 transition cursor-pointer shadow-xs">
+                                &minus;x
+                            </button>
+                            <button type="button" data-add-type="1" data-add-sign="1" class="add-tile-btn py-2 px-2 rounded-xl border-2 border-amber-500 bg-amber-400 text-slate-900 font-math font-bold text-sm hover:bg-amber-500 transition cursor-pointer shadow-xs">
+                                +1
+                            </button>
+                            <button type="button" data-add-type="1" data-add-sign="-1" class="add-tile-btn py-2 px-2 rounded-xl border-2 border-red-600 bg-white text-red-600 font-math font-bold text-sm hover:bg-red-50 transition cursor-pointer shadow-xs">
+                                &minus;1
+                            </button>
+                        </div>
+
+                        <!-- Preset Desk Scenarios -->
+                        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+                            <span class="text-xs font-semibold text-slate-400 mr-1">Load Example:</span>
+                            <button type="button" data-preset="desk-photo" class="desk-preset-btn text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-navy text-white cursor-pointer">
+                                Textbook Photo (2x² + 3x + 4)
+                            </button>
+                            <button type="button" data-preset="zero-cleanup" class="desk-preset-btn text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy cursor-pointer">
+                                Zero Pair Cleanup
+                            </button>
+                            <button type="button" data-preset="negative-mix" class="desk-preset-btn text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy cursor-pointer">
+                                Mixed Positives &amp; Negatives
+                            </button>
+                            <button type="button" data-preset="all-cancel" class="desk-preset-btn text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy cursor-pointer">
+                                Complete Zero-Out!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT 5 COLUMNS: "READING THE DESK MODEL" CALLOUT CARD & GRADE 8 EXPLANATION -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Orange-Header Textbook Box: Reading the Desk Model -->
+                    <div class="bg-amber-soft rounded-2xl border-2 border-amber shadow-md overflow-hidden">
+                        <div class="bg-amber text-white px-5 py-3 flex items-center justify-between">
+                            <h3 class="font-math text-lg font-bold tracking-wide">Reading the Desk Model</h3>
+                            <button type="button" id="listenReadingBoxBtn" class="text-xs bg-white/20 hover:bg-white/30 text-white px-2.5 py-1 rounded-full font-semibold transition cursor-pointer">
+                                🔊 Read Box
+                            </button>
+                        </div>
+
+                        <div class="p-5 space-y-4 text-sm sm:text-base text-slate-800 leading-relaxed">
+                            <p>Look at the three rows of plastic tiles on the classroom desk:</p>
+
+                            <ul class="space-y-2.5 pl-1">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-700 font-bold">&bull;</span>
+                                    <span><strong>Top Row:</strong> 2 large squares &rarr; <strong class="math-expr text-navy text-lg">+2x<sup>2</sup></strong></span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-700 font-bold">&bull;</span>
+                                    <span><strong>Middle Row:</strong> 3 rods &rarr; <strong class="math-expr text-teal text-lg">+3x</strong></span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-700 font-bold">&bull;</span>
+                                    <span><strong>Bottom Row:</strong> 4 small squares &rarr; <strong class="math-expr text-amber-900 text-lg">+4</strong></span>
+                                </li>
+                            </ul>
+
+                            <div class="bg-white/90 rounded-xl p-3.5 border border-amber/40 text-sm space-y-2">
+                                <p>
+                                    Because all three shapes have <strong>different dimensions</strong>, <strong>none of these tiles can be merged into one term</strong>.
+                                </p>
+                                <p class="font-semibold text-navy">
+                                    The simplified polynomial is <span class="math-expr text-lg text-teal">2x<sup>2</sup> + 3x + 4</span>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grade 8 "Why Can't We Merge Them?" Analogy Card -->
+                    <div class="bg-white rounded-2xl border-2 border-teal/30 p-5 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-teal text-white px-2.5 py-1 rounded-full">
+                                Grade 8 Golden Rule
+                            </span>
+                            <button type="button" id="listenGoldenRuleBtn" class="text-xs bg-teal-light hover:bg-teal hover:text-white text-teal px-2.5 py-1 rounded-full font-semibold transition cursor-pointer">
+                                🔊 Listen
+                            </button>
+                        </div>
+                        <h4 class="font-bold text-navy text-base sm:text-lg">
+                            Why can't <span class="math-expr">2x<sup>2</sup> + 3x + 4</span> equal <span class="math-expr">9x<sup>3</sup></span>?
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Only tiles with the <strong>exact same shape and size</strong> are <strong>Like Terms</strong>!
+                        </p>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                            <div>🍕 <strong>2 Large Squares (<span class="math-expr">2x<sup>2</sup></span>)</strong> = 2 whole pizzas</div>
+                            <div>🥖 <strong>3 Skinny Rods (<span class="math-expr">3x</span>)</strong> = 3 breadsticks</div>
+                            <div>🧆 <strong>4 Tiny Squares (<span class="math-expr">4</span>)</strong> = 4 meatballs</div>
+                            <p class="pt-1 text-navy font-semibold">
+                                You wouldn't say you have "9 pizza-breadstick-meatballs"! You keep each shape separate: <span class="math-expr">2x<sup>2</sup> + 3x + 4</span>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE PRACTICE ARENA ("SIMPLIFY THE DESK MODEL") -->
+        <section id="practice-arena" class="bg-white rounded-2xl border-2 border-navy/25 shadow-md overflow-hidden">
+            <div class="bg-navy text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <h2 class="font-math text-lg sm:text-xl font-bold tracking-wide">Grade 8 Practice Arena: Read &amp; Simplify the Tiles</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                    <span class="bg-white/15 px-3 py-1 rounded-full font-semibold">
+                        Score: <span id="quizScore" class="text-amber-300 font-bold">0</span> / <span id="quizTotal">0</span>
+                    </span>
+                    <span class="bg-amber px-3 py-1 rounded-full font-bold">
+                        Streak: <span id="quizStreak">0</span> 🔥
+                    </span>
+                    <button type="button" id="shuffleQuizBtn" class="bg-sky-500/25 hover:bg-sky-500/40 border border-sky-300/40 text-sky-100 px-3 py-1 rounded-full font-semibold transition cursor-pointer" title="Shuffle and restart all 15 questions">
+                        🔀 Shuffle (15)
+                    </button>
+                </div>
+            </div>
+
+            <div id="quizBodyContainer" class="p-5 sm:p-7 space-y-6">
+                <!-- Progress Bar -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+                        <span>Progress through all <span id="quizBankSize">15</span> Grade 8 Challenges</span>
+                        <span id="quizProgressPercent">0% Complete</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="quizProgressBar" class="h-full bg-teal transition-all duration-300 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Question Header & Tile Display -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider bg-teal-light text-teal px-3 py-1 rounded-full">
+                                Challenge <span id="quizNumLabel">1</span> of <span id="quizTotalInSet">15</span>
+                            </span>
+                            <span id="quizTopicTag" class="text-xs font-semibold bg-navy/10 text-navy px-2.5 py-1 rounded-full">
+                                Reading Desk Tiles
+                            </span>
+                        </div>
+                        <button type="button" id="speakQuizBtn" class="text-xs bg-white hover:bg-navy hover:text-white text-navy border border-slate-300 px-3 py-1 rounded-full font-semibold transition cursor-pointer">
+                            🔊 Read Challenge Aloud
+                        </button>
+                    </div>
+
+                    <p id="quizPromptText" class="text-sm sm:text-base font-medium text-slate-700 text-center">
+                        Look at the algebra tiles below. Remember to cancel out any <strong>Zero Pairs</strong> first, then choose the simplified polynomial!
+                    </p>
+
+                    <!-- Visual Tile Box for the Quiz Question -->
+                    <div id="quizTileStage" class="classroom-desk rounded-2xl border-2 border-slate-300 p-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4 min-h-[120px]">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- 4 Multiple Choice Option Cards -->
+                <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Feedback & Next Question Bar -->
+                <div id="quizFeedbackBox" class="hidden rounded-xl p-4 border-2 text-sm sm:text-base"></div>
+
+                <div class="flex justify-end">
+                    <button type="button" id="nextQuizBtn" class="hidden px-6 py-2.5 bg-navy hover:bg-navy-light text-white font-bold rounded-xl shadow-sm transition cursor-pointer">
+                        Next Tile Challenge &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Completion Summary Screen (Shown after answering all 15 questions) -->
+            <div id="quizSummaryScreen" class="hidden p-6 sm:p-10 text-center space-y-5 bg-amber-soft/50">
+                <div class="text-5xl">🏆</div>
+                <h3 class="font-math text-2xl sm:text-3xl font-bold text-navy">Practice Arena Complete!</h3>
+                <p id="quizSummaryMessage" class="text-slate-700 text-base sm:text-lg max-w-xl mx-auto">
+                    You completed all 15 Algebra Tile &amp; Combining Like Terms challenges!
+                </p>
+                <div class="inline-flex items-center gap-4 bg-white border-2 border-teal/30 rounded-2xl px-6 py-4 shadow-xs">
+                    <div>
+                        <div class="text-xs font-bold uppercase text-slate-400">Final Score</div>
+                        <div id="summaryFinalScore" class="text-2xl font-extrabold text-teal">0 / 15</div>
+                    </div>
+                    <div class="h-10 w-px bg-slate-200"></div>
+                    <div>
+                        <div class="text-xs font-bold uppercase text-slate-400">Accuracy</div>
+                        <div id="summaryAccuracy" class="text-2xl font-extrabold text-navy">0%</div>
+                    </div>
+                </div>
+                <div class="pt-2 flex flex-wrap justify-center gap-3">
+                    <button type="button" id="restartQuizBtn" class="px-6 py-3 bg-navy hover:bg-navy-light text-white font-bold rounded-xl shadow-sm transition cursor-pointer">
+                        🔄 Practice All 15 Again
+                    </button>
+                    <button type="button" id="shuffleRestartQuizBtn" class="px-6 py-3 bg-teal hover:bg-teal-border text-white font-bold rounded-xl shadow-sm transition cursor-pointer">
+                        🔀 Shuffle &amp; Play Again
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Section 3: Algebra Tiles &amp; Combining Like Terms &bull; Interactive Grade 8 Lesson</span>
+            <span>Remember: <strong>Same Shape = Like Terms</strong> &bull; <strong>1 Positive + 1 Negative = 0 (Zero Pair)</strong></span>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. UK MALE VOICE TEXT-TO-SPEECH (TTS) ENGINE
+         * Prioritizes en-GB British Male voices (Google UK English Male, Daniel, Oliver,
+         * Arthur, Ryan) and converts algebraic math symbols into natural speech.
+         * ============================================================================
+         */
+        const ttsCoach = {
+            synth: window.speechSynthesis || null,
+            voices: [],
+            selectedVoice: null,
+            rate: 1.0,
+
+            init() {
+                if (!this.synth) {
+                    document.getElementById('ttsStatusLabel').textContent = 'Speech synthesis unavailable in this browser';
+                    return;
+                }
+
+                const loadVoices = () => {
+                    this.voices = this.synth.getVoices();
+                    this.populateVoiceDropdown();
+                };
+
+                loadVoices();
+                if (this.synth.onvoiceschanged !== undefined) {
+                    this.synth.onvoiceschanged = loadVoices;
+                }
+
+                document.getElementById('ttsReadBigIdeaBtn').addEventListener('click', () => {
+                    this.speak(
+                        "Welcome to Section 3: Algebra Tiles and Combining Like Terms! Think of algebra tiles like Math LEGOs. Shaded or colored tiles show positive amounts, while white unshaded tiles with red outlines show negative amounts. Whenever you put one positive tile and one negative tile of the exact same shape together, they form a Zero Pair and cancel out to zero!",
+                        "Reading Big Idea..."
+                    );
+                });
+
+                document.getElementById('ttsPauseResumeBtn').addEventListener('click', () => {
+                    if (!this.synth) return;
+                    if (this.synth.paused) {
+                        this.synth.resume();
+                        document.getElementById('ttsPauseResumeBtn').textContent = '⏸ Pause';
+                        document.getElementById('ttsWaveIndicator').classList.replace('hidden', 'inline-flex');
+                    } else if (this.synth.speaking) {
+                        this.synth.pause();
+                        document.getElementById('ttsPauseResumeBtn').textContent = '▶ Resume';
+                        document.getElementById('ttsWaveIndicator').classList.replace('inline-flex', 'hidden');
+                    }
+                });
+
+                document.getElementById('ttsStopBtn').addEventListener('click', () => this.stop());
+
+                document.getElementById('ttsSpeedSelect').addEventListener('change', (e) => {
+                    this.rate = parseFloat(e.target.value) || 1.0;
+                });
+
+                document.getElementById('ttsVoiceSelect').addEventListener('change', (e) => {
+                    this.selectedVoice = this.voices.find(v => v.name === e.target.value) || null;
+                });
+            },
+
+            scoreUKMale(voice) {
+                const name = voice.name.toLowerCase();
+                const lang = (voice.lang || '').toLowerCase();
+                let score = 0;
+
+                if (lang.includes('en-gb') || lang.includes('en_gb')) score += 100;
+                else if (name.includes('uk') || name.includes('british') || name.includes('england')) score += 90;
+                else if (lang.startsWith('en')) score += 20;
+
+                const ukMaleNames = ['uk english male', 'daniel', 'oliver', 'arthur', 'george', 'ryan', 'alfie', 'thomas', 'male'];
+                for (let i = 0; i < ukMaleNames.length; i++) {
+                    if (name.includes(ukMaleNames[i])) {
+                        score += (65 - i * 4);
+                        break;
+                    }
+                }
+
+                const femaleNames = ['female', 'kate', 'serena', 'martha', 'libby', 'sonia', 'hazel', 'susan', 'samantha', 'victoria'];
+                if (femaleNames.some(f => name.includes(f))) score -= 50;
+
+                return score;
+            },
+
+            populateVoiceDropdown() {
+                const select = document.getElementById('ttsVoiceSelect');
+                if (!this.voices || !this.voices.length) return;
+
+                const sorted = [...this.voices].sort((a, b) => this.scoreUKMale(b) - this.scoreUKMale(a));
+                this.selectedVoice = sorted[0];
+
+                select.innerHTML = '';
+                sorted.forEach(voice => {
+                    const opt = document.createElement('option');
+                    opt.value = voice.name;
+                    opt.className = 'text-slate-900';
+                    const isUK = (voice.lang || '').toLowerCase().includes('gb') || voice.name.toLowerCase().includes('uk');
+                    opt.textContent = `${isUK ? '🇬🇧 ' : ''}${voice.name} (${voice.lang})`;
+                    if (voice.name === this.selectedVoice.name) opt.selected = true;
+                    select.appendChild(opt);
+                });
+            },
+
+            mathToSpoken(raw) {
+                if (!raw) return '';
+                return raw
+                    .replace(/&minus;|−|–/g, ' minus ')
+                    .replace(/\+/g, ' plus ')
+                    .replace(/&rarr;|→/g, ' gives us ')
+                    .replace(/=/g, ' equals ')
+                    .replace(/\^2|²/g, ' squared ')
+                    .replace(/\^3|³/g, ' cubed ')
+                    .replace(/(\d)([a-zA-Z])/g, '$1 $2')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            },
+
+            speak(text, statusTitle = 'UK Math Coach speaking...') {
+                if (!this.synth) return;
+                this.stop();
+
+                const spoken = this.mathToSpoken(text);
+                if (!spoken) return;
+
+                const utter = new SpeechSynthesisUtterance(spoken);
+                if (this.selectedVoice) utter.voice = this.selectedVoice;
+                utter.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'en-GB';
+                utter.rate = this.rate;
+                utter.pitch = 0.95;
+
+                utter.onstart = () => {
+                    document.getElementById('ttsStatusLabel').textContent = statusTitle;
+                    document.getElementById('ttsWaveIndicator').classList.replace('hidden', 'inline-flex');
+                    document.getElementById('ttsPauseResumeBtn').classList.remove('hidden');
+                    document.getElementById('ttsPauseResumeBtn').textContent = '⏸ Pause';
+                    document.getElementById('ttsStopBtn').classList.remove('hidden');
+                };
+
+                const reset = () => {
+                    document.getElementById('ttsStatusLabel').textContent = 'Ready to read any box aloud';
+                    document.getElementById('ttsWaveIndicator').classList.replace('inline-flex', 'hidden');
+                    document.getElementById('ttsPauseResumeBtn').classList.add('hidden');
+                    document.getElementById('ttsStopBtn').classList.add('hidden');
+                };
+
+                utter.onend = reset;
+                utter.onerror = reset;
+                this.synth.speak(utter);
+            },
+
+            stop() {
+                if (!this.synth) return;
+                this.synth.cancel();
+                document.getElementById('ttsStatusLabel').textContent = 'Ready to read any box aloud';
+                document.getElementById('ttsWaveIndicator').classList.replace('inline-flex', 'hidden');
+                document.getElementById('ttsPauseResumeBtn').classList.add('hidden');
+                document.getElementById('ttsStopBtn').classList.add('hidden');
+            }
+        };
+
+        /**
+         * ============================================================================
+         * 2. PROPORTIONAL ALGEBRA TILE RENDERER
+         * Renders Large Square (x by x), Rectangle/Rod (x by 1), and Small Square (1 by 1)
+         * in either Textbook Mode (Shaded vs. White/Red-outline) or Plastic Classroom Mode
+         * (Blue, Red, Yellow) to match both parts of the reference image!
+         * ============================================================================
+         */
+        let colorMode = 'textbook'; // 'textbook' (Blue/Green/Gold shaded vs White) | 'plastic' (Blue x², Red x, Yellow 1 like desk photo)
+
+        function createTileElement(type, sign, options = {}) {
+            const { sizeScale = 1, showLabel = true, interactive = false, tileId = null } = options;
+            const el = document.createElement('div');
+            if (tileId !== null) el.dataset.tileId = tileId;
+
+            // Proportional dimensions:
+            // Large Square = 64x64px, Rod = 18x64px, Small Square = 20x20px
+            let widthPx, heightPx, labelHTML;
+            if (type === 'x2') {
+                widthPx = Math.round(62 * sizeScale);
+                heightPx = Math.round(62 * sizeScale);
+                labelHTML = sign > 0 ? '+x<sup>2</sup>' : '&minus;x<sup>2</sup>';
+            } else if (type === 'x') {
+                widthPx = Math.round(20 * sizeScale);
+                heightPx = Math.round(62 * sizeScale);
+                labelHTML = sign > 0 ? '+x' : '&minus;x';
+            } else {
+                widthPx = Math.round(22 * sizeScale);
+                heightPx = Math.round(22 * sizeScale);
+                labelHTML = sign > 0 ? '+1' : '&minus;1';
+            }
+
+            el.style.width = `${widthPx}px`;
+            el.style.height = `${heightPx}px`;
+
+            // Color styling based on mode & positive/negative sign
+            let styleClasses = 'alg-tile rounded-md flex items-center justify-center font-math font-bold select-none shadow-xs ';
+            if (interactive) styleClasses += 'cursor-pointer tile-pop-in ';
+
+            if (sign > 0) {
+                // Shaded / Colored Positive Tiles
+                if (type === 'x2') {
+                    styleClasses += 'bg-blue-600 border-2 border-blue-900 text-white';
+                } else if (type === 'x') {
+                    styleClasses += colorMode === 'plastic'
+                        ? 'bg-red-600 border-2 border-red-900 text-white'
+                        : 'bg-emerald-600 border-2 border-emerald-950 text-white';
+                } else {
+                    styleClasses += 'bg-amber-400 border-2 border-amber-700 text-slate-900';
+                }
+            } else {
+                // White / Unshaded Negative Tiles with Red Outline & Text
+                styleClasses += 'bg-white border-2 border-red-600 text-red-600';
+            }
+
+            el.className = styleClasses;
+            if (showLabel) {
+                const fontSize = type === 'x2' ? 'text-sm' : (type === 'x' ? 'text-[11px]' : 'text-[10px]');
+                el.innerHTML = `<span class="${fontSize} leading-none">${labelHTML}</span>`;
+            }
+
+            return el;
+        }
+
+        /**
+         * ============================================================================
+         * 3. SECTION 1: ALGEBRA TILE KEY & ZERO PRINCIPLE TABLE
+         * ============================================================================
+         */
+        const TILE_KEY_ROWS = [
+            {
+                type: 'x2',
+                name: 'Large Square',
+                dims: 'x by x',
+                posText: '+x²',
+                negText: '−x²',
+                speech: 'Large Square, with dimensions x by x. The shaded blue square represents positive x squared. The white square with a red border represents negative x squared. Together, one positive x squared and one negative x squared make a Zero Pair equal to zero!'
+            },
+            {
+                type: 'x',
+                name: 'Rectangle (Rod)',
+                dims: 'x by 1',
+                posText: '+x',
+                negText: '−x',
+                speech: 'Rectangle, or Rod, with dimensions x by 1. The shaded rod represents positive x. The white rod with a red border represents negative x. Together, one positive x and one negative x make a Zero Pair equal to zero!'
+            },
+            {
+                type: '1',
+                name: 'Small Square',
+                dims: '1 by 1',
+                posText: '+1',
+                negText: '−1',
+                speech: 'Small Square, with dimensions 1 by 1. The shaded small square represents positive 1. The white small square with a red border represents negative 1. Together, positive 1 and negative 1 make a Zero Pair equal to zero!'
+            }
+        ];
+
+        function renderTileKeyTable() {
+            const tbody = document.getElementById('tileKeyTableBody');
+            tbody.innerHTML = '';
+
+            TILE_KEY_ROWS.forEach((row) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition';
+
+                // Col 1: Tile Shape + Listen button
+                const tdShape = document.createElement('td');
+                tdShape.className = 'py-3.5 px-4 border-r border-slate-300 font-bold text-navy';
+                tdShape.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span>${row.name}</span>
+                        <button type="button" class="row-listen-btn text-xs bg-sky-50 hover:bg-navy hover:text-white text-navy border border-sky-200 px-2 py-0.5 rounded-full font-semibold cursor-pointer">
+                            🔊
+                        </button>
+                    </div>
+                `;
+                tdShape.querySelector('.row-listen-btn').addEventListener('click', () => {
+                    ttsCoach.speak(row.speech, `${row.name} Tile`);
+                });
+
+                // Col 2: Dimensions
+                const tdDims = document.createElement('td');
+                tdDims.className = 'py-3.5 px-4 border-r border-slate-300 text-center math-expr text-slate-700 font-medium';
+                tdDims.innerHTML = row.dims.replace(/x/g, '<i>x</i>');
+
+                // Col 3: Positive (+)
+                const tdPos = document.createElement('td');
+                tdPos.className = 'py-3.5 px-4 border-r border-slate-300';
+                const posWrap = document.createElement('div');
+                posWrap.className = 'flex justify-center items-center';
+                posWrap.appendChild(createTileElement(row.type, 1, { sizeScale: 0.9 }));
+                tdPos.appendChild(posWrap);
+
+                // Col 4: Negative (-)
+                const tdNeg = document.createElement('td');
+                tdNeg.className = 'py-3.5 px-4 border-r border-slate-300';
+                const negWrap = document.createElement('div');
+                negWrap.className = 'flex justify-center items-center';
+                negWrap.appendChild(createTileElement(row.type, -1, { sizeScale: 0.9 }));
+                tdNeg.appendChild(negWrap);
+
+                // Col 5: Interactive Zero Pair (= 0)
+                const tdZero = document.createElement('td');
+                tdZero.className = 'py-3.5 px-4';
+                const zeroBtn = document.createElement('button');
+                zeroBtn.type = 'button';
+                zeroBtn.className = 'mx-auto flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl border border-transparent hover:border-amber hover:bg-amber-soft/70 transition cursor-pointer group';
+                zeroBtn.title = 'Click to test this Zero Pair!';
+
+                const pairVisual = document.createElement('div');
+                pairVisual.className = 'relative flex items-center gap-1';
+                pairVisual.appendChild(createTileElement(row.type, 1, { sizeScale: 0.85 }));
+                pairVisual.appendChild(createTileElement(row.type, -1, { sizeScale: 0.85 }));
+
+                const slash = document.createElement('span');
+                slash.className = 'zero-slash-line opacity-75 group-hover:opacity-100 transition';
+                pairVisual.appendChild(slash);
+
+                const eqText = document.createElement('span');
+                eqText.className = 'math-expr font-bold text-navy text-base ml-1';
+                eqText.textContent = '= 0';
+
+                zeroBtn.appendChild(pairVisual);
+                zeroBtn.appendChild(eqText);
+
+                zeroBtn.addEventListener('click', () => {
+                    pairVisual.classList.add('tile-zapping');
+                    const msg = `Zero Pair Zapped! 1 positive (${row.posText}) + 1 negative (${row.negText}) of the ${row.name} cancel each other out to = 0!`;
+                    document.getElementById('zeroPrincipleMsg').innerHTML = `⚡ <strong>${msg}</strong>`;
+                    ttsCoach.speak(msg, 'Zero Pair Cancelled!');
+                    setTimeout(() => {
+                        pairVisual.classList.remove('tile-zapping');
+                    }, 750);
+                });
+
+                tdZero.appendChild(zeroBtn);
+
+                tr.appendChild(tdShape);
+                tr.appendChild(tdDims);
+                tr.appendChild(tdPos);
+                tr.appendChild(tdNeg);
+                tr.appendChild(tdZero);
+                tbody.appendChild(tr);
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 4. SECTION 2: VIRTUAL CLASSROOM DESK MAT & COMBINING LIKE TERMS LAB
+         * ============================================================================
+         */
+        let deskTiles = [];
+        let nextTileUid = 1;
+        let selectedTileId = null;
+
+        const DESK_PRESETS = {
+            'desk-photo': [
+                { type: 'x2', sign: 1 }, { type: 'x2', sign: 1 },
+                { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: 1 },
+                { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }
+            ],
+            'zero-cleanup': [
+                { type: 'x2', sign: 1 }, { type: 'x2', sign: 1 }, { type: 'x2', sign: 1 },
+                { type: 'x2', sign: -1 }, { type: 'x2', sign: -1 },
+                { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: 1 },
+                { type: 'x', sign: -1 },
+                { type: '1', sign: 1 }, { type: '1', sign: 1 },
+                { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }
+            ],
+            'negative-mix': [
+                { type: 'x2', sign: -1 }, { type: 'x2', sign: -1 },
+                { type: 'x', sign: 1 }, { type: 'x', sign: -1 }, { type: 'x', sign: -1 }, { type: 'x', sign: -1 },
+                { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }
+            ],
+            'all-cancel': [
+                { type: 'x2', sign: 1 }, { type: 'x2', sign: -1 },
+                { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: -1 }, { type: 'x', sign: -1 },
+                { type: '1', sign: 1 }, { type: '1', sign: -1 }
+            ]
+        };
+
+        function loadDeskPreset(presetKey) {
+            const list = DESK_PRESETS[presetKey] || DESK_PRESETS['desk-photo'];
+            deskTiles = list.map(t => ({ id: nextTileUid++, type: t.type, sign: t.sign }));
+            selectedTileId = null;
+            renderDesk();
+        }
+
+        function formatPolynomialFromCounts(cX2, cX, c1) {
+            const parts = [];
+            if (cX2 !== 0) {
+                const abs = Math.abs(cX2);
+                const sign = cX2 < 0 ? '&minus;' : '';
+                parts.push(`${sign}${abs === 1 ? '' : abs}x<sup>2</sup>`);
+            }
+            if (cX !== 0) {
+                const abs = Math.abs(cX);
+                const sign = cX < 0 ? (parts.length ? ' &minus; ' : '&minus;') : (parts.length ? ' + ' : '');
+                parts.push(`${sign}${abs === 1 ? '' : abs}x`);
+            }
+            if (c1 !== 0) {
+                const abs = Math.abs(c1);
+                const sign = c1 < 0 ? (parts.length ? ' &minus; ' : '&minus;') : (parts.length ? ' + ' : '');
+                parts.push(`${sign}${abs}`);
+            }
+            return parts.length > 0 ? parts.join('') : '0';
+        }
+
+        function renderDesk() {
+            const rowX2 = document.getElementById('deskRowX2');
+            const rowX = document.getElementById('deskRowX');
+            const row1 = document.getElementById('deskRow1');
+
+            rowX2.innerHTML = '';
+            rowX.innerHTML = '';
+            row1.innerHTML = '';
+
+            let netX2 = 0, netX = 0, net1 = 0;
+
+            deskTiles.forEach(tile => {
+                if (tile.type === 'x2') netX2 += tile.sign;
+                else if (tile.type === 'x') netX += tile.sign;
+                else net1 += tile.sign;
+
+                const el = createTileElement(tile.type, tile.sign, {
+                    sizeScale: 1,
+                    interactive: true,
+                    tileId: tile.id
+                });
+
+                if (tile.id === selectedTileId) {
+                    el.classList.add('selected-for-pair');
+                }
+
+                // Clicking a tile lets you pair it with an opposite tile of the same shape, or click twice to remove
+                el.addEventListener('click', () => handleTileClick(tile.id));
+
+                if (tile.type === 'x2') rowX2.appendChild(el);
+                else if (tile.type === 'x') rowX.appendChild(el);
+                else row1.appendChild(el);
+            });
+
+            if (rowX2.children.length === 0) {
+                rowX2.innerHTML = '<span class="text-xs text-slate-400 italic">No x² squares on desk</span>';
+            }
+            if (rowX.children.length === 0) {
+                rowX.innerHTML = '<span class="text-xs text-slate-400 italic">No x rods on desk</span>';
+            }
+            if (row1.children.length === 0) {
+                row1.innerHTML = '<span class="text-xs text-slate-400 italic">No 1 unit squares on desk</span>';
+            }
+
+            // Update row badges & simplified expression caption
+            document.getElementById('rowX2CountBadge').textContent = netX2 === 0 ? '0' : `${netX2 > 0 ? '+' : ''}${netX2}x²`;
+            document.getElementById('rowXCountBadge').textContent = netX === 0 ? '0' : `${netX > 0 ? '+' : ''}${netX}x`;
+            document.getElementById('row1CountBadge').textContent = net1 === 0 ? '0' : `${net1 > 0 ? '+' : ''}${net1}`;
+
+            const simplifiedHTML = formatPolynomialFromCounts(netX2, netX, net1);
+            document.getElementById('deskCaptionExpr').innerHTML = simplifiedHTML;
+
+            // Count how many un-zapped zero pairs currently exist on the desk
+            const pairsCount = countAvailableZeroPairs();
+            const toast = document.getElementById('deskLiveToast');
+            if (pairsCount > 0) {
+                toast.innerHTML = `✨ You have <strong>${pairsCount} Zero ${pairsCount === 1 ? 'Pair' : 'Pairs'}</strong> on the desk! Click <strong>"Zap Zero Pairs &amp; Combine"</strong> to simplify to <strong class="math-expr text-teal text-base">${simplifiedHTML}</strong>.`;
+            } else {
+                toast.innerHTML = `All Like Terms combined! Simplified Polynomial: <strong class="math-expr text-teal text-base">${simplifiedHTML}</strong>`;
+            }
+        }
+
+        function countAvailableZeroPairs() {
+            let pairs = 0;
+            ['x2', 'x', '1'].forEach(t => {
+                const pos = deskTiles.filter(item => item.type === t && item.sign > 0).length;
+                const neg = deskTiles.filter(item => item.type === t && item.sign < 0).length;
+                pairs += Math.min(pos, neg);
+            });
+            return pairs;
+        }
+
+        function handleTileClick(tileId) {
+            const clickedTile = deskTiles.find(t => t.id === tileId);
+            if (!clickedTile) return;
+
+            if (selectedTileId === null) {
+                selectedTileId = tileId;
+                document.getElementById('deskLiveToast').innerHTML =
+                    `Selected a <strong>${clickedTile.sign > 0 ? 'positive' : 'negative'} ${clickedTile.type === 'x2' ? 'x²' : clickedTile.type}</strong> tile. Click an opposite tile of the same shape to make a Zero Pair, or click it again to remove it!`;
+                renderDesk();
+                return;
+            }
+
+            if (selectedTileId === tileId) {
+                // Second click on same tile removes it from desk
+                deskTiles = deskTiles.filter(t => t.id !== tileId);
+                selectedTileId = null;
+                renderDesk();
+                return;
+            }
+
+            const firstTile = deskTiles.find(t => t.id === selectedTileId);
+            if (firstTile && firstTile.type === clickedTile.type && firstTile.sign !== clickedTile.sign) {
+                // Valid manual Zero Pair! Animate both and remove
+                const el1 = document.querySelector(`[data-tile-id="${firstTile.id}"]`);
+                const el2 = document.querySelector(`[data-tile-id="${clickedTile.id}"]`);
+                if (el1) el1.classList.add('tile-zapping');
+                if (el2) el2.classList.add('tile-zapping');
+
+                ttsCoach.speak('Zero Pair! One positive and one negative cancel out to zero!', 'Zero Pair Made!');
+                selectedTileId = null;
+
+                setTimeout(() => {
+                    deskTiles = deskTiles.filter(t => t.id !== firstTile.id && t.id !== clickedTile.id);
+                    renderDesk();
+                }, 520);
+            } else {
+                // Not a valid zero pair (different shapes or same sign)
+                selectedTileId = tileId;
+                document.getElementById('deskLiveToast').innerHTML =
+                    `⚠️ To make a Zero Pair, you need <strong>1 positive</strong> and <strong>1 negative</strong> of the <em>exact same shape</em>!`;
+                renderDesk();
+            }
+        }
+
+        function zapAllZeroPairs() {
+            const pairsToZap = [];
+            ['x2', 'x', '1'].forEach(type => {
+                const posList = deskTiles.filter(t => t.type === type && t.sign > 0);
+                const negList = deskTiles.filter(t => t.type === type && t.sign < 0);
+                const count = Math.min(posList.length, negList.length);
+                for (let i = 0; i < count; i++) {
+                    pairsToZap.push(posList[i].id, negList[i].id);
+                }
+            });
+
+            if (pairsToZap.length === 0) {
+                document.getElementById('deskLiveToast').innerHTML =
+                    `✅ No Zero Pairs left to cancel! The remaining shapes have different dimensions and cannot be merged.`;
+                ttsCoach.speak('There are no zero pairs left to cancel! The remaining shapes have different dimensions, so they cannot be merged.', 'Already Simplified');
+                return;
+            }
+
+            pairsToZap.forEach(id => {
+                const el = document.querySelector(`[data-tile-id="${id}"]`);
+                if (el) el.classList.add('tile-zapping');
+            });
+
+            const pairNum = pairsToZap.length / 2;
+            ttsCoach.speak(`Zapping ${pairNum} Zero ${pairNum === 1 ? 'Pair' : 'Pairs'}! They cancel out to zero.`, 'Zapping Zero Pairs');
+
+            setTimeout(() => {
+                const removeSet = new Set(pairsToZap);
+                deskTiles = deskTiles.filter(t => !removeSet.has(t.id));
+                selectedTileId = null;
+                renderDesk();
+            }, 600);
+        }
+
+        /**
+         * ============================================================================
+         * 5. SECTION 3: INTERACTIVE PRACTICE ARENA (15 GRADE 8 QUESTIONS)
+         * ============================================================================
+         */
+        const BASE_PRACTICE_QUESTIONS = [
+            {
+                tag: 'Desk Model Review',
+                prompt: 'Read the classroom desk tiles below. Remember: different shapes stay separate!',
+                tiles: [
+                    { type: 'x2', sign: 1 }, { type: 'x2', sign: 1 },
+                    { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: 1 },
+                    { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }
+                ],
+                correctHTML: '2x<sup>2</sup> + 3x + 4',
+                options: ['2x<sup>2</sup> + 3x + 4', '9x<sup>3</sup>', '5x<sup>2</sup> + 4', '2x<sup>2</sup> + 7x'],
+                explanation: 'Top row has 2 large squares (+2x²), middle row has 3 rods (+3x), and bottom row has 4 unit squares (+4). Because all three shapes have different dimensions, we write 2x² + 3x + 4!'
+            },
+            {
+                tag: 'Single Zero Pair',
+                prompt: 'Cancel out the Zero Pair first! What simplified polynomial is left?',
+                tiles: [
+                    { type: 'x2', sign: 1 },
+                    { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: -1 },
+                    { type: '1', sign: 1 }, { type: '1', sign: 1 }
+                ],
+                correctHTML: 'x<sup>2</sup> + x + 2',
+                options: ['x<sup>2</sup> + x + 2', 'x<sup>2</sup> + 3x + 2', 'x<sup>2</sup> &minus; x + 2', '4x + 2'],
+                explanation: 'One positive rod (+x) and one negative rod (−x) form a Zero Pair and cancel out to 0! That leaves 1 large square (x²), 1 positive rod (+x), and 2 unit squares (+2).'
+            },
+            {
+                tag: 'Large Square Zero Pair',
+                prompt: 'Watch out for Zero Pairs! Simplify the tiles shown on the desk:',
+                tiles: [
+                    { type: 'x2', sign: 1 }, { type: 'x2', sign: -1 },
+                    { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: 1 },
+                    { type: '1', sign: -1 }, { type: '1', sign: -1 }
+                ],
+                correctHTML: '3x &minus; 2',
+                options: ['3x &minus; 2', '2x<sup>2</sup> + 3x &minus; 2', '3x + 2', 'x'],
+                explanation: 'The positive large square (+x²) and negative large square (−x²) cancel each other out to 0! We are left with 3 positive rods (+3x) and 2 negative unit squares (−2), which is 3x − 2.'
+            },
+            {
+                tag: 'Negative Tiles & Zero Pair',
+                prompt: 'Count the shaded and unshaded tiles carefully. What is the simplified expression?',
+                tiles: [
+                    { type: 'x2', sign: -1 }, { type: 'x2', sign: -1 },
+                    { type: 'x', sign: -1 },
+                    { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: -1 }
+                ],
+                correctHTML: '&minus;2x<sup>2</sup> &minus; x + 1',
+                options: ['&minus;2x<sup>2</sup> &minus; x + 1', '2x<sup>2</sup> + x + 3', '&minus;2x<sup>2</sup> &minus; x + 3', '&minus;3x<sup>2</sup> + 1'],
+                explanation: 'There are 2 negative large squares (−2x²), 1 negative rod (−x), and in the unit squares, one +1 and one −1 cancel out to leave +1. So the answer is −2x² − x + 1!'
+            },
+            {
+                tag: 'Complete Zero-Out',
+                prompt: 'Every positive tile has a matching negative twin here! What does this equal?',
+                tiles: [
+                    { type: 'x2', sign: 1 }, { type: 'x2', sign: -1 },
+                    { type: 'x', sign: 1 }, { type: 'x', sign: -1 },
+                    { type: '1', sign: 1 }, { type: '1', sign: -1 }
+                ],
+                correctHTML: '0',
+                options: ['0', 'x<sup>2</sup> + x + 1', '2x<sup>2</sup> + 2x + 2', '3'],
+                explanation: 'Every single tile pairs up with its opposite to make a Zero Pair! 0 + 0 + 0 equals 0.'
+            },
+            // --- 10 NEW GRADE 8 PRACTICE QUESTIONS ---
+            {
+                tag: 'New #1: Pure Negatives',
+                prompt: 'Look at the white unshaded tiles with red outlines below. Which expression do they represent?',
+                tiles: [
+                    { type: 'x2', sign: -1 }, { type: 'x2', sign: -1 },
+                    { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }
+                ],
+                correctHTML: '&minus;2x<sup>2</sup> &minus; 4',
+                options: ['&minus;2x<sup>2</sup> &minus; 4', '2x<sup>2</sup> + 4', '&minus;2x &minus; 4', '&minus;6x<sup>2</sup>'],
+                explanation: 'Unshaded white tiles with red borders are negative! There are 2 negative large squares (−2x²) and 4 negative small squares (−4), giving −2x² − 4.'
+            },
+            {
+                tag: 'New #2: Double Zero Pair on Rods',
+                prompt: 'Simplify 4x − 2x using the rods shown below. How many rods remain after Zero Pairs cancel?',
+                tiles: [
+                    { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: 1 },
+                    { type: 'x', sign: -1 }, { type: 'x', sign: -1 }
+                ],
+                correctHTML: '2x',
+                options: ['2x', '6x', '2x<sup>2</sup>', '&minus;2x'],
+                explanation: 'Two positive rods (+2x) pair up with the two negative rods (−2x) to form 2 Zero Pairs that cancel out to 0. That leaves 2 positive rods (+2x)!'
+            },
+            {
+                tag: 'New #3: Zero Pairs Across Two Shapes',
+                prompt: 'Check the large squares and small squares carefully! What does x² − x² + 3 − 3 simplify to?',
+                tiles: [
+                    { type: 'x2', sign: 1 }, { type: 'x2', sign: -1 },
+                    { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 },
+                    { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }
+                ],
+                correctHTML: '0',
+                options: ['0', 'x<sup>2</sup> + 3', '2x<sup>2</sup> + 6', '1'],
+                explanation: 'The +x² and −x² form a Zero Pair (= 0), and all three +1 squares cancel out with the three −1 squares (= 0). Nothing is left, so the answer is 0!'
+            },
+            {
+                tag: 'New #4: Combining x² & Constants',
+                prompt: 'Simplify 3x² − x² + 5 − 2 by matching up Zero Pairs in the tiles below:',
+                tiles: [
+                    { type: 'x2', sign: 1 }, { type: 'x2', sign: 1 }, { type: 'x2', sign: 1 }, { type: 'x2', sign: -1 },
+                    { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 },
+                    { type: '1', sign: -1 }, { type: '1', sign: -1 }
+                ],
+                correctHTML: '2x<sup>2</sup> + 3',
+                options: ['2x<sup>2</sup> + 3', '4x<sup>2</sup> + 7', '2x<sup>2</sup> + 7', '5x<sup>2</sup>'],
+                explanation: 'In the large squares, one +x² and one −x² cancel out, leaving 2x². In the small squares, two +1 tiles cancel with two −1 tiles, leaving +3. Together: 2x² + 3!'
+            },
+            {
+                tag: 'New #5: All Three Shapes Mixed',
+                prompt: 'Simplify 2x² − x² + 4x − 3x + 1 − 4 using the tile model below:',
+                tiles: [
+                    { type: 'x2', sign: 1 }, { type: 'x2', sign: 1 }, { type: 'x2', sign: -1 },
+                    { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: 1 },
+                    { type: 'x', sign: -1 }, { type: 'x', sign: -1 }, { type: 'x', sign: -1 },
+                    { type: '1', sign: 1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }
+                ],
+                correctHTML: 'x<sup>2</sup> + x &minus; 3',
+                options: ['x<sup>2</sup> + x &minus; 3', 'x<sup>2</sup> + x + 3', '3x<sup>2</sup> + 7x + 5', 'x<sup>2</sup> &minus; x &minus; 3'],
+                explanation: 'Large squares: 2 − 1 = 1x² (written x²). Rods: 4 − 3 = +1x (written +x). Small squares: 1 − 4 = −3 (three negative tiles left over). Result: x² + x − 3!'
+            },
+            {
+                tag: 'New #6: More Negatives Than Positives',
+                prompt: 'Simplify x² − 3x² + 2x − 5x. Look closely at which color has MORE tiles left over!',
+                tiles: [
+                    { type: 'x2', sign: 1 }, { type: 'x2', sign: -1 }, { type: 'x2', sign: -1 }, { type: 'x2', sign: -1 },
+                    { type: 'x', sign: 1 }, { type: 'x', sign: 1 },
+                    { type: 'x', sign: -1 }, { type: 'x', sign: -1 }, { type: 'x', sign: -1 }, { type: 'x', sign: -1 }, { type: 'x', sign: -1 }
+                ],
+                correctHTML: '&minus;2x<sup>2</sup> &minus; 3x',
+                options: ['&minus;2x<sup>2</sup> &minus; 3x', '2x<sup>2</sup> + 3x', '&minus;4x<sup>2</sup> &minus; 7x', '&minus;5x<sup>3</sup>'],
+                explanation: 'For x² tiles, 1 positive cancels with 1 negative, leaving 2 negative large squares (−2x²). For x rods, 2 positives cancel with 2 negatives, leaving 3 negative rods (−3x). Answer: −2x² − 3x!'
+            },
+            {
+                tag: 'New #7: Single Negative Rod & Units',
+                prompt: 'Simplify −x + 6 − 9 using the tiles shown below:',
+                tiles: [
+                    { type: 'x', sign: -1 },
+                    { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 },
+                    { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }, { type: '1', sign: -1 }
+                ],
+                correctHTML: '&minus;x &minus; 3',
+                options: ['&minus;x &minus; 3', '&minus;x + 3', 'x &minus; 3', '&minus;4x'],
+                explanation: 'There is 1 negative rod (−x) with nothing to cancel it. In the small unit squares, six +1 tiles cancel with six −1 tiles, leaving 3 negative unit squares (−3). So we get −x − 3!'
+            },
+            {
+                tag: 'New #8: Scrambled Tile Pile',
+                prompt: 'These tiles were dumped onto the desk out of order! Group Like Terms from largest shape to smallest shape:',
+                tiles: [
+                    { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: 'x', sign: -1 },
+                    { type: 'x2', sign: 1 }, { type: '1', sign: 1 }, { type: 'x2', sign: 1 },
+                    { type: 'x', sign: -1 }, { type: '1', sign: 1 }, { type: 'x2', sign: 1 },
+                    { type: 'x', sign: -1 }, { type: '1', sign: 1 }
+                ],
+                correctHTML: '3x<sup>2</sup> &minus; 3x + 5',
+                options: ['3x<sup>2</sup> &minus; 3x + 5', '5 &minus; 3x + 3x<sup>2</sup>', '3x<sup>2</sup> + 3x + 5', '5x<sup>2</sup>'],
+                explanation: 'Sort by shape from biggest to smallest! There are 3 positive large squares (3x²), 3 negative rods (−3x), and 5 positive small squares (+5). In standard form: 3x² − 3x + 5!'
+            },
+            {
+                tag: 'New #9: Spot the Grade 8 Trap!',
+                prompt: 'A student sees 2 positive rods (+2x) and 3 positive rods (+3x) and writes 5x². What is the TRUE simplified answer?',
+                tiles: [
+                    { type: 'x', sign: 1 }, { type: 'x', sign: 1 },
+                    { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: 1 }
+                ],
+                correctHTML: '5x',
+                options: ['5x', '5x<sup>2</sup>', '6x<sup>2</sup>', '6x'],
+                explanation: 'Putting 2 rods and 3 rods together gives you 5 rods (5x)—they do NOT magically glue together into large x² squares! Never add exponents when combining like terms.'
+            },
+            {
+                tag: 'New #10: Grand Finale Mix',
+                prompt: 'Grand Finale! Simplify 3x² − 2x² + 2x − 4x + 4 − 1 using all six tile types:',
+                tiles: [
+                    { type: 'x2', sign: 1 }, { type: 'x2', sign: 1 }, { type: 'x2', sign: 1 }, { type: 'x2', sign: -1 }, { type: 'x2', sign: -1 },
+                    { type: 'x', sign: 1 }, { type: 'x', sign: 1 }, { type: 'x', sign: -1 }, { type: 'x', sign: -1 }, { type: 'x', sign: -1 }, { type: 'x', sign: -1 },
+                    { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: 1 }, { type: '1', sign: -1 }
+                ],
+                correctHTML: 'x<sup>2</sup> &minus; 2x + 3',
+                options: ['x<sup>2</sup> &minus; 2x + 3', 'x<sup>2</sup> + 2x + 3', '5x<sup>2</sup> &minus; 6x + 5', 'x<sup>2</sup> &minus; 2x &minus; 3'],
+                explanation: 'Large squares: 3 − 2 = +1x² (written x²). Rods: 2 − 4 = −2x (two negative rods left). Unit squares: 4 − 1 = +3 (three positive unit squares left). Final answer: x² − 2x + 3!'
+            }
+        ];
+
+        let practiceDeck = [...BASE_PRACTICE_QUESTIONS];
+
+        const quizState = {
+            index: 0,
+            score: 0,
+            total: 0,
+            streak: 0,
+            answered: false
+        };
+
+        function resetAndShufflePractice(shouldShuffle = false) {
+            practiceDeck = [...BASE_PRACTICE_QUESTIONS];
+            if (shouldShuffle) {
+                practiceDeck.sort(() => Math.random() - 0.5);
+            }
+            quizState.index = 0;
+            quizState.score = 0;
+            quizState.total = 0;
+            quizState.streak = 0;
+            quizState.answered = false;
+
+            document.getElementById('quizScore').textContent = '0';
+            document.getElementById('quizTotal').textContent = '0';
+            document.getElementById('quizStreak').textContent = '0';
+            document.getElementById('quizSummaryScreen').classList.add('hidden');
+            document.getElementById('quizBodyContainer').classList.remove('hidden');
+            loadPracticeQuestion();
+        }
+
+        function showPracticeSummary() {
+            document.getElementById('quizBodyContainer').classList.add('hidden');
+            const summaryScreen = document.getElementById('quizSummaryScreen');
+            summaryScreen.classList.remove('hidden');
+
+            const totalQ = practiceDeck.length;
+            const pct = Math.round((quizState.score / totalQ) * 100);
+            document.getElementById('summaryFinalScore').textContent = `${quizState.score} / ${totalQ}`;
+            document.getElementById('summaryAccuracy').textContent = `${pct}%`;
+
+            let msg = `You scored ${quizState.score} out of ${totalQ}! `;
+            if (pct >= 85) {
+                msg += 'Outstanding work—you are an Algebra Tiles master!';
+            } else if (pct >= 60) {
+                msg += 'Great effort! Keep practicing Zero Pairs and sorting shapes from biggest to smallest.';
+            } else {
+                msg += 'Good warm-up! Try the Desk Mat Lab above and click Shuffle to practice again.';
+            }
+            document.getElementById('quizSummaryMessage').textContent = msg;
+            ttsCoach.speak(`Practice Arena Complete! ${msg}`, 'Practice Complete!');
+        }
+
+        function loadPracticeQuestion() {
+            if (quizState.total >= practiceDeck.length) {
+                showPracticeSummary();
+                return;
+            }
+
+            const q = practiceDeck[quizState.index];
+            quizState.answered = false;
+
+            const totalInSet = practiceDeck.length;
+            document.getElementById('quizNumLabel').textContent = quizState.total + 1;
+            document.getElementById('quizTotalInSet').textContent = totalInSet;
+            document.getElementById('quizBankSize').textContent = totalInSet;
+            document.getElementById('quizTopicTag').textContent = q.tag || 'Practice';
+
+            const pctDone = Math.round((quizState.total / totalInSet) * 100);
+            document.getElementById('quizProgressPercent').textContent = `${pctDone}% Complete`;
+            document.getElementById('quizProgressBar').style.width = `${pctDone}%`;
+
+            document.getElementById('quizPromptText').innerHTML = q.prompt;
+
+            const stage = document.getElementById('quizTileStage');
+            stage.innerHTML = '';
+            q.tiles.forEach(t => {
+                stage.appendChild(createTileElement(t.type, t.sign, { sizeScale: 0.92 }));
+            });
+
+            const grid = document.getElementById('quizOptionsGrid');
+            grid.innerHTML = '';
+
+            const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+            shuffled.forEach(optHTML => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quiz-opt-btn math-expr text-lg sm:text-xl font-bold py-3.5 px-4 rounded-xl border-2 border-slate-300 bg-white hover:border-teal hover:bg-teal-light/30 text-navy transition cursor-pointer shadow-xs';
+                btn.innerHTML = optHTML;
+
+                btn.addEventListener('click', () => {
+                    if (quizState.answered) return;
+                    quizState.answered = true;
+                    quizState.total += 1;
+
+                    const isCorrect = optHTML === q.correctHTML;
+                    const fb = document.getElementById('quizFeedbackBox');
+                    fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-rose-50', 'border-rose-400', 'text-rose-950');
+
+                    document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+                        b.disabled = true;
+                        if (b.innerHTML === q.correctHTML) {
+                            b.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+                        } else if (b === btn && !isCorrect) {
+                            b.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-950');
+                        }
+                    });
+
+                    if (isCorrect) {
+                        quizState.score += 1;
+                        quizState.streak += 1;
+                        fb.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+                        fb.innerHTML = `
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="font-bold text-base">Spot on! 🎉 The simplified polynomial is <span class="math-expr underline">${q.correctHTML}</span>.</span>
+                                <button type="button" id="speakQuizFbBtn" class="text-xs bg-white border border-emerald-300 px-2.5 py-1 rounded-full font-semibold cursor-pointer">🔊 Listen</button>
+                            </div>
+                            <p class="text-xs sm:text-sm">${q.explanation}</p>
+                        `;
+                        ttsCoach.speak(`Spot on! ${q.explanation}`, 'Great Job!');
+                    } else {
+                        quizState.streak = 0;
+                        fb.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-950');
+                        fb.innerHTML = `
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="font-bold text-base">Nice try! The simplified polynomial is <span class="math-expr underline">${q.correctHTML}</span>.</span>
+                                <button type="button" id="speakQuizFbBtn" class="text-xs bg-white border border-rose-300 px-2.5 py-1 rounded-full font-semibold cursor-pointer">🔊 Listen</button>
+                            </div>
+                            <p class="text-xs sm:text-sm">${q.explanation}</p>
+                        `;
+                        ttsCoach.speak(`Nice try! ${q.explanation}`, 'Explanation');
+                    }
+
+                    document.getElementById('speakQuizFbBtn').addEventListener('click', () => {
+                        ttsCoach.speak(q.explanation, 'Reading Explanation');
+                    });
+
+                    document.getElementById('quizScore').textContent = quizState.score;
+                    document.getElementById('quizTotal').textContent = quizState.total;
+                    document.getElementById('quizStreak').textContent = quizState.streak;
+
+                    const newPct = Math.round((quizState.total / practiceDeck.length) * 100);
+                    document.getElementById('quizProgressPercent').textContent = `${newPct}% Complete`;
+                    document.getElementById('quizProgressBar').style.width = `${newPct}%`;
+
+                    const nextBtn = document.getElementById('nextQuizBtn');
+                    nextBtn.textContent = quizState.total >= practiceDeck.length
+                        ? 'See Final Score 🏆'
+                        : 'Next Tile Challenge →';
+                    nextBtn.classList.remove('hidden');
+                });
+
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('quizFeedbackBox').classList.add('hidden');
+            document.getElementById('nextQuizBtn').classList.add('hidden');
+        }
+
+        /**
+         * ============================================================================
+         * INITIALIZE ALL INTERACTIVE SECTIONS ON LOAD
+         * ============================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            ttsCoach.init();
+
+            // Color Mode Toggle (Textbook Shaded vs. Plastic Classroom Colors like the desk photo)
+            const colorToggleBtn = document.getElementById('colorThemeToggleBtn');
+            colorToggleBtn.addEventListener('click', () => {
+                colorMode = colorMode === 'textbook' ? 'plastic' : 'textbook';
+                colorToggleBtn.textContent = colorMode === 'textbook'
+                    ? '🎨 Style: Textbook Shaded vs. White'
+                    : '🎨 Style: Plastic Desk Colors (Blue, Red, Yellow)';
+                renderTileKeyTable();
+                renderDesk();
+                if (!quizState.answered) loadPracticeQuestion();
+            });
+
+            // Audio Buttons across sections
+            document.getElementById('listenTileKeyIntroBtn').addEventListener('click', () => {
+                ttsCoach.speak(
+                    "Algebra tiles model polynomials using geometric area. Shaded or colored tiles represent positive quantities, while white or unshaded tiles represent negative quantities. Notice the three shapes: the Large Square is x by x, the Rectangle Rod is x by 1, and the Small Square is 1 by 1. A positive and negative tile of the same shape form a Zero Pair equal to zero!",
+                    "Reading Algebra Tile Key"
+                );
+            });
+
+            document.getElementById('listenDeskExplanationBtn').addEventListener('click', () => {
+                ttsCoach.speak(
+                    "Connecting Concrete Classroom Tiles to Symbols. Look at the three rows of plastic tiles on the classroom desk: Top Row has 2 large squares, which is positive 2 x squared. Middle Row has 3 rods, which is positive 3 x. Bottom Row has 4 small squares, which is positive 4. Because all three shapes have different dimensions, none of these tiles can be merged into one term. The simplified polynomial is 2 x squared plus 3 x plus 4!",
+                    "Reading Desk Model Lesson"
+                );
+            });
+
+            document.getElementById('listenReadingBoxBtn').addEventListener('click', () => {
+                ttsCoach.speak(
+                    "Reading the Desk Model: Top Row, 2 large squares gives positive 2 x squared. Middle Row, 3 rods gives positive 3 x. Bottom Row, 4 small squares gives positive 4. Because all three shapes have different dimensions, none of these tiles can be merged into one term. The simplified polynomial is 2 x squared plus 3 x plus 4.",
+                    "Reading Desk Model Box"
+                );
+            });
+
+            document.getElementById('listenGoldenRuleBtn').addEventListener('click', () => {
+                ttsCoach.speak(
+                    "Grade 8 Golden Rule: Why can't 2 x squared plus 3 x plus 4 equal 9 x cubed? Because only tiles with the exact same shape and size are Like Terms! Imagine 2 large squares are 2 whole pizzas, 3 skinny rods are 3 breadsticks, and 4 tiny squares are 4 meatballs. You wouldn't say you have 9 pizza-breadstick-meatballs! You keep each shape separate: 2 x squared plus 3 x plus 4.",
+                    "Reading Golden Rule"
+                );
+            });
+
+            document.getElementById('resetTableZapsBtn').addEventListener('click', () => {
+                renderTileKeyTable();
+                document.getElementById('zeroPrincipleMsg').innerHTML =
+                    'Click any <strong>Zero Pair</strong> in the last column of the table above to watch a positive and negative tile cancel out to <strong>0</strong>!';
+            });
+
+            // Desk Lab Controls
+            document.querySelectorAll('.add-tile-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const type = btn.dataset.addType;
+                    const sign = parseInt(btn.dataset.addSign, 10);
+                    deskTiles.push({ id: nextTileUid++, type, sign });
+                    selectedTileId = null;
+                    renderDesk();
+                });
+            });
+
+            document.querySelectorAll('.desk-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.desk-preset-btn').forEach(b => {
+                        b.classList.remove('bg-navy', 'text-white');
+                        b.classList.add('bg-slate-100', 'text-navy');
+                    });
+                    btn.classList.add('bg-navy', 'text-white');
+                    btn.classList.remove('bg-slate-100', 'text-navy');
+                    loadDeskPreset(btn.dataset.preset);
+                });
+            });
+
+            document.getElementById('zapAllZeroPairsBtn').addEventListener('click', zapAllZeroPairs);
+
+            document.getElementById('clearDeskBtn').addEventListener('click', () => {
+                deskTiles = [];
+                selectedTileId = null;
+                renderDesk();
+            });
+
+            document.getElementById('nextQuizBtn').addEventListener('click', () => {
+                quizState.index += 1;
+                loadPracticeQuestion();
+            });
+
+            document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
+                resetAndShufflePractice(true);
+            });
+
+            document.getElementById('restartQuizBtn').addEventListener('click', () => {
+                resetAndShufflePractice(false);
+            });
+
+            document.getElementById('shuffleRestartQuizBtn').addEventListener('click', () => {
+                resetAndShufflePractice(true);
+            });
+
+            document.getElementById('speakQuizBtn').addEventListener('click', () => {
+                const q = practiceDeck[quizState.index % practiceDeck.length];
+                ttsCoach.speak(`Challenge ${quizState.total + 1}. ${q.prompt}`, 'Reading Challenge');
+            });
+
+            // Initial Renders
+            renderTileKeyTable();
+            loadDeskPreset('desk-photo');
+            loadPracticeQuestion();
+        });
+    </script>
+</body>
+</html>

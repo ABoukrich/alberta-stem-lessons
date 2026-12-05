@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 Math — Unit 4: Algebra Foundations and Polynomials | Mr. Boukrich</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-light: #ccfbf1;
+            --primary-dark: #115e59;
+            --secondary: #1e293b;
+            --accent: #d97706;
+            --accent-light: #fef3c7;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --error: #dc2626;
+            --error-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-title h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        .header-title p {
+            font-size: 0.9rem;
+            color: #99f6e4;
+            margin-top: 0.2rem;
+        }
+
+        .badge-teacher {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Navigation Tabs */
+        nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            color: var(--primary);
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1150px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .section-header h2 {
+            color: var(--primary-dark);
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* TTS Speaker Button - Icon Only, No Voice Name */
+        .tts-btn {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid #99f6e4;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .tts-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.06);
+        }
+
+        .tts-btn.speaking {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.5); }
+            70% { box-shadow: 0 0 0 10px rgba(217, 119, 6, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+        }
+
+        /* Math Formatting */
+        .math {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.15em;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        sup {
+            font-size: 0.72em;
+            line-height: 0;
+        }
+
+        /* Visual Sorting Interactive Diagram */
+        .sorting-arena {
+            background: #f1f5f9;
+            border-radius: 10px;
+            padding: 1.75rem;
+            margin-top: 1rem;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .sort-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin: 1rem 0;
+        }
+
+        .row-label {
+            font-weight: 700;
+            width: 120px;
+            text-align: right;
+            color: var(--secondary);
+        }
+
+        .row-label.teal {
+            color: var(--primary);
+        }
+
+        .term-tile {
+            background: white;
+            border: 2px solid #94a3b8;
+            border-radius: 8px;
+            padding: 0.75rem 1.25rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .term-tile:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .term-tile .deg-tag {
+            font-size: 0.75rem;
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            font-family: sans-serif;
+        }
+
+        .term-tile.sorted {
+            border-color: var(--primary);
+            background: #f0fdfa;
+        }
+
+        .term-tile.sorted .deg-tag {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .slot-box {
+            min-width: 145px;
+            height: 54px;
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .controls-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--secondary);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        /* Worked Examples Grid */
+        .examples-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .ex-tab {
+            padding: 0.6rem 1.1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .ex-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .example-box {
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .example-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .poly-display {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.6rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 6px rgba(15, 118, 110, 0.08);
+        }
+
+        .reveal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .reveal-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .reveal-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .reveal-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .reveal-answer {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .reveal-hidden {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0.35rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* Practice Table with Drag & Drop */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 860px;
+        }
+
+        th {
+            background: var(--secondary);
+            color: white;
+            text-align: left;
+            padding: 0.85rem 0.9rem;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 0.9rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .draggable-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .drag-chip {
+            background: #ffffff;
+            border: 1.5px solid var(--primary);
+            color: var(--primary-dark);
+            padding: 0.3rem 0.65rem;
+            border-radius: 6px;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            transition: transform 0.15s, background-color 0.15s, opacity 0.15s;
+        }
+
+        .drag-chip:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+        }
+
+        .drag-chip:active {
+            cursor: grabbing;
+        }
+
+        .drag-chip.used {
+            opacity: 0.35;
+            cursor: default;
+            border-style: dashed;
+        }
+
+        .drop-zone {
+            min-height: 44px;
+            border: 2px dashed #94a3b8;
+            border-radius: 8px;
+            background: #ffffff;
+            padding: 0.35rem 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .drop-zone.drag-over {
+            border-color: var(--primary);
+            background: #f0fdfa;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+        }
+
+        .drop-zone.correct {
+            border: 2px solid var(--success);
+            background: var(--success-bg);
+        }
+
+        .drop-zone.incorrect {
+            border: 2px solid var(--error);
+            background: var(--error-bg);
+        }
+
+        .drop-placeholder {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .placed-chip {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.55rem;
+            border-radius: 6px;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-weight: 700;
+            font-size: 1.02rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+        }
+
+        .placed-chip:hover {
+            background: var(--primary-dark);
+        }
+
+        .placed-chip .remove-x {
+            font-family: sans-serif;
+            font-size: 0.72rem;
+            opacity: 0.85;
+        }
+
+        .row-reset-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 0.3rem;
+            display: inline-block;
+        }
+
+        .row-reset-btn:hover {
+            color: var(--error);
+        }
+
+        .practice-input {
+            width: 100%;
+            padding: 0.5rem 0.65rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .practice-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .practice-input.correct {
+            border-color: var(--success);
+            background-color: var(--success-bg);
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .practice-input.incorrect {
+            border-color: var(--error);
+            background-color: var(--error-bg);
+            color: #7f1d1d;
+        }
+
+        .feedback-banner {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .tip-box {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent);
+            padding: 0.9rem 1.1rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1rem;
+            font-size: 0.92rem;
+            color: #78350f;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Vocabulary Pills */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .vocab-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            background: #f8fafc;
+        }
+
+        .vocab-card h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.35rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="header-title">
+            <h1>Grade 8 Mathematics — Unit 4: Algebra Foundations and Polynomials</h1>
+            <p>Alberta Curriculum Interactive Lesson • Visual Sorting &amp; Symbolic Anatomy</p>
+        </div>
+        <div class="badge-teacher">Mr. Boukrich</div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-container">
+        <button class="nav-btn active" onclick="switchTab('lesson', this)">1. Visual Sorting &amp; Key Terms</button>
+        <button class="nav-btn" onclick="switchTab('examples', this)">2. Classroom Worked Examples</button>
+        <button class="nav-btn" onclick="switchTab('practice', this)">3. Interactive Practice Set 1</button>
+    </div>
+</nav>
+
+<main>
+
+    <!-- TAB 1: VISUAL SORTING & KEY VOCABULARY -->
+    <div id="tab-lesson" class="tab-panel active">
+        <section class="section-card">
+            <div class="section-header">
+                <div>
+                    <h2>Visual Sorting: Writing Polynomials in Descending Order</h2>
+                    <p style="color: var(--text-muted); margin-top: 0.25rem;">Mathematicians arrange polynomials from the highest exponent down to the constant term.</p>
+                </div>
+                <button class="tts-btn" aria-label="Listen to section" onclick="speakText(this, 'Visual Sorting: Writing Polynomials in Descending Order. Mathematicians arrange polynomials from the highest exponent down to the constant term. Look at the scrambled terms: plus 5, which has degree 0; minus 2 x, which has degree 1; and plus 8 x cubed, which has degree 3. When we arrange them in descending order from highest exponent to lowest, 8 x cubed comes first, followed by minus 2 x, and finally plus 5.')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                </button>
+            </div>
+
+            <div class="sorting-arena">
+                <p style="text-align: center; font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                    <strong>Teacher Demo:</strong> Click the scrambled tiles in descending order (highest degree to lowest), or click <em>Show Descending Order</em> to animate!
+                </p>
+
+                <!-- Scrambled Row -->
+                <div class="sort-row" id="scrambled-row">
+                    <div class="row-label">Scrambled:</div>
+                    <div class="term-tile" data-deg="0" data-term="+5" onclick="selectTile(this)">
+                        <span class="math">+5</span> <span class="deg-tag">deg 0</span>
+                    </div>
+                    <div class="term-tile" data-deg="1" data-term="&minus;2x" onclick="selectTile(this)">
+                        <span class="math">&minus;2x</span> <span class="deg-tag">deg 1</span>
+                    </div>
+                    <div class="term-tile" data-deg="3" data-term="+8x³" onclick="selectTile(this)">
+                        <span class="math">+8x<sup>3</sup></span> <span class="deg-tag">deg 3</span>
+                    </div>
+                </div>
+
+                <!-- Arrow indicator -->
+                <div style="text-align: center; color: var(--accent); font-weight: bold; font-size: 1.2rem; margin: 0.25rem 0;">
+                    &darr; &nbsp; Order from Highest Exponent to Constant &nbsp; &darr;
+                </div>
+
+                <!-- Descending Row -->
+                <div class="sort-row" id="descending-row">
+                    <div class="row-label teal">Descending:</div>
+                    <div class="slot-box" id="slot-0">1st (Highest)</div>
+                    <div class="slot-box" id="slot-1">2nd</div>
+                    <div class="slot-box" id="slot-2">3rd (Constant)</div>
+                </div>
+
+                <div class="controls-bar">
+                    <button class="btn btn-primary" onclick="autoSortDemo()">Show Descending Order</button>
+                    <button class="btn btn-outline" onclick="resetSortDemo()">Reset Tiles</button>
+                    <button class="btn btn-outline" onclick="loadNewSortChallenge()">New Scramble Challenge</button>
+                </div>
+                <p id="sort-feedback" style="text-align: center; margin-top: 0.75rem; font-weight: 600; color: var(--primary-dark); min-height: 1.5rem;"></p>
+            </div>
+        </section>
+
+        <!-- Anatomy Quick Reference -->
+        <section class="section-card">
+            <div class="section-header">
+                <div>
+                    <h2>Polynomial Anatomy Cheat Sheet</h2>
+                    <p style="color: var(--text-muted); margin-top: 0.25rem;">Essential Grade 8 Algebra vocabulary to identify every part of an expression.</p>
+                </div>
+                <button class="tts-btn" aria-label="Listen to vocabulary" onclick="speakText(this, 'Polynomial Anatomy Cheat Sheet. Terms are the individual parts separated by plus or minus signs. Coefficients are the numbers multiplying a variable; remember, a lone variable like x has an invisible coefficient of 1, or negative 1 if there is a minus sign. The constant is the standalone number with no variable attached. Finally, the degree of a polynomial is the highest exponent on any variable in the expression.')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                </button>
+            </div>
+
+            <div class="vocab-grid">
+                <div class="vocab-card">
+                    <h4>Terms</h4>
+                    <p style="font-size: 0.9rem;">The building blocks of a polynomial separated by <span class="math">+</span> or <span class="math">&minus;</span> signs. Keep the sign in front of each term!</p>
+                </div>
+                <div class="vocab-card">
+                    <h4>Coefficients</h4>
+                    <p style="font-size: 0.9rem;">The numbers multiplying variables. Watch for invisible <span class="math">1</span>s: <span class="math">&minus;x</span> has a coefficient of <span class="math">&minus;1</span>.</p>
+                </div>
+                <div class="vocab-card">
+                    <h4>Constant Term</h4>
+                    <p style="font-size: 0.9rem;">A fixed number on its own with <strong>no variable</strong> attached (degree 0). If none appears, the constant is <span class="math">0</span>.</p>
+                </div>
+                <div class="vocab-card">
+                    <h4>Degree</h4>
+                    <p style="font-size: 0.9rem;">The <strong>highest exponent</strong> of the variable in the entire polynomial.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TAB 2: WORKED EXAMPLES FOR TEACHING -->
+    <div id="tab-examples" class="tab-panel">
+        <section class="section-card">
+            <div class="section-header">
+                <div>
+                    <h2>Worked Examples: Real-World &amp; Symbolic Anatomy</h2>
+                    <p style="color: var(--text-muted); margin-top: 0.25rem;">Select an example below to walk through step-by-step with your class. Click each card to reveal answers during discussion.</p>
+                </div>
+                <button class="btn btn-outline" onclick="toggleAllReveals()">Reveal / Hide All Answers</button>
+            </div>
+
+            <div class="examples-tabs">
+                <button class="ex-tab active" onclick="selectExample(0, this)">Example 1: Grocery Checkout</button>
+                <button class="ex-tab" onclick="selectExample(1, this)">Example 2: Invisible Coefficients</button>
+                <button class="ex-tab" onclick="selectExample(2, this)">Example 3: Alberta Hockey Arena</button>
+                <button class="ex-tab" onclick="selectExample(3, this)">Example 4: Tricky Scrambled Signs</button>
+            </div>
+
+            <div id="example-container" class="example-box">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+    </div>
+
+    <!-- TAB 3: INTERACTIVE PRACTICE SET 1 (WITH DRAG & DROP) -->
+    <div id="tab-practice" class="tab-panel">
+        <section class="section-card">
+            <div class="section-header">
+                <div>
+                    <h2>Practice Set 1: Complete the Polynomial Table</h2>
+                    <p style="color: var(--text-muted); margin-top: 0.25rem;">Drag and drop (or click) the terms from each expression into the <strong>Descending Order</strong> box from highest exponent to constant, then fill in the remaining columns.</p>
+                </div>
+                <button class="tts-btn" aria-label="Listen to practice instructions" onclick="speakText(this, 'Practice Set 1. Complete the table for each polynomial expression. First, drag and drop the scrambled terms into the descending order box from highest exponent to constant term. You can also click a term to place it, or click a placed term to remove it. Then type in the coefficients, the constant term, and the degree of the polynomial.')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                </button>
+            </div>
+
+            <div class="tip-box">
+                <strong>How to use Drag &amp; Drop:</strong> Drag each term tile in the <em>Expression</em> column into the <em>Descending Order</em> drop box in order from highest exponent to lowest (or simply click a tile to add it). Click any placed tile inside the drop box to return it.
+            </div>
+
+            <div class="table-wrapper">
+                <table id="practice-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 24%;">Expression (Drag Terms)</th>
+                            <th style="width: 32%;">Descending Order (Drop Here)</th>
+                            <th style="width: 18%;">Coefficients</th>
+                            <th style="width: 13%;">Constant</th>
+                            <th style="width: 13%;">Degree</th>
+                        </tr>
+                    </thead>
+                    <tbody id="practice-tbody">
+                        <!-- Rendered dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="controls-bar" style="justify-content: flex-start; margin-top: 1.5rem;">
+                <button class="btn btn-primary" onclick="checkPracticeAnswers()">Check Student Answers</button>
+                <button class="btn btn-outline" onclick="showPracticeSolutions()">Show Answer Key (Teacher)</button>
+                <button class="btn btn-outline" onclick="clearPracticeTable()">Clear Table</button>
+            </div>
+
+            <div id="practice-feedback" class="feedback-banner"></div>
+        </section>
+    </div>
+
+</main>
+
+<script>
+    // ==========================================
+    // 1. GOOGLE UK ENGLISH MALE (en-GB) TTS (ICON ONLY)
+    // ==========================================
+    let ukMaleVoice = null;
+    let activeBtn = null;
+
+    function loadVoices() {
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices.length) return;
+
+        // Exact match first for "Google UK English Male" (en-GB), then fallback to other en-GB male voices
+        ukMaleVoice =
+            voices.find(v => v.name === 'Google UK English Male') ||
+            voices.find(v => /Google UK English Male/i.test(v.name)) ||
+            voices.find(v => /en[-_]GB/i.test(v.lang) && /Daniel|Arthur|Oliver|George|Ryan|Malcolm|UK English Male|Male/i.test(v.name)) ||
+            voices.find(v => /en[-_]GB/i.test(v.lang) && !/Female|Kate|Serena|Stephanie|Libby|Sonia|Hazel|Susan/i.test(v.name)) ||
+            voices.find(v => /en[-_]GB/i.test(v.lang)) ||
+            voices.find(v => /en/i.test(v.lang));
+    }
+
+    if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(btnElement, textToSpeak) {
+        if (!('speechSynthesis' in window)) {
+            alert('Sorry, text-to-speech is not supported in this browser.');
+            return;
+        }
+
+        if (window.speechSynthesis.speaking && activeBtn === btnElement) {
+            window.speechSynthesis.cancel();
+            btnElement.classList.remove('speaking');
+            activeBtn = null;
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+        if (activeBtn) {
+            activeBtn.classList.remove('speaking');
+        }
+
+        if (!ukMaleVoice) loadVoices();
+
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        if (ukMaleVoice) {
+            utterance.voice = ukMaleVoice;
+        }
+        utterance.lang = 'en-GB';
+        utterance.rate = 0.96;
+        utterance.pitch = 1.0;
+
+        activeBtn = btnElement;
+        btnElement.classList.add('speaking');
+
+        utterance.onend = () => {
+            btnElement.classList.remove('speaking');
+            if (activeBtn === btnElement) activeBtn = null;
+        };
+
+        utterance.onerror = () => {
+            btnElement.classList.remove('speaking');
+            if (activeBtn === btnElement) activeBtn = null;
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // ==========================================
+    // 2. NAVIGATION TABS
+    // ==========================================
+    function switchTab(tabId, btn) {
+        window.speechSynthesis.cancel();
+        if (activeBtn) activeBtn.classList.remove('speaking');
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+        document.getElementById('tab-' + tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // ==========================================
+    // 3. INTERACTIVE VISUAL SORTING DEMO
+    // ==========================================
+    const sortChallenges = [
+        [
+            { html: '+5', term: '+5', deg: 0 },
+            { html: '&minus;2x', term: '&minus;2x', deg: 1 },
+            { html: '+8x<sup>3</sup>', term: '8x<sup>3</sup>', deg: 3 }
+        ],
+        [
+            { html: '&minus;4x', term: '&minus;4x', deg: 1 },
+            { html: '+9', term: '+9', deg: 0 },
+            { html: '+3x<sup>2</sup>', term: '3x<sup>2</sup>', deg: 2 }
+        ],
+        [
+            { html: '+12', term: '+12', deg: 0 },
+            { html: '+6x<sup>3</sup>', term: '6x<sup>3</sup>', deg: 3 },
+            { html: '&minus;x', term: '&minus;x', deg: 1 }
+        ],
+        [
+            { html: '+2x<sup>2</sup>', term: '+2x<sup>2</sup>', deg: 2 },
+            { html: '&minus;7', term: '&minus;7', deg: 0 },
+            { html: '&minus;5x<sup>4</sup>', term: '&minus;5x<sup>4</sup>', deg: 4 }
+        ]
+    ];
+
+    let currentChallengeIdx = 0;
+    let selectedOrder = [];
+
+    function renderSortChallenge() {
+        const items = sortChallenges[currentChallengeIdx];
+        const scrambledRow = document.getElementById('scrambled-row');
+        const descendingRow = document.getElementById('descending-row');
+        selectedOrder = [];
+        document.getElementById('sort-feedback').textContent = '';
+
+        scrambledRow.innerHTML = '<div class="row-label">Scrambled:</div>';
+        items.forEach((item, idx) => {
+            const tile = document.createElement('div');
+            tile.className = 'term-tile';
+            tile.dataset.deg = item.deg;
+            tile.dataset.clean = item.term;
+            tile.dataset.idx = idx;
+            tile.innerHTML = `<span class="math">${item.html}</span> <span class="deg-tag">deg ${item.deg}</span>`;
+            tile.onclick = () => selectTile(tile);
+            scrambledRow.appendChild(tile);
+        });
+
+        descendingRow.innerHTML = `
+            <div class="row-label teal">Descending:</div>
+            <div class="slot-box" id="slot-0">1st (Highest)</div>
+            <div class="slot-box" id="slot-1">2nd</div>
+            <div class="slot-box" id="slot-2">3rd (Constant)</div>
+        `;
+    }
+
+    function selectTile(tile) {
+        if (tile.style.opacity === '0.35') return;
+
+        const items = sortChallenges[currentChallengeIdx];
+        const sortedDegrees = [...items].map(i => i.deg).sort((a, b) => b - a);
+        const expectedDeg = sortedDegrees[selectedOrder.length];
+        const clickedDeg = parseInt(tile.dataset.deg, 10);
+
+        const feedback = document.getElementById('sort-feedback');
+
+        if (clickedDeg === expectedDeg) {
+            const slot = document.getElementById('slot-' + selectedOrder.length);
+            slot.outerHTML = `
+                <div class="term-tile sorted">
+                    <span class="math">${tile.dataset.clean}</span>
+                    <span class="deg-tag">deg ${clickedDeg}</span>
+                </div>
+            `;
+            tile.style.opacity = '0.35';
+            tile.style.cursor = 'default';
+            selectedOrder.push(clickedDeg);
+
+            if (selectedOrder.length === items.length) {
+                feedback.style.color = '#16a34a';
+                feedback.textContent = 'Great job! Arranged from highest exponent down to the constant term.';
+            } else {
+                feedback.style.color = '#0f766e';
+                feedback.textContent = 'Correct! Now pick the next highest degree.';
+            }
+        } else {
+            feedback.style.color = '#dc2626';
+            feedback.textContent = `Not quite — look for degree ${expectedDeg} first (the highest remaining exponent).`;
+        }
+    }
+
+    function autoSortDemo() {
+        const items = [...sortChallenges[currentChallengeIdx]].sort((a, b) => b.deg - a.deg);
+        const tiles = document.querySelectorAll('#scrambled-row .term-tile');
+        tiles.forEach(t => {
+            t.style.opacity = '0.35';
+            t.style.cursor = 'default';
+        });
+
+        const descendingRow = document.getElementById('descending-row');
+        descendingRow.innerHTML = '<div class="row-label teal">Descending:</div>';
+        items.forEach(item => {
+            descendingRow.innerHTML += `
+                <div class="term-tile sorted">
+                    <span class="math">${item.term}</span>
+                    <span class="deg-tag">deg ${item.deg}</span>
+                </div>
+            `;
+        });
+        selectedOrder = items.map(i => i.deg);
+        const feedback = document.getElementById('sort-feedback');
+        feedback.style.color = '#0f766e';
+        feedback.textContent = 'Sorted in descending order from highest degree to constant term!';
+    }
+
+    function resetSortDemo() {
+        renderSortChallenge();
+    }
+
+    function loadNewSortChallenge() {
+        currentChallengeIdx = (currentChallengeIdx + 1) % sortChallenges.length;
+        renderSortChallenge();
+    }
+
+    // ==========================================
+    // 4. WORKED EXAMPLES DATA & RENDERER
+    // ==========================================
+    const workedExamples = [
+        {
+            title: "Example 1: Grocery Checkout Receipt",
+            story: "At a grocery store, you buy <span class='math'>x</span> cases of juice, with <span class='math'>x</span> packs inside each case (<span class='math'>x &middot; x = x<sup>2</sup></span> packs total) at <strong>$2</strong> per pack. You also buy <span class='math'>x</span> reusable totes at <strong>$3</strong> each, plus one bakery loaf for <strong>$5</strong>.",
+            speech: "Example 1: Grocery Checkout Receipt. At a grocery store, you buy x cases of juice, with x packs inside each case, which is x squared packs total, at 2 dollars per pack. You also buy x reusable totes at 3 dollars each, plus one bakery loaf for 5 dollars. Your subtotal is modeled by 2 x squared plus 3 x plus 5. The terms are 2 x squared, 3 x, and 5, giving 3 terms total. The coefficients are 2 and 3. The constant is 5, representing the fixed price of the bakery loaf. The degree is 2, because the highest exponent is 2.",
+            expression: "2x<sup>2</sup> + 3x + 5",
+            note: "Real-world quantities combine fixed constants and variable terms.",
+            cards: [
+                { label: "Terms (3 total)", answer: "2x<sup>2</sup>, 3x, and 5" },
+                { label: "Coefficients", answer: "2 and 3" },
+                { label: "Constant Term", answer: "5 (fixed price of loaf)" },
+                { label: "Degree", answer: "2 (highest exponent is 2)" }
+            ]
+        },
+        {
+            title: "Example 2: Invisible Coefficients",
+            story: "Analyze the scrambled polynomial expression <span class='math'>12 &minus; x + 6x<sup>3</sup></span>. Pay close attention to the middle term <span class='math'>&minus;x</span>!",
+            speech: "Example 2: Invisible Coefficients. Analyze 12 minus x plus 6 x cubed. First, write it in descending order: 6 x cubed minus x plus 12. Notice that minus x has an invisible coefficient of negative 1. So the coefficients are 6 and negative 1. The constant term is 12, and the degree is 3.",
+            expression: "12 &minus; x + 6x<sup>3</sup>",
+            note: "Remember: a minus sign directly before a variable means a coefficient of &minus;1.",
+            cards: [
+                { label: "Descending Order", answer: "6x<sup>3</sup> &minus; x + 12" },
+                { label: "Coefficients", answer: "6 and &minus;1" },
+                { label: "Constant Term", answer: "12" },
+                { label: "Degree", answer: "3" }
+            ]
+        },
+        {
+            title: "Example 3: Alberta Hockey Arena Concession",
+            story: "During an Oilers or Flames game night, a concession stand models combo sales with <span class='math'>15 + 4x<sup>2</sup> &minus; x</span>, where <span class='math'>x</span> represents combo bundles sold and <span class='math'>$15</span> is the base cash float.",
+            speech: "Example 3: Alberta Hockey Arena Concession. The concession revenue expression is 15 plus 4 x squared minus x. Arranged in descending order, this becomes 4 x squared minus x plus 15. The three terms are 4 x squared, negative x, and 15. The coefficients are 4 and negative 1. The constant is 15, and the degree is 2.",
+            expression: "15 + 4x<sup>2</sup> &minus; x",
+            note: "Even in business models, we rearrange expressions into descending order to see the leading term clearly.",
+            cards: [
+                { label: "Descending Order", answer: "4x<sup>2</sup> &minus; x + 15" },
+                { label: "Terms (3 total)", answer: "4x<sup>2</sup>, &minus;x, and 15" },
+                { label: "Coefficients", answer: "4 and &minus;1" },
+                { label: "Constant &amp; Degree", answer: "Constant: 15 | Degree: 2" }
+            ]
+        },
+        {
+            title: "Example 4: Missing Constant &amp; Negative Signs",
+            story: "Examine the polynomial <span class='math'>&minus;3x + x<sup>4</sup> &minus; 9x<sup>2</sup></span>. Notice that there is no standalone number at the end!",
+            speech: "Example 4: Missing Constant and Negative Signs. Examine negative 3 x plus x to the power of 4 minus 9 x squared. In descending order, the highest exponent comes first: x to the power of 4 minus 9 x squared minus 3 x. The coefficients are 1, negative 9, and negative 3. Because there is no standalone number, the constant term is 0, and the degree is 4.",
+            expression: "&minus;3x + x<sup>4</sup> &minus; 9x<sup>2</sup>",
+            note: "When no constant term is written, the constant value is 0.",
+            cards: [
+                { label: "Descending Order", answer: "x<sup>4</sup> &minus; 9x<sup>2</sup> &minus; 3x" },
+                { label: "Coefficients", answer: "1, &minus;9, and &minus;3" },
+                { label: "Constant Term", answer: "0 (no standalone number)" },
+                { label: "Degree", answer: "4" }
+            ]
+        }
+    ];
+
+    let allRevealed = false;
+
+    function selectExample(idx, tabBtn) {
+        window.speechSynthesis.cancel();
+        if (activeBtn) activeBtn.classList.remove('speaking');
+
+        document.querySelectorAll('.ex-tab').forEach(b => b.classList.remove('active'));
+        if (tabBtn) tabBtn.classList.add('active');
+
+        allRevealed = false;
+        const ex = workedExamples[idx];
+        const container = document.getElementById('example-container');
+
+        let cardsHtml = ex.cards.map((c, i) => `
+            <div class="reveal-card" onclick="revealSingleCard(this, '${c.answer.replace(/'/g, "\'")}')">
+                <div class="reveal-label">${c.label}</div>
+                <div class="reveal-content">
+                    <span class="reveal-hidden">Click to reveal</span>
+                </div>
+            </div>
+        `).join('');
+
+        container.innerHTML = `
+            <div class="example-top">
+                <div>
+                    <h3 style="color: var(--primary-dark); font-size: 1.2rem; margin-bottom: 0.4rem;">${ex.title}</h3>
+                    <p style="font-size: 1rem;">${ex.story}</p>
+                </div>
+                <button class="tts-btn" aria-label="Listen to example" onclick="speakText(this, '${ex.speech.replace(/'/g, "\'")}')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                </button>
+            </div>
+            <div class="poly-display math">${ex.expression}</div>
+            <p style="text-align: center; font-style: italic; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">${ex.note}</p>
+            <div class="reveal-grid" id="active-reveal-grid">
+                ${cardsHtml}
+            </div>
+        `;
+        container.dataset.exIdx = idx;
+    }
+
+    function revealSingleCard(cardEl, answerHtml) {
+        const contentDiv = cardEl.querySelector('.reveal-content');
+        contentDiv.innerHTML = `<div class="reveal-answer math">${answerHtml}</div>`;
+    }
+
+    function toggleAllReveals() {
+        const container = document.getElementById('example-container');
+        const idx = parseInt(container.dataset.exIdx || '0', 10);
+        const ex = workedExamples[idx];
+        const cards = container.querySelectorAll('.reveal-card');
+
+        allRevealed = !allRevealed;
+        cards.forEach((card, i) => {
+            const contentDiv = card.querySelector('.reveal-content');
+            if (allRevealed) {
+                contentDiv.innerHTML = `<div class="reveal-answer math">${ex.cards[i].answer}</div>`;
+            } else {
+                contentDiv.innerHTML = `<span class="reveal-hidden">Click to reveal</span>`;
+            }
+        });
+    }
+
+    // ==========================================
+    // 5. PRACTICE SET 1 WITH DRAG & DROP TERMS
+    // ==========================================
+    const practiceRowsData = [
+        {
+            terms: [
+                { id: "r0-t0", bankHtml: "3x", placedLeadHtml: "3x", placedFollowHtml: "+ 3x", deg: 1 },
+                { id: "r0-t1", bankHtml: "+ 4x<sup>2</sup>", placedLeadHtml: "4x<sup>2</sup>", placedFollowHtml: "+ 4x<sup>2</sup>", deg: 2 },
+                { id: "r0-t2", bankHtml: "&minus; 1", placedLeadHtml: "&minus;1", placedFollowHtml: "&minus; 1", deg: 0 }
+            ],
+            correctOrderIds: ["r0-t1", "r0-t0", "r0-t2"],
+            coeffDisplay: "4, 3",
+            coeffValid: ["4,3", "4and3", "4&3"],
+            constDisplay: "-1",
+            constValid: ["-1"],
+            degDisplay: "2",
+            degValid: ["2"]
+        },
+        {
+            terms: [
+                { id: "r1-t0", bankHtml: "&minus;x<sup>3</sup>", placedLeadHtml: "&minus;x<sup>3</sup>", placedFollowHtml: "&minus; x<sup>3</sup>", deg: 3 },
+                { id: "r1-t1", bankHtml: "+ 6", placedLeadHtml: "6", placedFollowHtml: "+ 6", deg: 0 },
+                { id: "r1-t2", bankHtml: "+ 2x<sup>2</sup>", placedLeadHtml: "2x<sup>2</sup>", placedFollowHtml: "+ 2x<sup>2</sup>", deg: 2 }
+            ],
+            correctOrderIds: ["r1-t0", "r1-t2", "r1-t1"],
+            coeffDisplay: "-1, 2",
+            coeffValid: ["-1,2", "-1and2", "-1&2"],
+            constDisplay: "6",
+            constValid: ["6", "+6"],
+            degDisplay: "3",
+            degValid: ["3"]
+        },
+        {
+            terms: [
+                { id: "r2-t0", bankHtml: "9", placedLeadHtml: "9", placedFollowHtml: "+ 9", deg: 0 },
+                { id: "r2-t1", bankHtml: "&minus; 5x", placedLeadHtml: "&minus;5x", placedFollowHtml: "&minus; 5x", deg: 1 }
+            ],
+            correctOrderIds: ["r2-t1", "r2-t0"],
+            coeffDisplay: "-5",
+            coeffValid: ["-5"],
+            constDisplay: "9",
+            constValid: ["9", "+9"],
+            degDisplay: "1",
+            degValid: ["1"]
+        },
+        {
+            terms: [
+                { id: "r3-t0", bankHtml: "7x<sup>2</sup>", placedLeadHtml: "7x<sup>2</sup>", placedFollowHtml: "+ 7x<sup>2</sup>", deg: 2 },
+                { id: "r3-t1", bankHtml: "&minus; 8", placedLeadHtml: "&minus;8", placedFollowHtml: "&minus; 8", deg: 0 },
+                { id: "r3-t2", bankHtml: "+ x<sup>3</sup>", placedLeadHtml: "x<sup>3</sup>", placedFollowHtml: "+ x<sup>3</sup>", deg: 3 },
+                { id: "r3-t3", bankHtml: "&minus; 4x", placedLeadHtml: "&minus;4x", placedFollowHtml: "&minus; 4x", deg: 1 }
+            ],
+            correctOrderIds: ["r3-t2", "r3-t0", "r3-t3", "r3-t1"],
+            coeffDisplay: "1, 7, -4",
+            coeffValid: ["1,7,-4", "1,7,and-4", "1,7&-4"],
+            constDisplay: "-8",
+            constValid: ["-8"],
+            degDisplay: "3",
+            degValid: ["3"]
+        }
+    ];
+
+    // Track placed term IDs for each row
+    let rowDropState = [[], [], [], []];
+    let draggedTermInfo = null;
+
+    function renderPracticeTable() {
+        const tbody = document.getElementById('practice-tbody');
+        tbody.innerHTML = '';
+
+        practiceRowsData.forEach((rowData, rIdx) => {
+            const tr = document.createElement('tr');
+            tr.dataset.row = rIdx;
+
+            // Column 1: Draggable Term Bank
+            const tdBank = document.createElement('td');
+            const bankDiv = document.createElement('div');
+            bankDiv.className = 'draggable-bank';
+            bankDiv.id = `bank-row-${rIdx}`;
+
+            rowData.terms.forEach(term => {
+                const isUsed = rowDropState[rIdx].includes(term.id);
+                const chip = document.createElement('div');
+                chip.className = 'drag-chip' + (isUsed ? ' used' : '');
+                chip.id = `chip-${term.id}`;
+                chip.draggable = !isUsed;
+                chip.innerHTML = term.bankHtml;
+
+                chip.addEventListener('dragstart', (e) => {
+                    if (isUsed) {
+                        e.preventDefault();
+                        return;
+                    }
+                    draggedTermInfo = { rIdx, termId: term.id };
+                    e.dataTransfer.setData('text/plain', JSON.stringify(draggedTermInfo));
+                    e.dataTransfer.effectAllowed = 'move';
+                });
+
+                // Also allow click-to-add for touchscreens / smartboards
+                chip.addEventListener('click', () => {
+                    if (!rowDropState[rIdx].includes(term.id)) {
+                        addTermToDropZone(rIdx, term.id);
+                    }
+                });
+
+                bankDiv.appendChild(chip);
+            });
+            tdBank.appendChild(bankDiv);
+
+            // Column 2: Drop Zone for Descending Order
+            const tdDrop = document.createElement('td');
+            const dropZone = document.createElement('div');
+            dropZone.className = 'drop-zone';
+            dropZone.id = `dropzone-row-${rIdx}`;
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                if (draggedTermInfo && draggedTermInfo.rIdx === rIdx) {
+                    dropZone.classList.add('drag-over');
+                }
+            });
+
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('drag-over');
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drag-over');
+                let payload = draggedTermInfo;
+                try {
+                    const raw = e.dataTransfer.getData('text/plain');
+                    if (raw) payload = JSON.parse(raw);
+                } catch (err) {}
+
+                if (payload && payload.rIdx === rIdx) {
+                    addTermToDropZone(rIdx, payload.termId);
+                }
+                draggedTermInfo = null;
+            });
+
+            updateDropZoneContent(dropZone, rIdx);
+            tdDrop.appendChild(dropZone);
+
+            const resetLink = document.createElement('button');
+            resetLink.type = 'button';
+            resetLink.className = 'row-reset-btn';
+            resetLink.textContent = 'Reset row terms';
+            resetLink.onclick = () => {
+                rowDropState[rIdx] = [];
+                refreshRowDragUI(rIdx);
+            };
+            tdDrop.appendChild(resetLink);
+
+            // Columns 3, 4, 5: Inputs
+            const tdCoeff = document.createElement('td');
+            tdCoeff.innerHTML = `<input type="text" class="practice-input" data-col="coeff" placeholder="${rIdx === 0 ? 'e.g. 4, 3' : 'Coefficients...'}">`;
+
+            const tdConst = document.createElement('td');
+            tdConst.innerHTML = `<input type="text" class="practice-input" data-col="const" placeholder="${rIdx === 0 ? 'e.g. -1' : 'Constant...'}">`;
+
+            const tdDeg = document.createElement('td');
+            tdDeg.innerHTML = `<input type="text" class="practice-input" data-col="deg" placeholder="${rIdx === 0 ? 'e.g. 2' : 'Degree...'}">`;
+
+            tr.appendChild(tdBank);
+            tr.appendChild(tdDrop);
+            tr.appendChild(tdCoeff);
+            tr.appendChild(tdConst);
+            tr.appendChild(tdDeg);
+            tbody.appendChild(tr);
+        });
+    }
+
+    function updateDropZoneContent(dropZone, rIdx) {
+        dropZone.classList.remove('correct', 'incorrect');
+        dropZone.innerHTML = '';
+
+        const placedIds = rowDropState[rIdx];
+        if (placedIds.length === 0) {
+            dropZone.innerHTML = `<span class="drop-placeholder">Drag terms here in descending order...</span>`;
+            return;
+        }
+
+        const rowData = practiceRowsData[rIdx];
+        placedIds.forEach((termId, positionIdx) => {
+            const termObj = rowData.terms.find(t => t.id === termId);
+            const chip = document.createElement('div');
+            chip.className = 'placed-chip';
+            chip.title = 'Click to remove term';
+            // Format leading sign cleanly (+4x^2 becomes 4x^2 when first)
+            const displayHtml = positionIdx === 0 ? termObj.placedLeadHtml : termObj.placedFollowHtml;
+            chip.innerHTML = `<span>${displayHtml}</span> <span class="remove-x">&times;</span>`;
+            chip.onclick = () => removeTermFromDropZone(rIdx, termId);
+            dropZone.appendChild(chip);
+        });
+    }
+
+    function refreshRowDragUI(rIdx) {
+        const rowData = practiceRowsData[rIdx];
+        rowData.terms.forEach(term => {
+            const bankChip = document.getElementById(`chip-${term.id}`);
+            const isUsed = rowDropState[rIdx].includes(term.id);
+            if (bankChip) {
+                bankChip.classList.toggle('used', isUsed);
+                bankChip.draggable = !isUsed;
+            }
+        });
+        const dropZone = document.getElementById(`dropzone-row-${rIdx}`);
+        if (dropZone) {
+            updateDropZoneContent(dropZone, rIdx);
+        }
+    }
+
+    function addTermToDropZone(rIdx, termId) {
+        if (!rowDropState[rIdx].includes(termId)) {
+            rowDropState[rIdx].push(termId);
+            refreshRowDragUI(rIdx);
+        }
+    }
+
+    function removeTermFromDropZone(rIdx, termId) {
+        rowDropState[rIdx] = rowDropState[rIdx].filter(id => id !== termId);
+        refreshRowDragUI(rIdx);
+    }
+
+    function normalizeStr(str) {
+        return str.toLowerCase()
+            .replace(/\s+/g, '')
+            .replace(/−/g, '-')
+            .replace(/–/g, '-');
+    }
+
+    function checkPracticeAnswers() {
+        const rows = document.querySelectorAll('#practice-tbody tr');
+        let totalCells = 0;
+        let correctCells = 0;
+
+        rows.forEach((row, rIdx) => {
+            const data = practiceRowsData[rIdx];
+
+            // 1. Check Drag & Drop Descending Order
+            totalCells++;
+            const dropZone = document.getElementById(`dropzone-row-${rIdx}`);
+            dropZone.classList.remove('correct', 'incorrect');
+            const userOrder = rowDropState[rIdx];
+            const isOrderCorrect =
+                userOrder.length === data.correctOrderIds.length &&
+                userOrder.every((id, idx) => id === data.correctOrderIds[idx]);
+
+            if (isOrderCorrect) {
+                dropZone.classList.add('correct');
+                correctCells++;
+            } else {
+                dropZone.classList.add('incorrect');
+            }
+
+            // 2. Check Text Inputs (Coefficients, Constant, Degree)
+            const inputs = row.querySelectorAll('input');
+            const checks = [data.coeffValid, data.constValid, data.degValid];
+
+            inputs.forEach((inp, cIdx) => {
+                totalCells++;
+                const userVal = normalizeStr(inp.value);
+                inp.classList.remove('correct', 'incorrect');
+
+                if (checks[cIdx].includes(userVal)) {
+                    inp.classList.add('correct');
+                    correctCells++;
+                } else {
+                    inp.classList.add('incorrect');
+                }
+            });
+        });
+
+        const banner = document.getElementById('practice-feedback');
+        banner.style.display = 'block';
+        if (correctCells === totalCells) {
+            banner.style.backgroundColor = '#dcfce7';
+            banner.style.color = '#14532d';
+            banner.textContent = `Excellent! ${correctCells} out of ${totalCells} correct!`;
+        } else {
+            banner.style.backgroundColor = '#fef3c7';
+            banner.style.color = '#78350f';
+            banner.textContent = `You got ${correctCells} out of ${totalCells} correct. Review any highlighted red boxes and try again!`;
+        }
+    }
+
+    function showPracticeSolutions() {
+        const rows = document.querySelectorAll('#practice-tbody tr');
+        rows.forEach((row, rIdx) => {
+            const data = practiceRowsData[rIdx];
+
+            // Fill Drag & Drop in exact descending order
+            rowDropState[rIdx] = [...data.correctOrderIds];
+            refreshRowDragUI(rIdx);
+            const dropZone = document.getElementById(`dropzone-row-${rIdx}`);
+            dropZone.classList.add('correct');
+
+            // Fill text inputs
+            const inputs = row.querySelectorAll('input');
+            const answers = [data.coeffDisplay, data.constDisplay, data.degDisplay];
+            inputs.forEach((inp, cIdx) => {
+                inp.value = answers[cIdx];
+                inp.classList.remove('incorrect');
+                inp.classList.add('correct');
+            });
+        });
+
+        const banner = document.getElementById('practice-feedback');
+        banner.style.display = 'block';
+        banner.style.backgroundColor = '#ccfbf1';
+        banner.style.color = '#115e59';
+        banner.textContent = 'Teacher Answer Key displayed.';
+    }
+
+    function clearPracticeTable() {
+        rowDropState = [[], [], [], []];
+        practiceRowsData.forEach((_, rIdx) => refreshRowDragUI(rIdx));
+
+        document.querySelectorAll('#practice-table input').forEach(inp => {
+            inp.value = '';
+            inp.classList.remove('correct', 'incorrect');
+        });
+        document.getElementById('practice-feedback').style.display = 'none';
+    }
+
+    // Initialize default views
+    renderSortChallenge();
+    selectExample(0, document.querySelector('.ex-tab'));
+    renderPracticeTable();
+</script>
+
+</body>
+</html>

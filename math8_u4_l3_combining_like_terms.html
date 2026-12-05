@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adding &amp; Subtracting Polynomials Using a Balance Model | Grade 8 Math</title>
+<style>
+  :root {
+    --navy: #162d50;
+    --navy-light: #234375;
+    --teal: #00798c;
+    --teal-light: #e6f4f6;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --crimson: #dc2626;
+    --crimson-bg: #fee2e2;
+    --emerald: #059669;
+    --emerald-bg: #d1fae5;
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-600: #475569;
+    --slate-800: #1e293b;
+    --radius: 14px;
+    --shadow: 0 6px 20px rgba(22, 45, 80, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #eef3f8;
+    color: var(--slate-800);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  .tts-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+  }
+  .tts-left { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; }
+  .tts-badge {
+    background: var(--teal);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+  .tts-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tts-controls select, .tts-controls button {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .tts-controls button:hover { background: rgba(255,255,255,0.28); }
+  .tts-controls select option { color: #000; }
+
+  .container { max-width: 1060px; margin: 24px auto; padding: 0 18px; }
+  .lesson-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 3px solid var(--teal);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .lesson-num {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.4rem;
+    padding: 6px 16px;
+    border-radius: 8px;
+  }
+  .lesson-title { font-size: 1.7rem; font-weight: 800; color: var(--navy); }
+  .lesson-sub { color: var(--slate-600); font-size: 0.98rem; }
+
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 2px solid var(--navy);
+    overflow: hidden;
+    margin-bottom: 26px;
+  }
+  .card-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 13px 20px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-header.teal { background: var(--teal); }
+  .card-header.amber { background: var(--amber); }
+  .card-body { padding: 22px; }
+
+  .listen-btn {
+    background: #fff;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.2s;
+    white-space: nowrap;
+  }
+  .listen-btn:hover { background: var(--teal-light); border-color: var(--teal); color: var(--teal); }
+
+  .analogy-box {
+    background: var(--teal-light);
+    border-left: 5px solid var(--teal);
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+  }
+  .analogy-box h4 { color: var(--teal); margin-bottom: 5px; }
+
+  .key-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.95rem;
+  }
+  .key-table th {
+    background: var(--slate-100);
+    color: var(--navy);
+    text-align: left;
+    padding: 12px;
+    border: 1.5px solid var(--slate-200);
+  }
+  .key-table td {
+    padding: 12px;
+    border: 1.5px solid var(--slate-200);
+    vertical-align: middle;
+  }
+
+  /* Visual Objects */
+  .obj {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    user-select: none;
+    transition: transform 0.2s, opacity 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  .obj:hover { transform: scale(1.08); }
+  .obj-pos-x2 {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border: 2.5px solid #78350f;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 0 #78350f;
+  }
+  .obj-neg-x2 {
+    width: 44px; height: 44px;
+    background: #fff1f2;
+    border: 2.5px dashed var(--crimson);
+    border-radius: 6px;
+    color: var(--crimson);
+    font-size: 0.88rem;
+  }
+  .obj-pos-x {
+    width: 34px; height: 34px;
+    background: #3b82f6;
+    border: 2.5px solid #1e3a8a;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 0 #1e3a8a;
+  }
+  .obj-neg-x {
+    width: 34px; height: 34px;
+    background: #fef2f2;
+    border: 2.5px dashed var(--crimson);
+    border-radius: 50%;
+    color: var(--crimson);
+    font-size: 0.85rem;
+  }
+  .obj-pos-1 {
+    width: 26px; height: 30px;
+    background: #eab308;
+    border: 2px solid #713f12;
+    border-radius: 4px 4px 2px 2px;
+    color: #422006;
+    font-size: 0.78rem;
+    box-shadow: 0 2px 0 #713f12;
+  }
+  .obj-neg-1 {
+    width: 26px; height: 30px;
+    background: #ffe4e6;
+    border: 2px dashed var(--crimson);
+    border-radius: 50%;
+    color: var(--crimson);
+    font-size: 0.76rem;
+  }
+
+  .zero-pair-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--slate-50);
+    border: 1.5px solid var(--slate-200);
+    cursor: pointer;
+  }
+  .zero-pair-demo:hover { border-color: var(--amber); background: #fffbeb; }
+  .zero-pair-demo.zapped {
+    opacity: 0.35;
+    text-decoration: line-through;
+    background: var(--emerald-bg);
+  }
+
+  /* Interactive Balance Scale Stage */
+  .scale-stage {
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+    border: 2px solid var(--slate-200);
+    border-radius: 14px;
+    padding: 22px 16px 20px;
+    margin: 18px 0;
+    position: relative;
+  }
+  .balance-banner {
+    text-align: center;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 0.98rem;
+    transition: 0.3s;
+  }
+  .banner-equal { background: var(--emerald-bg); color: #065f46; border: 1.5px solid var(--emerald); }
+  .banner-left-heavy { background: var(--amber-bg); color: #92400e; border: 1.5px solid var(--amber); }
+  .banner-right-heavy { background: var(--crimson-bg); color: #991b1b; border: 1.5px solid var(--crimson); }
+
+  .pans-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: end;
+    min-height: 175px;
+  }
+  .pan-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .pan-label {
+    font-weight: 800;
+    font-size: 0.98rem;
+    margin-bottom: 6px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: #fff;
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    text-align: center;
+  }
+  .pan-label.right { border-color: var(--teal); color: var(--teal); }
+  .pan-weight-tag {
+    font-size: 0.78rem;
+    color: var(--slate-600);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .pan-items {
+    min-height: 92px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 10px;
+    background: rgba(255,255,255,0.65);
+    border-radius: 12px 12px 0 0;
+    border: 1px dashed var(--slate-200);
+  }
+  .pan-plate {
+    width: 96%;
+    height: 13px;
+    background: var(--navy);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.14);
+  }
+  .pan-plate.right { background: var(--teal); }
+  .beam-assembly {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .beam-bar {
+    width: 64%;
+    height: 9px;
+    background: var(--navy);
+    border-radius: 5px;
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .fulcrum {
+    width: 0; height: 0;
+    border-left: 26px solid transparent;
+    border-right: 26px solid transparent;
+    border-bottom: 42px solid var(--amber);
+    position: relative;
+    margin-top: 2px;
+    transition: border-bottom-color 0.3s;
+  }
+  .fulcrum.balanced { border-bottom-color: var(--emerald); }
+  .fulcrum-sign {
+    position: absolute;
+    top: 15px;
+    left: -7px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.05rem;
+  }
+
+  /* Pan Controls Grid */
+  .pan-controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  @media (max-width: 760px) { .pan-controls-grid, .pans-row, .rule-grid { grid-template-columns: 1fr; } }
+  .pan-ctrl-card {
+    background: #fff;
+    border: 1.5px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .pan-ctrl-title {
+    font-weight: 800;
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .add-btns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .mini-add-btn {
+    padding: 6px 4px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: 0.15s;
+  }
+  .mini-pos { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+  .mini-pos:hover { background: #dbeafe; }
+  .mini-neg { background: #fff1f2; border-color: #fda4af; color: #9f1239; }
+  .mini-neg:hover { background: #ffe4e6; }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+  .btn {
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--navy-light); }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { opacity: 0.92; }
+  .btn-amber { background: var(--amber); color: #fff; }
+  .btn-amber:hover { opacity: 0.92; }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-emerald:hover { opacity: 0.92; }
+  .btn-outline { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+  .btn-outline:hover { background: var(--slate-100); }
+
+  .rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .rule-card {
+    background: var(--slate-50);
+    border: 1.5px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 15px;
+  }
+
+  /* Quiz Arena */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: var(--slate-200);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    width: 6.6%;
+    transition: width 0.3s;
+  }
+  .quiz-visual {
+    background: var(--slate-50);
+    border: 1.5px dashed var(--teal);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+  .opt-btn {
+    text-align: left;
+    padding: 13px 16px;
+    background: #fff;
+    border: 2px solid var(--slate-200);
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--teal-light); }
+  .opt-btn.correct { background: var(--emerald-bg); border-color: var(--emerald); color: #065f46; }
+  .opt-btn.wrong { background: var(--crimson-bg); border-color: var(--crimson); color: #991b1b; }
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    display: none;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="tts-bar">
+  <div class="tts-left">
+    <span class="tts-badge">🇬🇧 UK Male Voice Coach</span>
+    <span id="voiceStatus">Ready to read aloud</span>
+  </div>
+  <div class="tts-controls">
+    <label for="voiceSelect" style="font-size:0.82rem;">Voice:</label>
+    <select id="voiceSelect"></select>
+    <label for="rateSelect" style="font-size:0.82rem;">Speed:</label>
+    <select id="rateSelect">
+      <option value="0.85">0.85x (Slow)</option>
+      <option value="1" selected>1.0x (Normal)</option>
+      <option value="1.15">1.15x (Fast)</option>
+    </select>
+    <button onclick="togglePauseSpeech()">⏯ Pause/Resume</button>
+    <button onclick="stopSpeech()">⏹ Stop</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="lesson-header">
+    <div class="lesson-num">4</div>
+    <div>
+      <div class="lesson-title">Adding &amp; Subtracting Polynomials Using a Balance Model</div>
+      <div class="lesson-sub">Grade 8 Visual Algebra • Interactive Live Seesaw Lab</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: OBJECT BALANCE SCALE KEY -->
+  <div class="card">
+    <div class="card-header">
+      <span>1. How the Object Balance Scale Works</span>
+      <button class="listen-btn" onclick="speakText('How the object balance scale works. Think of a two-pan balance scale like a playground seesaw. Positive terms are heavy objects that push a pan down. Negative terms are helium balloons that lift a pan up. Whenever you pair one heavy object with one matching helium balloon, they cancel out to zero net weight!')">🔊 Listen</button>
+    </div>
+    <div class="card-body">
+      <div class="analogy-box">
+        <h4>💡 Grade 8 Big Idea: Heavy Weights vs. Helium Balloons</h4>
+        <p>A two-pan balance scale shows that an un-simplified polynomial operation on the <strong>Left Pan</strong> has the exact same total mass as its simplified polynomial on the <strong>Right Pan</strong>. When both sides represent the same expression, the beam stays level (<strong>=</strong>)—and if one side is heavier or lighter, the scale physically tilts!</p>
+      </div>
+
+      <table class="key-table">
+        <thead>
+          <tr>
+            <th>Term Type</th>
+            <th>Positive (+) Object (Downward Mass)</th>
+            <th>Negative (−) Object (Upward Lift / Debt)</th>
+            <th>Click Zero Pair (= 0) to Cancel!</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>x² Term</strong></td>
+            <td><span class="obj obj-pos-x2">+x²</span> &nbsp;<strong>Large Crate (+x²)</strong></td>
+            <td><span class="obj obj-neg-x2">−x²</span> &nbsp;<strong>Anti-Gravity Crate (−x²)</strong></td>
+            <td>
+              <div class="zero-pair-demo" onclick="zapDemo(this, 'One plus x squared crate and one minus x squared anti-gravity crate cancel to zero!')">
+                <span class="obj obj-pos-x2">+x²</span>
+                <span class="obj obj-neg-x2">−x²</span>
+                <strong>= 0</strong>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>x Term</strong></td>
+            <td><span class="obj obj-pos-x">+x</span> &nbsp;<strong>Mystery Bag (+x)</strong></td>
+            <td><span class="obj obj-neg-x">−x</span> &nbsp;<strong>Helium Bag Lift (−x)</strong></td>
+            <td>
+              <div class="zero-pair-demo" onclick="zapDemo(this, 'One plus x mystery bag and one minus x helium lift cancel to zero!')">
+                <span class="obj obj-pos-x">+x</span>
+                <span class="obj obj-neg-x">−x</span>
+                <strong>= 0</strong>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Constant (1)</strong></td>
+            <td><span class="obj obj-pos-1">+1</span> &nbsp;<strong>1 kg Brass Weight (+1)</strong></td>
+            <td><span class="obj obj-neg-1">−1</span> &nbsp;<strong>1 kg Lifting Balloon (−1)</strong></td>
+            <td>
+              <div class="zero-pair-demo" onclick="zapDemo(this, 'One plus one brass weight and one minus one lifting balloon cancel to zero!')">
+                <span class="obj obj-pos-1">+1</span>
+                <span class="obj obj-neg-1">−1</span>
+                <strong>= 0</strong>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rule-grid">
+        <div class="rule-card">
+          <h4 style="color:var(--teal); margin-bottom:6px;">➕ To Add Pictorially</h4>
+          <p>Place both groups of objects onto the <strong>Left Pan</strong>, group matching objects together, and remove any <strong>zero pairs</strong> without changing the balance.</p>
+          <button class="listen-btn" style="margin-top:8px;" onclick="speakText('To add pictorially: Place both groups of objects onto the Left Pan, group matching objects together, and remove any zero pairs without changing the balance.')">🔊 Listen</button>
+        </div>
+        <div class="rule-card">
+          <h4 style="color:var(--crimson); margin-bottom:6px;">➖ To Subtract Pictorially (Flip Rule!)</h4>
+          <p>Subtracting an object removes its downward mass—which has the exact same effect as <strong>adding its opposite</strong> (flipping every subtracted object to its opposite partner!).</p>
+          <button class="listen-btn" style="margin-top:8px;" onclick="speakText('To subtract pictorially: Subtracting an object removes its downward mass, which has the exact same effect as adding its opposite. Just flip every subtracted object to its opposite partner!')">🔊 Listen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: LIVE INTERACTIVE BALANCE LAB -->
+  <div class="card">
+    <div class="card-header teal">
+      <span>2. Live Interactive Balance Scale Lab (Add, Remove &amp; Watch It Tilt!)</span>
+      <button class="listen-btn" onclick="speakText('Live Interactive Balance Scale Lab. Add or remove crates, mystery bags, brass weights, or lifting balloons on either pan, or click any object on a pan to remove it. Watch the beam tilt live whenever the two sides are unequal, and zap zero pairs anytime!')">🔊 Listen</button>
+    </div>
+    <div class="card-body">
+      <p style="margin-bottom:10px; color:var(--slate-600);"><strong>Try it live:</strong> Load a preset problem OR use the buttons below each pan to <strong>add elements</strong>, or <strong>click any object directly on a pan to remove it</strong>. Watch the seesaw tilt in real time!</p>
+
+      <div class="btn-group">
+        <button class="btn btn-navy" onclick="loadPreset('add1')">Preset: (2x² + 3x + 1) + (x² − 2x + 2)</button>
+        <button class="btn btn-teal" onclick="loadPreset('sub1')">Preset: (3x² + 2x + 3) − (x² + 3x − 1)</button>
+        <button class="btn btn-amber" onclick="loadPreset('uneven')">Preset: Uneven Scale (2x²+3x+4 vs 4x²+5x+4)</button>
+        <button class="btn btn-emerald" onclick="zapAllZeroPairs()">✨ Zap All Zero Pairs</button>
+        <button class="btn btn-outline" onclick="clearScale()">🗑️ Clear Both Pans</button>
+      </div>
+
+      <div id="subFlipBar" style="display:none; background:#fff1f2; border:1.5px solid var(--crimson); padding:10px 14px; border-radius:10px; margin-bottom:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <span style="color:#991b1b; font-weight:700;">Subtracting <span id="subBracketText">(x² + 3x − 1)</span> from the Left Pan! Flip every subtracted sign to its opposite partner:</span>
+        <button class="btn btn-amber" onclick="flipPendingSubtraction()">🔄 Flip Subtracted Objects Now</button>
+      </div>
+
+      <div class="scale-stage">
+        <div class="balance-banner banner-equal" id="liveBanner">⚖️ BALANCED (=): Both pans have the exact same net polynomial!</div>
+
+        <div class="pans-row">
+          <div class="pan-box" id="liveLeftBox">
+            <div class="pan-label" id="liveLeftExpr">Left Pan: 0</div>
+            <div class="pan-weight-tag" id="liveLeftSub">Click any object below to remove it</div>
+            <div class="pan-items" id="liveLeftItems"></div>
+            <div class="pan-plate"></div>
+          </div>
+          <div class="pan-box" id="liveRightBox">
+            <div class="pan-label right" id="liveRightExpr">Right Pan: 0</div>
+            <div class="pan-weight-tag" id="liveRightSub">Click any object below to remove it</div>
+            <div class="pan-items" id="liveRightItems"></div>
+            <div class="pan-plate right"></div>
+          </div>
+        </div>
+
+        <div class="beam-assembly">
+          <div class="beam-bar" id="liveBeam"></div>
+          <div class="fulcrum balanced" id="liveFulcrum"><span class="fulcrum-sign" id="liveSign">=</span></div>
+        </div>
+
+        <!-- ADD / REMOVE CONTROLS FOR BOTH PANS -->
+        <div class="pan-controls-grid">
+          <div class="pan-ctrl-card">
+            <div class="pan-ctrl-title" style="color:var(--navy);">
+              <span>➕ Add Elements to Left Pan</span>
+              <button onclick="zapSide('left')" style="background:var(--teal-light); border:1px solid var(--teal); color:var(--teal); border-radius:6px; padding:2px 8px; font-size:0.75rem; font-weight:700; cursor:pointer;">Zap Left Zeros</button>
+            </div>
+            <div class="add-btns">
+              <button class="mini-add-btn mini-pos" onclick="addItem('left','+x2')">+ Crate (+x²)</button>
+              <button class="mini-add-btn mini-pos" onclick="addItem('left','+x')">+ Bag (+x)</button>
+              <button class="mini-add-btn mini-pos" onclick="addItem('left','+1')">+ Weight (+1)</button>
+              <button class="mini-add-btn mini-neg" onclick="addItem('left','-x2')">+ Anti-Crate (−x²)</button>
+              <button class="mini-add-btn mini-neg" onclick="addItem('left','-x')">+ Helium (−x)</button>
+              <button class="mini-add-btn mini-neg" onclick="addItem('left','-1')">+ Balloon (−1)</button>
+            </div>
+          </div>
+
+          <div class="pan-ctrl-card">
+            <div class="pan-ctrl-title" style="color:var(--teal);">
+              <span>➕ Add Elements to Right Pan</span>
+              <button onclick="zapSide('right')" style="background:var(--teal-light); border:1px solid var(--teal); color:var(--teal); border-radius:6px; padding:2px 8px; font-size:0.75rem; font-weight:700; cursor:pointer;">Zap Right Zeros</button>
+            </div>
+            <div class="add-btns">
+              <button class="mini-add-btn mini-pos" onclick="addItem('right','+x2')">+ Crate (+x²)</button>
+              <button class="mini-add-btn mini-pos" onclick="addItem('right','+x')">+ Bag (+x)</button>
+              <button class="mini-add-btn mini-pos" onclick="addItem('right','+1')">+ Weight (+1)</button>
+              <button class="mini-add-btn mini-neg" onclick="addItem('right','-x2')">+ Anti-Crate (−x²)</button>
+              <button class="mini-add-btn mini-neg" onclick="addItem('right','-x')">+ Helium (−x)</button>
+              <button class="mini-add-btn mini-neg" onclick="addItem('right','-1')">+ Balloon (−1)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: WORKED EXAMPLE 1 -->
+  <div class="card">
+    <div class="card-header amber">
+      <span>3. Worked Example 1: Balancing an Uneven Scale by Moving Objects</span>
+      <button class="listen-btn" onclick="speakText('Worked Example 1: Balancing the scale by moving objects. The Left Pan has 2 crates, 3 cloth pouches, and 4 brass weights, which is 2 x squared plus 3 x plus 4. The Right Pan has 4 crates, 5 cloth pouches, and 4 brass weights, which is 4 x squared plus 5 x plus 4. Because the Right Pan has 2 extra crates and 2 extra pouches, it is heavier. To make both pans equal, we move half of the extra objects—1 crate and 1 pouch—from the Right Pan to the Left Pan!')">🔊 Listen</button>
+    </div>
+    <div class="card-body">
+      <p><strong>Left Pan:</strong> 2 crates (2x²), 3 pouches (3x), 4 weights (4) &rarr; <strong>2x² + 3x + 4</strong></p>
+      <p style="margin-bottom:12px;"><strong>Right Pan:</strong> 4 crates (4x²), 5 pouches (5x), 4 weights (4) &rarr; <strong>4x² + 5x + 4</strong></p>
+      <p>The Right Pan has <strong>2 extra crates (2x²)</strong> and <strong>2 extra pouches (2x)</strong>. Move <strong>half of the extra objects</strong>—<strong>1 crate (x²)</strong> and <strong>1 pouch (x)</strong>—from Right to Left:</p>
+
+      <div class="btn-group">
+        <button class="btn btn-outline" onclick="setWorkedStep(1)">Step 1: Unbalanced Scale (≠)</button>
+        <button class="btn btn-teal" onclick="setWorkedStep(2)">Step 2: Move 1 Crate + 1 Pouch (=)</button>
+        <button class="btn btn-navy" onclick="loadPreset('uneven'); document.getElementById('liveLeftBox').scrollIntoView({behavior:'smooth'});">🧪 Test This in the Live Scale Above!</button>
+      </div>
+
+      <div class="scale-stage">
+        <div class="pans-row">
+          <div class="pan-box" id="exLeftBox" style="transform: translateY(-10px);">
+            <div class="pan-label" id="exLeftLabel">Left Pan (Lighter): 2x² + 3x + 4</div>
+            <div class="pan-items" id="exLeftItems"></div>
+            <div class="pan-plate"></div>
+          </div>
+          <div class="pan-box" id="exRightBox" style="transform: translateY(10px);">
+            <div class="pan-label right" id="exRightLabel">Right Pan (Heavier): 4x² + 5x + 4</div>
+            <div class="pan-items" id="exRightItems"></div>
+            <div class="pan-plate right"></div>
+          </div>
+        </div>
+        <div class="beam-assembly">
+          <div class="beam-bar" id="exBeam" style="transform: rotate(4deg);"></div>
+          <div class="fulcrum" id="exFulcrum"><span class="fulcrum-sign" id="exSign">≠</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: 15-QUESTION PRACTICE ARENA -->
+  <div class="card">
+    <div class="card-header">
+      <span>4. Grade 8 Balance Scale Practice Arena (15 Questions)</span>
+      <button class="listen-btn" onclick="readCurrentQuestion()">🔊 Read Question</button>
+    </div>
+    <div class="card-body">
+      <div class="quiz-progress">
+        <span id="qCounter">Question 1 of 15</span>
+        <span>Score: <strong id="qScore">0</strong> / 15</span>
+        <button class="btn btn-outline" style="padding:4px 10px; font-size:0.82rem;" onclick="shuffleQuiz()">🔀 Shuffle</button>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="qProgress"></div></div>
+
+      <div id="quizBody">
+        <h3 id="qText" style="color:var(--navy); margin-bottom:10px;"></h3>
+        <div class="quiz-visual" id="qVisual"></div>
+        <div class="options-grid" id="qOptions"></div>
+        <div class="feedback-box" id="qFeedback"></div>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-navy" id="nextBtn" style="display:none;" onclick="nextQuestion()">Next Question &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- UK MALE VOICE TTS ---
+let voices = [];
+const voiceSelect = document.getElementById('voiceSelect');
+const voiceStatus = document.getElementById('voiceStatus');
+
+function populateVoices() {
+  voices = window.speechSynthesis.getVoices();
+  voiceSelect.innerHTML = '';
+  let preferredIndex = 0;
+  voices.forEach((v, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `${v.name} (${v.lang})`;
+    voiceSelect.appendChild(opt);
+    const nameL = v.name.toLowerCase();
+    if (v.lang.includes('en-GB') && (nameL.includes('male') || nameL.includes('daniel') || nameL.includes('george') || nameL.includes('arthur') || nameL.includes('oliver') || nameL.includes('ryan'))) {
+      preferredIndex = i;
+    } else if (preferredIndex === 0 && v.lang.includes('en-GB')) {
+      preferredIndex = i;
+    }
+  });
+  if (voices.length > 0) voiceSelect.selectedIndex = preferredIndex;
+}
+populateVoices();
+if (speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = populateVoices;
+}
+
+function cleanMathForSpeech(text) {
+  return text
+    .replace(/x²/g, 'x squared')
+    .replace(/x\^2/g, 'x squared')
+    .replace(/−/g, ' minus ')
+    .replace(/-/g, ' minus ')
+    .replace(/\+/g, ' plus ')
+    .replace(/≠/g, ' is not equal to ')
+    .replace(/=/g, ' equals ');
+}
+
+function speakText(rawText) {
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(cleanMathForSpeech(rawText));
+  if (voices[voiceSelect.value]) utter.voice = voices[voiceSelect.value];
+  utter.rate = parseFloat(document.getElementById('rateSelect').value);
+  utter.pitch = 0.96;
+  utter.onstart = () => voiceStatus.textContent = 'Speaking...';
+  utter.onend = () => voiceStatus.textContent = 'Ready to read aloud';
+  window.speechSynthesis.speak(utter);
+}
+function togglePauseSpeech() {
+  if (speechSynthesis.paused) speechSynthesis.resume();
+  else if (speechSynthesis.speaking) speechSynthesis.pause();
+}
+function stopSpeech() {
+  speechSynthesis.cancel();
+  voiceStatus.textContent = 'Stopped';
+}
+
+function zapDemo(el, msg) {
+  el.classList.toggle('zapped');
+  speakText(msg);
+}
+
+// --- LIVE DYNAMIC BALANCE ENGINE ---
+let leftPan = ['+x2','+x2','+x','+x','+x','+1', '+x2','-x','-x','+1','+1'];
+let rightPan = ['+x2','+x2','+x2','+x','+1','+1','+1'];
+let pendingSub = null; // holds array of items to flip & add to leftPan
+
+function countTerms(arr) {
+  let c = { x2: 0, x: 0, one: 0 };
+  arr.forEach(t => {
+    if (t === '+x2') c.x2 += 1;
+    else if (t === '-x2') c.x2 -= 1;
+    else if (t === '+x') c.x += 1;
+    else if (t === '-x') c.x -= 1;
+    else if (t === '+1') c.one += 1;
+    else if (t === '-1') c.one -= 1;
+  });
+  return c;
+}
+
+function formatPoly(c) {
+  let parts = [];
+  if (c.x2 !== 0) {
+    if (c.x2 === 1) parts.push('x²');
+    else if (c.x2 === -1) parts.push('−x²');
+    else parts.push((c.x2 < 0 ? '−' + Math.abs(c.x2) : c.x2) + 'x²');
+  }
+  if (c.x !== 0) {
+    let sign = c.x > 0 ? (parts.length ? ' + ' : '') : (parts.length ? ' − ' : '−');
+    let mag = Math.abs(c.x) === 1 ? '' : Math.abs(c.x);
+    parts.push(sign + mag + 'x');
+  }
+  if (c.one !== 0) {
+    let sign = c.one > 0 ? (parts.length ? ' + ' : '') : (parts.length ? ' − ' : '−');
+    parts.push(sign + Math.abs(c.one));
+  }
+  return parts.length ? parts.join('') : '0';
+}
+
+// Physical mass simulation using x = 3 so different polynomial shapes give realistic tilt!
+function computeMass(c) {
+  return c.x2 * 9 + c.x * 3 + c.one * 1;
+}
+
+function renderInteractiveObj(t, side, idx) {
+  const clsMap = {
+    '+x2': 'obj-pos-x2',
+    '-x2': 'obj-neg-x2',
+    '+x': 'obj-pos-x',
+    '-x': 'obj-neg-x',
+    '+1': 'obj-pos-1',
+    '-1': 'obj-neg-1'
+  };
+  const labelMap = {
+    '+x2': '+x²',
+    '-x2': '−x²',
+    '+x': '+x',
+    '-x': '−x',
+    '+1': '+1',
+    '-1': '−1'
+  };
+  return `<span class="obj ${clsMap[t]}" title="Click to remove ${labelMap[t]}" onclick="removeItem('${side}', ${idx})">${labelMap[t]}</span>`;
+}
+
+function updateLiveScale() {
+  const lCount = countTerms(leftPan);
+  const rCount = countTerms(rightPan);
+
+  const lPoly = formatPoly(lCount);
+  const rPoly = formatPoly(rCount);
+
+  document.getElementById('liveLeftExpr').textContent = `Left Pan: ${lPoly}`;
+  document.getElementById('liveRightExpr').textContent = `Right Pan: ${rPoly}`;
+
+  const lContainer = document.getElementById('liveLeftItems');
+  const rContainer = document.getElementById('liveRightItems');
+
+  let leftHtml = leftPan.map((t, i) => renderInteractiveObj(t, 'left', i)).join('');
+  if (pendingSub) {
+    leftHtml += `<span style="font-weight:900; color:var(--crimson); font-size:1.15rem; margin:0 4px;">− (</span>` +
+      pendingSub.map(t => renderInteractiveObj(t, 'none', -1)).join('') +
+      `<span style="font-weight:900; color:var(--crimson); font-size:1.15rem; margin:0 4px;">)</span>`;
+  }
+  lContainer.innerHTML = leftHtml || '<span style="color:#94a3b8; font-size:0.85rem;">Empty pan (0)</span>';
+  rContainer.innerHTML = rightPan.map((t, i) => renderInteractiveObj(t, 'right', i)).join('') || '<span style="color:#94a3b8; font-size:0.85rem;">Empty pan (0)</span>';
+
+  const isAlgebraicallyEqual = (lCount.x2 === rCount.x2 && lCount.x === rCount.x && lCount.one === rCount.one) && !pendingSub;
+
+  const beam = document.getElementById('liveBeam');
+  const fulcrum = document.getElementById('liveFulcrum');
+  const sign = document.getElementById('liveSign');
+  const lBox = document.getElementById('liveLeftBox');
+  const rBox = document.getElementById('liveRightBox');
+  const banner = document.getElementById('liveBanner');
+
+  if (isAlgebraicallyEqual) {
+    beam.style.transform = 'rotate(0deg)';
+    lBox.style.transform = 'translateY(0px)';
+    rBox.style.transform = 'translateY(0px)';
+    sign.textContent = '=';
+    fulcrum.classList.add('balanced');
+    banner.className = 'balance-banner banner-equal';
+    banner.textContent = `⚖️ BALANCED (=): Both pans equal ${lPoly}!`;
+  } else {
+    fulcrum.classList.remove('balanced');
+    sign.textContent = '≠';
+    // Calculate tilt direction based on mass difference (plus any pending subtraction)
+    let effLeftMass = computeMass(lCount);
+    if (pendingSub) effLeftMass -= computeMass(countTerms(pendingSub));
+    let rightMass = computeMass(rCount);
+    let diff = rightMass - effLeftMass; // positive => right heavier; negative => left heavier
+    if (diff === 0) diff = 4; // still algebraically unequal terms
+
+    const angle = Math.max(-7, Math.min(7, diff * 0.45));
+    const yShift = Math.max(-16, Math.min(16, diff * 1.1));
+
+    beam.style.transform = `rotate(${angle}deg)`;
+    lBox.style.transform = `translateY(${-yShift}px)`;
+    rBox.style.transform = `translateY(${yShift}px)`;
+
+    if (diff > 0) {
+      banner.className = 'balance-banner banner-right-heavy';
+      banner.textContent = `⚠️ UNBALANCED (≠): Right Pan (${rPoly}) is heavier than Left Pan!`;
+    } else {
+      banner.className = 'balance-banner banner-left-heavy';
+      banner.textContent = `⚠️ UNBALANCED (≠): Left Pan (${lPoly}) is heavier than Right Pan (${rPoly})!`;
+    }
+  }
+}
+
+function addItem(side, type) {
+  if (side === 'left') leftPan.push(type);
+  else rightPan.push(type);
+  updateLiveScale();
+}
+
+function removeItem(side, idx) {
+  if (idx < 0) return;
+  if (side === 'left') leftPan.splice(idx, 1);
+  else rightPan.splice(idx, 1);
+  updateLiveScale();
+}
+
+function zapArrayZeros(arr) {
+  let c = countTerms(arr);
+  let res = [];
+  for (let i = 0; i < Math.abs(c.x2); i++) res.push(c.x2 > 0 ? '+x2' : '-x2');
+  for (let i = 0; i < Math.abs(c.x); i++) res.push(c.x > 0 ? '+x' : '-x');
+  for (let i = 0; i < Math.abs(c.one); i++) res.push(c.one > 0 ? '+1' : '-1');
+  return res;
+}
+
+function zapSide(side) {
+  if (side === 'left') leftPan = zapArrayZeros(leftPan);
+  else rightPan = zapArrayZeros(rightPan);
+  updateLiveScale();
+  speakText(`Zapped all zero pairs on the ${side} pan!`);
+}
+
+function zapAllZeroPairs() {
+  if (pendingSub) {
+    speakText('First click Flip Subtracted Objects so the subtraction brackets are removed!');
+    alert('Click "Flip Subtracted Objects Now" first!');
+    return;
+  }
+  leftPan = zapArrayZeros(leftPan);
+  rightPan = zapArrayZeros(rightPan);
+  updateLiveScale();
+  speakText('Zapped all zero pairs on both pans!');
+}
+
+function clearScale() {
+  leftPan = [];
+  rightPan = [];
+  pendingSub = null;
+  document.getElementById('subFlipBar').style.display = 'none';
+  updateLiveScale();
+}
+
+function loadPreset(key) {
+  pendingSub = null;
+  document.getElementById('subFlipBar').style.display = 'none';
+  if (key === 'add1') {
+    leftPan = ['+x2','+x2','+x','+x','+x','+1', '+x2','-x','-x','+1','+1'];
+    rightPan = ['+x2','+x2','+x2','+x','+1','+1','+1'];
+  } else if (key === 'sub1') {
+    leftPan = ['+x2','+x2','+x2','+x','+x','+1','+1','+1'];
+    pendingSub = ['+x2','+x','+x','+x','-1'];
+    rightPan = ['+x2','+x2','-x','+1','+1','+1','+1'];
+    document.getElementById('subBracketText').textContent = '(x² + 3x − 1)';
+    document.getElementById('subFlipBar').style.display = 'flex';
+  } else if (key === 'uneven') {
+    leftPan = ['+x2','+x2','+x','+x','+x','+1','+1','+1','+1'];
+    rightPan = ['+x2','+x2','+x2','+x2','+x','+x','+x','+x','+x','+1','+1','+1','+1'];
+  }
+  updateLiveScale();
+}
+
+function flipPendingSubtraction() {
+  if (!pendingSub) return;
+  const flipMap = { '+x2':'-x2', '-x2':'+x2', '+x':'-x', '-x':'+x', '+1':'-1', '-1':'+1' };
+  const flipped = pendingSub.map(t => flipMap[t]);
+  leftPan = leftPan.concat(flipped);
+  pendingSub = null;
+  document.getElementById('subFlipBar').style.display = 'none';
+  updateLiveScale();
+  speakText('Every subtracted object flipped to its opposite partner and landed on the Left Pan!');
+}
+
+updateLiveScale();
+
+// --- HELPER FOR WORKED EXAMPLE & QUIZ ---
+function renderStaticObjArray(arr) {
+  return arr.map(t => {
+    if (t === '+x2') return '<span class="obj obj-pos-x2">+x²</span>';
+    if (t === '-x2') return '<span class="obj obj-neg-x2">−x²</span>';
+    if (t === '+x') return '<span class="obj obj-pos-x">+x</span>';
+    if (t === '-x') return '<span class="obj obj-neg-x">−x</span>';
+    if (t === '+1') return '<span class="obj obj-pos-1">+1</span>';
+    if (t === '-1') return '<span class="obj obj-neg-1">−1</span>';
+    return '';
+  }).join('');
+}
+
+function setWorkedStep(step) {
+  const lItems = document.getElementById('exLeftItems');
+  const rItems = document.getElementById('exRightItems');
+  const lLabel = document.getElementById('exLeftLabel');
+  const rLabel = document.getElementById('exRightLabel');
+  const beam = document.getElementById('exBeam');
+  const sign = document.getElementById('exSign');
+  const fulcrum = document.getElementById('exFulcrum');
+  const lBox = document.getElementById('exLeftBox');
+  const rBox = document.getElementById('exRightBox');
+
+  if (step === 1) {
+    lLabel.textContent = 'Left Pan (Lighter): 2x² + 3x + 4';
+    rLabel.textContent = 'Right Pan (Heavier): 4x² + 5x + 4';
+    lItems.innerHTML = renderStaticObjArray(['+x2','+x2','+x','+x','+x','+1','+1','+1','+1']);
+    rItems.innerHTML = renderStaticObjArray(['+x2','+x2','+x2','+x2','+x','+x','+x','+x','+x','+1','+1','+1','+1']);
+    beam.style.transform = 'rotate(4deg)';
+    lBox.style.transform = 'translateY(-10px)';
+    rBox.style.transform = 'translateY(10px)';
+    sign.textContent = '≠';
+    fulcrum.classList.remove('balanced');
+  } else {
+    lLabel.textContent = 'Left Pan (Balanced): 3x² + 4x + 4';
+    rLabel.textContent = 'Right Pan (Balanced): 3x² + 4x + 4';
+    lItems.innerHTML = renderStaticObjArray(['+x2','+x2','+x2','+x','+x','+x','+x','+1','+1','+1','+1']);
+    rItems.innerHTML = renderStaticObjArray(['+x2','+x2','+x2','+x','+x','+x','+x','+1','+1','+1','+1']);
+    beam.style.transform = 'rotate(0deg)';
+    lBox.style.transform = 'translateY(0)';
+    rBox.style.transform = 'translateY(0)';
+    sign.textContent = '=';
+    fulcrum.classList.add('balanced');
+    speakText('Moved 1 crate and 1 pouch from the Right Pan to the Left Pan. Both sides now equal 3 x squared plus 4 x plus 4, and the scale is perfectly level!');
+  }
+}
+setWorkedStep(1);
+
+// --- 15 PRACTICE QUESTIONS ---
+const questionBank = [
+  {
+    q: 'What polynomial is shown on this balance pan?',
+    visual: ['+x2','+x2','+x','+1','+1','+1'],
+    opts: ['2x² + x + 3', '2x² + 3x + 1', 'x² + 2x + 3', '3x² + x + 2'],
+    ans: 0,
+    exp: 'There are 2 large crates (2x²), 1 mystery bag (+x), and 3 brass weights (+3), making 2x² + x + 3.'
+  },
+  {
+    q: 'If you place a +1 kg brass weight and a −1 kg lifting balloon on the same pan, what happens?',
+    visual: ['+1','-1'],
+    opts: ['They form a Zero Pair (= 0)', 'They add up to +2', 'They add up to −2', 'The scale breaks'],
+    ans: 0,
+    exp: 'One +1 downward weight and one −1 upward balloon cancel each other out to 0 net mass!'
+  },
+  {
+    q: 'Simplify the objects on this pan by removing zero pairs:',
+    visual: ['+x2','-x2','+x','+x','-x','+1','+1'],
+    opts: ['x + 2', '2x² + 3x + 2', 'x² + x + 2', '3x + 2'],
+    ans: 0,
+    exp: 'The +x² and −x² cancel to 0. One +x and −x cancel to 0, leaving 1 mystery bag (+x) and 2 brass weights (+2).'
+  },
+  {
+    q: 'Add the two polynomials: (3x² + 2x + 4) + (x² + 5x + 1)',
+    visual: [],
+    opts: ['4x² + 7x + 5', '4x⁴ + 7x² + 5', '3x² + 7x + 5', '4x² + 3x + 3'],
+    ans: 0,
+    exp: 'Combine matching objects: (3x² + x²) = 4x², (2x + 5x) = 7x, and (4 + 1) = 5.'
+  },
+  {
+    q: 'Add the two polynomials: (2x² − 3x + 5) + (−x² + 4x − 2)',
+    visual: [],
+    opts: ['x² + x + 3', '3x² + 7x + 7', 'x² − 7x + 3', '3x² + x + 3'],
+    ans: 0,
+    exp: '2x² and −x² leave +x². Three −x balloons and four +x bags leave +x. Five +1 weights and two −1 balloons leave +3.'
+  },
+  {
+    q: 'To subtract (2x² − 4x + 3) on a balance scale, what must you flip every object in it to?',
+    visual: [],
+    opts: ['−2x² + 4x − 3', '−2x² − 4x + 3', '2x² + 4x − 3', '−2x² − 4x − 3'],
+    ans: 0,
+    exp: 'Subtracting a polynomial flips EVERY object inside the brackets to its opposite partner: +2x² becomes −2x², −4x becomes +4x, and +3 becomes −3.'
+  },
+  {
+    q: 'Subtract: (5x² + 4x + 6) − (2x² + x + 2)',
+    visual: [],
+    opts: ['3x² + 3x + 4', '7x² + 5x + 8', '3x² + 5x + 4', '3x² + 3x + 8'],
+    ans: 0,
+    exp: 'Flip the subtracted terms to −2x² − x − 2, then combine: 3x² + 3x + 4.'
+  },
+  {
+    q: 'Subtract: (4x² + 2x − 1) − (x² − 3x + 4)',
+    visual: [],
+    opts: ['3x² + 5x − 5', '3x² − x + 3', '5x² + 5x − 5', '3x² + 5x + 3'],
+    ans: 0,
+    exp: 'Flip −(x² − 3x + 4) into +(−x² + 3x − 4). Then 4x² − x² = 3x², 2x + 3x = 5x, and −1 − 4 = −5.'
+  },
+  {
+    q: 'Left Pan has (x² + 2x + 3). Right Pan has (3x² + 2x + 3). Which move balances the scale?',
+    visual: [],
+    opts: ['Move 1 crate (x²) from Right to Left', 'Move 2 crates (2x²) from Right to Left', 'Move 1 crate (x²) from Left to Right', 'Add 2 weights to Left'],
+    ans: 0,
+    exp: 'The Right Pan has 2 extra crates. Moving HALF of the extra objects (1 crate) gives both pans 2x² + 2x + 3!'
+  },
+  {
+    q: 'What polynomial is represented by these upward-lifting objects?',
+    visual: ['-x2','-x','-x','-1','-1','-1','-1'],
+    opts: ['−x² − 2x − 4', 'x² + 2x + 4', '−x² + 2x − 4', '−2x² − x − 4'],
+    ans: 0,
+    exp: 'There is 1 anti-gravity crate (−x²), 2 helium bag lifts (−2x), and 4 lifting balloons (−4).'
+  },
+  {
+    q: 'Simplify: (3x² − 2x + 1) − (3x² − 2x + 1)',
+    visual: [],
+    opts: ['0', '6x² − 4x + 2', '6x² + 2', '1'],
+    ans: 0,
+    exp: 'Subtracting a polynomial from itself flips every object to its opposite, creating all zero pairs that cancel to 0!'
+  },
+  {
+    q: 'Which expression completes the balanced scale: (2x² + 5x − 3) + [ ? ] = 5x² + 2x + 1',
+    visual: [],
+    opts: ['3x² − 3x + 4', '7x² + 7x − 2', '3x² + 3x − 4', '3x² − 7x + 4'],
+    ans: 0,
+    exp: 'To go from 2x² to 5x², add 3x². To go from 5x to 2x, add −3x. To go from −3 to +1, add +4.'
+  },
+  {
+    q: 'A student wrote: (4x + 3) − (2x − 5) = 2x − 2. What mistake did they make?',
+    visual: [],
+    opts: ['They forgot to flip −5 into +5', 'They subtracted 4x − 2x wrong', 'They added exponents', 'They forgot the x'],
+    ans: 0,
+    exp: 'Subtracting −5 is the same as adding +5! So 3 − (−5) = 3 + 5 = +8, giving 2x + 8.'
+  },
+  {
+    q: 'Subtract: (−2x² + 4x − 3) − (−5x² + x − 6)',
+    visual: [],
+    opts: ['3x² + 3x + 3', '−7x² + 5x − 9', '3x² + 5x − 9', '−7x² + 3x + 3'],
+    ans: 0,
+    exp: 'Flip −(−5x² + x − 6) into +(+5x² − x + 6). Combine: (−2x² + 5x²) = 3x², (4x − x) = 3x, and (−3 + 6) = +3.'
+  },
+  {
+    q: 'Left Pan has (2x² + 6x + 2). Right Pan has (2x² + 2x + 6). How do you balance them?',
+    visual: [],
+    opts: ['Move 2 pouches (2x) Right & 2 weights (+2) Left', 'Move 4 pouches Right & 4 weights Left', 'Move 1 crate Left', 'They are already equal'],
+    ans: 0,
+    exp: 'Left has 4 extra pouches (move half = 2x to Right). Right has 4 extra weights (move half = +2 to Left). Both become 2x² + 4x + 4!'
+  }
+];
+
+let questions = [...questionBank];
+let qIdx = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  answered = false;
+  const item = questions[qIdx];
+  document.getElementById('qCounter').textContent = `Question ${qIdx + 1} of ${questions.length}`;
+  document.getElementById('qScore').textContent = score;
+  document.getElementById('qProgress').style.width = `${((qIdx + 1) / questions.length) * 100}%`;
+  document.getElementById('qText').textContent = item.q;
+  const vis = document.getElementById('qVisual');
+  if (item.visual && item.visual.length > 0) {
+    vis.style.display = 'flex';
+    vis.innerHTML = renderStaticObjArray(item.visual);
+  } else {
+    vis.style.display = 'none';
+  }
+  const optsDiv = document.getElementById('qOptions');
+  optsDiv.innerHTML = '';
+  item.opts.forEach((optText, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = optText;
+    btn.onclick = () => checkAnswer(i, btn);
+    optsDiv.appendChild(btn);
+  });
+  document.getElementById('qFeedback').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+function checkAnswer(chosen, btnEl) {
+  if (answered) return;
+  answered = true;
+  const item = questions[qIdx];
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('qFeedback');
+  fb.style.display = 'block';
+  if (chosen === item.ans) {
+    score++;
+    document.getElementById('qScore').textContent = score;
+    btnEl.classList.add('correct');
+    fb.style.background = 'var(--emerald-bg)';
+    fb.style.color = '#065f46';
+    fb.innerHTML = `✅ <strong>Spot on!</strong> ${item.exp}`;
+    speakText('Spot on! ' + item.exp);
+  } else {
+    btnEl.classList.add('wrong');
+    allBtns[item.ans].classList.add('correct');
+    fb.style.background = 'var(--crimson-bg)';
+    fb.style.color = '#991b1b';
+    fb.innerHTML = `❌ <strong>Not quite!</strong> ${item.exp}`;
+    speakText('Not quite. ' + item.exp);
+  }
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  qIdx++;
+  if (qIdx >= questions.length) {
+    document.getElementById('quizBody').innerHTML = `
+      <div style="text-align:center; padding:24px;">
+        <h2 style="color:var(--navy); margin-bottom:10px;">🎉 Practice Arena Complete!</h2>
+        <p style="font-size:1.2rem; margin-bottom:16px;">You scored <strong>${score} out of ${questions.length}</strong>!</p>
+        <button class="btn btn-teal" onclick="restartQuiz()">🔄 Practice Again</button>
+      </div>
+    `;
+    speakText(`Practice Arena complete! You scored ${score} out of ${questions.length}.`);
+  } else {
+    renderQuestion();
+  }
+}
+
+function restartQuiz() {
+  qIdx = 0;
+  score = 0;
+  location.reload();
+}
+
+function shuffleQuiz() {
+  questions = [...questionBank].sort(() => Math.random() - 0.5);
+  qIdx = 0;
+  score = 0;
+  renderQuestion();
+}
+
+function readCurrentQuestion() {
+  if (qIdx < questions.length) speakText(questions[qIdx].q);
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
