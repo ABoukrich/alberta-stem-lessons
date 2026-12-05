@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science 7 • 4.5 Pollination and Seed Formation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        .dnd-chip.selected { outline: 3px solid #2563EB; background-color: #DBEAFE; }
+        .dnd-zone.over { background-color: #DBEAFE; border-color: #1D4ED8; }
+        .match-left.selected, .match-right.selected { border-color: #4F46E5; background-color: #EEF2FF; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); }
+        .match-left.matched, .match-right.matched { border-color: #16A34A; background-color: #DCFCE7; color: #14532D; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Top Sticky Reader & Progress Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-lg bg-emerald-700 text-white font-extrabold text-sm">Science 7 • 4.5</span>
+                <span id="voiceStatus" class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">🇬🇧 Google UK English Male</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="readAllBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-1.5 rounded-lg text-sm shadow-sm">🔊 Read Lesson</button>
+                <button type="button" id="speedBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-3 py-1.5 rounded-lg text-sm border border-slate-300">Speed: Normal</button>
+                <button type="button" id="stopBtn" class="bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold px-3 py-1.5 rounded-lg text-sm border border-rose-300">⏹ Stop</button>
+                <a href="#practiceSection" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold px-3.5 py-1.5 rounded-lg text-sm shadow-sm">10 Questions ↓</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto w-full px-4 py-8 space-y-8 flex-1">
+
+        <!-- Lesson Hero -->
+        <section class="bg-gradient-to-br from-emerald-700 to-teal-800 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-3">
+            <div class="inline-block bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Unit B • Plants for Food &amp; Fibre</div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">4.5 Pollination and Seed Formation</h1>
+            <p class="text-lg sm:text-xl text-emerald-100 font-medium">How Pollen Meets an Egg to Make a Seed</p>
+        </section>
+
+        <!-- Visual Diagram -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-slate-800">Picture Guide</h2>
+                <span class="text-xs font-semibold text-slate-500">Look at the picture before reading</span>
+            </div>
+            <svg viewBox="0 0 680 230" class="w-full h-auto" role="img" aria-label="Three steps: Pollination by bee, Fertilization inside ovary, and Seed formation">
+            <rect width="680" height="230" rx="16" fill="#FEFCE8"/>
+            <g transform="translate(22,25)">
+                <rect x="0" y="0" width="195" height="180" rx="12" fill="#FFF" stroke="#FACC15" stroke-width="2"/>
+                <text x="97" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#854D0E">1. Pollination</text>
+                <circle cx="75" cy="90" r="24" fill="#F472B6"/>
+                <circle cx="125" cy="70" r="10" fill="#FACC15"/>
+                <text x="125" y="74" text-anchor="middle" font-size="10" font-weight="bold">Bee</text>
+                <text x="97" y="140" text-anchor="middle" font-size="12" fill="#374151">Pollen moves from</text>
+                <text x="97" y="158" text-anchor="middle" font-size="12" fill="#374151">stamen to pistil</text>
+            </g>
+            <path d="M222 115 L240 115" stroke="#CA8A04" stroke-width="3"/>
+            <g transform="translate(243,25)">
+                <rect x="0" y="0" width="195" height="180" rx="12" fill="#FFF" stroke="#FACC15" stroke-width="2"/>
+                <text x="97" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#854D0E">2. Fertilization</text>
+                <ellipse cx="97" cy="90" rx="22" ry="28" fill="#BBF7D0" stroke="#16A34A" stroke-width="2"/>
+                <circle cx="97" cy="95" r="8" fill="#F97316"/>
+                <text x="97" y="140" text-anchor="middle" font-size="12" fill="#374151">Pollen joins with</text>
+                <text x="97" y="158" text-anchor="middle" font-size="12" fill="#374151">egg inside ovary</text>
+            </g>
+            <path d="M443 115 L461 115" stroke="#CA8A04" stroke-width="3"/>
+            <g transform="translate(464,25)">
+                <rect x="0" y="0" width="195" height="180" rx="12" fill="#FFF" stroke="#FACC15" stroke-width="2"/>
+                <text x="97" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#854D0E">3. Seed Parts</text>
+                <ellipse cx="97" cy="88" rx="28" ry="18" fill="#B45309"/>
+                <ellipse cx="97" cy="88" rx="22" ry="13" fill="#FEF08A"/>
+                <path d="M88 88 Q97 80 105 90" stroke="#15803D" stroke-width="3" fill="none"/>
+                <text x="97" y="136" text-anchor="middle" font-size="11" fill="#374151">• Seed coat (outer shell)</text>
+                <text x="97" y="152" text-anchor="middle" font-size="11" fill="#374151">• Stored food</text>
+                <text x="97" y="168" text-anchor="middle" font-size="11" fill="#374151">• Embryo (baby plant)</text>
+            </g>
+        </svg>
+        </section>
+
+        <!-- Reading Cards -->
+        <section id="lessonCards" class="space-y-5">
+            
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white text-base font-bold">1</span>
+                    <span>Step 1: Pollination</span>
+                </h2>
+                <button type="button" class="speak-btn inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition"
+                    data-speak="Part 1. Step 1: Pollination. Pollination happens when pollen moves from the male stamen to the female pistil. Bees, butterflies, birds, and the wind carry pollen from flower to flower.">
+                    <span>🔊 Listen</span>
+                </button>
+            </div>
+            <p class="text-lg leading-relaxed text-slate-800">Pollination happens when pollen moves from the male stamen to the female pistil. Bees, butterflies, birds, and the wind carry pollen from flower to flower.</p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Pollination:</span> <span class="text-slate-700 text-base">Moving pollen from a stamen to a pistil.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Pollination. Moving pollen from a stamen to a pistil." aria-label="Listen to Pollination">🔊</button></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Pollinator:</span> <span class="text-slate-700 text-base">An animal like a bee or hummingbird that carries pollen.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Pollinator. An animal like a bee or hummingbird that carries pollen." aria-label="Listen to Pollinator">🔊</button></div>
+            </div>
+        </article>
+        
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white text-base font-bold">2</span>
+                    <span>Step 2: Fertilization</span>
+                </h2>
+                <button type="button" class="speak-btn inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition"
+                    data-speak="Part 2. Step 2: Fertilization. After pollen lands on the pistil, a tiny tube grows down to the ovary. The sperm cell from the pollen joins with the egg cell. This is called fertilization.">
+                    <span>🔊 Listen</span>
+                </button>
+            </div>
+            <p class="text-lg leading-relaxed text-slate-800">After pollen lands on the pistil, a tiny tube grows down to the ovary. The sperm cell from the pollen joins with the egg cell. This is called fertilization.</p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Fertilization:</span> <span class="text-slate-700 text-base">When a pollen cell joins with an egg cell inside the ovary.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Fertilization. When a pollen cell joins with an egg cell inside the ovary." aria-label="Listen to Fertilization">🔊</button></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Ovule:</span> <span class="text-slate-700 text-base">The tiny part inside the ovary that becomes a seed.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Ovule. The tiny part inside the ovary that becomes a seed." aria-label="Listen to Ovule">🔊</button></div>
+            </div>
+        </article>
+        
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white text-base font-bold">3</span>
+                    <span>Step 3: Three Parts Inside Every Seed</span>
+                </h2>
+                <button type="button" class="speak-btn inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition"
+                    data-speak="Part 3. Step 3: Three Parts Inside Every Seed. A fertilized egg grows into a seed with three parts: a tough outer seed coat for protection, stored food for energy, and a tiny baby plant called an embryo.">
+                    <span>🔊 Listen</span>
+                </button>
+            </div>
+            <p class="text-lg leading-relaxed text-slate-800">A fertilized egg grows into a seed with three parts: a tough outer seed coat for protection, stored food for energy, and a tiny baby plant called an embryo.</p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Embryo:</span> <span class="text-slate-700 text-base">The tiny baby plant sleeping inside a seed.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Embryo. The tiny baby plant sleeping inside a seed." aria-label="Listen to Embryo">🔊</button></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Seed Coat:</span> <span class="text-slate-700 text-base">The hard outer shell that protects the seed.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Seed Coat. The hard outer shell that protects the seed." aria-label="Listen to Seed Coat">🔊</button></div>
+            </div>
+        </article>
+        
+        </section>
+
+        <!-- 10 Practice Questions Section -->
+        <section id="practiceSection" class="pt-4 space-y-6">
+            <div class="bg-indigo-900 text-white rounded-3xl p-6 sm:p-7 shadow-md flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Practice Questions (10 Total)</h2>
+                    <p class="text-indigo-200 text-base mt-1">Complete 4 Multiple Choice, 3 Drag &amp; Drop, and 3 Matching questions.</p>
+                </div>
+                <div class="bg-white/15 border border-white/25 rounded-2xl px-5 py-3 text-center">
+                    <div class="text-xs uppercase tracking-wider text-indigo-200 font-bold">Your Score</div>
+                    <div id="scoreDisplay" class="text-2xl sm:text-3xl font-extrabold text-amber-300">0 / 10</div>
+                </div>
+            </div>
+
+            <!-- Part A: Multiple Choice (1-4) -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-blue-100 text-blue-900 text-sm">Part A</span>
+                    <span>Multiple Choice (Questions 1–4)</span>
+                </h3>
+                
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="0">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">1. What is pollination?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="1. What is pollination?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="1">
+                <span>Roots drinking cold water</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="2">
+                <span>Leaves falling in autumn</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="3">
+                <span>Seeds drying in the sun</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="0">
+                <span>Pollen moving from stamen to pistil</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="1">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">2. Which animal is a common pollinator?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="2. Which animal is a common pollinator?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="2">
+                <span>An earthworm</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="3">
+                <span>A turtle</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="0">
+                <span>A honeybee</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="1">
+                <span>A goldfish</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="2">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">3. What is the tiny baby plant inside a seed called?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="3. What is the tiny baby plant inside a seed called?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="3">
+                <span>The bark</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="0">
+                <span>The embryo</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="1">
+                <span>The petal</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="2">
+                <span>The stem</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="3">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">4. What protects the outside of a seed?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="4. What protects the outside of a seed?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="0">
+                <span>The seed coat</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="1">
+                <span>A flower petal</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="2">
+                <span>A root hair</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="3">
+                <span>A water drop</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+            </div>
+
+            <!-- Part B: Drag and Drop (5-7) -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-sm">Part B</span>
+                        <span>Drag &amp; Drop (Questions 5–7)</span>
+                    </h3>
+                    <span class="text-sm font-semibold text-slate-600">Drag a word box OR tap a word then tap a box</span>
+                </div>
+
+                <div id="dndBank" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-wrap gap-3">
+                    <div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Embryo" tabindex="0"><span>Embryo</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Embryo" aria-label="Say Embryo">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Pebble" tabindex="0"><span>Pebble</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Pebble" aria-label="Say Pebble">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Snowflake" tabindex="0"><span>Snowflake</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Snowflake" aria-label="Say Snowflake">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Pollinator" tabindex="0"><span>Pollinator</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Pollinator" aria-label="Say Pollinator">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Fertilization" tabindex="0"><span>Fertilization</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Fertilization" aria-label="Say Fertilization">🔊</button></div>
+                </div>
+
+                <div class="space-y-3">
+                    
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-dnd-row="0">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <p class="text-base sm:text-lg font-bold text-slate-900">5. Drag the word for an animal like a bee that moves pollen.</p>
+                    <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300"
+                        data-speak="5. Drag the word for an animal like a bee that moves pollen.">🔊</button>
+                </div>
+                <p class="text-sm text-slate-500">Hint: Carries pollen</p>
+            </div>
+            <div class="dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition"
+                data-slot="0" data-target="Pollinator">
+                <span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-dnd-row="1">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <p class="text-base sm:text-lg font-bold text-slate-900">6. Drag the word for when pollen and an egg join together.</p>
+                    <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300"
+                        data-speak="6. Drag the word for when pollen and an egg join together.">🔊</button>
+                </div>
+                <p class="text-sm text-slate-500">Hint: Happens after pollination</p>
+            </div>
+            <div class="dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition"
+                data-slot="1" data-target="Fertilization">
+                <span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-dnd-row="2">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <p class="text-base sm:text-lg font-bold text-slate-900">7. Drag the name of the tiny baby plant inside a seed.</p>
+                    <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300"
+                        data-speak="7. Drag the name of the tiny baby plant inside a seed.">🔊</button>
+                </div>
+                <p class="text-sm text-slate-500">Hint: Grows into a seedling</p>
+            </div>
+            <div class="dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition"
+                data-slot="2" data-target="Embryo">
+                <span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+
+            <!-- Part C: Matching (8-10) -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-900 text-sm">Part C</span>
+                        <span>Matching Pairs (Questions 8–10)</span>
+                    </h3>
+                    <span class="text-sm font-semibold text-slate-600">Tap a left card, then tap its matching meaning on the right</span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 bg-slate-100 p-4 rounded-2xl border border-slate-200">
+                    <div class="space-y-3" id="matchLeftCol">
+                        
+        <button type="button"
+            class="match-left w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-bold text-base text-slate-900 transition flex items-center justify-between gap-2"
+            data-match-id="m1">
+            <span>8. Pollination</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="8. Pollination">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-left w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-bold text-base text-slate-900 transition flex items-center justify-between gap-2"
+            data-match-id="m2">
+            <span>9. Seed Coat</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="9. Seed Coat">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-left w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-bold text-base text-slate-900 transition flex items-center justify-between gap-2"
+            data-match-id="m3">
+            <span>10. Stored Food</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="10. Stored Food">🔊</span>
+        </button>
+        
+                    </div>
+                    <div class="space-y-3" id="matchRightCol">
+                        
+        <button type="button"
+            class="match-right w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+            data-match-id="m2">
+            <span>Tough outer shell that protects a seed</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="Tough outer shell that protects a seed">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-right w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+            data-match-id="m3">
+            <span>Gives energy to the baby plant before leaves grow</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="Gives energy to the baby plant before leaves grow">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-right w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+            data-match-id="m1">
+            <span>Pollen travels from stamen to pistil</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="Pollen travels from stamen to pistil">🔊</span>
+        </button>
+        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+                <div id="feedbackBanner" class="text-base font-bold text-slate-700">Answer all 10 questions, then click Check Score!</div>
+                <div class="flex flex-wrap gap-3">
+                    <button type="button" id="checkAllBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-xl text-base shadow-sm">✓ Check Score</button>
+                    <button type="button" id="resetAllBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold px-5 py-3 rounded-xl text-base">↻ Reset Practice</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lesson Navigation Footer -->
+        <nav class="flex items-center justify-between pt-4 border-t border-slate-200">
+            <a href="sci7_ub_4_4_conifers.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-sm shadow-sm">← Previous Lesson</a>
+            <a href="sci7_ub_4_6_seed_germination.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm">Next Lesson →</a>
+        </nav>
+    </main>
+
+    <!-- Toast for visual speech fallback -->
+    <div id="speechToast" class="hidden fixed bottom-4 right-4 max-w-sm bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg z-50"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        var QUIZ = {"mc": [0, 0, 0, 0], "dnd": ["Pollinator", "Fertilization", "Embryo"], "match": ["m1", "m2", "m3"]};
+        var speechRate = 1.0;
+        var ukMaleVoice = null;
+        var selectedChipWord = null;
+        var selectedLeftId = null;
+
+        var state = {
+            mc: {},
+            dnd: {},
+            matched: {}
+        };
+
+        function showToast(msg) {
+            var t = document.getElementById('speechToast');
+            if (!t) return;
+            t.textContent = '🔊 ' + msg;
+            t.classList.remove('hidden');
+            clearTimeout(t._timer);
+            t._timer = setTimeout(function () {
+                t.classList.add('hidden');
+            }, 3200);
+        }
+
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            var voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return;
+
+            // Priority 1: Exact Google UK English Male (en-GB)
+            ukMaleVoice = voices.find(function (v) {
+                return /google uk english male/i.test(v.name);
+            }) || voices.find(function (v) {
+                return (v.lang === 'en-GB' || v.lang === 'en_GB') && /male|daniel|arthur|oliver|george|ryan/i.test(v.name);
+            }) || voices.find(function (v) {
+                return v.lang === 'en-GB' || v.lang === 'en_GB';
+            }) || voices.find(function (v) {
+                return /^en/i.test(v.lang);
+            }) || null;
+
+            var badge = document.getElementById('voiceStatus');
+            if (badge && ukMaleVoice) {
+                badge.textContent = '🇬🇧 ' + ukMaleVoice.name + ' (' + ukMaleVoice.lang + ')';
+            }
+        }
+
+        function speakText(text) {
+            if (!text) return;
+            if (!('speechSynthesis' in window)) {
+                showToast(text);
+                return;
+            }
+            try {
+                window.speechSynthesis.cancel();
+                var utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-GB';
+                utter.rate = speechRate;
+                utter.pitch = 1.0;
+                if (!ukMaleVoice) loadVoices();
+                if (ukMaleVoice) {
+                    utter.voice = ukMaleVoice;
+                }
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                showToast(text);
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        }
+
+        function updateScoreDisplay() {
+            var score = 0;
+            QUIZ.mc.forEach(function (ans, idx) {
+                if (state.mc[idx] === ans) score++;
+            });
+            QUIZ.dnd.forEach(function (target, idx) {
+                if (state.dnd[idx] === target) score++;
+            });
+            QUIZ.match.forEach(function (id) {
+                if (state.matched[id]) score++;
+            });
+            var el = document.getElementById('scoreDisplay');
+            if (el) el.textContent = score + ' / 10';
+            return score;
+        }
+
+        // Multiple Choice handler
+        function handleMcClick(btn) {
+            var qIdx = parseInt(btn.getAttribute('data-q'), 10);
+            var optIdx = parseInt(btn.getAttribute('data-opt'), 10);
+            state.mc[qIdx] = optIdx;
+
+            var card = document.querySelector('[data-mc-card="' + qIdx + '"]');
+            if (!card) return;
+            var allBtns = card.querySelectorAll('.mc-opt');
+            allBtns.forEach(function (b) {
+                b.classList.remove('border-blue-600', 'bg-blue-100', 'border-emerald-600', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                var badge = b.querySelector('.mc-badge');
+                if (badge) badge.textContent = '';
+            });
+
+            var isCorrect = (optIdx === QUIZ.mc[qIdx]);
+            var badge = btn.querySelector('.mc-badge');
+            if (isCorrect) {
+                btn.classList.add('border-emerald-600', 'bg-emerald-50');
+                if (badge) badge.textContent = '✓ Correct';
+                speakText('Correct!');
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                if (badge) badge.textContent = '✕ Try again';
+                speakText('Try again.');
+            }
+            updateScoreDisplay();
+        }
+
+        // Drag and Drop + Tap-to-Place
+        function placeWordInZone(zone, word) {
+            if (!zone || !word) return;
+            var slotIdx = parseInt(zone.getAttribute('data-slot'), 10);
+            var target = zone.getAttribute('data-target');
+            state.dnd[slotIdx] = word;
+
+            var isRight = (word === target);
+            zone.innerHTML = '';
+            var span = document.createElement('span');
+            span.textContent = word + (isRight ? ' ✓' : ' ✕');
+            zone.appendChild(span);
+
+            zone.classList.remove('border-blue-400', 'bg-blue-50/60', 'border-emerald-600', 'bg-emerald-100', 'text-emerald-900', 'border-rose-500', 'bg-rose-100', 'text-rose-900');
+            if (isRight) {
+                zone.classList.add('border-emerald-600', 'bg-emerald-100', 'text-emerald-900');
+                speakText('Great job! ' + word);
+            } else {
+                zone.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-900');
+                speakText('Not quite. Try another word.');
+            }
+            updateScoreDisplay();
+        }
+
+        // Matching Pairs
+        function handleLeftMatch(btn) {
+            if (btn.classList.contains('matched')) return;
+            document.querySelectorAll('.match-left').forEach(function (b) { b.classList.remove('selected'); });
+            btn.classList.add('selected');
+            selectedLeftId = btn.getAttribute('data-match-id');
+        }
+
+        function handleRightMatch(btn) {
+            if (btn.classList.contains('matched') || !selectedLeftId) return;
+            var rightId = btn.getAttribute('data-match-id');
+            var leftBtn = document.querySelector('.match-left[data-match-id="' + selectedLeftId + '"]');
+
+            if (selectedLeftId === rightId) {
+                state.matched[rightId] = true;
+                if (leftBtn) {
+                    leftBtn.classList.remove('selected');
+                    leftBtn.classList.add('matched');
+                }
+                btn.classList.add('matched');
+                selectedLeftId = null;
+                speakText('Matched!');
+                updateScoreDisplay();
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                speakText('Not a match. Try again.');
+                setTimeout(function () {
+                    btn.classList.remove('border-rose-500', 'bg-rose-50');
+                }, 700);
+            }
+        }
+
+        // Delegated Click Events
+        document.addEventListener('click', function (e) {
+            var speakBtn = e.target.closest('.speak-btn');
+            if (speakBtn) {
+                e.stopPropagation();
+                speakText(speakBtn.getAttribute('data-speak'));
+                return;
+            }
+
+            var mcBtn = e.target.closest('.mc-opt');
+            if (mcBtn) {
+                handleMcClick(mcBtn);
+                return;
+            }
+
+            var chip = e.target.closest('.dnd-chip');
+            if (chip) {
+                document.querySelectorAll('.dnd-chip').forEach(function (c) { c.classList.remove('selected'); });
+                chip.classList.add('selected');
+                selectedChipWord = chip.getAttribute('data-word');
+                return;
+            }
+
+            var zone = e.target.closest('.dnd-zone');
+            if (zone && selectedChipWord) {
+                placeWordInZone(zone, selectedChipWord);
+                document.querySelectorAll('.dnd-chip').forEach(function (c) { c.classList.remove('selected'); });
+                selectedChipWord = null;
+                return;
+            }
+
+            var mLeft = e.target.closest('.match-left');
+            if (mLeft) {
+                handleLeftMatch(mLeft);
+                return;
+            }
+
+            var mRight = e.target.closest('.match-right');
+            if (mRight) {
+                handleRightMatch(mRight);
+                return;
+            }
+        });
+
+        // Native Drag Events
+        document.addEventListener('dragstart', function (e) {
+            var chip = e.target.closest('.dnd-chip');
+            if (chip && e.dataTransfer) {
+                e.dataTransfer.setData('text/plain', chip.getAttribute('data-word'));
+            }
+        });
+
+        document.addEventListener('dragover', function (e) {
+            var zone = e.target.closest('.dnd-zone');
+            if (zone) {
+                e.preventDefault();
+                zone.classList.add('over');
+            }
+        });
+
+        document.addEventListener('dragleave', function (e) {
+            var zone = e.target.closest('.dnd-zone');
+            if (zone) {
+                zone.classList.remove('over');
+            }
+        });
+
+        document.addEventListener('drop', function (e) {
+            var zone = e.target.closest('.dnd-zone');
+            if (zone) {
+                e.preventDefault();
+                zone.classList.remove('over');
+                var word = e.dataTransfer ? e.dataTransfer.getData('text/plain') : '';
+                if (word) placeWordInZone(zone, word);
+            }
+        });
+
+        // Top Bar Controls
+        document.getElementById('readAllBtn').addEventListener('click', function () {
+            var texts = [];
+            document.querySelectorAll('#lessonCards article').forEach(function (art) {
+                var h = art.querySelector('h2');
+                var p = art.querySelector('p');
+                if (h) texts.push(h.textContent.trim());
+                if (p) texts.push(p.textContent.trim());
+            });
+            speakText(texts.join('. '));
+        });
+
+        document.getElementById('speedBtn').addEventListener('click', function () {
+            speechRate = (speechRate === 1.0) ? 0.8 : 1.0;
+            this.textContent = (speechRate === 1.0) ? 'Speed: Normal' : 'Speed: Slow (0.8x)';
+        });
+
+        document.getElementById('stopBtn').addEventListener('click', function () {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        });
+
+        document.getElementById('checkAllBtn').addEventListener('click', function () {
+            var score = updateScoreDisplay();
+            var banner = document.getElementById('feedbackBanner');
+            if (score === 10) {
+                banner.textContent = '🎉 Amazing! You scored 10 out of 10!';
+                banner.className = 'text-base font-extrabold text-emerald-700';
+                speakText('Amazing! You scored 10 out of 10!');
+            } else {
+                banner.textContent = 'You scored ' + score + ' out of 10. Fix any red boxes and try again!';
+                banner.className = 'text-base font-extrabold text-amber-700';
+                speakText('You scored ' + score + ' out of 10.');
+            }
+        });
+
+        document.getElementById('resetAllBtn').addEventListener('click', function () {
+            state = { mc: {}, dnd: {}, matched: {} };
+            selectedChipWord = null;
+            selectedLeftId = null;
+
+            document.querySelectorAll('.mc-opt').forEach(function (b) {
+                b.classList.remove('border-blue-600', 'bg-blue-100', 'border-emerald-600', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                var badge = b.querySelector('.mc-badge');
+                if (badge) badge.textContent = '';
+            });
+
+            document.querySelectorAll('.dnd-zone').forEach(function (z) {
+                z.className = 'dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition';
+                z.innerHTML = '<span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>';
+            });
+
+            document.querySelectorAll('.match-left, .match-right').forEach(function (b) {
+                b.classList.remove('selected', 'matched', 'border-rose-500', 'bg-rose-50');
+            });
+
+            var banner = document.getElementById('feedbackBanner');
+            banner.textContent = 'Practice reset! Answer all 10 questions, then click Check Score.';
+            banner.className = 'text-base font-bold text-slate-700';
+            updateScoreDisplay();
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science 7 • 4.4 Conifers (Cone-Bearing Plants)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        .dnd-chip.selected { outline: 3px solid #2563EB; background-color: #DBEAFE; }
+        .dnd-zone.over { background-color: #DBEAFE; border-color: #1D4ED8; }
+        .match-left.selected, .match-right.selected { border-color: #4F46E5; background-color: #EEF2FF; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); }
+        .match-left.matched, .match-right.matched { border-color: #16A34A; background-color: #DCFCE7; color: #14532D; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Top Sticky Reader & Progress Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-lg bg-emerald-700 text-white font-extrabold text-sm">Science 7 • 4.4</span>
+                <span id="voiceStatus" class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">🇬🇧 Google UK English Male</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="readAllBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-1.5 rounded-lg text-sm shadow-sm">🔊 Read Lesson</button>
+                <button type="button" id="speedBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-3 py-1.5 rounded-lg text-sm border border-slate-300">Speed: Normal</button>
+                <button type="button" id="stopBtn" class="bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold px-3 py-1.5 rounded-lg text-sm border border-rose-300">⏹ Stop</button>
+                <a href="#practiceSection" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold px-3.5 py-1.5 rounded-lg text-sm shadow-sm">10 Questions ↓</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto w-full px-4 py-8 space-y-8 flex-1">
+
+        <!-- Lesson Hero -->
+        <section class="bg-gradient-to-br from-emerald-700 to-teal-800 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-3">
+            <div class="inline-block bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Unit B • Plants for Food &amp; Fibre</div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">4.4 Conifers (Cone-Bearing Plants)</h1>
+            <p class="text-lg sm:text-xl text-emerald-100 font-medium">Evergreen Trees With Cones and Needles</p>
+        </section>
+
+        <!-- Visual Diagram -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-slate-800">Picture Guide</h2>
+                <span class="text-xs font-semibold text-slate-500">Look at the picture before reading</span>
+            </div>
+            <svg viewBox="0 0 680 230" class="w-full h-auto" role="img" aria-label="Diagram of a conifer tree with needles, small pollen cones, and woody seed cones">
+            <rect width="680" height="230" rx="16" fill="#F0FDF4"/>
+            <!-- Pine Tree -->
+            <rect x="135" y="160" width="24" height="50" fill="#78350F"/>
+            <polygon points="147,25 75,105 219,105" fill="#15803D"/>
+            <polygon points="147,65 65,165 229,165" fill="#166534"/>
+            <text x="147" y="224" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532D">Conifer (Pine / Spruce)</text>
+
+            <!-- Pollen Cone -->
+            <rect x="275" y="25" width="175" height="180" rx="12" fill="#FFF" stroke="#FBBF24" stroke-width="2"/>
+            <text x="362" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400E">1. Pollen Cone</text>
+            <ellipse cx="362" cy="100" rx="16" ry="26" fill="#F59E0B"/>
+            <text x="362" y="148" text-anchor="middle" font-size="12" fill="#374151">Small &amp; soft</text>
+            <text x="362" y="166" text-anchor="middle" font-size="12" fill="#374151">Makes yellow pollen</text>
+            <text x="362" y="184" text-anchor="middle" font-size="12" fill="#374151">Blown by the wind</text>
+
+            <!-- Seed Cone -->
+            <rect x="475" y="25" width="180" height="180" rx="12" fill="#FFF" stroke="#B45309" stroke-width="2"/>
+            <text x="565" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350F">2. Seed Cone</text>
+            <polygon points="565,68 538,125 592,125" fill="#92400E"/>
+            <text x="565" y="148" text-anchor="middle" font-size="12" fill="#374151">Hard &amp; woody</text>
+            <text x="565" y="166" text-anchor="middle" font-size="12" fill="#374151">Holds naked seeds</text>
+            <text x="565" y="184" text-anchor="middle" font-size="12" fill="#374151">No fruit around seeds</text>
+        </svg>
+        </section>
+
+        <!-- Reading Cards -->
+        <section id="lessonCards" class="space-y-5">
+            
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white text-base font-bold">1</span>
+                    <span>What Are Conifers?</span>
+                </h2>
+                <button type="button" class="speak-btn inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition"
+                    data-speak="Part 1. What Are Conifers?. Conifers are trees and shrubs that make seeds inside cones instead of flowers. Pine, spruce, fir, and cedar trees are conifers. They belong to a group called gymnosperms.">
+                    <span>🔊 Listen</span>
+                </button>
+            </div>
+            <p class="text-lg leading-relaxed text-slate-800">Conifers are trees and shrubs that make seeds inside cones instead of flowers. Pine, spruce, fir, and cedar trees are conifers. They belong to a group called gymnosperms.</p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Conifer:</span> <span class="text-slate-700 text-base">A plant that makes seeds in cones and usually has needle leaves.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Conifer. A plant that makes seeds in cones and usually has needle leaves." aria-label="Listen to Conifer">🔊</button></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Gymnosperm:</span> <span class="text-slate-700 text-base">A seed plant that makes naked seeds without a fruit.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Gymnosperm. A seed plant that makes naked seeds without a fruit." aria-label="Listen to Gymnosperm">🔊</button></div>
+            </div>
+        </article>
+        
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white text-base font-bold">2</span>
+                    <span>Two Kinds of Cones</span>
+                </h2>
+                <button type="button" class="speak-btn inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition"
+                    data-speak="Part 2. Two Kinds of Cones. Conifers make two kinds of cones on the same tree. Small soft pollen cones release yellow pollen into the wind. Larger woody seed cones catch the pollen and grow seeds on their scales.">
+                    <span>🔊 Listen</span>
+                </button>
+            </div>
+            <p class="text-lg leading-relaxed text-slate-800">Conifers make two kinds of cones on the same tree. Small soft pollen cones release yellow pollen into the wind. Larger woody seed cones catch the pollen and grow seeds on their scales.</p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Pollen Cone:</span> <span class="text-slate-700 text-base">A small cone that makes pollen.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Pollen Cone. A small cone that makes pollen." aria-label="Listen to Pollen Cone">🔊</button></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Seed Cone:</span> <span class="text-slate-700 text-base">A hard woody cone that holds seeds between its scales.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Seed Cone. A hard woody cone that holds seeds between its scales." aria-label="Listen to Seed Cone">🔊</button></div>
+            </div>
+        </article>
+        
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white text-base font-bold">3</span>
+                    <span>Needles Help Conifers in Winter</span>
+                </h2>
+                <button type="button" class="speak-btn inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition"
+                    data-speak="Part 3. Needles Help Conifers in Winter. Most conifers are evergreen, meaning they stay green all winter. Their thin waxy needles save water and let heavy snow slide right off.">
+                    <span>🔊 Listen</span>
+                </button>
+            </div>
+            <p class="text-lg leading-relaxed text-slate-800">Most conifers are evergreen, meaning they stay green all winter. Their thin waxy needles save water and let heavy snow slide right off.</p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Evergreen:</span> <span class="text-slate-700 text-base">A tree that keeps its green leaves all year long.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Evergreen. A tree that keeps its green leaves all year long." aria-label="Listen to Evergreen">🔊</button></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Needles:</span> <span class="text-slate-700 text-base">Thin, waxy leaves on pine and spruce trees.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Needles. Thin, waxy leaves on pine and spruce trees." aria-label="Listen to Needles">🔊</button></div>
+            </div>
+        </article>
+        
+        </section>
+
+        <!-- 10 Practice Questions Section -->
+        <section id="practiceSection" class="pt-4 space-y-6">
+            <div class="bg-indigo-900 text-white rounded-3xl p-6 sm:p-7 shadow-md flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Practice Questions (10 Total)</h2>
+                    <p class="text-indigo-200 text-base mt-1">Complete 4 Multiple Choice, 3 Drag &amp; Drop, and 3 Matching questions.</p>
+                </div>
+                <div class="bg-white/15 border border-white/25 rounded-2xl px-5 py-3 text-center">
+                    <div class="text-xs uppercase tracking-wider text-indigo-200 font-bold">Your Score</div>
+                    <div id="scoreDisplay" class="text-2xl sm:text-3xl font-extrabold text-amber-300">0 / 10</div>
+                </div>
+            </div>
+
+            <!-- Part A: Multiple Choice (1-4) -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-blue-100 text-blue-900 text-sm">Part A</span>
+                    <span>Multiple Choice (Questions 1–4)</span>
+                </h3>
+                
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="0">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">1. Where do conifers make their seeds?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="1. Where do conifers make their seeds?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="1">
+                <span>Inside sweet apples</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="2">
+                <span>Inside bright flowers</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="3">
+                <span>Underground in mud</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="0">
+                <span>Inside woody cones</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="1">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">2. Which tree is a conifer?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="2. Which tree is a conifer?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="2">
+                <span>A rose bush</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="3">
+                <span>A corn stalk</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="0">
+                <span>A pine tree</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="1">
+                <span>An apple tree</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="2">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">3. How does pollen move from pollen cones to seed cones?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="3. How does pollen move from pollen cones to seed cones?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="3">
+                <span>By heavy rocks</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="0">
+                <span>By the wind</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="1">
+                <span>By swimming fish</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="2">
+                <span>By underground worms</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="3">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">4. Why do conifers keep their green needles all winter?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="4. Why do conifers keep their green needles all winter?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="0">
+                <span>Waxy needles save water and shed snow</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="1">
+                <span>They do not need sunlight</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="2">
+                <span>They grow indoors</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="3">
+                <span>They have no roots</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+            </div>
+
+            <!-- Part B: Drag and Drop (5-7) -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-sm">Part B</span>
+                        <span>Drag &amp; Drop (Questions 5–7)</span>
+                    </h3>
+                    <span class="text-sm font-semibold text-slate-600">Drag a word box OR tap a word then tap a box</span>
+                </div>
+
+                <div id="dndBank" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-wrap gap-3">
+                    <div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Needles" tabindex="0"><span>Needles</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Needles" aria-label="Say Needles">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Apple Fruit" tabindex="0"><span>Apple Fruit</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Apple Fruit" aria-label="Say Apple Fruit">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Rose Petal" tabindex="0"><span>Rose Petal</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Rose Petal" aria-label="Say Rose Petal">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Conifer" tabindex="0"><span>Conifer</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Conifer" aria-label="Say Conifer">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Evergreen" tabindex="0"><span>Evergreen</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Evergreen" aria-label="Say Evergreen">🔊</button></div>
+                </div>
+
+                <div class="space-y-3">
+                    
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-dnd-row="0">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <p class="text-base sm:text-lg font-bold text-slate-900">5. Drag the name for a tree that makes seeds in cones.</p>
+                    <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300"
+                        data-speak="5. Drag the name for a tree that makes seeds in cones.">🔊</button>
+                </div>
+                <p class="text-sm text-slate-500">Hint: Pine and spruce are examples</p>
+            </div>
+            <div class="dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition"
+                data-slot="0" data-target="Conifer">
+                <span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-dnd-row="1">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <p class="text-base sm:text-lg font-bold text-slate-900">6. Drag the word for trees that stay green all year long.</p>
+                    <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300"
+                        data-speak="6. Drag the word for trees that stay green all year long.">🔊</button>
+                </div>
+                <p class="text-sm text-slate-500">Hint: Always green</p>
+            </div>
+            <div class="dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition"
+                data-slot="1" data-target="Evergreen">
+                <span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-dnd-row="2">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <p class="text-base sm:text-lg font-bold text-slate-900">7. Drag the name of the thin, waxy leaves on a pine tree.</p>
+                    <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300"
+                        data-speak="7. Drag the name of the thin, waxy leaves on a pine tree.">🔊</button>
+                </div>
+                <p class="text-sm text-slate-500">Hint: Sharp and thin</p>
+            </div>
+            <div class="dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition"
+                data-slot="2" data-target="Needles">
+                <span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+
+            <!-- Part C: Matching (8-10) -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-900 text-sm">Part C</span>
+                        <span>Matching Pairs (Questions 8–10)</span>
+                    </h3>
+                    <span class="text-sm font-semibold text-slate-600">Tap a left card, then tap its matching meaning on the right</span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 bg-slate-100 p-4 rounded-2xl border border-slate-200">
+                    <div class="space-y-3" id="matchLeftCol">
+                        
+        <button type="button"
+            class="match-left w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-bold text-base text-slate-900 transition flex items-center justify-between gap-2"
+            data-match-id="m1">
+            <span>8. Pollen Cone</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="8. Pollen Cone">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-left w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-bold text-base text-slate-900 transition flex items-center justify-between gap-2"
+            data-match-id="m2">
+            <span>9. Seed Cone</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="9. Seed Cone">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-left w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-bold text-base text-slate-900 transition flex items-center justify-between gap-2"
+            data-match-id="m3">
+            <span>10. Gymnosperm</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="10. Gymnosperm">🔊</span>
+        </button>
+        
+                    </div>
+                    <div class="space-y-3" id="matchRightCol">
+                        
+        <button type="button"
+            class="match-right w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+            data-match-id="m2">
+            <span>Hard woody cone that holds seeds</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="Hard woody cone that holds seeds">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-right w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+            data-match-id="m3">
+            <span>Plant whose seeds are not inside a fruit</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="Plant whose seeds are not inside a fruit">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-right w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+            data-match-id="m1">
+            <span>Small soft cone that releases pollen</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="Small soft cone that releases pollen">🔊</span>
+        </button>
+        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+                <div id="feedbackBanner" class="text-base font-bold text-slate-700">Answer all 10 questions, then click Check Score!</div>
+                <div class="flex flex-wrap gap-3">
+                    <button type="button" id="checkAllBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-xl text-base shadow-sm">✓ Check Score</button>
+                    <button type="button" id="resetAllBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold px-5 py-3 rounded-xl text-base">↻ Reset Practice</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lesson Navigation Footer -->
+        <nav class="flex items-center justify-between pt-4 border-t border-slate-200">
+            <a href="sci7_ub_4_3_angiosperms_flowering_plants.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-sm shadow-sm">← Previous Lesson</a>
+            <a href="sci7_ub_4_5_pollination_seed_formation.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm">Next Lesson →</a>
+        </nav>
+    </main>
+
+    <!-- Toast for visual speech fallback -->
+    <div id="speechToast" class="hidden fixed bottom-4 right-4 max-w-sm bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg z-50"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        var QUIZ = {"mc": [0, 0, 0, 0], "dnd": ["Conifer", "Evergreen", "Needles"], "match": ["m1", "m2", "m3"]};
+        var speechRate = 1.0;
+        var ukMaleVoice = null;
+        var selectedChipWord = null;
+        var selectedLeftId = null;
+
+        var state = {
+            mc: {},
+            dnd: {},
+            matched: {}
+        };
+
+        function showToast(msg) {
+            var t = document.getElementById('speechToast');
+            if (!t) return;
+            t.textContent = '🔊 ' + msg;
+            t.classList.remove('hidden');
+            clearTimeout(t._timer);
+            t._timer = setTimeout(function () {
+                t.classList.add('hidden');
+            }, 3200);
+        }
+
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            var voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return;
+
+            // Priority 1: Exact Google UK English Male (en-GB)
+            ukMaleVoice = voices.find(function (v) {
+                return /google uk english male/i.test(v.name);
+            }) || voices.find(function (v) {
+                return (v.lang === 'en-GB' || v.lang === 'en_GB') && /male|daniel|arthur|oliver|george|ryan/i.test(v.name);
+            }) || voices.find(function (v) {
+                return v.lang === 'en-GB' || v.lang === 'en_GB';
+            }) || voices.find(function (v) {
+                return /^en/i.test(v.lang);
+            }) || null;
+
+            var badge = document.getElementById('voiceStatus');
+            if (badge && ukMaleVoice) {
+                badge.textContent = '🇬🇧 ' + ukMaleVoice.name + ' (' + ukMaleVoice.lang + ')';
+            }
+        }
+
+        function speakText(text) {
+            if (!text) return;
+            if (!('speechSynthesis' in window)) {
+                showToast(text);
+                return;
+            }
+            try {
+                window.speechSynthesis.cancel();
+                var utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-GB';
+                utter.rate = speechRate;
+                utter.pitch = 1.0;
+                if (!ukMaleVoice) loadVoices();
+                if (ukMaleVoice) {
+                    utter.voice = ukMaleVoice;
+                }
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                showToast(text);
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        }
+
+        function updateScoreDisplay() {
+            var score = 0;
+            QUIZ.mc.forEach(function (ans, idx) {
+                if (state.mc[idx] === ans) score++;
+            });
+            QUIZ.dnd.forEach(function (target, idx) {
+                if (state.dnd[idx] === target) score++;
+            });
+            QUIZ.match.forEach(function (id) {
+                if (state.matched[id]) score++;
+            });
+            var el = document.getElementById('scoreDisplay');
+            if (el) el.textContent = score + ' / 10';
+            return score;
+        }
+
+        // Multiple Choice handler
+        function handleMcClick(btn) {
+            var qIdx = parseInt(btn.getAttribute('data-q'), 10);
+            var optIdx = parseInt(btn.getAttribute('data-opt'), 10);
+            state.mc[qIdx] = optIdx;
+
+            var card = document.querySelector('[data-mc-card="' + qIdx + '"]');
+            if (!card) return;
+            var allBtns = card.querySelectorAll('.mc-opt');
+            allBtns.forEach(function (b) {
+                b.classList.remove('border-blue-600', 'bg-blue-100', 'border-emerald-600', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                var badge = b.querySelector('.mc-badge');
+                if (badge) badge.textContent = '';
+            });
+
+            var isCorrect = (optIdx === QUIZ.mc[qIdx]);
+            var badge = btn.querySelector('.mc-badge');
+            if (isCorrect) {
+                btn.classList.add('border-emerald-600', 'bg-emerald-50');
+                if (badge) badge.textContent = '✓ Correct';
+                speakText('Correct!');
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                if (badge) badge.textContent = '✕ Try again';
+                speakText('Try again.');
+            }
+            updateScoreDisplay();
+        }
+
+        // Drag and Drop + Tap-to-Place
+        function placeWordInZone(zone, word) {
+            if (!zone || !word) return;
+            var slotIdx = parseInt(zone.getAttribute('data-slot'), 10);
+            var target = zone.getAttribute('data-target');
+            state.dnd[slotIdx] = word;
+
+            var isRight = (word === target);
+            zone.innerHTML = '';
+            var span = document.createElement('span');
+            span.textContent = word + (isRight ? ' ✓' : ' ✕');
+            zone.appendChild(span);
+
+            zone.classList.remove('border-blue-400', 'bg-blue-50/60', 'border-emerald-600', 'bg-emerald-100', 'text-emerald-900', 'border-rose-500', 'bg-rose-100', 'text-rose-900');
+            if (isRight) {
+                zone.classList.add('border-emerald-600', 'bg-emerald-100', 'text-emerald-900');
+                speakText('Great job! ' + word);
+            } else {
+                zone.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-900');
+                speakText('Not quite. Try another word.');
+            }
+            updateScoreDisplay();
+        }
+
+        // Matching Pairs
+        function handleLeftMatch(btn) {
+            if (btn.classList.contains('matched')) return;
+            document.querySelectorAll('.match-left').forEach(function (b) { b.classList.remove('selected'); });
+            btn.classList.add('selected');
+            selectedLeftId = btn.getAttribute('data-match-id');
+        }
+
+        function handleRightMatch(btn) {
+            if (btn.classList.contains('matched') || !selectedLeftId) return;
+            var rightId = btn.getAttribute('data-match-id');
+            var leftBtn = document.querySelector('.match-left[data-match-id="' + selectedLeftId + '"]');
+
+            if (selectedLeftId === rightId) {
+                state.matched[rightId] = true;
+                if (leftBtn) {
+                    leftBtn.classList.remove('selected');
+                    leftBtn.classList.add('matched');
+                }
+                btn.classList.add('matched');
+                selectedLeftId = null;
+                speakText('Matched!');
+                updateScoreDisplay();
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                speakText('Not a match. Try again.');
+                setTimeout(function () {
+                    btn.classList.remove('border-rose-500', 'bg-rose-50');
+                }, 700);
+            }
+        }
+
+        // Delegated Click Events
+        document.addEventListener('click', function (e) {
+            var speakBtn = e.target.closest('.speak-btn');
+            if (speakBtn) {
+                e.stopPropagation();
+                speakText(speakBtn.getAttribute('data-speak'));
+                return;
+            }
+
+            var mcBtn = e.target.closest('.mc-opt');
+            if (mcBtn) {
+                handleMcClick(mcBtn);
+                return;
+            }
+
+            var chip = e.target.closest('.dnd-chip');
+            if (chip) {
+                document.querySelectorAll('.dnd-chip').forEach(function (c) { c.classList.remove('selected'); });
+                chip.classList.add('selected');
+                selectedChipWord = chip.getAttribute('data-word');
+                return;
+            }
+
+            var zone = e.target.closest('.dnd-zone');
+            if (zone && selectedChipWord) {
+                placeWordInZone(zone, selectedChipWord);
+                document.querySelectorAll('.dnd-chip').forEach(function (c) { c.classList.remove('selected'); });
+                selectedChipWord = null;
+                return;
+            }
+
+            var mLeft = e.target.closest('.match-left');
+            if (mLeft) {
+                handleLeftMatch(mLeft);
+                return;
+            }
+
+            var mRight = e.target.closest('.match-right');
+            if (mRight) {
+                handleRightMatch(mRight);
+                return;
+            }
+        });
+
+        // Native Drag Events
+        document.addEventListener('dragstart', function (e) {
+            var chip = e.target.closest('.dnd-chip');
+            if (chip && e.dataTransfer) {
+                e.dataTransfer.setData('text/plain', chip.getAttribute('data-word'));
+            }
+        });
+
+        document.addEventListener('dragover', function (e) {
+            var zone = e.target.closest('.dnd-zone');
+            if (zone) {
+                e.preventDefault();
+                zone.classList.add('over');
+            }
+        });
+
+        document.addEventListener('dragleave', function (e) {
+            var zone = e.target.closest('.dnd-zone');
+            if (zone) {
+                zone.classList.remove('over');
+            }
+        });
+
+        document.addEventListener('drop', function (e) {
+            var zone = e.target.closest('.dnd-zone');
+            if (zone) {
+                e.preventDefault();
+                zone.classList.remove('over');
+                var word = e.dataTransfer ? e.dataTransfer.getData('text/plain') : '';
+                if (word) placeWordInZone(zone, word);
+            }
+        });
+
+        // Top Bar Controls
+        document.getElementById('readAllBtn').addEventListener('click', function () {
+            var texts = [];
+            document.querySelectorAll('#lessonCards article').forEach(function (art) {
+                var h = art.querySelector('h2');
+                var p = art.querySelector('p');
+                if (h) texts.push(h.textContent.trim());
+                if (p) texts.push(p.textContent.trim());
+            });
+            speakText(texts.join('. '));
+        });
+
+        document.getElementById('speedBtn').addEventListener('click', function () {
+            speechRate = (speechRate === 1.0) ? 0.8 : 1.0;
+            this.textContent = (speechRate === 1.0) ? 'Speed: Normal' : 'Speed: Slow (0.8x)';
+        });
+
+        document.getElementById('stopBtn').addEventListener('click', function () {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        });
+
+        document.getElementById('checkAllBtn').addEventListener('click', function () {
+            var score = updateScoreDisplay();
+            var banner = document.getElementById('feedbackBanner');
+            if (score === 10) {
+                banner.textContent = '🎉 Amazing! You scored 10 out of 10!';
+                banner.className = 'text-base font-extrabold text-emerald-700';
+                speakText('Amazing! You scored 10 out of 10!');
+            } else {
+                banner.textContent = 'You scored ' + score + ' out of 10. Fix any red boxes and try again!';
+                banner.className = 'text-base font-extrabold text-amber-700';
+                speakText('You scored ' + score + ' out of 10.');
+            }
+        });
+
+        document.getElementById('resetAllBtn').addEventListener('click', function () {
+            state = { mc: {}, dnd: {}, matched: {} };
+            selectedChipWord = null;
+            selectedLeftId = null;
+
+            document.querySelectorAll('.mc-opt').forEach(function (b) {
+                b.classList.remove('border-blue-600', 'bg-blue-100', 'border-emerald-600', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                var badge = b.querySelector('.mc-badge');
+                if (badge) badge.textContent = '';
+            });
+
+            document.querySelectorAll('.dnd-zone').forEach(function (z) {
+                z.className = 'dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition';
+                z.innerHTML = '<span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>';
+            });
+
+            document.querySelectorAll('.match-left, .match-right').forEach(function (b) {
+                b.classList.remove('selected', 'matched', 'border-rose-500', 'bg-rose-50');
+            });
+
+            var banner = document.getElementById('feedbackBanner');
+            banner.textContent = 'Practice reset! Answer all 10 questions, then click Check Score.';
+            banner.className = 'text-base font-bold text-slate-700';
+            updateScoreDisplay();
+        });
+    })();
+    </script>
+</body>
+</html>

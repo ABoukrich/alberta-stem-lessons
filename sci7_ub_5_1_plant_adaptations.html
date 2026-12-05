@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Adaptations – Grade 7 Science (Topic 5.1)</title>
+  <!-- Tailwind CSS for clean, responsive, accessible styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Lexend & Inter for maximum readability for ELL/low-literacy readers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Lexend', 'Inter', Verdana, sans-serif;
+      background-color: #f6faf4;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+
+    /* Highlight styling when Text-to-Speech is actively reading a card */
+    .speaking-active {
+      outline: 4px solid #059669;
+      background-color: #ecfdf5 !important;
+      box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    /* Drag and drop styling */
+    .draggable-chip {
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .draggable-chip:active {
+      transform: scale(0.97);
+    }
+    .draggable-chip.selected-chip {
+      outline: 3px solid #0284c7;
+      background-color: #e0f2fe;
+    }
+    .drop-zone {
+      min-height: 76px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .drop-zone.drag-over {
+      background-color: #d1fae5;
+      border-color: #059669;
+    }
+
+    /* Smooth tab & card transitions */
+    .lesson-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Custom large focus rings for accessibility */
+    button:focus-visible, select:focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Accessibility & Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-emerald-900 text-white shadow-lg border-b-4 border-emerald-600">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title & Curriculum Badge -->
+      <div class="flex items-center gap-3">
+        <div class="bg-emerald-700 p-2 rounded-xl border border-emerald-500">
+          <!-- Leaf Icon SVG -->
+          <svg class="w-7 h-7 text-lime-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5 0-8-3.5-8-8 0-5.5 6-10 15-10 0 9-4.5 15-10 15z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 4l4-4m-4 6l-3-3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Grade 7 Science • Unit B: Topic 5.1</div>
+          <h1 class="text-lg sm:text-xl font-bold leading-tight">Plant Adaptations</h1>
+        </div>
+      </div>
+
+      <!-- TTS Controls & Download Button -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Voice Speed Selector -->
+        <div class="flex items-center bg-emerald-800 rounded-xl px-2.5 py-1.5 border border-emerald-700 text-sm">
+          <label for="tts-rate" class="mr-1.5 text-emerald-200 font-medium">Speed:</label>
+          <select id="tts-rate" class="bg-emerald-950 text-white rounded-lg px-2 py-1 text-sm font-semibold border border-emerald-600 cursor-pointer">
+            <option value="0.75">Slow (0.75x)</option>
+            <option value="0.92" selected>Normal (0.92x)</option>
+            <option value="1.1">Fast (1.1x)</option>
+          </select>
+        </div>
+
+        <!-- Voice Selector (Defaults to Google UK English Male) -->
+        <div class="hidden md:flex items-center bg-emerald-800 rounded-xl px-2.5 py-1.5 border border-emerald-700 text-sm">
+          <label for="tts-voice" class="mr-1.5 text-emerald-200 font-medium">Voice:</label>
+          <select id="tts-voice" class="bg-emerald-950 text-white rounded-lg px-2 py-1 text-sm max-w-[190px] truncate border border-emerald-600 cursor-pointer">
+            <option value="">Loading UK English Male...</option>
+          </select>
+        </div>
+
+        <!-- Stop Reading Button -->
+        <button id="stop-tts-btn" onclick="stopSpeech()" class="flex items-center gap-1.5 bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-semibold px-3 py-2 rounded-xl shadow text-sm cursor-pointer transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="1.5"/></svg>
+          <span>Stop Audio</span>
+        </button>
+
+        <!-- Download Standalone HTML Button -->
+        <button onclick="downloadLessonHTML()" title="Download this complete interactive lesson as a single HTML file" class="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-bold px-3.5 py-2 rounded-xl shadow text-sm cursor-pointer transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          <span>Download .html</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Voice Status Banner -->
+    <div id="voice-status-bar" class="bg-emerald-950/80 text-emerald-100 text-xs py-1 px-4 text-center border-t border-emerald-800">
+      🔊 Reader Ready: <span id="active-voice-label" class="font-semibold text-lime-300">Searching for Google UK English Male (en-GB)...</span> — Click any <strong class="text-white">"Read Aloud"</strong> button to listen.
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-8">
+
+    <!-- Mode Switcher Tabs (Learn vs. Practice Quiz) -->
+    <div class="bg-white p-2 rounded-2xl shadow-sm border border-emerald-200 flex flex-col sm:flex-row gap-2">
+      <button id="tab-learn" onclick="switchMode('learn')" class="flex-1 py-3 px-4 rounded-xl font-bold text-base sm:text-lg flex items-center justify-center gap-2 bg-emerald-700 text-white shadow transition cursor-pointer">
+        <span>📖 Part 1: Read &amp; Listen to the Lesson (5 Topics)</span>
+      </button>
+      <button id="tab-quiz" onclick="switchMode('quiz')" class="flex-1 py-3 px-4 rounded-xl font-bold text-base sm:text-lg flex items-center justify-center gap-2 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition cursor-pointer">
+        <span>✍️ Part 2: 10 Practice Questions</span>
+        <span id="nav-score-pill" class="bg-amber-400 text-slate-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">0 / 10</span>
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PART 1: INTERACTIVE LESSON CARDS (ELL / LOW-READER FRIENDLY) -->
+    <!-- ========================================================= -->
+    <section id="learn-section" class="space-y-6">
+
+      <!-- Quick Word Bank Box -->
+      <div id="card-vocab" class="lesson-card bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h2 class="text-xl font-bold text-amber-950 flex items-center gap-2">
+            <span>🔑</span> Key Words to Know
+          </h2>
+          <button onclick="readElement('card-vocab')" class="read-btn flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-4 py-2 rounded-xl shadow-sm text-sm cursor-pointer transition">
+            <span>🔊 Read Aloud</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-base">
+          <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+            <div class="font-bold text-emerald-800 text-lg">Adaptation</div>
+            <p class="text-slate-700 text-sm mt-1">A special body part or action that helps a living thing survive.</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+            <div class="font-bold text-emerald-800 text-lg">Environment</div>
+            <p class="text-slate-700 text-sm mt-1">The place where a plant lives (like a hot desert or wet forest).</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+            <div class="font-bold text-emerald-800 text-lg">Structural</div>
+            <p class="text-slate-700 text-sm mt-1">A physical body part on a plant, like thorns, thick stems, or deep roots.</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+            <div class="font-bold text-emerald-800 text-lg">Behavioural</div>
+            <p class="text-slate-700 text-sm mt-1">Something a plant does, like turning its leaves toward the sun.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 1: What Is a Plant Adaptation? -->
+      <article id="lesson-1" class="lesson-card bg-white border-2 border-emerald-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-emerald-100">
+          <div class="flex items-center gap-3">
+            <span class="bg-emerald-700 text-white font-bold w-9 h-9 rounded-full flex items-center justify-center text-lg">1</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-emerald-950">What Is a Plant Adaptation?</h2>
+          </div>
+          <button onclick="readElement('lesson-1')" class="read-btn flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm text-sm sm:text-base cursor-pointer transition">
+            <span>🔊 Read Aloud</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-3 text-base sm:text-lg text-slate-800">
+            <p>Plants cannot walk away when the weather gets too hot, too cold, or too dry. Instead, plants have special features called <strong class="text-emerald-800 bg-emerald-50 px-1.5 rounded">adaptations</strong>.</p>
+            <p>An adaptation helps a plant <strong class="text-emerald-800">survive</strong> (stay alive) and <strong class="text-emerald-800">reproduce</strong> (make new baby plants) in its environment.</p>
+            <ul class="space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <li>✅ <strong>Structural Adaptation:</strong> A body part you can see. <em>Example:</em> Sharp rose thorns stop hungry animals from eating the plant.</li>
+              <li>✅ <strong>Behavioural Adaptation:</strong> How a plant acts or grows. <em>Example:</em> A sunflower turns its head to follow the sunlight.</li>
+            </ul>
+          </div>
+
+          <!-- Visual SVG Diagram: Structural vs Behavioural -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col items-center text-center">
+            <svg viewBox="0 0 220 180" class="w-full max-w-[210px] h-auto" aria-label="Sunflower turning toward the sun and rose thorns">
+              <!-- Sun -->
+              <circle cx="175" cy="35" r="20" fill="#facc15" stroke="#eab308" stroke-width="3"/>
+              <g stroke="#eab308" stroke-width="2.5" stroke-linecap="round">
+                <line x1="175" y1="6" x2="175" y2="12"/><line x1="175" y1="58" x2="175" y2="64"/>
+                <line x1="146" y1="35" x2="152" y2="35"/><line x1="198" y1="35" x2="204" y2="35"/>
+                <line x1="154" y1="14" x2="159" y2="19"/><line x1="191" y1="51" x2="196" y2="56"/>
+              </g>
+              <!-- Ground -->
+              <rect x="10" y="150" width="200" height="20" rx="8" fill="#854d0e"/>
+              <!-- Stem bending toward sun -->
+              <path d="M90 150 Q95 100 130 68" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round"/>
+              <!-- Thorns on stem -->
+              <polygon points="94,125 82,120 93,115" fill="#dc2626"/>
+              <polygon points="103,102 115,100 106,93" fill="#dc2626"/>
+              <!-- Leaves -->
+              <ellipse cx="75" cy="112" rx="18" ry="8" transform="rotate(-20 75 112)" fill="#22c55e"/>
+              <ellipse cx="118" cy="122" rx="18" ry="8" transform="rotate(20 118 122)" fill="#22c55e"/>
+              <!-- Flower head facing sun -->
+              <circle cx="133" cy="65" r="18" fill="#f59e0b"/>
+              <circle cx="133" cy="65" r="9" fill="#78350f"/>
+              <!-- Arrow showing movement -->
+              <path d="M110 42 Q128 32 145 42" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <polygon points="148,44 140,45 144,37" fill="#0284c7"/>
+            </svg>
+            <span class="text-xs font-semibold text-emerald-900 mt-2">Turning to sunlight (Behavioural) &amp; sharp thorns (Structural)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 2: Desert Plant Adaptations -->
+      <article id="lesson-2" class="lesson-card bg-white border-2 border-emerald-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-emerald-100">
+          <div class="flex items-center gap-3">
+            <span class="bg-amber-600 text-white font-bold w-9 h-9 rounded-full flex items-center justify-center text-lg">2</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-emerald-950">Desert Plant Adaptations (Hot &amp; Dry)</h2>
+          </div>
+          <button onclick="readElement('lesson-2')" class="read-btn flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm text-sm sm:text-base cursor-pointer transition">
+            <span>🔊 Read Aloud</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-3 text-base sm:text-lg text-slate-800">
+            <p>Deserts are very hot and receive very little rain. A <strong class="text-amber-800 bg-amber-50 px-1.5 rounded">cactus</strong> has four smart adaptations to save water:</p>
+            <ul class="space-y-2 bg-amber-50/70 p-4 rounded-xl border border-amber-200">
+              <li>🌵 <strong>Spines instead of leaves:</strong> Thin spines stop water from drying out in the sun and protect the cactus from thirsty animals.</li>
+              <li>💧 <strong>Thick green stem:</strong> The thick stem stores water inside like a sponge and makes food for the plant.</li>
+              <li>✨ <strong>Waxy outer skin:</strong> A waxy coating seals moisture inside the stem.</li>
+              <li>🌱 <strong>Wide, shallow roots:</strong> Roots spread out just under the sand to drink rainwater fast before it dries up.</li>
+            </ul>
+          </div>
+
+          <!-- Visual SVG Diagram: Cactus -->
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col items-center text-center">
+            <svg viewBox="0 0 220 190" class="w-full max-w-[210px] h-auto" aria-label="Cactus adaptations diagram">
+              <!-- Sky & Sand -->
+              <rect x="10" y="135" width="200" height="45" rx="8" fill="#fde68a"/>
+              <!-- Shallow wide roots -->
+              <path d="M110 135 Q75 145 30 148 M110 135 Q145 145 190 148 M90 142 L65 158 M130 142 L155 158" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+              <!-- Cactus Main Stem -->
+              <rect x="92" y="35" width="36" height="102" rx="18" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+              <!-- Cactus Arms -->
+              <path d="M92 90 H72 Q64 90 64 80 V62 Q64 54 72 54 Q80 54 80 62 V76 H92" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+              <path d="M128 80 H148 Q156 80 156 70 V52 Q156 44 148 44 Q140 44 140 52 V66 H128" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+              <!-- Water drop inside stem -->
+              <path d="M110 72 C110 72 101 84 101 90 A9 9 0 0 0 119 90 C119 84 110 72 110 72 Z" fill="#38bdf8"/>
+              <!-- Spines -->
+              <g stroke="#fef08a" stroke-width="2" stroke-linecap="round">
+                <line x1="92" y1="55" x2="84" y2="52"/><line x1="128" y1="55" x2="136" y2="52"/>
+                <line x1="92" y1="108" x2="84" y2="108"/><line x1="128" y1="108" x2="136" y2="108"/>
+              </g>
+              <text x="110" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350f">Wide Shallow Roots</text>
+            </svg>
+            <span class="text-xs font-semibold text-amber-950 mt-1">Stores water inside &amp; catches rain near the surface</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 3: Tropical Rainforest Plant Adaptations -->
+      <article id="lesson-3" class="lesson-card bg-white border-2 border-emerald-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-emerald-100">
+          <div class="flex items-center gap-3">
+            <span class="bg-teal-700 text-white font-bold w-9 h-9 rounded-full flex items-center justify-center text-lg">3</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-emerald-950">Rainforest Plant Adaptations (Very Wet &amp; Shady)</h2>
+          </div>
+          <button onclick="readElement('lesson-3')" class="read-btn flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm text-sm sm:text-base cursor-pointer transition">
+            <span>🔊 Read Aloud</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-3 text-base sm:text-lg text-slate-800">
+            <p>Tropical rainforests have heavy rain every day. Tall trees block most of the sunlight from reaching the forest floor.</p>
+            <ul class="space-y-2 bg-teal-50/70 p-4 rounded-xl border border-teal-200">
+              <li>🍃 <strong>Drip-tip leaves:</strong> Leaves have waxy surfaces and pointy tips so heavy rainwater slides off quickly. This stops mold and rot.</li>
+              <li>🌿 <strong>Wide, broad leaves:</strong> Plants near the dark ground grow huge leaves to catch as much sunlight as possible.</li>
+              <li>🌳 <strong>Buttress roots:</strong> Tall trees grow wide above-ground roots to hold them up in thin, wet soil.</li>
+              <li>🧗 <strong>Climbing vines (Lianas):</strong> Vines climb up tall tree trunks to reach sunlight at the top.</li>
+            </ul>
+          </div>
+
+          <!-- Visual SVG Diagram: Drip-tip Leaf -->
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 flex flex-col items-center text-center">
+            <svg viewBox="0 0 220 180" class="w-full max-w-[210px] h-auto" aria-label="Drip tip leaf shedding water">
+              <!-- Leaf Shape with pointy drip tip -->
+              <path d="M55 30 Q135 20 165 115 Q172 135 182 145 Q162 138 145 130 Q60 110 55 30 Z" fill="#10b981" stroke="#065f46" stroke-width="2.5"/>
+              <!-- Leaf Veins -->
+              <path d="M55 30 Q115 80 180 143" fill="none" stroke="#064e3b" stroke-width="2.5"/>
+              <path d="M90 60 L125 55 M110 80 L145 78 M128 102 L158 102 M95 65 L85 95 M118 88 L108 115" stroke="#065f46" stroke-width="1.8"/>
+              <!-- Falling Water Droplets off the tip -->
+              <path d="M185 153 C185 153 180 161 180 165 A5 5 0 0 0 190 165 C190 161 185 153 185 153 Z" fill="#0284c7"/>
+              <circle cx="135" cy="92" r="4" fill="#38bdf8"/>
+              <circle cx="152" cy="115" r="4.5" fill="#38bdf8"/>
+            </svg>
+            <span class="text-xs font-semibold text-teal-950 mt-2">Pointy "Drip-Tip" leaf lets rainwater slide right off</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 4: Water & Cold Climate Adaptations -->
+      <article id="lesson-4" class="lesson-card bg-white border-2 border-emerald-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-emerald-100">
+          <div class="flex items-center gap-3">
+            <span class="bg-sky-700 text-white font-bold w-9 h-9 rounded-full flex items-center justify-center text-lg">4</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-emerald-950">Water Plants &amp; Cold Forest Trees</h2>
+          </div>
+          <button onclick="readElement('lesson-4')" class="read-btn flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm text-sm sm:text-base cursor-pointer transition">
+            <span>🔊 Read Aloud</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-base sm:text-lg text-slate-800">
+          <!-- Water Plants -->
+          <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-sky-950 text-lg">
+              <span>🪷</span> Water Plants (Water Lily)
+            </div>
+            <p class="text-base">Water plants live in ponds and lakes:</p>
+            <ul class="space-y-1.5 text-base">
+              <li>• <strong>Air spaces in stems &amp; leaves:</strong> Act like floaties to keep leaves on top of the water for sunlight.</li>
+              <li>• <strong>Breathing holes on top:</strong> Air holes (<em>stomata</em>) sit on the upper side of the leaf so water does not block them.</li>
+              <li>• <strong>Flexible stems:</strong> Bend easily with moving water so they do not snap.</li>
+            </ul>
+          </div>
+
+          <!-- Cold Climate Trees (Alberta Boreal Forest) -->
+          <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-200 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-indigo-950 text-lg">
+              <span>🌲</span> Cold Climate Trees (Spruce &amp; Pine)
+            </div>
+            <p class="text-base">Northern forests (like in Alberta) have freezing, snowy winters:</p>
+            <ul class="space-y-1.5 text-base">
+              <li>• <strong>Thin waxy needles:</strong> Lose very little water and stay green all year to make food whenever the sun shines.</li>
+              <li>• <strong>Sloping branches:</strong> Branches point downward so heavy snow slides off without breaking the tree.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 5: Pollination & Seed Dispersal Adaptations -->
+      <article id="lesson-5" class="lesson-card bg-white border-2 border-emerald-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-emerald-100">
+          <div class="flex items-center gap-3">
+            <span class="bg-purple-700 text-white font-bold w-9 h-9 rounded-full flex items-center justify-center text-lg">5</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-emerald-950">Flower &amp; Seed Adaptations (Making New Plants)</h2>
+          </div>
+          <button onclick="readElement('lesson-5')" class="read-btn flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm text-sm sm:text-base cursor-pointer transition">
+            <span>🔊 Read Aloud</span>
+          </button>
+        </div>
+
+        <div class="space-y-3 text-base sm:text-lg text-slate-800">
+          <p>Plants have clever ways to spread their <strong class="text-purple-800">pollen</strong> and <strong class="text-purple-800">seeds</strong> to new places so baby plants have room to grow:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+            <div class="bg-purple-50 p-4 rounded-xl border border-purple-200">
+              <div class="text-2xl mb-1">🌸🐝</div>
+              <div class="font-bold text-purple-950">Bright Flowers &amp; Sweet Nectar</div>
+              <p class="text-sm text-slate-700 mt-1">Bright colours and sweet smells attract bees and butterflies to carry pollen from flower to flower.</p>
+            </div>
+            <div class="bg-purple-50 p-4 rounded-xl border border-purple-200">
+              <div class="text-2xl mb-1">🌬️🌼</div>
+              <div class="font-bold text-purple-950">Fluffy Wind Seeds</div>
+              <p class="text-sm text-slate-700 mt-1">Dandelion seeds have light, fluffy parachutes so the wind can blow them far away.</p>
+            </div>
+            <div class="bg-purple-50 p-4 rounded-xl border border-purple-200">
+              <div class="text-2xl mb-1">🐕🪝</div>
+              <div class="font-bold text-purple-950">Hooks &amp; Burrs</div>
+              <p class="text-sm text-slate-700 mt-1">Some seeds have tiny hooks that stick to animal fur (or your socks!) and travel to new soil.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Call-to-action to go to Quiz -->
+      <div class="bg-emerald-800 text-white rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+        <div>
+          <h3 class="text-xl font-bold">Ready to test what you learned?</h3>
+          <p class="text-emerald-100 text-sm sm:text-base">Complete 10 fun practice questions (Multiple Choice, Drag &amp; Drop, and Matching).</p>
+        </div>
+        <button onclick="switchMode('quiz')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl shadow text-base cursor-pointer transition shrink-0">
+          Start 10 Practice Questions →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PART 2: 10 INTERACTIVE PRACTICE QUESTIONS                 -->
+    <!-- ========================================================= -->
+    <section id="quiz-section" class="hidden space-y-6">
+
+      <!-- Score & Progress Header -->
+      <div class="bg-white border-2 border-emerald-300 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-emerald-950">Practice Quiz: Plant Adaptations</h2>
+          <p class="text-slate-600 text-sm sm:text-base">Click <strong>"🔊 Read Question"</strong> on any question to hear it read aloud in UK English.</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="bg-emerald-50 border border-emerald-300 px-4 py-2 rounded-xl text-center">
+            <div class="text-xs font-bold uppercase text-emerald-700">Your Score</div>
+            <div id="quiz-score-display" class="text-2xl font-extrabold text-emerald-950">0 / 10</div>
+          </div>
+          <button onclick="resetAllQuestions()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-4 py-2.5 rounded-xl text-sm cursor-pointer transition">
+            🔄 Reset Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Container where all 10 interactive questions render -->
+      <div id="questions-container" class="space-y-6"></div>
+
+      <!-- Final Summary Banner -->
+      <div id="quiz-complete-banner" class="hidden bg-emerald-900 text-white rounded-2xl p-6 text-center space-y-3 shadow-lg">
+        <div class="text-4xl">🎉🌿</div>
+        <h3 class="text-2xl font-bold" id="final-score-title">Great Job!</h3>
+        <p class="text-emerald-100 text-base max-w-xl mx-auto" id="final-score-msg"></p>
+        <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <button onclick="resetAllQuestions()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-2.5 rounded-xl cursor-pointer">Try Again</button>
+          <button onclick="switchMode('learn')" class="bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer">Review Lesson</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 text-sm py-5 px-4 mt-10 text-center">
+    <p>Grade 7 Science • Unit B: Plants for Food &amp; Fibre (Topic 5.1: Plant Adaptations)</p>
+    <p class="text-xs text-slate-400 mt-1">Accessible ELL Reader Edition with Text-to-Speech (en-GB)</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: TTS ENGINE, QUIZ LOGIC & DOWNLOAD GENERATOR   -->
+  <!-- ========================================================= -->
+  <script>
+    /* -----------------------------------------------------------
+       1. TEXT-TO-SPEECH (GOOGLE UK ENGLISH MALE - en-GB)
+    ----------------------------------------------------------- */
+    let selectedVoice = null;
+    let currentSpeakingElement = null;
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('active-voice-label').textContent = 'Text-to-Speech not supported in this browser.';
+        return;
+      }
+
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      const voiceSelect = document.getElementById('tts-voice');
+      voiceSelect.innerHTML = '';
+
+      // Priority 1: Exact match for "Google UK English Male"
+      let targetVoice = voices.find(v => v.name.toLowerCase().includes('google uk english male'));
+
+      // Priority 2: Any en-GB male-sounding voice (e.g., Daniel, Arthur, Oliver, Ryan, UK English Male)
+      if (!targetVoice) {
+        targetVoice = voices.find(v =>
+          (v.lang === 'en-GB' || v.lang === 'en_GB') &&
+          (v.name.toLowerCase().includes('male') ||
+           v.name.toLowerCase().includes('daniel') ||
+           v.name.toLowerCase().includes('arthur') ||
+           v.name.toLowerCase().includes('oliver') ||
+           v.name.toLowerCase().includes('ryan'))
+        );
+      }
+
+      // Priority 3: Any en-GB voice
+      if (!targetVoice) {
+        targetVoice = voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB');
+      }
+
+      // Priority 4: Any English voice
+      if (!targetVoice) {
+        targetVoice = voices.find(v => v.lang.startsWith('en')) || voices[0];
+      }
+
+      selectedVoice = targetVoice;
+
+      // Populate dropdown so user can see/change voice if desired
+      voices.forEach((voice, index) => {
+        const opt = document.createElement('option');
+        opt.value = index;
+        opt.textContent = `${voice.name} (${voice.lang})`;
+        if (targetVoice && voice.name === targetVoice.name) {
+          opt.selected = true;
+        }
+        voiceSelect.appendChild(opt);
+      });
+
+      voiceSelect.onchange = function () {
+        const chosen = voices[parseInt(this.value, 10)];
+        if (chosen) {
+          selectedVoice = chosen;
+          document.getElementById('active-voice-label').textContent = `${chosen.name} (${chosen.lang})`;
+        }
+      };
+
+      if (selectedVoice) {
+        document.getElementById('active-voice-label').textContent = `${selectedVoice.name} (${selectedVoice.lang})`;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (currentSpeakingElement) {
+        currentSpeakingElement.classList.remove('speaking-active');
+        currentSpeakingElement = null;
+      }
+    }
+
+    function speakText(text, highlightEl = null) {
+      if (!('speechSynthesis' in window)) return;
+      stopSpeech();
+
+      // Clean extra whitespace and emoji symbols for smooth UK male narration
+      const cleanText = text
+        .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
+        .replace(/🔊|Read Aloud|Read Question|✅|•/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.rate = parseFloat(document.getElementById('tts-rate').value) || 0.92;
+      utterance.pitch = 1.0;
+
+      if (highlightEl) {
+        currentSpeakingElement = highlightEl;
+        highlightEl.classList.add('speaking-active');
+      }
+
+      utterance.onend = () => {
+        if (currentSpeakingElement) {
+          currentSpeakingElement.classList.remove('speaking-active');
+          currentSpeakingElement = null;
+        }
+      };
+      utterance.onerror = () => {
+        if (currentSpeakingElement) {
+          currentSpeakingElement.classList.remove('speaking-active');
+          currentSpeakingElement = null;
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function readElement(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      // Clone node and strip buttons/hidden feedback so reader only reads lesson/question text
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('button, .no-read').forEach(b => b.remove());
+      speakText(clone.innerText, el);
+    }
+
+    /* -----------------------------------------------------------
+       2. NAVIGATION TABS (LEARN vs QUIZ)
+    ----------------------------------------------------------- */
+    function switchMode(mode) {
+      stopSpeech();
+      const learnSec = document.getElementById('learn-section');
+      const quizSec = document.getElementById('quiz-section');
+      const tabLearn = document.getElementById('tab-learn');
+      const tabQuiz = document.getElementById('tab-quiz');
+
+      if (mode === 'learn') {
+        learnSec.classList.remove('hidden');
+        quizSec.classList.add('hidden');
+        tabLearn.className = 'flex-1 py-3 px-4 rounded-xl font-bold text-base sm:text-lg flex items-center justify-center gap-2 bg-emerald-700 text-white shadow transition cursor-pointer';
+        tabQuiz.className = 'flex-1 py-3 px-4 rounded-xl font-bold text-base sm:text-lg flex items-center justify-center gap-2 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition cursor-pointer';
+      } else {
+        learnSec.classList.add('hidden');
+        quizSec.classList.remove('hidden');
+        tabQuiz.className = 'flex-1 py-3 px-4 rounded-xl font-bold text-base sm:text-lg flex items-center justify-center gap-2 bg-emerald-700 text-white shadow transition cursor-pointer';
+        tabLearn.className = 'flex-1 py-3 px-4 rounded-xl font-bold text-base sm:text-lg flex items-center justify-center gap-2 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition cursor-pointer';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -----------------------------------------------------------
+       3. 10 PRACTICE QUESTIONS DATA & ENGINE
+          - Q1 to Q4: Multiple Choice (MCQ)
+          - Q5 to Q7: Drag and Drop (with Tap-to-Place support!)
+          - Q8 to Q10: Matching
+    ----------------------------------------------------------- */
+    const questionsData = [
+      // --- MULTIPLE CHOICE (Q1 - Q4) ---
+      {
+        id: 1,
+        type: 'mcq',
+        badge: 'Question 1 • Multiple Choice',
+        prompt: 'What is a plant adaptation?',
+        options: [
+          'A special body part or action that helps a plant survive in its environment.',
+          'A type of rock found under the soil.',
+          'A machine that waters garden flowers.',
+          'A plant that never needs sunlight or water.'
+        ],
+        answerIndex: 0,
+        explanation: 'Correct! An adaptation is a special body part (structural) or action (behavioural) that helps a plant stay alive and reproduce.'
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        badge: 'Question 2 • Multiple Choice',
+        prompt: 'Why does a desert cactus have sharp spines instead of flat green leaves?',
+        options: [
+          'To catch falling snow in winter.',
+          'To stop water from drying out and protect the cactus from animals.',
+          'To help the cactus float on top of a pond.',
+          'To attract bees for pollination.'
+        ],
+        answerIndex: 1,
+        explanation: 'Great job! Thin spines lose very little water in the hot desert sun and keep hungry animals away.'
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        badge: 'Question 3 • Multiple Choice',
+        prompt: 'How do "drip-tip" leaves help tropical rainforest plants survive?',
+        options: [
+          'They store water inside for dry months.',
+          'They let heavy rainwater slide off fast so leaves do not rot.',
+          'They trap insects for food.',
+          'They turn into sharp thorns at night.'
+        ],
+        answerIndex: 1,
+        explanation: 'Yes! Rainforests get rain almost every day. Pointy drip-tips let water run off quickly so mold and fungus do not grow on the leaf.'
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        badge: 'Question 4 • Multiple Choice',
+        prompt: 'A sunflower turns its flower head to follow the sun across the sky. What kind of adaptation is this?',
+        options: [
+          'A structural adaptation (a body part)',
+          'A behavioural adaptation (an action or movement)',
+          'A seed dispersal adaptation',
+          'A root adaptation'
+        ],
+        answerIndex: 1,
+        explanation: 'Spot on! Turning toward sunlight is something the plant DOES, so it is a behavioural adaptation.'
+      },
+
+      // --- DRAG AND DROP (Q5 - Q7) ---
+      {
+        id: 5,
+        type: 'dnd',
+        badge: 'Question 5 • Drag & Drop (or Tap to Place)',
+        prompt: 'Sort each plant feature into the right environment: Desert or Tropical Rainforest.',
+        zones: [
+          { id: 'desert', label: '🌵 Hot Dry Desert' },
+          { id: 'rainforest', label: '🌧️ Wet Tropical Rainforest' }
+        ],
+        items: [
+          { id: 'i1', text: 'Thick stem that stores water', target: 'desert' },
+          { id: 'i2', text: 'Pointy drip-tip leaves', target: 'rainforest' },
+          { id: 'i3', text: 'Sharp spines instead of leaves', target: 'desert' },
+          { id: 'i4', text: 'Wide leaves to catch low light', target: 'rainforest' }
+        ],
+        explanation: 'Awesome! Desert plants save water with thick stems and spines, while rainforest plants shed rain with drip-tips and catch dim light with wide leaves.'
+      },
+      {
+        id: 6,
+        type: 'dnd',
+        badge: 'Question 6 • Drag & Drop (or Tap to Place)',
+        prompt: 'Sort each example into Structural Adaptation (body part) or Behavioural Adaptation (action).',
+        zones: [
+          { id: 'structural', label: '🦴 Structural (Body Part)' },
+          { id: 'behavioural', label: '🌻 Behavioural (Action)' }
+        ],
+        items: [
+          { id: 's1', text: 'Sharp thorns on a rose stem', target: 'structural' },
+          { id: 's2', text: 'Flower petals closing at night', target: 'behavioural' },
+          { id: 's3', text: 'Waxy needles on a pine tree', target: 'structural' },
+          { id: 's4', text: 'Vines climbing up toward sunlight', target: 'behavioural' }
+        ],
+        explanation: 'Well done! Thorns and needles are physical body parts (structural). Closing petals and climbing toward light are actions (behavioural).'
+      },
+      {
+        id: 7,
+        type: 'dnd',
+        badge: 'Question 7 • Drag & Drop (or Tap to Place)',
+        prompt: 'Drag each seed adaptation to how it travels to a new place.',
+        zones: [
+          { id: 'wind', label: '🌬️ Carried by Wind' },
+          { id: 'animals', label: '🐕 Carried by Animals' }
+        ],
+        items: [
+          { id: 'w1', text: 'Light, fluffy dandelion parachute', target: 'wind' },
+          { id: 'w2', text: 'Spiky burr with tiny hooks', target: 'animals' },
+          { id: 'w3', text: 'Maple seed with spinning wings', target: 'wind' },
+          { id: 'w4', text: 'Sweet berry eaten by birds', target: 'animals' }
+        ],
+        explanation: 'Excellent! Fluffy parachutes and wings fly in the wind, while hooks stick to fur and berries travel inside birds!'
+      },
+
+      // --- MATCHING (Q8 - Q10) ---
+      {
+        id: 8,
+        type: 'matching',
+        badge: 'Question 8 • Matching',
+        prompt: 'Match each Water Lily feature on the left with how it helps the plant survive on the right.',
+        pairs: [
+          { left: 'Air spaces inside leaves', right: 'Helps the leaf float on water' },
+          { left: 'Breathing holes (stomata) on top', right: 'Keeps air holes above the water' },
+          { left: 'Soft, bendable underwater stem', right: 'Stops waves from snapping the stem' }
+        ],
+        explanation: 'Great matching! Water lilies float using air spaces, breathe through the top of their leaves, and bend with moving water.'
+      },
+      {
+        id: 9,
+        type: 'matching',
+        badge: 'Question 9 • Matching',
+        prompt: 'Match each Cold-Climate Spruce Tree feature with how it helps in winter.',
+        pairs: [
+          { left: 'Downward-sloping branches', right: 'Lets heavy snow slide off easily' },
+          { left: 'Thin, waxy needles', right: 'Stops water loss in freezing air' },
+          { left: 'Dark green colour all year', right: 'Makes food whenever winter sun shines' }
+        ],
+        explanation: 'Spot on! Spruce trees in northern forests shed snow with sloping branches and keep their waxy needles all winter.'
+      },
+      {
+        id: 10,
+        type: 'matching',
+        badge: 'Question 10 • Matching',
+        prompt: 'Match each Plant Part to its main job.',
+        pairs: [
+          { left: 'Brightly coloured flower petals', right: 'Attract bees and butterflies for pollination' },
+          { left: 'Wide, shallow cactus roots', right: 'Drink desert rain quickly near the surface' },
+          { left: 'Tall rainforest buttress roots', right: 'Hold giant trees steady in thin wet soil' }
+        ],
+        explanation: 'Fantastic work! You matched all three plant parts to their exact survival jobs.'
+      }
+    ];
+
+    // Track score per question (0 or 1)
+    const questionScores = {};
+    let selectedChipId = null; // For accessible tap-to-place on mobile/touchscreens
+
+    function updateTotalScore() {
+      const total = Object.values(questionScores).reduce((sum, val) => sum + val, 0);
+      document.getElementById('quiz-score-display').textContent = `${total} / 10`;
+      document.getElementById('nav-score-pill').textContent = `${total} / 10`;
+
+      if (Object.keys(questionScores).length === 10) {
+        const banner = document.getElementById('quiz-complete-banner');
+        banner.classList.remove('hidden');
+        document.getElementById('final-score-title').textContent =
+          total >= 8 ? `Amazing Work! You Scored ${total} out of 10!` : `Good Effort! You Scored ${total} out of 10!`;
+        document.getElementById('final-score-msg').textContent =
+          total >= 8
+            ? 'You understand how plants adapt to deserts, rainforests, ponds, and cold winters!'
+            : 'Review the lesson cards with the Read Aloud button and try again to boost your score!';
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      questionsData.forEach((q) => {
+        const card = document.createElement('div');
+        card.id = `q-card-${q.id}`;
+        card.className = 'bg-white border-2 border-emerald-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4';
+
+        // Header row with badge + Read Question button
+        let html = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <span class="bg-emerald-100 text-emerald-900 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">${q.badge}</span>
+            <button onclick="readElement('q-card-${q.id}')" class="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-3.5 py-1.5 rounded-xl text-sm cursor-pointer transition">
+              <span>🔊 Read Question</span>
+            </button>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">${q.id}. ${q.prompt}</h3>
+        `;
+
+        // --- RENDER MCQ ---
+        if (q.type === 'mcq') {
+          html += `<div class="grid grid-cols-1 gap-3" id="mcq-options-${q.id}">`;
+          q.options.forEach((optText, idx) => {
+            const letter = ['A', 'B', 'C', 'D'][idx];
+            html += `
+              <button onclick="handleMCQ(${q.id}, ${idx})" id="mcq-${q.id}-${idx}"
+                class="text-left p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/60 font-medium text-base flex items-start gap-3 transition cursor-pointer">
+                <span class="bg-slate-200 text-slate-800 font-bold w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5">${letter}</span>
+                <span>${optText}</span>
+              </button>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        // --- RENDER DRAG & DROP ---
+        if (q.type === 'dnd') {
+          html += `
+            <p class="text-sm text-slate-600 no-read">💡 <strong>How to do this:</strong> Drag each card into the right box below (or tap a card, then tap a box).</p>
+            <!-- Item Pool -->
+            <div id="dnd-pool-${q.id}" class="flex flex-wrap gap-2.5 p-3.5 bg-slate-100 rounded-xl border border-slate-300 min-h-[60px]"
+                 ondragover="allowDrop(event)" ondrop="dropToPool(event, ${q.id})">
+              ${q.items.map(item => `
+                <div id="chip-${item.id}" draggable="true"
+                     ondragstart="dragStart(event, '${item.id}')"
+                     onclick="selectChip('${item.id}')"
+                     data-target="${item.target}"
+                     class="draggable-chip bg-white border-2 border-emerald-600 text-slate-900 font-semibold px-3.5 py-2 rounded-xl shadow-sm text-sm sm:text-base cursor-grab">
+                  ${item.text}
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Drop Zones -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${q.zones.map(zone => `
+                <div class="border-2 border-dashed border-emerald-400 bg-emerald-50/40 rounded-2xl p-3.5 flex flex-col">
+                  <div class="font-bold text-emerald-950 text-base mb-2">${zone.label}</div>
+                  <div id="zone-${q.id}-${zone.id}" data-zone="${zone.id}"
+                       ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)"
+                       ondrop="dropToZone(event, ${q.id}, '${zone.id}')"
+                       onclick="tapZone(${q.id}, '${zone.id}')"
+                       class="drop-zone flex-1 flex flex-col gap-2 p-2 rounded-xl bg-white/70 border border-emerald-200 cursor-pointer">
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="pt-1">
+              <button onclick="checkDnD(${q.id})" class="bg-sky-700 hover:bg-sky-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm text-sm sm:text-base cursor-pointer transition">
+                ✔ Check My Answer
+              </button>
+            </div>
+          `;
+        }
+
+        // --- RENDER MATCHING ---
+        if (q.type === 'matching') {
+          // Shuffle right-hand choices deterministically
+          const rightOptions = q.pairs.map(p => p.right);
+          const shuffled = [...rightOptions].sort((a, b) => a.length - b.length);
+
+          html += `<div class="space-y-3">`;
+          q.pairs.forEach((pair, idx) => {
+            html += `
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="font-bold text-emerald-950 text-base md:w-5/12">🔹 ${pair.left}</div>
+                <div class="md:w-7/12">
+                  <select id="match-${q.id}-${idx}" class="w-full bg-white border-2 border-slate-300 rounded-xl px-3 py-2.5 text-sm sm:text-base font-medium text-slate-900 cursor-pointer">
+                    <option value="">-- Choose the matching job --</option>
+                    ${shuffled.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            `;
+          });
+          html += `
+            <div class="pt-1">
+              <button onclick="checkMatching(${q.id})" class="bg-sky-700 hover:bg-sky-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm text-sm sm:text-base cursor-pointer transition">
+                ✔ Check Matches
+              </button>
+            </div>
+          </div>`;
+        }
+
+        // Feedback box
+        html += `<div id="feedback-${q.id}" class="hidden p-4 rounded-xl font-medium text-base"></div>`;
+
+        card.innerHTML = html;
+        container.appendChild(card);
+      });
+    }
+
+    /* --- MCQ Handler --- */
+    function handleMCQ(qId, chosenIdx) {
+      const q = questionsData.find(item => item.id === qId);
+      const fb = document.getElementById(`feedback-${qId}`);
+
+      // Reset styles on all 4 buttons
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`mcq-${qId}-${idx}`);
+        btn.className = 'text-left p-4 rounded-xl border-2 border-slate-200 font-medium text-base flex items-start gap-3 transition cursor-pointer';
+      });
+
+      const chosenBtn = document.getElementById(`mcq-${qId}-${chosenIdx}`);
+      const correctBtn = document.getElementById(`mcq-${qId}-${q.answerIndex}`);
+
+      if (chosenIdx === q.answerIndex) {
+        chosenBtn.classList.add('border-emerald-600', 'bg-emerald-100', 'text-emerald-950');
+        fb.className = 'p-4 rounded-xl font-medium text-base bg-emerald-100 text-emerald-950 border border-emerald-400';
+        fb.innerHTML = `✅ <strong>Correct!</strong> ${q.explanation}`;
+        questionScores[qId] = 1;
+        speakText(`Correct! ${q.explanation}`);
+      } else {
+        chosenBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-950');
+        correctBtn.classList.add('border-emerald-600', 'bg-emerald-50');
+        fb.className = 'p-4 rounded-xl font-medium text-base bg-rose-100 text-rose-950 border border-rose-300';
+        fb.innerHTML = `❌ <strong>Not quite.</strong> The right answer is highlighted in green. ${q.explanation}`;
+        questionScores[qId] = 0;
+        speakText(`Not quite. ${q.explanation}`);
+      }
+
+      fb.classList.remove('hidden');
+      updateTotalScore();
+    }
+
+    /* --- Drag & Drop + Tap-to-Place Handlers --- */
+    function allowDrop(ev) {
+      ev.preventDefault();
+    }
+    function dragEnter(ev) {
+      ev.currentTarget.classList.add('drag-over');
+    }
+    function dragLeave(ev) {
+      ev.currentTarget.classList.remove('drag-over');
+    }
+    function dragStart(ev, chipId) {
+      ev.dataTransfer.setData('text/plain', chipId);
+      selectedChipId = chipId;
+    }
+    function dropToZone(ev, qId, zoneId) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove('drag-over');
+      const chipId = ev.dataTransfer.getData('text/plain') || selectedChipId;
+      const chip = document.getElementById(`chip-${chipId}`);
+      if (chip) {
+        ev.currentTarget.appendChild(chip);
+        chip.classList.remove('selected-chip');
+        selectedChipId = null;
+      }
+    }
+    function dropToPool(ev, qId) {
+      ev.preventDefault();
+      const chipId = ev.dataTransfer.getData('text/plain') || selectedChipId;
+      const chip = document.getElementById(`chip-${chipId}`);
+      if (chip) {
+        ev.currentTarget.appendChild(chip);
+        chip.classList.remove('selected-chip');
+        selectedChipId = null;
+      }
+    }
+    function selectChip(chipId) {
+      document.querySelectorAll('.draggable-chip').forEach(c => c.classList.remove('selected-chip'));
+      if (selectedChipId === chipId) {
+        selectedChipId = null;
+        return;
+      }
+      selectedChipId = chipId;
+      const chip = document.getElementById(`chip-${chipId}`);
+      if (chip) chip.classList.add('selected-chip');
+    }
+    function tapZone(qId, zoneId) {
+      if (!selectedChipId) return;
+      const chip = document.getElementById(`chip-${selectedChipId}`);
+      const zone = document.getElementById(`zone-${qId}-${zoneId}`);
+      // Ensure chip belongs to this question
+      if (chip && zone && document.getElementById(`q-card-${qId}`).contains(chip)) {
+        zone.appendChild(chip);
+        chip.classList.remove('selected-chip');
+        selectedChipId = null;
+      }
+    }
+
+    function checkDnD(qId) {
+      const q = questionsData.find(item => item.id === qId);
+      const fb = document.getElementById(`feedback-${qId}`);
+      const pool = document.getElementById(`dnd-pool-${qId}`);
+
+      if (pool.children.length > 0) {
+        fb.className = 'p-4 rounded-xl font-medium text-base bg-amber-100 text-amber-950 border border-amber-400';
+        fb.innerHTML = '⚠️ Please move all 4 cards into the boxes before checking your answer!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      let allCorrect = true;
+      q.items.forEach(item => {
+        const chip = document.getElementById(`chip-${item.id}`);
+        const parentZone = chip.parentElement.getAttribute('data-zone');
+        if (parentZone === item.target) {
+          chip.classList.remove('border-rose-500', 'bg-rose-50');
+          chip.classList.add('border-emerald-600', 'bg-emerald-100');
+        } else {
+          allCorrect = false;
+          chip.classList.remove('border-emerald-600', 'bg-emerald-100');
+          chip.classList.add('border-rose-500', 'bg-rose-50');
+        }
+      });
+
+      if (allCorrect) {
+        fb.className = 'p-4 rounded-xl font-medium text-base bg-emerald-100 text-emerald-950 border border-emerald-400';
+        fb.innerHTML = `✅ <strong>All 4 cards are in the right box!</strong> ${q.explanation}`;
+        questionScores[qId] = 1;
+        speakText(`All four cards are correct! ${q.explanation}`);
+      } else {
+        fb.className = 'p-4 rounded-xl font-medium text-base bg-rose-100 text-rose-950 border border-rose-300';
+        fb.innerHTML = '❌ <strong>Almost!</strong> Cards outlined in red are in the wrong box. Drag or tap them to switch boxes and check again.';
+        questionScores[qId] = 0;
+        speakText('Almost! Cards outlined in red are in the wrong box. Try moving them and check again.');
+      }
+
+      fb.classList.remove('hidden');
+      updateTotalScore();
+    }
+
+    /* --- Matching Handler --- */
+    function checkMatching(qId) {
+      const q = questionsData.find(item => item.id === qId);
+      const fb = document.getElementById(`feedback-${qId}`);
+      let allSelected = true;
+      let allCorrect = true;
+
+      q.pairs.forEach((pair, idx) => {
+        const sel = document.getElementById(`match-${qId}-${idx}`);
+        if (!sel.value) {
+          allSelected = false;
+        } else if (sel.value === pair.right) {
+          sel.classList.remove('border-rose-500', 'bg-rose-50');
+          sel.classList.add('border-emerald-600', 'bg-emerald-50');
+        } else {
+          allCorrect = false;
+          sel.classList.remove('border-emerald-600', 'bg-emerald-50');
+          sel.classList.add('border-rose-500', 'bg-rose-50');
+        }
+      });
+
+      if (!allSelected) {
+        fb.className = 'p-4 rounded-xl font-medium text-base bg-amber-100 text-amber-950 border border-amber-400';
+        fb.innerHTML = '⚠️ Please choose a match for all 3 rows first!';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      if (allCorrect) {
+        fb.className = 'p-4 rounded-xl font-medium text-base bg-emerald-100 text-emerald-950 border border-emerald-400';
+        fb.innerHTML = `✅ <strong>Perfect Match!</strong> ${q.explanation}`;
+        questionScores[qId] = 1;
+        speakText(`Perfect match! ${q.explanation}`);
+      } else {
+        fb.className = 'p-4 rounded-xl font-medium text-base bg-rose-100 text-rose-950 border border-rose-300';
+        fb.innerHTML = '❌ <strong>Not quite!</strong> Fix the red boxes and click "Check Matches" again.';
+        questionScores[qId] = 0;
+        speakText('Not quite. Fix the red boxes and check your matches again.');
+      }
+
+      fb.classList.remove('hidden');
+      updateTotalScore();
+    }
+
+    function resetAllQuestions() {
+      stopSpeech();
+      for (const key in questionScores) {
+        delete questionScores[key];
+      }
+      selectedChipId = null;
+      document.getElementById('quiz-complete-banner').classList.add('hidden');
+      renderQuestions();
+      updateTotalScore();
+    }
+
+    /* -----------------------------------------------------------
+       4. ONE-CLICK STANDALONE HTML FILE DOWNLOAD
+    ----------------------------------------------------------- */
+    function downloadLessonHTML() {
+      stopSpeech();
+      // Reset any active quiz state before saving clean HTML copy
+      const docClone = document.documentElement.cloneNode(true);
+      // Ensure clean initial state in downloaded file
+      const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sci7_ub_5_1_plant_adaptations.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Initialize Quiz on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestions();
+      populateVoices();
+    });
+  </script>
+</body>
+</html>

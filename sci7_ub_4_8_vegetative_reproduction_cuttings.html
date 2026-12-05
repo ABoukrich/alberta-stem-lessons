@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science 7 • 4.8 Vegetative Reproduction and Cuttings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        .dnd-chip.selected { outline: 3px solid #2563EB; background-color: #DBEAFE; }
+        .dnd-zone.over { background-color: #DBEAFE; border-color: #1D4ED8; }
+        .match-left.selected, .match-right.selected { border-color: #4F46E5; background-color: #EEF2FF; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); }
+        .match-left.matched, .match-right.matched { border-color: #16A34A; background-color: #DCFCE7; color: #14532D; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Top Sticky Reader & Progress Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-lg bg-emerald-700 text-white font-extrabold text-sm">Science 7 • 4.8</span>
+                <span id="voiceStatus" class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">🇬🇧 Google UK English Male</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="readAllBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-1.5 rounded-lg text-sm shadow-sm">🔊 Read Lesson</button>
+                <button type="button" id="speedBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-3 py-1.5 rounded-lg text-sm border border-slate-300">Speed: Normal</button>
+                <button type="button" id="stopBtn" class="bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold px-3 py-1.5 rounded-lg text-sm border border-rose-300">⏹ Stop</button>
+                <a href="#practiceSection" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold px-3.5 py-1.5 rounded-lg text-sm shadow-sm">10 Questions ↓</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto w-full px-4 py-8 space-y-8 flex-1">
+
+        <!-- Lesson Hero -->
+        <section class="bg-gradient-to-br from-emerald-700 to-teal-800 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-3">
+            <div class="inline-block bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Unit B • Plants for Food &amp; Fibre</div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">4.8 Vegetative Reproduction and Cuttings</h1>
+            <p class="text-lg sm:text-xl text-emerald-100 font-medium">Growing New Plants From Stems, Roots, and Leaves</p>
+        </section>
+
+        <!-- Visual Diagram -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-slate-800">Picture Guide</h2>
+                <span class="text-xs font-semibold text-slate-500">Look at the picture before reading</span>
+            </div>
+            <svg viewBox="0 0 680 230" class="w-full h-auto" role="img" aria-label="Diagram showing stem cutting growing roots in water and natural vegetative structures like runners and tubers">
+            <rect width="680" height="230" rx="16" fill="#F0FDFA"/>
+            <!-- Stem Cutting in Glass -->
+            <rect x="25" y="20" width="295" height="190" rx="12" fill="#FFF" stroke="#2DD4BF" stroke-width="2"/>
+            <text x="172" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#115E59">1. Growing a Stem Cutting</text>
+            <rect x="132" y="112" width="80" height="75" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+            <line x1="172" y1="68" x2="172" y2="152" stroke="#16A34A" stroke-width="5"/>
+            <ellipse cx="155" cy="82" rx="14" ry="7" fill="#22C55E"/>
+            <ellipse cx="189" cy="76" rx="14" ry="7" fill="#22C55E"/>
+            <path d="M172 152 Q160 168 154 176 M172 152 Q184 168 190 176" stroke="#D97706" stroke-width="2.5" fill="none"/>
+            <text x="172" y="202" text-anchor="middle" font-size="11" fill="#374151">Cut stem grows new roots in water</text>
+
+            <!-- Natural Examples -->
+            <rect x="345" y="20" width="310" height="190" rx="12" fill="#FFF" stroke="#34D399" stroke-width="2"/>
+            <text x="500" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#065F46">2. Natural Vegetative Parts</text>
+            <text x="368" y="80" font-size="13" font-weight="bold" fill="#15803D">• Runners: Strawberry stems</text>
+            <text x="368" y="112" font-size="13" font-weight="bold" fill="#B45309">• Tubers: Potato underground stems</text>
+            <text x="368" y="144" font-size="13" font-weight="bold" fill="#7C3AED">• Bulbs: Onion &amp; tulip layers</text>
+            <text x="500" y="185" text-anchor="middle" font-size="11" fill="#4B5563">No seeds needed • Fast exact copies</text>
+        </svg>
+        </section>
+
+        <!-- Reading Cards -->
+        <section id="lessonCards" class="space-y-5">
+            
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white text-base font-bold">1</span>
+                    <span>What is Vegetative Reproduction?</span>
+                </h2>
+                <button type="button" class="speak-btn inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition"
+                    data-speak="Part 1. What is Vegetative Reproduction?. Vegetative reproduction is a type of asexual reproduction where new plants grow from vegetative parts—stems, roots, or leaves—instead of seeds.">
+                    <span>🔊 Listen</span>
+                </button>
+            </div>
+            <p class="text-lg leading-relaxed text-slate-800">Vegetative reproduction is a type of asexual reproduction where new plants grow from vegetative parts—stems, roots, or leaves—instead of seeds.</p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Vegetative Reproduction:</span> <span class="text-slate-700 text-base">Growing a new plant from a stem, root, or leaf.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Vegetative Reproduction. Growing a new plant from a stem, root, or leaf." aria-label="Listen to Vegetative Reproduction">🔊</button></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Cutting:</span> <span class="text-slate-700 text-base">A piece of stem or leaf cut from a plant to grow a new plant.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Cutting. A piece of stem or leaf cut from a plant to grow a new plant." aria-label="Listen to Cutting">🔊</button></div>
+            </div>
+        </article>
+        
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white text-base font-bold">2</span>
+                    <span>How to Grow a Plant From a Cutting</span>
+                </h2>
+                <button type="button" class="speak-btn inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition"
+                    data-speak="Part 2. How to Grow a Plant From a Cutting. Gardeners snip a healthy stem tip with a few leaves and place the bottom end in clean water or damp soil. Soon, new roots grow from the cut stem.">
+                    <span>🔊 Listen</span>
+                </button>
+            </div>
+            <p class="text-lg leading-relaxed text-slate-800">Gardeners snip a healthy stem tip with a few leaves and place the bottom end in clean water or damp soil. Soon, new roots grow from the cut stem.</p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Node:</span> <span class="text-slate-700 text-base">The bump on a stem where leaves and new roots can grow.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Node. The bump on a stem where leaves and new roots can grow." aria-label="Listen to Node">🔊</button></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Parent Plant:</span> <span class="text-slate-700 text-base">The original plant from which a cutting is taken.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Parent Plant. The original plant from which a cutting is taken." aria-label="Listen to Parent Plant">🔊</button></div>
+            </div>
+        </article>
+        
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white text-base font-bold">3</span>
+                    <span>Natural Examples in Nature</span>
+                </h2>
+                <button type="button" class="speak-btn inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition"
+                    data-speak="Part 3. Natural Examples in Nature. Strawberries send out above-ground stems called runners. Potatoes grow underground stems called tubers. Onions and tulips grow from underground bulbs.">
+                    <span>🔊 Listen</span>
+                </button>
+            </div>
+            <p class="text-lg leading-relaxed text-slate-800">Strawberries send out above-ground stems called runners. Potatoes grow underground stems called tubers. Onions and tulips grow from underground bulbs.</p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Runner:</span> <span class="text-slate-700 text-base">A horizontal stem above ground that roots to make a new plant.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Runner. A horizontal stem above ground that roots to make a new plant." aria-label="Listen to Runner">🔊</button></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start justify-between gap-2"><div><span class="font-bold text-emerald-900 text-base">Tuber:</span> <span class="text-slate-700 text-base">A thick underground stem that stores food, like a potato.</span></div><button type="button" class="speak-btn shrink-0 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg px-2.5 py-1 text-sm font-semibold shadow-sm" data-speak="Tuber. A thick underground stem that stores food, like a potato." aria-label="Listen to Tuber">🔊</button></div>
+            </div>
+        </article>
+        
+        </section>
+
+        <!-- 10 Practice Questions Section -->
+        <section id="practiceSection" class="pt-4 space-y-6">
+            <div class="bg-indigo-900 text-white rounded-3xl p-6 sm:p-7 shadow-md flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Practice Questions (10 Total)</h2>
+                    <p class="text-indigo-200 text-base mt-1">Complete 4 Multiple Choice, 3 Drag &amp; Drop, and 3 Matching questions.</p>
+                </div>
+                <div class="bg-white/15 border border-white/25 rounded-2xl px-5 py-3 text-center">
+                    <div class="text-xs uppercase tracking-wider text-indigo-200 font-bold">Your Score</div>
+                    <div id="scoreDisplay" class="text-2xl sm:text-3xl font-extrabold text-amber-300">0 / 10</div>
+                </div>
+            </div>
+
+            <!-- Part A: Multiple Choice (1-4) -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-blue-100 text-blue-900 text-sm">Part A</span>
+                    <span>Multiple Choice (Questions 1–4)</span>
+                </h3>
+                
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="0">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">1. Which plant parts are used in vegetative reproduction?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="1. Which plant parts are used in vegetative reproduction?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="1">
+                <span>Only flowers and pollen</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="2">
+                <span>Only pinecones</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="3">
+                <span>Only dry seeds</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="0" data-opt="0">
+                <span>Stems, roots, or leaves</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="1">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">2. What is a plant cutting?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="2. What is a plant cutting?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="2">
+                <span>A bag of fertilizer</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="3">
+                <span>A dead brown seed</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="0">
+                <span>A piece of stem or leaf used to grow a new plant</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="1" data-opt="1">
+                <span>A broken flowerpot</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="2">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">3. Which vegetable grows from an underground stem called a tuber?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="3. Which vegetable grows from an underground stem called a tuber?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="3">
+                <span>A pine tree</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="0">
+                <span>A potato</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="1">
+                <span>An apple</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="2" data-opt="2">
+                <span>A sunflower</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3" data-mc-card="3">
+            <div class="flex items-start justify-between gap-3">
+                <p class="text-lg font-bold text-slate-900">4. How does a strawberry plant make new plants without seeds?</p>
+                <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-3 py-1.5 rounded-lg text-sm font-semibold border border-slate-300"
+                    data-speak="4. How does a strawberry plant make new plants without seeds?">🔊 Listen</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+                
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="0">
+                <span>By sending out stems called runners</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="1">
+                <span>By making pinecones</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="2">
+                <span>By swimming in rivers</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            <button type="button"
+                class="mc-opt text-left w-full p-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+                data-q="3" data-opt="3">
+                <span>By growing thorns</span>
+                <span class="mc-badge text-sm font-bold"></span>
+            </button>
+            
+            </div>
+        </div>
+        
+            </div>
+
+            <!-- Part B: Drag and Drop (5-7) -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-sm">Part B</span>
+                        <span>Drag &amp; Drop (Questions 5–7)</span>
+                    </h3>
+                    <span class="text-sm font-semibold text-slate-600">Drag a word box OR tap a word then tap a box</span>
+                </div>
+
+                <div id="dndBank" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-wrap gap-3">
+                    <div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Tuber" tabindex="0"><span>Tuber</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Tuber" aria-label="Say Tuber">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Pollen" tabindex="0"><span>Pollen</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Pollen" aria-label="Say Pollen">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Fruit" tabindex="0"><span>Fruit</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Fruit" aria-label="Say Fruit">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Cutting" tabindex="0"><span>Cutting</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Cutting" aria-label="Say Cutting">🔊</button></div><div class="dnd-chip select-none cursor-grab active:cursor-grabbing bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold px-4 py-2.5 rounded-xl text-base shadow-sm flex items-center gap-2" draggable="true" data-word="Runner" tabindex="0"><span>Runner</span><button type="button" class="speak-btn text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-300" data-speak="Runner" aria-label="Say Runner">🔊</button></div>
+                </div>
+
+                <div class="space-y-3">
+                    
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-dnd-row="0">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <p class="text-base sm:text-lg font-bold text-slate-900">5. Drag the word for a stem piece placed in water to grow roots.</p>
+                    <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300"
+                        data-speak="5. Drag the word for a stem piece placed in water to grow roots.">🔊</button>
+                </div>
+                <p class="text-sm text-slate-500">Hint: Snipped from a parent plant</p>
+            </div>
+            <div class="dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition"
+                data-slot="0" data-target="Cutting">
+                <span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-dnd-row="1">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <p class="text-base sm:text-lg font-bold text-slate-900">6. Drag the name of the horizontal stem on a strawberry plant.</p>
+                    <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300"
+                        data-speak="6. Drag the name of the horizontal stem on a strawberry plant.">🔊</button>
+                </div>
+                <p class="text-sm text-slate-500">Hint: Runs across the soil</p>
+            </div>
+            <div class="dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition"
+                data-slot="1" data-target="Runner">
+                <span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-dnd-row="2">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <p class="text-base sm:text-lg font-bold text-slate-900">7. Drag the word for a thick underground stem like a potato.</p>
+                    <button type="button" class="speak-btn shrink-0 bg-slate-100 hover:bg-blue-100 text-slate-800 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-300"
+                        data-speak="7. Drag the word for a thick underground stem like a potato.">🔊</button>
+                </div>
+                <p class="text-sm text-slate-500">Hint: Stores food underground</p>
+            </div>
+            <div class="dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition"
+                data-slot="2" data-target="Tuber">
+                <span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+
+            <!-- Part C: Matching (8-10) -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-900 text-sm">Part C</span>
+                        <span>Matching Pairs (Questions 8–10)</span>
+                    </h3>
+                    <span class="text-sm font-semibold text-slate-600">Tap a left card, then tap its matching meaning on the right</span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 bg-slate-100 p-4 rounded-2xl border border-slate-200">
+                    <div class="space-y-3" id="matchLeftCol">
+                        
+        <button type="button"
+            class="match-left w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-bold text-base text-slate-900 transition flex items-center justify-between gap-2"
+            data-match-id="m1">
+            <span>8. Stem Cutting</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="8. Stem Cutting">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-left w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-bold text-base text-slate-900 transition flex items-center justify-between gap-2"
+            data-match-id="m2">
+            <span>9. Tuber (Potato)</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="9. Tuber (Potato)">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-left w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-bold text-base text-slate-900 transition flex items-center justify-between gap-2"
+            data-match-id="m3">
+            <span>10. Bulb (Onion)</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="10. Bulb (Onion)">🔊</span>
+        </button>
+        
+                    </div>
+                    <div class="space-y-3" id="matchRightCol">
+                        
+        <button type="button"
+            class="match-right w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+            data-match-id="m2">
+            <span>Thick underground stem with buds called eyes</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="Thick underground stem with buds called eyes">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-right w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+            data-match-id="m3">
+            <span>Underground layers that grow into a new plant</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="Underground layers that grow into a new plant">🔊</span>
+        </button>
+        
+        <button type="button"
+            class="match-right w-full text-left p-4 rounded-xl border-2 border-slate-300 bg-white hover:border-indigo-400 font-semibold text-base text-slate-800 transition flex items-center justify-between gap-2"
+            data-match-id="m1">
+            <span>Grows new roots when placed in water or damp soil</span>
+            <span class="speak-btn text-xs bg-slate-100 px-2 py-1 rounded border border-slate-300" data-speak="Grows new roots when placed in water or damp soil">🔊</span>
+        </button>
+        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+                <div id="feedbackBanner" class="text-base font-bold text-slate-700">Answer all 10 questions, then click Check Score!</div>
+                <div class="flex flex-wrap gap-3">
+                    <button type="button" id="checkAllBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-xl text-base shadow-sm">✓ Check Score</button>
+                    <button type="button" id="resetAllBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold px-5 py-3 rounded-xl text-base">↻ Reset Practice</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lesson Navigation Footer -->
+        <nav class="flex items-center justify-between pt-4 border-t border-slate-200">
+            <a href="sci7_ub_4_7_growing_plants_from_seeds.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-sm shadow-sm">← Previous Lesson</a>
+            <a href="sci7_ub_4_9_supporting_plant_reproduction_pollination.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm">Next Lesson →</a>
+        </nav>
+    </main>
+
+    <!-- Toast for visual speech fallback -->
+    <div id="speechToast" class="hidden fixed bottom-4 right-4 max-w-sm bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg z-50"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        var QUIZ = {"mc": [0, 0, 0, 0], "dnd": ["Cutting", "Runner", "Tuber"], "match": ["m1", "m2", "m3"]};
+        var speechRate = 1.0;
+        var ukMaleVoice = null;
+        var selectedChipWord = null;
+        var selectedLeftId = null;
+
+        var state = {
+            mc: {},
+            dnd: {},
+            matched: {}
+        };
+
+        function showToast(msg) {
+            var t = document.getElementById('speechToast');
+            if (!t) return;
+            t.textContent = '🔊 ' + msg;
+            t.classList.remove('hidden');
+            clearTimeout(t._timer);
+            t._timer = setTimeout(function () {
+                t.classList.add('hidden');
+            }, 3200);
+        }
+
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            var voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return;
+
+            // Priority 1: Exact Google UK English Male (en-GB)
+            ukMaleVoice = voices.find(function (v) {
+                return /google uk english male/i.test(v.name);
+            }) || voices.find(function (v) {
+                return (v.lang === 'en-GB' || v.lang === 'en_GB') && /male|daniel|arthur|oliver|george|ryan/i.test(v.name);
+            }) || voices.find(function (v) {
+                return v.lang === 'en-GB' || v.lang === 'en_GB';
+            }) || voices.find(function (v) {
+                return /^en/i.test(v.lang);
+            }) || null;
+
+            var badge = document.getElementById('voiceStatus');
+            if (badge && ukMaleVoice) {
+                badge.textContent = '🇬🇧 ' + ukMaleVoice.name + ' (' + ukMaleVoice.lang + ')';
+            }
+        }
+
+        function speakText(text) {
+            if (!text) return;
+            if (!('speechSynthesis' in window)) {
+                showToast(text);
+                return;
+            }
+            try {
+                window.speechSynthesis.cancel();
+                var utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-GB';
+                utter.rate = speechRate;
+                utter.pitch = 1.0;
+                if (!ukMaleVoice) loadVoices();
+                if (ukMaleVoice) {
+                    utter.voice = ukMaleVoice;
+                }
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                showToast(text);
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+            }
+        }
+
+        function updateScoreDisplay() {
+            var score = 0;
+            QUIZ.mc.forEach(function (ans, idx) {
+                if (state.mc[idx] === ans) score++;
+            });
+            QUIZ.dnd.forEach(function (target, idx) {
+                if (state.dnd[idx] === target) score++;
+            });
+            QUIZ.match.forEach(function (id) {
+                if (state.matched[id]) score++;
+            });
+            var el = document.getElementById('scoreDisplay');
+            if (el) el.textContent = score + ' / 10';
+            return score;
+        }
+
+        // Multiple Choice handler
+        function handleMcClick(btn) {
+            var qIdx = parseInt(btn.getAttribute('data-q'), 10);
+            var optIdx = parseInt(btn.getAttribute('data-opt'), 10);
+            state.mc[qIdx] = optIdx;
+
+            var card = document.querySelector('[data-mc-card="' + qIdx + '"]');
+            if (!card) return;
+            var allBtns = card.querySelectorAll('.mc-opt');
+            allBtns.forEach(function (b) {
+                b.classList.remove('border-blue-600', 'bg-blue-100', 'border-emerald-600', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                var badge = b.querySelector('.mc-badge');
+                if (badge) badge.textContent = '';
+            });
+
+            var isCorrect = (optIdx === QUIZ.mc[qIdx]);
+            var badge = btn.querySelector('.mc-badge');
+            if (isCorrect) {
+                btn.classList.add('border-emerald-600', 'bg-emerald-50');
+                if (badge) badge.textContent = '✓ Correct';
+                speakText('Correct!');
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                if (badge) badge.textContent = '✕ Try again';
+                speakText('Try again.');
+            }
+            updateScoreDisplay();
+        }
+
+        // Drag and Drop + Tap-to-Place
+        function placeWordInZone(zone, word) {
+            if (!zone || !word) return;
+            var slotIdx = parseInt(zone.getAttribute('data-slot'), 10);
+            var target = zone.getAttribute('data-target');
+            state.dnd[slotIdx] = word;
+
+            var isRight = (word === target);
+            zone.innerHTML = '';
+            var span = document.createElement('span');
+            span.textContent = word + (isRight ? ' ✓' : ' ✕');
+            zone.appendChild(span);
+
+            zone.classList.remove('border-blue-400', 'bg-blue-50/60', 'border-emerald-600', 'bg-emerald-100', 'text-emerald-900', 'border-rose-500', 'bg-rose-100', 'text-rose-900');
+            if (isRight) {
+                zone.classList.add('border-emerald-600', 'bg-emerald-100', 'text-emerald-900');
+                speakText('Great job! ' + word);
+            } else {
+                zone.classList.add('border-rose-500', 'bg-rose-100', 'text-rose-900');
+                speakText('Not quite. Try another word.');
+            }
+            updateScoreDisplay();
+        }
+
+        // Matching Pairs
+        function handleLeftMatch(btn) {
+            if (btn.classList.contains('matched')) return;
+            document.querySelectorAll('.match-left').forEach(function (b) { b.classList.remove('selected'); });
+            btn.classList.add('selected');
+            selectedLeftId = btn.getAttribute('data-match-id');
+        }
+
+        function handleRightMatch(btn) {
+            if (btn.classList.contains('matched') || !selectedLeftId) return;
+            var rightId = btn.getAttribute('data-match-id');
+            var leftBtn = document.querySelector('.match-left[data-match-id="' + selectedLeftId + '"]');
+
+            if (selectedLeftId === rightId) {
+                state.matched[rightId] = true;
+                if (leftBtn) {
+                    leftBtn.classList.remove('selected');
+                    leftBtn.classList.add('matched');
+                }
+                btn.classList.add('matched');
+                selectedLeftId = null;
+                speakText('Matched!');
+                updateScoreDisplay();
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                speakText('Not a match. Try again.');
+                setTimeout(function () {
+                    btn.classList.remove('border-rose-500', 'bg-rose-50');
+                }, 700);
+            }
+        }
+
+        // Delegated Click Events
+        document.addEventListener('click', function (e) {
+            var speakBtn = e.target.closest('.speak-btn');
+            if (speakBtn) {
+                e.stopPropagation();
+                speakText(speakBtn.getAttribute('data-speak'));
+                return;
+            }
+
+            var mcBtn = e.target.closest('.mc-opt');
+            if (mcBtn) {
+                handleMcClick(mcBtn);
+                return;
+            }
+
+            var chip = e.target.closest('.dnd-chip');
+            if (chip) {
+                document.querySelectorAll('.dnd-chip').forEach(function (c) { c.classList.remove('selected'); });
+                chip.classList.add('selected');
+                selectedChipWord = chip.getAttribute('data-word');
+                return;
+            }
+
+            var zone = e.target.closest('.dnd-zone');
+            if (zone && selectedChipWord) {
+                placeWordInZone(zone, selectedChipWord);
+                document.querySelectorAll('.dnd-chip').forEach(function (c) { c.classList.remove('selected'); });
+                selectedChipWord = null;
+                return;
+            }
+
+            var mLeft = e.target.closest('.match-left');
+            if (mLeft) {
+                handleLeftMatch(mLeft);
+                return;
+            }
+
+            var mRight = e.target.closest('.match-right');
+            if (mRight) {
+                handleRightMatch(mRight);
+                return;
+            }
+        });
+
+        // Native Drag Events
+        document.addEventListener('dragstart', function (e) {
+            var chip = e.target.closest('.dnd-chip');
+            if (chip && e.dataTransfer) {
+                e.dataTransfer.setData('text/plain', chip.getAttribute('data-word'));
+            }
+        });
+
+        document.addEventListener('dragover', function (e) {
+            var zone = e.target.closest('.dnd-zone');
+            if (zone) {
+                e.preventDefault();
+                zone.classList.add('over');
+            }
+        });
+
+        document.addEventListener('dragleave', function (e) {
+            var zone = e.target.closest('.dnd-zone');
+            if (zone) {
+                zone.classList.remove('over');
+            }
+        });
+
+        document.addEventListener('drop', function (e) {
+            var zone = e.target.closest('.dnd-zone');
+            if (zone) {
+                e.preventDefault();
+                zone.classList.remove('over');
+                var word = e.dataTransfer ? e.dataTransfer.getData('text/plain') : '';
+                if (word) placeWordInZone(zone, word);
+            }
+        });
+
+        // Top Bar Controls
+        document.getElementById('readAllBtn').addEventListener('click', function () {
+            var texts = [];
+            document.querySelectorAll('#lessonCards article').forEach(function (art) {
+                var h = art.querySelector('h2');
+                var p = art.querySelector('p');
+                if (h) texts.push(h.textContent.trim());
+                if (p) texts.push(p.textContent.trim());
+            });
+            speakText(texts.join('. '));
+        });
+
+        document.getElementById('speedBtn').addEventListener('click', function () {
+            speechRate = (speechRate === 1.0) ? 0.8 : 1.0;
+            this.textContent = (speechRate === 1.0) ? 'Speed: Normal' : 'Speed: Slow (0.8x)';
+        });
+
+        document.getElementById('stopBtn').addEventListener('click', function () {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        });
+
+        document.getElementById('checkAllBtn').addEventListener('click', function () {
+            var score = updateScoreDisplay();
+            var banner = document.getElementById('feedbackBanner');
+            if (score === 10) {
+                banner.textContent = '🎉 Amazing! You scored 10 out of 10!';
+                banner.className = 'text-base font-extrabold text-emerald-700';
+                speakText('Amazing! You scored 10 out of 10!');
+            } else {
+                banner.textContent = 'You scored ' + score + ' out of 10. Fix any red boxes and try again!';
+                banner.className = 'text-base font-extrabold text-amber-700';
+                speakText('You scored ' + score + ' out of 10.');
+            }
+        });
+
+        document.getElementById('resetAllBtn').addEventListener('click', function () {
+            state = { mc: {}, dnd: {}, matched: {} };
+            selectedChipWord = null;
+            selectedLeftId = null;
+
+            document.querySelectorAll('.mc-opt').forEach(function (b) {
+                b.classList.remove('border-blue-600', 'bg-blue-100', 'border-emerald-600', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                var badge = b.querySelector('.mc-badge');
+                if (badge) badge.textContent = '';
+            });
+
+            document.querySelectorAll('.dnd-zone').forEach(function (z) {
+                z.className = 'dnd-zone min-w-[190px] min-h-[50px] rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/60 px-4 py-2.5 flex items-center justify-center font-bold text-blue-900 text-base transition';
+                z.innerHTML = '<span class="zone-placeholder text-sm font-medium text-blue-600">Drop or Tap Word Here</span>';
+            });
+
+            document.querySelectorAll('.match-left, .match-right').forEach(function (b) {
+                b.classList.remove('selected', 'matched', 'border-rose-500', 'bg-rose-50');
+            });
+
+            var banner = document.getElementById('feedbackBanner');
+            banner.textContent = 'Practice reset! Answer all 10 questions, then click Check Score.';
+            banner.className = 'text-base font-bold text-slate-700';
+            updateScoreDisplay();
+        });
+    })();
+    </script>
+</body>
+</html>

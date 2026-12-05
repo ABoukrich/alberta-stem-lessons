@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seed Plants: Structure &amp; Function — Interactive Lesson</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter & Lexend for high readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Lexend', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            leaf: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Lexend', 'Inter', sans-serif;
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+    }
+
+    /* Highlight active TTS reading block */
+    .tts-speaking {
+      background-color: #fef08a !important;
+      outline: 3px solid #eab308;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    /* Drag and drop visual cues */
+    .draggable-item {
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .draggable-item:active {
+      cursor: grabbing;
+      transform: scale(1.03);
+    }
+    .draggable-selected {
+      outline: 4px solid #2563eb;
+      background-color: #eff6ff !important;
+      transform: scale(1.03);
+    }
+    .drop-zone {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .drop-zone.drag-over {
+      background-color: #dcfce7;
+      border-color: #16a34a;
+      border-style: solid;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Sticky Accessibility & Text-to-Speech (TTS) Control Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-leaf-600 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-leaf-600 text-white flex items-center justify-center shadow">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0c0-4.5 4.5-6 8-6 0 4.5-2 8-8 8zm0 0c0-3.5-3.5-5-7-5 0 3.5 1.5 7 7 7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Unit 3: Seed Plants</h1>
+          <p class="text-xs text-slate-600 font-medium">Easy Reader &amp; UK English Audio Guide</p>
+        </div>
+      </div>
+
+      <!-- Global TTS Audio Controls & Jump to Practice Button -->
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="#practice-section" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-sm shadow-sm transition">
+          <span>&#127919; Jump to Practice Games (20 Qs)</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200" role="region" aria-label="Text to Speech Controls">
+          <button type="button" id="btn-read-page" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-leaf-600 hover:bg-leaf-700 active:scale-95 text-white font-semibold text-sm shadow-sm transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"/></svg>
+            <span>Read All</span>
+          </button>
+
+          <button type="button" id="btn-pause-resume" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-200 text-slate-800 font-semibold text-sm border border-slate-300 transition" title="Pause or Resume">
+            Pause
+          </button>
+
+          <button type="button" id="btn-stop" class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-semibold text-sm border border-rose-200 transition" title="Stop Audio">
+            Stop
+          </button>
+
+          <button type="button" id="btn-speed" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-sm border border-amber-300 transition" title="Change Reading Speed">
+            <span id="speed-label">Slow (0.85x)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Voice Status & Live Practice Score Strip -->
+    <div class="bg-leaf-50 border-t border-leaf-200 px-4 py-1.5">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 text-leaf-900 font-medium">
+          <span id="voice-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-leaf-600 animate-pulse"></span>
+          <span id="voice-status">Voice: Loading Google UK English Male (en-GB)...</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-indigo-900 font-bold" id="header-score-badge">&#11088; Practice Score: 0 / 20</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Section Jump Links -->
+  <nav class="bg-white border-b border-slate-200 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div id="nav-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-12">
+    <!-- Quick Practice Highlight Banner at Top of Page -->
+    <section class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-3xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1 max-w-2xl">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider">Interactive Practice Included</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Read Lessons 3.1&ndash;3.7 &amp; Play 20 Drag-and-Drop + Matching Questions!</h2>
+        <p class="text-sm sm:text-base text-indigo-100">Tap any <strong>&#128266; Listen</strong> button to hear Google UK English Male read aloud, or scroll down to practice right away.</p>
+      </div>
+      <a href="#practice-section" class="px-5 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-base shadow transition shrink-0">
+        Play Practice Games &darr;
+      </a>
+    </section>
+
+    <!-- All 7 Lesson Sections Rendered Sequentially -->
+    <div id="lesson-container" class="space-y-10">
+      <!-- Rendered by JavaScript -->
+    </div>
+
+    <!-- Prominent Practice Games Section (20 Questions: Drag & Drop + Matching) -->
+    <section id="practice-section" class="scroll-mt-36 space-y-8 pt-4">
+      <div id="practice-container" class="space-y-8">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Message Box (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 text-sm font-medium flex items-center gap-3">
+    <span id="toast-icon" class="text-lg">&#128266;</span>
+    <span id="toast-msg">Message</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-6 px-4 mt-12 text-center text-sm">
+    <p>Interactive Biology Reader &bull; Designed for Clear Reading &amp; UK English Audio Support</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         1. TEXT-TO-SPEECH (TTS) ENGINE — GOOGLE UK ENGLISH MALE (en-GB)
+         ========================================================================= */
+      let selectedVoice = null;
+      let speechRate = 0.85;
+      let isPaused = false;
+      let activeHighlightEl = null;
+      let ttsAvailable = false;
+
+      function getSpeechSynth() {
+        try {
+          if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis) {
+            return window.speechSynthesis;
+          }
+        } catch (e) {
+          return null;
+        }
+        return null;
+      }
+
+      function updateVoiceStatusUI(message, isOk) {
+        const statusEl = document.getElementById('voice-status');
+        const dotEl = document.getElementById('voice-dot');
+        if (statusEl) statusEl.textContent = message;
+        if (dotEl) {
+          dotEl.className = isOk
+            ? 'inline-block w-2.5 h-2.5 rounded-full bg-leaf-600'
+            : 'inline-block w-2.5 h-2.5 rounded-full bg-amber-500';
+        }
+      }
+
+      function loadVoices() {
+        const synth = getSpeechSynth();
+        if (!synth) {
+          ttsAvailable = false;
+          updateVoiceStatusUI('Voice: Google UK English Male (en-GB) — Audio disabled in this preview sandbox', false);
+          return;
+        }
+
+        let voices = [];
+        try {
+          voices = synth.getVoices() || [];
+        } catch (e) {
+          voices = [];
+        }
+
+        if (!voices.length) {
+          ttsAvailable = true;
+          updateVoiceStatusUI('Voice: Google UK English Male (en-GB) Ready', true);
+          return;
+        }
+
+        // Priority 1: Google UK English Male
+        let voice = voices.find(function (v) {
+          return v.name && v.name.toLowerCase().includes('google uk english male');
+        });
+
+        // Priority 2: Any en-GB Male voice
+        if (!voice) {
+          voice = voices.find(function (v) {
+            const langMatch = v.lang === 'en-GB' || v.lang === 'en_GB';
+            const nameLower = (v.name || '').toLowerCase();
+            return langMatch && (
+              nameLower.includes('male') ||
+              nameLower.includes('daniel') ||
+              nameLower.includes('oliver') ||
+              nameLower.includes('arthur') ||
+              nameLower.includes('ryan')
+            );
+          });
+        }
+
+        // Priority 3: Any en-GB voice
+        if (!voice) {
+          voice = voices.find(function (v) {
+            return v.lang === 'en-GB' || v.lang === 'en_GB';
+          });
+        }
+
+        // Priority 4: Any English voice
+        if (!voice) {
+          voice = voices.find(function (v) {
+            return v.lang && v.lang.toLowerCase().startsWith('en');
+          });
+        }
+
+        selectedVoice = voice || voices[0];
+        ttsAvailable = true;
+        if (selectedVoice) {
+          updateVoiceStatusUI('Voice Ready: ' + selectedVoice.name + ' (' + selectedVoice.lang + ')', true);
+        }
+      }
+
+      function clearHighlight() {
+        if (activeHighlightEl) {
+          activeHighlightEl.classList.remove('tts-speaking');
+          activeHighlightEl = null;
+        }
+      }
+
+      function stopSpeech() {
+        const synth = getSpeechSynth();
+        if (synth) {
+          try {
+            synth.cancel();
+          } catch (e) {
+            // Ignore sandbox cancel errors
+          }
+        }
+        clearHighlight();
+        isPaused = false;
+        const pauseBtn = document.getElementById('btn-pause-resume');
+        if (pauseBtn) pauseBtn.textContent = 'Pause';
+      }
+
+      function speakText(text, elementToHighlight) {
+        const cleanText = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!cleanText) return;
+
+        stopSpeech();
+
+        if (elementToHighlight) {
+          activeHighlightEl = elementToHighlight;
+          activeHighlightEl.classList.add('tts-speaking');
+        }
+
+        const synth = getSpeechSynth();
+        if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+          showToast('UK English Reader: "' + cleanText.slice(0, 75) + (cleanText.length > 75 ? '...' : '') + '"', '🔊');
+          setTimeout(clearHighlight, 2500);
+          return;
+        }
+
+        try {
+          const utterance = new SpeechSynthesisUtterance(cleanText);
+          if (!selectedVoice) loadVoices();
+          if (selectedVoice) {
+            utterance.voice = selectedVoice;
+          }
+          utterance.lang = 'en-GB';
+          utterance.rate = speechRate;
+          utterance.pitch = 1.0;
+
+          utterance.onend = function () {
+            clearHighlight();
+            isPaused = false;
+            const pauseBtn = document.getElementById('btn-pause-resume');
+            if (pauseBtn) pauseBtn.textContent = 'Pause';
+          };
+
+          utterance.onerror = function () {
+            clearHighlight();
+            isPaused = false;
+          };
+
+          synth.speak(utterance);
+        } catch (err) {
+          clearHighlight();
+          showToast('Audio playback blocked by browser sandbox.', '⚠️');
+        }
+      }
+
+      function togglePauseResume() {
+        const synth = getSpeechSynth();
+        if (!synth) return;
+        try {
+          if (synth.speaking) {
+            const pauseBtn = document.getElementById('btn-pause-resume');
+            if (isPaused) {
+              synth.resume();
+              isPaused = false;
+              if (pauseBtn) pauseBtn.textContent = 'Pause';
+            } else {
+              synth.pause();
+              isPaused = true;
+              if (pauseBtn) pauseBtn.textContent = 'Resume';
+            }
+          }
+        } catch (e) {
+          // Safe guard
+        }
+      }
+
+      function toggleSpeed() {
+        const label = document.getElementById('speed-label');
+        if (speechRate === 0.85) {
+          speechRate = 1.0;
+          if (label) label.textContent = 'Normal (1.0x)';
+          showToast('Reading speed set to Normal (1.0x)', '🐇');
+        } else {
+          speechRate = 0.85;
+          if (label) label.textContent = 'Slow (0.85x)';
+          showToast('Reading speed set to Slow (0.85x) for easy listening', '🐢');
+        }
+      }
+
+      function readAllLessons() {
+        const container = document.getElementById('lesson-container');
+        if (!container) return;
+        const readableBlocks = container.querySelectorAll('[data-readable="true"]');
+        let fullText = '';
+        readableBlocks.forEach(function (block) {
+          fullText += block.innerText + '. ';
+        });
+        speakText(fullText, container);
+      }
+
+      let toastTimer = null;
+      function showToast(msg, icon) {
+        const box = document.getElementById('toast-box');
+        const msgEl = document.getElementById('toast-msg');
+        const iconEl = document.getElementById('toast-icon');
+        if (!box || !msgEl || !iconEl) return;
+        msgEl.textContent = msg;
+        iconEl.textContent = icon || 'ℹ️';
+        box.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          box.classList.add('hidden');
+        }, 3200);
+      }
+
+      /* =========================================================================
+         2. LESSON CONTENT DATA (SECTIONS 3.1 TO 3.7)
+         ========================================================================= */
+      const lessonSections = [
+        {
+          id: '3.1',
+          shortTitle: '3.1 General Structure',
+          title: '3.1 General Structure of Seed Plants',
+          subtitle: 'Seed plants have four main parts that work together to keep the plant alive.',
+          summaryAudio: 'Section 3.1: General Structure of Seed Plants. Seed plants have four main parts: roots, stems, leaves, and flowers. Roots grow underground. Stems, leaves, and flowers grow above the ground.',
+          cards: [
+            {
+              heading: 'Two Main Systems',
+              bullets: [
+                '<strong>Root System:</strong> Grows underground. It holds the plant in the soil and drinks water.',
+                '<strong>Shoot System:</strong> Grows above the ground. It includes the stem, leaves, and flowers.'
+              ]
+            },
+            {
+              heading: 'Four Main Plant Organs',
+              bullets: [
+                '<strong>Roots:</strong> Take in water and minerals from the soil.',
+                '<strong>Stem:</strong> Holds the plant up and moves water and food.',
+                '<strong>Leaves:</strong> Make food for the plant using sunlight.',
+                '<strong>Flowers:</strong> Make seeds so new plants can grow.'
+              ]
+            }
+          ],
+          vocab: [
+            { word: 'Seed Plant', def: 'A plant that grows from a seed and makes new seeds.' },
+            { word: 'Root System', def: 'The part of the plant that grows below the ground.' },
+            { word: 'Shoot System', def: 'The part of the plant that grows above the ground.' }
+          ],
+          svgDiagram: '<svg viewBox="0 0 360 320" class="w-full max-w-sm mx-auto bg-sky-50 rounded-2xl border border-sky-200 p-2" aria-label="Diagram of a seed plant showing flower, leaf, stem, and roots"><rect x="0" y="210" width="360" height="110" fill="#d6c2a8" rx="8"/><line x1="0" y1="210" x2="360" y2="210" stroke="#78350f" stroke-width="3"/><text x="14" y="200" font-size="12" font-weight="bold" fill="#0369a1">SHOOT SYSTEM (Above Ground)</text><text x="14" y="230" font-size="12" font-weight="bold" fill="#78350f">ROOT SYSTEM (Underground)</text><rect x="174" y="85" width="12" height="125" fill="#16a34a" rx="4"/><path d="M174 155 C130 155, 110 130, 130 118 C150 108, 174 135, 174 155 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/><path d="M186 135 C230 135, 250 110, 230 98 C210 88, 186 115, 186 135 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="180" cy="52" r="14" fill="#f43f5e"/><circle cx="162" cy="65" r="14" fill="#f43f5e"/><circle cx="198" cy="65" r="14" fill="#f43f5e"/><circle cx="168" cy="82" r="14" fill="#f43f5e"/><circle cx="192" cy="82" r="14" fill="#f43f5e"/><circle cx="180" cy="68" r="13" fill="#facc15"/><path d="M180 210 L180 295 M180 230 L140 275 M180 245 L220 285 M180 265 L155 305 M180 270 L205 305" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><rect x="235" y="48" width="95" height="26" rx="6" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/><text x="282" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#be123c">1. Flower</text><line x1="212" y1="62" x2="235" y2="62" stroke="#e11d48" stroke-width="2"/><rect x="245" y="108" width="90" height="26" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/><text x="290" y="125" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">2. Leaf</text><line x1="230" y1="120" x2="245" y2="120" stroke="#16a34a" stroke-width="2"/><rect x="35" y="162" width="95" height="26" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/><text x="82" y="179" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">3. Stem</text><line x1="130" y1="175" x2="174" y2="175" stroke="#15803d" stroke-width="2"/><rect x="235" y="255" width="95" height="26" rx="6" fill="#ffffff" stroke="#78350f" stroke-width="1.5"/><text x="282" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#78350f">4. Roots</text><line x1="205" y1="268" x2="235" y2="268" stroke="#78350f" stroke-width="2"/></svg>'
+        },
+        {
+          id: '3.2',
+          shortTitle: '3.2 Roots',
+          title: '3.2 Roots: Structure and Function',
+          subtitle: 'Roots anchor the plant in the ground and drink water and nutrients.',
+          summaryAudio: 'Section 3.2: Roots, Structure and Function. Roots grow down into the soil. They have three main jobs: holding the plant in place, absorbing water and minerals, and storing extra food. Tiny root hairs help soak up water fast.',
+          cards: [
+            {
+              heading: 'What Do Roots Do? (Functions)',
+              bullets: [
+                '<strong>Anchor the Plant:</strong> Roots hold the plant tightly in the soil so wind cannot blow it over.',
+                '<strong>Absorb Water &amp; Minerals:</strong> Roots drink water and nutrients from the dirt.',
+                '<strong>Store Food:</strong> Some roots store extra sugar and starch (like carrots and sweet potatoes).'
+              ]
+            },
+            {
+              heading: 'Parts of a Root (Structure)',
+              bullets: [
+                '<strong>Root Cap:</strong> A hard tip that protects the root as it pushes through soil.',
+                '<strong>Root Hairs:</strong> Tiny, thin hairs on the outside that soak up lots of water.'
+              ]
+            }
+          ],
+          vocab: [
+            { word: 'Absorb', def: 'To soak up or take in liquid, like a sponge.' },
+            { word: 'Root Hairs', def: 'Tiny hair-like parts on roots that drink water from soil.' },
+            { word: 'Anchor', def: 'To hold something firmly in one place.' }
+          ],
+          svgDiagram: '<svg viewBox="0 0 360 260" class="w-full max-w-sm mx-auto bg-amber-50 rounded-2xl border border-amber-200 p-2" aria-label="Root structure showing root hairs and root cap"><rect x="0" y="0" width="360" height="260" fill="#fef3c7" rx="12"/><path d="M150 20 L210 20 L195 190 Q180 225 165 190 Z" fill="#d97706" stroke="#92400e" stroke-width="3"/><path d="M166 185 Q180 225 194 185 Q180 198 166 185 Z" fill="#78350f"/><path d="M156 60 L120 50 M154 95 L115 90 M158 135 L122 135 M204 70 L240 60 M201 110 L242 108 M198 150 L235 152" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/><circle cx="105" cy="50" r="5" fill="#0284c7"/><circle cx="102" cy="90" r="5" fill="#0284c7"/><circle cx="252" cy="60" r="5" fill="#0284c7"/><circle cx="252" cy="108" r="5" fill="#0284c7"/><rect x="12" y="102" width="98" height="28" rx="6" fill="#fff" stroke="#92400e"/><text x="61" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">Root Hairs</text><rect x="225" y="195" width="115" height="28" rx="6" fill="#fff" stroke="#78350f"/><text x="282" y="213" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">Root Cap (Tip)</text><line x1="185" y1="208" x2="225" y2="208" stroke="#78350f" stroke-width="2"/><text x="180" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Blue dots = Water moving into root hairs</text></svg>'
+        },
+        {
+          id: '3.3',
+          shortTitle: '3.3 Stems',
+          title: '3.3 Stems: Structure and Function',
+          subtitle: 'Stems hold the plant tall and act like highways for water and food.',
+          summaryAudio: 'Section 3.3: Stems, Structure and Function. The stem holds up the leaves and flowers so they can reach sunlight. Inside the stem are two types of tubes. Xylem carries water up from the roots. Phloem carries sugar food from the leaves to the rest of the plant.',
+          cards: [
+            {
+              heading: 'What Do Stems Do?',
+              bullets: [
+                '<strong>Support:</strong> Holds leaves up toward the sun and holds flowers up for insects.',
+                '<strong>Transport:</strong> Moves water and food between the roots and the leaves.'
+              ]
+            },
+            {
+              heading: 'Two Transport Tubes Inside the Stem',
+              bullets: [
+                '<strong>Xylem (ZY-lem):</strong> Tubes that carry <em>water and minerals UP</em> from the roots to the leaves.',
+                '<strong>Phloem (FLOH-em):</strong> Tubes that carry <em>food (sugar)</em> from the leaves to all parts of the plant.'
+              ]
+            }
+          ],
+          vocab: [
+            { word: 'Xylem', def: 'Tubes in the stem that carry water UP from the roots.' },
+            { word: 'Phloem', def: 'Tubes in the stem that carry sugar food from the leaves.' },
+            { word: 'Transport', def: 'To carry or move something from one place to another.' }
+          ],
+          svgDiagram: '<svg viewBox="0 0 360 250" class="w-full max-w-sm mx-auto bg-emerald-50 rounded-2xl border border-emerald-200 p-2" aria-label="Stem cross section showing Xylem carrying water up and Phloem carrying food"><rect x="130" y="30" width="100" height="190" rx="16" fill="#86efac" stroke="#15803d" stroke-width="3"/><rect x="150" y="45" width="22" height="160" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><path d="M161 180 L161 70 M154 80 L161 68 L168 80" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="188" y="45" width="22" height="160" rx="6" fill="#fb923c" stroke="#c2410c" stroke-width="2"/><path d="M199 70 L199 180 M192 170 L199 182 L206 170" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="95" width="108" height="44" rx="8" fill="#ffffff" stroke="#0369a1" stroke-width="2"/><text x="64" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">Xylem</text><text x="64" y="130" text-anchor="middle" font-size="11" fill="#334155">Water goes UP</text><line x1="118" y1="117" x2="150" y2="117" stroke="#0369a1" stroke-width="2"/><rect x="242" y="95" width="108" height="44" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/><text x="296" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#c2410c">Phloem</text><text x="296" y="130" text-anchor="middle" font-size="11" fill="#334155">Food moves all ways</text><line x1="210" y1="117" x2="242" y2="117" stroke="#c2410c" stroke-width="2"/></svg>'
+        },
+        {
+          id: '3.4',
+          shortTitle: '3.4 Leaves',
+          title: '3.4 Leaves: Structure and Function',
+          subtitle: 'Leaves are the food factories of the plant. They use sunlight to make sugar.',
+          summaryAudio: 'Section 3.4: Leaves, Structure and Function. Leaves make food for the plant through photosynthesis. They use sunlight, water, and carbon dioxide gas to make sugar and oxygen. Tiny holes on the bottom of the leaf called stomata let air move in and out.',
+          cards: [
+            {
+              heading: 'Making Food: Photosynthesis',
+              bullets: [
+                '<strong>Sunlight + Water + Carbon Dioxide &rarr; Sugar + Oxygen.</strong>',
+                '<strong>Chlorophyll:</strong> The green pigment in leaves that traps sunlight energy.'
+              ]
+            },
+            {
+              heading: 'Important Parts of a Leaf',
+              bullets: [
+                '<strong>Cuticle:</strong> A waxy top coat that stops the leaf from drying out.',
+                '<strong>Stomata:</strong> Tiny openings (mouths) on the bottom of a leaf that let gases in and out.'
+              ]
+            }
+          ],
+          vocab: [
+            { word: 'Photosynthesis', def: 'The way green plants use sunlight, water, and air to make food.' },
+            { word: 'Chlorophyll', def: 'The green substance in leaves that catches sunlight.' },
+            { word: 'Stomata', def: 'Tiny holes under a leaf that let air and water vapour pass through.' }
+          ],
+          svgDiagram: '<svg viewBox="0 0 360 250" class="w-full max-w-sm mx-auto bg-lime-50 rounded-2xl border border-lime-300 p-2" aria-label="Leaf showing sunlight, carbon dioxide in, oxygen out, and stomata"><circle cx="52" cy="48" r="24" fill="#facc15" stroke="#eab308" stroke-width="3"/><text x="52" y="52" text-anchor="middle" font-size="11" font-weight="bold" fill="#713f12">SUN</text><path d="M80 65 L125 95" stroke="#eab308" stroke-width="3" stroke-dasharray="4"/><path d="M95 140 C125 75, 245 75, 285 140 C245 205, 125 205, 95 140 Z" fill="#4ade80" stroke="#15803d" stroke-width="3"/><line x1="95" y1="140" x2="285" y2="140" stroke="#15803d" stroke-width="3"/><ellipse cx="190" cy="175" rx="14" ry="6" fill="#14532d"/><text x="190" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Stomata (Tiny air holes)</text><line x1="190" y1="182" x2="190" y2="200" stroke="#14532d" stroke-width="2"/><text x="275" y="95" font-size="12" font-weight="bold" fill="#0369a1">CO2 Air IN</text><text x="270" y="185" font-size="12" font-weight="bold" fill="#b91c1c">Oxygen OUT</text><text x="190" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Makes Sugar Food!</text></svg>'
+        },
+        {
+          id: '3.5',
+          shortTitle: '3.5 Flowers',
+          title: '3.5 Flowers: Structure and Function',
+          subtitle: 'Flowers help seed plants reproduce by making seeds and fruit.',
+          summaryAudio: 'Section 3.5: Flowers, Structure and Function. Flowers make seeds so new plants can grow. Bright petals attract bees and birds. The stamen makes pollen. The pistil holds the eggs. When pollen moves to the pistil, it is called pollination.',
+          cards: [
+            {
+              heading: 'Parts of a Flower',
+              bullets: [
+                '<strong>Petals:</strong> Bright, colourful leaves that attract bees, butterflies, and birds.',
+                '<strong>Stamen (Male Part):</strong> Makes yellow dust called <em>pollen</em>.',
+                '<strong>Pistil (Female Part):</strong> Has the ovary at the bottom where seeds grow.'
+              ]
+            },
+            {
+              heading: 'How Seeds Are Made',
+              bullets: [
+                '<strong>Pollination:</strong> Wind or animals move pollen from the stamen to the pistil.',
+                '<strong>Seeds &amp; Fruit:</strong> After pollination, the ovule becomes a seed, and the ovary often grows into a fruit.'
+              ]
+            }
+          ],
+          vocab: [
+            { word: 'Pollen', def: 'Tiny yellow powder made by the stamen of a flower.' },
+            { word: 'Pollination', def: 'Moving pollen from the stamen to the pistil so seeds can form.' },
+            { word: 'Petals', def: 'Colourful parts of a flower that attract insects and birds.' }
+          ],
+          svgDiagram: '<svg viewBox="0 0 360 260" class="w-full max-w-sm mx-auto bg-rose-50 rounded-2xl border border-rose-200 p-2" aria-label="Diagram of flower parts: petals, stamen, and pistil"><rect x="174" y="180" width="12" height="70" fill="#16a34a"/><path d="M174 185 L140 195 L165 170 Z" fill="#15803d"/><path d="M186 185 L220 195 L195 170 Z" fill="#15803d"/><ellipse cx="135" cy="125" rx="42" ry="30" transform="rotate(-25 135 125)" fill="#fda4af" stroke="#e11d48" stroke-width="2"/><ellipse cx="225" cy="125" rx="42" ry="30" transform="rotate(25 225 125)" fill="#fda4af" stroke="#e11d48" stroke-width="2"/><path d="M172 80 L188 80 L185 145 Q198 160 180 175 Q162 160 175 145 Z" fill="#bef264" stroke="#4d7c0f" stroke-width="2.5"/><line x1="162" y1="150" x2="145" y2="95" stroke="#ca8a04" stroke-width="3"/><circle cx="145" cy="92" r="7" fill="#facc15" stroke="#a16207" stroke-width="2"/><line x1="198" y1="150" x2="215" y2="95" stroke="#ca8a04" stroke-width="3"/><circle cx="215" cy="92" r="7" fill="#facc15" stroke="#a16207" stroke-width="2"/><rect x="10" y="65" width="110" height="36" rx="6" fill="#fff" stroke="#a16207"/><text x="65" y="81" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">Stamen</text><text x="65" y="95" text-anchor="middle" font-size="10" fill="#475569">(Makes Pollen)</text><line x1="120" y1="88" x2="140" y2="92" stroke="#a16207" stroke-width="2"/><rect x="240" y="55" width="110" height="36" rx="6" fill="#fff" stroke="#4d7c0f"/><text x="295" y="71" text-anchor="middle" font-size="12" font-weight="bold" fill="#365314">Pistil</text><text x="295" y="85" text-anchor="middle" font-size="10" fill="#475569">(Makes Seeds)</text><line x1="188" y1="80" x2="240" y2="75" stroke="#4d7c0f" stroke-width="2"/><rect x="12" y="145" width="95" height="28" rx="6" fill="#fff" stroke="#e11d48"/><text x="59" y="163" text-anchor="middle" font-size="12" font-weight="bold" fill="#be123c">Petals</text></svg>'
+        },
+        {
+          id: '3.6',
+          shortTitle: '3.6 Plant Variations',
+          title: '3.6 Variations in Plant Structures',
+          subtitle: 'Not all seed plants look the same. Roots, stems, and leaves come in different shapes.',
+          summaryAudio: 'Section 3.6: Variations in Plant Structures. Different plants have different shapes of roots, stems, and leaves. Some plants have one big taproot, like a carrot. Other plants have many thin fibrous roots, like grass. Stems can be soft and green, or hard and woody like a tree trunk.',
+          cards: [
+            {
+              heading: 'Two Main Types of Roots',
+              bullets: [
+                '<strong>Taproot:</strong> One thick main root that grows deep down (Example: Carrot, Dandelion).',
+                '<strong>Fibrous Roots:</strong> Many thin, branching roots that spread out near the top (Example: Grass, Corn).'
+              ]
+            },
+            {
+              heading: 'Two Main Types of Stems',
+              bullets: [
+                '<strong>Herbaceous Stems:</strong> Soft, green, and bendable stems (Example: Daisy, Tomato plant).',
+                '<strong>Woody Stems:</strong> Hard, stiff stems covered in bark (Example: Oak tree, Rose bush).'
+              ]
+            }
+          ],
+          vocab: [
+            { word: 'Taproot', def: 'One large, thick root that grows straight down.' },
+            { word: 'Fibrous Root', def: 'A net of many thin roots spreading out in the soil.' },
+            { word: 'Woody Stem', def: 'A hard, strong stem made of wood, like a tree trunk.' }
+          ],
+          svgDiagram: '<svg viewBox="0 0 360 240" class="w-full max-w-md mx-auto bg-orange-50 rounded-2xl border border-orange-200 p-2" aria-label="Comparison of Taproot and Fibrous Root"><line x1="180" y1="15" x2="180" y2="225" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6"/><line x1="10" y1="65" x2="350" y2="65" stroke="#78350f" stroke-width="2.5"/><text x="90" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#c2410c">Taproot</text><path d="M85 65 L70 35 M90 65 L90 30 M95 65 L110 35" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><polygon points="75,65 105,65 90,195" fill="#f97316" stroke="#9a3412" stroke-width="2"/><text x="90" y="218" text-anchor="middle" font-size="12" fill="#7c2d12">1 Big Deep Root (Carrot)</text><text x="270" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#15803d">Fibrous Roots</text><path d="M265 65 L250 32 M270 65 L270 28 M275 65 L290 32" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><path d="M270 65 L230 130 M270 65 L250 155 M270 65 L270 165 M270 65 L290 155 M270 65 L310 130 M250 110 L235 145 M290 110 L305 145" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/><text x="270" y="218" text-anchor="middle" font-size="12" fill="#14532d">Many Thin Roots (Grass)</text></svg>'
+        },
+        {
+          id: '3.7',
+          shortTitle: '3.7 Adaptations',
+          title: '3.7 Plant Structural Adaptations',
+          subtitle: 'Adaptations are special body parts that help plants survive in harsh places.',
+          summaryAudio: 'Section 3.7: Plant Structural Adaptations. An adaptation is a special body part that helps a plant survive in its home. A desert cactus has sharp spines instead of flat leaves to save water. A water lily has wide flat leaves that float on water. Pine trees have thin needles that shed heavy snow.',
+          cards: [
+            {
+              heading: 'How Plants Survive in Different Places',
+              bullets: [
+                '<strong>Desert Cactus:</strong> Has a thick stem to store water and sharp <em>spines</em> instead of leaves so it does not lose water.',
+                '<strong>Water Lily:</strong> Has wide, flat leaves that float on water and stomata on the <em>top</em> of the leaf.',
+                '<strong>Pine Tree (Cold Places):</strong> Has thin, waxy <em>needles</em> so snow slides off and water stays inside.'
+              ]
+            }
+          ],
+          vocab: [
+            { word: 'Adaptation', def: 'A special body part or feature that helps a living thing survive.' },
+            { word: 'Spines', def: 'Sharp, needle-like leaves on a cactus that save water and stop animals.' },
+            { word: 'Environment', def: 'The natural place or habitat where a plant or animal lives.' }
+          ],
+          svgDiagram: '<svg viewBox="0 0 360 230" class="w-full max-w-md mx-auto bg-teal-50 rounded-2xl border border-teal-200 p-2" aria-label="Three plant adaptations: Cactus, Water Lily, and Pine Tree"><g transform="translate(15, 20)"><rect x="0" y="0" width="100" height="190" rx="12" fill="#fef3c7" stroke="#f59e0b"/><rect x="38" y="45" width="24" height="100" rx="12" fill="#16a34a"/><path d="M38 95 L22 95 L22 70" stroke="#16a34a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M62 85 L78 85 L78 60" stroke="#16a34a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="50" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Desert Cactus</text><text x="50" y="166" text-anchor="middle" font-size="10" fill="#78350f">Spines save water</text><text x="50" y="180" text-anchor="middle" font-size="10" fill="#78350f">Thick stem stores it</text></g><g transform="translate(130, 20)"><rect x="0" y="0" width="100" height="190" rx="12" fill="#e0f2fe" stroke="#0284c7"/><rect x="5" y="115" width="90" height="35" rx="6" fill="#38bdf8"/><ellipse cx="50" cy="115" rx="34" ry="12" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="50" cy="105" r="10" fill="#f472b6"/><text x="50" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Water Lily</text><text x="50" y="166" text-anchor="middle" font-size="10" fill="#075985">Wide flat leaves</text><text x="50" y="180" text-anchor="middle" font-size="10" fill="#075985">float on water</text></g><g transform="translate(245, 20)"><rect x="0" y="0" width="100" height="190" rx="12" fill="#f1f5f9" stroke="#64748b"/><rect x="44" y="120" width="12" height="28" fill="#78350f"/><polygon points="50,38 22,85 78,85" fill="#15803d"/><polygon points="50,65 18,122 82,122" fill="#166534"/><text x="50" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Pine Tree</text><text x="50" y="166" text-anchor="middle" font-size="10" fill="#334155">Waxy needles</text><text x="50" y="180" text-anchor="middle" font-size="10" fill="#334155">shed heavy snow</text></g></svg>'
+        }
+      ];
+
+      /* =========================================================================
+         3. PRACTICE ACTIVITIES DATA — 20 QUESTIONS TOTAL (7 + 7 + 6 = 20)
+         ========================================================================= */
+      const dragDropActivities = [
+        {
+          id: 'dd1',
+          title: 'Activity 1: Drag & Drop — Plant Parts & Transport Jobs (Questions 1–7)',
+          instruction: 'Drag each blue word card into its matching job box (Questions 1 to 7). On phones/tablets, tap a blue word button first, then tap its matching box.',
+          items: [
+            { id: 'item-roots', label: 'Roots', target: 'zone-roots' },
+            { id: 'item-stem', label: 'Stem', target: 'zone-stem' },
+            { id: 'item-leaves', label: 'Leaves', target: 'zone-leaves' },
+            { id: 'item-flower', label: 'Flower', target: 'zone-flower' },
+            { id: 'item-xylem', label: 'Xylem', target: 'zone-xylem' },
+            { id: 'item-phloem', label: 'Phloem', target: 'zone-phloem' },
+            { id: 'item-stomata', label: 'Stomata', target: 'zone-stomata' }
+          ],
+          zones: [
+            { id: 'zone-roots', qNum: 1, clue: 'Q1. Anchors the plant in the soil and absorbs water and minerals.' },
+            { id: 'zone-stem', qNum: 2, clue: 'Q2. Holds leaves and flowers up high toward the sunlight.' },
+            { id: 'zone-leaves', qNum: 3, clue: 'Q3. Makes sugar food for the plant using sunlight energy.' },
+            { id: 'zone-flower', qNum: 4, clue: 'Q4. Makes seeds and fruit so new plants can grow.' },
+            { id: 'zone-xylem', qNum: 5, clue: 'Q5. Stem tubes that carry water UP from the roots to the leaves.' },
+            { id: 'zone-phloem', qNum: 6, clue: 'Q6. Stem tubes that carry sugar food from leaves to the whole plant.' },
+            { id: 'zone-stomata', qNum: 7, clue: 'Q7. Tiny openings under a leaf that let air and water vapour pass through.' }
+          ]
+        },
+        {
+          id: 'dd2',
+          title: 'Activity 2: Drag & Drop — Variations & Adaptations (Questions 8–14)',
+          instruction: 'Drag or tap each special plant feature into its matching description box (Questions 8 to 14).',
+          items: [
+            { id: 'item-taproot', label: 'Taproot', target: 'zone-taproot' },
+            { id: 'item-fibrous', label: 'Fibrous Roots', target: 'zone-fibrous' },
+            { id: 'item-cactus', label: 'Cactus Spines', target: 'zone-desert' },
+            { id: 'item-thickstem', label: 'Thick Green Stem', target: 'zone-thickstem' },
+            { id: 'item-lily', label: 'Water Lily Flat Leaves', target: 'zone-pond' },
+            { id: 'item-pine', label: 'Pine Needle Leaves', target: 'zone-snow' },
+            { id: 'item-woody', label: 'Woody Trunk', target: 'zone-woody' }
+          ],
+          zones: [
+            { id: 'zone-taproot', qNum: 8, clue: 'Q8. One thick main root growing straight down into the soil (like a carrot).' },
+            { id: 'zone-fibrous', qNum: 9, clue: 'Q9. Many thin branching roots spreading out near the surface (like grass).' },
+            { id: 'zone-desert', qNum: 10, clue: 'Q10. Sharp, needle-like desert leaves that save water and stop hungry animals.' },
+            { id: 'zone-thickstem', qNum: 11, clue: 'Q11. Swollen desert plant stem that stores lots of water inside.' },
+            { id: 'zone-pond', qNum: 12, clue: 'Q12. Wide pond plant leaves that float on top of the water to catch sun.' },
+            { id: 'zone-snow', qNum: 13, clue: 'Q13. Thin waxy evergreen leaves that shed heavy snow in cold winter places.' },
+            { id: 'zone-woody', qNum: 14, clue: 'Q14. Hard, stiff stem covered in bark that supports a tall tree.' }
+          ]
+        }
+      ];
+
+      const matchingPairsData = [
+        { id: 'm1', qNum: 15, term: 'Q15. Photosynthesis', definition: 'How green plants use sunlight, water, and air to make sugar food' },
+        { id: 'm2', qNum: 16, term: 'Q16. Pollination', definition: 'Moving pollen from stamen to pistil so seeds can form' },
+        { id: 'm3', qNum: 17, term: 'Q17. Seeds', definition: 'Baby plants inside a protective coat made inside a flower ovary' },
+        { id: 'm4', qNum: 18, term: 'Q18. Root Hairs', definition: 'Tiny hair-like parts on roots that soak up water fast from soil' },
+        { id: 'm5', qNum: 19, term: 'Q19. Guard Cells', definition: 'Two special cells that open and close each leaf stoma hole' },
+        { id: 'm6', qNum: 20, term: 'Q20. Petals', definition: 'Bright, colourful flower parts that attract bees and birds' }
+      ];
+
+      /* =========================================================================
+         4. STATE & HELPER FUNCTIONS
+         ========================================================================= */
+      let selectedDraggableId = null;
+      let ddPlacements = {};
+      let selectedMatchTermId = null;
+      let matchedPairs = new Set();
+      let shuffledDefs = [];
+      let checkedStatusMessage = '';
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function shuffleDefinitions() {
+        shuffledDefs = matchingPairsData.slice().sort(function () {
+          return Math.random() - 0.5;
+        });
+      }
+
+      function calculateTotalScore() {
+        let correct = 0;
+        dragDropActivities.forEach(function (act) {
+          act.zones.forEach(function (zone) {
+            const placedItemId = ddPlacements[zone.id];
+            const itemObj = act.items.find(function (i) {
+              return i.id === placedItemId;
+            });
+            if (itemObj && itemObj.target === zone.id) {
+              correct++;
+            }
+          });
+        });
+        correct += matchedPairs.size;
+        return correct;
+      }
+
+      function updateHeaderScore() {
+        const badge = document.getElementById('header-score-badge');
+        if (badge) {
+          badge.innerHTML = '&#11088; Practice Score: ' + calculateTotalScore() + ' / 20';
+        }
+      }
+
+      /* =========================================================================
+         5. RENDERING NAVIGATION & ALL 7 LESSON SECTIONS
+         ========================================================================= */
+      function renderNavTabs() {
+        const nav = document.getElementById('nav-tabs');
+        if (!nav) return;
+
+        let html = lessonSections.map(function (sec) {
+          return '<a href="#section-' + sec.id.replace('.', '-') + '" ' +
+            'class="whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold border bg-slate-100 text-slate-800 border-slate-200 hover:bg-leaf-600 hover:text-white hover:border-leaf-600 transition">' +
+            escapeHtml(sec.shortTitle) +
+            '</a>';
+        }).join('');
+
+        html += '<a href="#practice-section" ' +
+          'class="whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-bold border bg-indigo-100 text-indigo-900 border-indigo-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition">' +
+          '&#127919; Practice (20 Qs)' +
+          '</a>';
+
+        nav.innerHTML = html;
+      }
+
+      function renderAllLessons() {
+        const container = document.getElementById('lesson-container');
+        if (!container) return;
+
+        container.innerHTML = lessonSections.map(function (sec) {
+          const anchorId = 'section-' + sec.id.replace('.', '-');
+
+          const cardsHtml = sec.cards.map(function (card) {
+            const bulletsHtml = card.bullets.map(function (b) {
+              return '<li class="flex items-start gap-2.5 text-base sm:text-lg text-slate-800">' +
+                '<span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-leaf-600 shrink-0"></span>' +
+                '<span>' + b + '</span>' +
+                '</li>';
+            }).join('');
+
+            return '<div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3" data-readable="true">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<h3 class="text-lg font-bold text-leaf-900">' + escapeHtml(card.heading) + '</h3>' +
+                '<button type="button" data-action="speak-parent" class="px-3 py-1.5 rounded-xl bg-white hover:bg-leaf-100 text-leaf-800 font-semibold text-xs border border-leaf-300 shadow-2xs transition shrink-0">' +
+                  '&#128266; Listen' +
+                '</button>' +
+              '</div>' +
+              '<ul class="space-y-2.5">' + bulletsHtml + '</ul>' +
+            '</div>';
+          }).join('');
+
+          const vocabHtml = sec.vocab.map(function (v) {
+            const speechText = v.word + '. ' + v.def;
+            return '<div class="bg-amber-50/90 rounded-2xl p-4 border border-amber-200 flex flex-col justify-between gap-2">' +
+              '<div>' +
+                '<span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-200 text-amber-950 font-bold text-sm mb-1">' + escapeHtml(v.word) + '</span>' +
+                '<p class="text-sm sm:text-base text-slate-800">' + escapeHtml(v.def) + '</p>' +
+              '</div>' +
+              '<button type="button" data-action="speak-text" data-speech="' + escapeHtml(speechText) + '" class="self-start px-3 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-900 font-semibold text-xs border border-amber-300 transition">' +
+                '&#128266; Hear Word' +
+              '</button>' +
+            '</div>';
+          }).join('');
+
+          return '<article id="' + anchorId + '" class="scroll-mt-36 bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">' +
+            '<div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5" data-readable="true">' +
+              '<div class="space-y-1 max-w-2xl">' +
+                '<span class="inline-block px-3 py-1 rounded-full bg-leaf-100 text-leaf-800 font-bold text-xs uppercase tracking-wide">Lesson ' + escapeHtml(sec.id) + '</span>' +
+                '<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">' + escapeHtml(sec.title) + '</h2>' +
+                '<p class="text-base sm:text-lg text-slate-600">' + escapeHtml(sec.subtitle) + '</p>' +
+              '</div>' +
+              '<button type="button" data-action="speak-article" data-speech="' + escapeHtml(sec.summaryAudio) + '" class="flex items-center gap-2 px-4 py-3 rounded-2xl bg-leaf-600 hover:bg-leaf-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow transition shrink-0">' +
+                '<span>&#128266; Listen to Summary</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">' +
+              '<div class="lg:col-span-7 space-y-4">' + cardsHtml + '</div>' +
+              '<div class="lg:col-span-5 flex flex-col items-center justify-center">' +
+                sec.svgDiagram +
+                '<p class="text-xs text-slate-500 mt-2 text-center">Visual Diagram for Section ' + escapeHtml(sec.id) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pt-2 space-y-3">' +
+              '<h3 class="text-base font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">' +
+                '<span>&#128216; Key Words to Know</span>' +
+              '</h3>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' + vocabHtml + '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      /* =========================================================================
+         6. RENDERING PRACTICE SECTION (20 QUESTIONS: 14 DRAG & DROP + 6 MATCHING)
+         ========================================================================= */
+      function renderPracticeSection() {
+        const container = document.getElementById('practice-container');
+        if (!container) return;
+
+        const score = calculateTotalScore();
+        const totalQuestions = 20;
+        const pct = Math.round((score / totalQuestions) * 100);
+        updateHeaderScore();
+
+        let html = '<div class="bg-white rounded-3xl shadow-sm border-2 border-indigo-200 p-6 sm:p-8 space-y-4">' +
+          '<div class="flex flex-wrap items-center justify-between gap-4">' +
+            '<div>' +
+              '<span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold text-xs uppercase tracking-wide">Interactive Practice &bull; 20 Questions</span>' +
+              '<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Practice Activities (Questions 1&ndash;20)</h2>' +
+              '<p class="text-base text-slate-600">Drag and drop the word cards (Questions 1&ndash;14) and match the pairs below (Questions 15&ndash;20).</p>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<button type="button" data-action="check-all" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xs transition">' +
+                '&#9989; Check Answers' +
+              '</button>' +
+              '<button type="button" data-action="reset-all" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">' +
+                '&#8635; Reset All 20 Questions' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="bg-slate-100 rounded-2xl p-4 border border-slate-200 space-y-2">' +
+            '<div class="flex justify-between text-sm font-bold text-slate-800">' +
+              '<span>Total Score: ' + score + ' / ' + totalQuestions + ' Correct</span>' +
+              '<span>' + pct + '%</span>' +
+            '</div>' +
+            '<div class="w-full h-4 bg-slate-300 rounded-full overflow-hidden">' +
+              '<div class="h-full bg-leaf-600 transition-all duration-300" style="width: ' + pct + '%"></div>' +
+            '</div>' +
+            (checkedStatusMessage ? '<p class="text-sm font-bold text-indigo-900 pt-1">' + escapeHtml(checkedStatusMessage) + '</p>' : '') +
+          '</div>' +
+        '</div>';
+
+        // Render Activities 1 & 2: Drag & Drop (Questions 1–14)
+        dragDropActivities.forEach(function (act) {
+          const placedItemIds = new Set(Object.values(ddPlacements));
+          const unplacedItems = act.items.filter(function (item) {
+            return !placedItemIds.has(item.id);
+          });
+
+          const bankHtml = unplacedItems.length
+            ? unplacedItems.map(function (item) {
+                const isSelected = selectedDraggableId === item.id;
+                return '<button type="button" draggable="true" data-drag-item="' + item.id + '" ' +
+                  'class="draggable-item px-4 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-base shadow hover:bg-blue-700 flex items-center gap-2 ' + (isSelected ? 'draggable-selected !text-blue-900' : '') + '">' +
+                  '<span>&#9995; ' + escapeHtml(item.label) + '</span>' +
+                  '<span data-speak-chip="' + escapeHtml(item.label) + '" class="ml-1 px-2 py-0.5 rounded-lg bg-white/20 text-xs" title="Listen">&#128266;</span>' +
+                '</button>';
+              }).join('')
+            : '<p class="text-sm font-semibold text-leaf-700">&#9989; All word cards placed! Check your boxes below.</p>';
+
+          const zonesHtml = act.zones.map(function (zone) {
+            const placedId = ddPlacements[zone.id];
+            const placedItem = act.items.find(function (i) {
+              return i.id === placedId;
+            });
+            const isCorrect = placedItem && placedItem.target === zone.id;
+            const isWrong = placedItem && placedItem.target !== zone.id;
+
+            let borderClass = 'border-dashed border-slate-400 bg-slate-50';
+            if (isCorrect) borderClass = 'border-solid border-leaf-600 bg-leaf-50';
+            if (isWrong) borderClass = 'border-solid border-rose-500 bg-rose-50';
+
+            const placedHtml = placedItem
+              ? '<div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-2xs">' +
+                  '<span class="font-bold text-base ' + (isCorrect ? 'text-leaf-800' : 'text-rose-700') + '">' +
+                    (isCorrect ? '&#9989; ' : '&#10060; ') + escapeHtml(placedItem.label) +
+                  '</span>' +
+                  '<button type="button" data-remove-zone="' + zone.id + '" class="text-xs font-semibold text-slate-500 hover:text-rose-700 px-2 py-1 rounded-lg bg-slate-100">' +
+                    'Remove' +
+                  '</button>' +
+                '</div>'
+              : '<div class="text-sm font-medium text-slate-400 italic py-1">' +
+                  (selectedDraggableId ? '&#128073; Tap here to drop selected word' : 'Drop matching word card here...') +
+                '</div>';
+
+            return '<div data-drop-zone="' + zone.id + '" class="drop-zone rounded-2xl p-4 border-2 ' + borderClass + ' flex flex-col justify-between gap-3">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<p class="text-base font-medium text-slate-800">' + escapeHtml(zone.clue) + '</p>' +
+                '<button type="button" data-action="speak-text" data-speech="' + escapeHtml(zone.clue) + '" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold shrink-0" title="Listen to clue">' +
+                  '&#128266;' +
+                '</button>' +
+              '</div>' +
+              placedHtml +
+            '</div>';
+          }).join('');
+
+          html += '<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div>' +
+                '<h3 class="text-xl font-extrabold text-slate-900">' + escapeHtml(act.title) + '</h3>' +
+                '<p class="text-sm sm:text-base text-slate-600">' + escapeHtml(act.instruction) + '</p>' +
+              '</div>' +
+              '<button type="button" data-action="speak-text" data-speech="' + escapeHtml(act.title + '. ' + act.instruction) + '" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold text-xs border border-indigo-200">' +
+                '&#128266; Listen to Instructions' +
+              '</button>' +
+            '</div>' +
+            '<div class="bg-blue-50/70 rounded-2xl p-4 border border-blue-200">' +
+              '<p class="text-xs font-bold uppercase tracking-wider text-blue-900 mb-2.5">Word Bank (Drag or Tap a Word):</p>' +
+              '<div class="flex flex-wrap gap-2.5">' + bankHtml + '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' + zonesHtml + '</div>' +
+          '</div>';
+        });
+
+        // Render Activity 3: Matching Pairs Game (Questions 15–20)
+        const leftColHtml = matchingPairsData.map(function (pair) {
+          const isMatched = matchedPairs.has(pair.id);
+          const isSelected = selectedMatchTermId === pair.id;
+          let cls = 'bg-white border-slate-300 text-slate-900 hover:border-indigo-500';
+          if (isMatched) cls = 'bg-leaf-100 border-leaf-600 text-leaf-950 font-bold';
+          else if (isSelected) cls = 'bg-indigo-100 border-indigo-600 text-indigo-950 ring-4 ring-indigo-200 font-bold';
+
+          return '<button type="button" id="match-left-' + pair.id + '" data-match-left="' + pair.id + '" ' +
+            'class="w-full text-left p-4 rounded-2xl border-2 ' + cls + ' flex items-center justify-between gap-2 transition shadow-2xs">' +
+            '<span class="text-base font-bold">' + (isMatched ? '&#9989; ' : '') + escapeHtml(pair.term) + '</span>' +
+            '<span data-speak-chip="' + escapeHtml(pair.term) + '" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">&#128266;</span>' +
+          '</button>';
+        }).join('');
+
+        const rightColHtml = shuffledDefs.map(function (pair) {
+          const isMatched = matchedPairs.has(pair.id);
+          let cls = 'bg-white border-slate-300 text-slate-800 hover:border-indigo-500';
+          if (isMatched) cls = 'bg-leaf-100 border-leaf-600 text-leaf-950 font-semibold';
+
+          return '<button type="button" id="match-right-' + pair.id + '" data-match-right="' + pair.id + '" ' +
+            'class="w-full text-left p-4 rounded-2xl border-2 ' + cls + ' flex items-center justify-between gap-2 transition shadow-2xs">' +
+            '<span class="text-sm sm:text-base">' + (isMatched ? '&#9989; ' : '') + escapeHtml(pair.definition) + '</span>' +
+            '<span data-speak-chip="' + escapeHtml(pair.definition) + '" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 shrink-0">&#128266;</span>' +
+          '</button>';
+        }).join('');
+
+        html += '<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div>' +
+              '<h3 class="text-xl font-extrabold text-slate-900">Activity 3: Matching Pairs Game (Questions 15&ndash;20)</h3>' +
+              '<p class="text-sm sm:text-base text-slate-600">Step 1: Tap a key word on the left (Questions 15 to 20). Step 2: Tap its matching meaning on the right.</p>' +
+            '</div>' +
+            '<button type="button" data-action="speak-text" data-speech="Activity 3: Matching Pairs Game, Questions 15 to 20. Step 1: Tap a key word on the left. Step 2: Tap its matching meaning on the right." class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold text-xs border border-indigo-200">' +
+              '&#128266; Listen to Instructions' +
+            '</button>' +
+          '</div>' +
+          '<div id="matching-board" class="relative grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">' +
+            '<svg id="matching-lines-svg" class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-10"></svg>' +
+            '<div class="space-y-3 z-20">' +
+              '<p class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Key Words (Questions 15&ndash;20)</p>' +
+              leftColHtml +
+            '</div>' +
+            '<div class="space-y-3 z-20">' +
+              '<p class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Meanings</p>' +
+              rightColHtml +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+        container.innerHTML = html;
+        requestAnimationFrame(drawMatchingLines);
+      }
+
+      /* =========================================================================
+         7. INTERACTIVE HANDLERS (DRAG & DROP, TAP-TO-PLACE, MATCHING, TTS)
+         ========================================================================= */
+      function placeItemInZone(zoneId, itemId) {
+        if (!zoneId || !itemId) return;
+
+        // Remove item from any previous zone
+        Object.keys(ddPlacements).forEach(function (z) {
+          if (ddPlacements[z] === itemId) {
+            delete ddPlacements[z];
+          }
+        });
+
+        ddPlacements[zoneId] = itemId;
+        selectedDraggableId = null;
+
+        let isCorrect = false;
+        let label = '';
+        dragDropActivities.forEach(function (act) {
+          const item = act.items.find(function (i) {
+            return i.id === itemId;
+          });
+          if (item) {
+            label = item.label;
+            if (item.target === zoneId) isCorrect = true;
+          }
+        });
+
+        if (isCorrect) {
+          speakText('Well done! ' + label + ' is correct.');
+        } else {
+          speakText('Not quite. Try moving ' + label + ' to another box.');
+        }
+
+        renderPracticeSection();
+      }
+
+      function handleSelectMatchLeft(id) {
+        if (matchedPairs.has(id)) return;
+        selectedMatchTermId = (selectedMatchTermId === id) ? null : id;
+        const pair = matchingPairsData.find(function (p) {
+          return p.id === id;
+        });
+        if (pair && selectedMatchTermId) {
+          speakText(pair.term);
+        }
+        renderPracticeSection();
+      }
+
+      function handleSelectMatchRight(id) {
+        if (matchedPairs.has(id)) return;
+        if (!selectedMatchTermId) {
+          showToast('First tap a key word on the left side!', '👈');
+          speakText('First tap a key word on the left side.');
+          return;
+        }
+
+        if (selectedMatchTermId === id) {
+          matchedPairs.add(id);
+          selectedMatchTermId = null;
+          const pair = matchingPairsData.find(function (p) {
+            return p.id === id;
+          });
+          speakText('Great match! ' + (pair ? pair.term : ''));
+          showToast('Great job! Correct match!', '🎉');
+        } else {
+          speakText('Try again. Those two do not match.');
+          showToast('Not a match — try another meaning!', '🔄');
+          selectedMatchTermId = null;
+        }
+        renderPracticeSection();
+      }
+
+      function drawMatchingLines() {
+        const svg = document.getElementById('matching-lines-svg');
+        const board = document.getElementById('matching-board');
+        if (!svg || !board) return;
+
+        const boardRect = board.getBoundingClientRect();
+        let linesMarkup = '';
+
+        matchedPairs.forEach(function (id) {
+          const leftEl = document.getElementById('match-left-' + id);
+          const rightEl = document.getElementById('match-right-' + id);
+          if (!leftEl || !rightEl) return;
+
+          const lRect = leftEl.getBoundingClientRect();
+          const rRect = rightEl.getBoundingClientRect();
+
+          const x1 = lRect.right - boardRect.left;
+          const y1 = lRect.top + (lRect.height / 2) - boardRect.top;
+          const x2 = rRect.left - boardRect.left;
+          const y2 = rRect.top + (rRect.height / 2) - boardRect.top;
+
+          linesMarkup += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#16a34a" stroke-width="4" stroke-linecap="round" />';
+        });
+
+        svg.innerHTML = linesMarkup;
+      }
+
+      function checkAllPractice() {
+        const score = calculateTotalScore();
+        if (score === 20) {
+          checkedStatusMessage = 'Amazing work! You got all 20 out of 20 questions correct!';
+          speakText('Amazing work! You got all 20 out of 20 questions correct!');
+          showToast('20 / 20 Perfect Score!', '🏆');
+        } else {
+          checkedStatusMessage = 'You currently have ' + score + ' out of 20 correct. Keep going—green checkmarks show correct answers!';
+          speakText('You have ' + score + ' out of 20 correct. Keep going!');
+          showToast('Score: ' + score + ' / 20 — Keep going!', '⭐');
+        }
+        renderPracticeSection();
+      }
+
+      function resetAllPractice() {
+        ddPlacements = {};
+        selectedDraggableId = null;
+        selectedMatchTermId = null;
+        matchedPairs.clear();
+        checkedStatusMessage = '';
+        shuffleDefinitions();
+        renderPracticeSection();
+        showToast('All 20 practice questions have been reset!', '🔄');
+      }
+
+      /* =========================================================================
+         8. EVENT DELEGATION & SAFE INITIALIZATION
+         ========================================================================= */
+      function attachGlobalEvents() {
+        const btnReadAll = document.getElementById('btn-read-page');
+        const btnPause = document.getElementById('btn-pause-resume');
+        const btnStop = document.getElementById('btn-stop');
+        const btnSpeed = document.getElementById('btn-speed');
+
+        if (btnReadAll) btnReadAll.addEventListener('click', readAllLessons);
+        if (btnPause) btnPause.addEventListener('click', togglePauseResume);
+        if (btnStop) btnStop.addEventListener('click', stopSpeech);
+        if (btnSpeed) btnSpeed.addEventListener('click', toggleSpeed);
+
+        // Delegated Click Events for Lessons & Practice
+        document.addEventListener('click', function (e) {
+          const target = e.target;
+          if (!target || typeof target.closest !== 'function') return;
+
+          // 1. Small speaker chip inside draggable or matching buttons
+          const speakChip = target.closest('[data-speak-chip]');
+          if (speakChip) {
+            e.stopPropagation();
+            speakText(speakChip.getAttribute('data-speak-chip'));
+            return;
+          }
+
+          // 2. Action buttons (speak-text, speak-parent, speak-article, check-all, reset-all)
+          const actionBtn = target.closest('[data-action]');
+          if (actionBtn) {
+            const action = actionBtn.getAttribute('data-action');
+            if (action === 'speak-text') {
+              speakText(actionBtn.getAttribute('data-speech'), actionBtn.parentElement);
+            } else if (action === 'speak-parent') {
+              const cardEl = actionBtn.closest('[data-readable="true"]');
+              if (cardEl) speakText(cardEl.innerText, cardEl);
+            } else if (action === 'speak-article') {
+              const articleEl = actionBtn.closest('article');
+              speakText(actionBtn.getAttribute('data-speech'), articleEl);
+            } else if (action === 'check-all') {
+              checkAllPractice();
+            } else if (action === 'reset-all') {
+              resetAllPractice();
+            }
+            return;
+          }
+
+          // 3. Remove placed drag-drop item
+          const removeBtn = target.closest('[data-remove-zone]');
+          if (removeBtn) {
+            e.stopPropagation();
+            const zId = removeBtn.getAttribute('data-remove-zone');
+            delete ddPlacements[zId];
+            renderPracticeSection();
+            return;
+          }
+
+          // 4. Tap-to-select draggable item
+          const dragItemBtn = target.closest('[data-drag-item]');
+          if (dragItemBtn) {
+            const itemId = dragItemBtn.getAttribute('data-drag-item');
+            selectedDraggableId = (selectedDraggableId === itemId) ? null : itemId;
+            renderPracticeSection();
+            return;
+          }
+
+          // 5. Tap-to-drop into zone
+          const dropZoneEl = target.closest('[data-drop-zone]');
+          if (dropZoneEl && selectedDraggableId) {
+            const zId = dropZoneEl.getAttribute('data-drop-zone');
+            placeItemInZone(zId, selectedDraggableId);
+            return;
+          }
+
+          // 6. Matching Left / Right buttons
+          const matchLeftBtn = target.closest('[data-match-left]');
+          if (matchLeftBtn) {
+            handleSelectMatchLeft(matchLeftBtn.getAttribute('data-match-left'));
+            return;
+          }
+
+          const matchRightBtn = target.closest('[data-match-right]');
+          if (matchRightBtn) {
+            handleSelectMatchRight(matchRightBtn.getAttribute('data-match-right'));
+            return;
+          }
+        });
+
+        // HTML5 Drag & Drop Events via Delegation
+        document.addEventListener('dragstart', function (e) {
+          const dragEl = e.target && e.target.closest ? e.target.closest('[data-drag-item]') : null;
+          if (!dragEl) return;
+          const itemId = dragEl.getAttribute('data-drag-item');
+          selectedDraggableId = itemId;
+          if (e.dataTransfer) {
+            try {
+              e.dataTransfer.setData('text/plain', itemId);
+            } catch (err) {
+              // Fallback uses selectedDraggableId
+            }
+          }
+        });
+
+        document.addEventListener('dragover', function (e) {
+          const zoneEl = e.target && e.target.closest ? e.target.closest('[data-drop-zone]') : null;
+          if (!zoneEl) return;
+          e.preventDefault();
+          zoneEl.classList.add('drag-over');
+        });
+
+        document.addEventListener('dragleave', function (e) {
+          const zoneEl = e.target && e.target.closest ? e.target.closest('[data-drop-zone]') : null;
+          if (!zoneEl) return;
+          zoneEl.classList.remove('drag-over');
+        });
+
+        document.addEventListener('drop', function (e) {
+          const zoneEl = e.target && e.target.closest ? e.target.closest('[data-drop-zone]') : null;
+          if (!zoneEl) return;
+          e.preventDefault();
+          zoneEl.classList.remove('drag-over');
+
+          let itemId = selectedDraggableId;
+          if (e.dataTransfer) {
+            try {
+              const dtId = e.dataTransfer.getData('text/plain');
+              if (dtId) itemId = dtId;
+            } catch (err) {
+              // Keep selectedDraggableId
+            }
+          }
+          const zId = zoneEl.getAttribute('data-drop-zone');
+          placeItemInZone(zId, itemId);
+        });
+
+        window.addEventListener('resize', drawMatchingLines);
+      }
+
+      function initApp() {
+        const synth = getSpeechSynth();
+        if (synth) {
+          loadVoices();
+          try {
+            synth.onvoiceschanged = loadVoices;
+          } catch (e) {
+            // Safe guard
+          }
+        } else {
+          loadVoices();
+        }
+
+        shuffleDefinitions();
+        renderNavTabs();
+        renderAllLessons();
+        renderPracticeSection();
+        attachGlobalEvents();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
