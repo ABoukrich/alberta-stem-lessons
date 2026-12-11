@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polynomial Sorter &amp; Classifier — Mr. Boukrich Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090d16;
+      --bg-panel: #111827;
+      --accent-indigo: #6366f1;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: #f8fafc;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.09) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Fredoka', sans-serif; }
+    .font-math { font-family: 'JetBrains Mono', monospace; }
+
+    .glow-indigo { box-shadow: 0 0 22px rgba(99, 102, 241, 0.25), inset 0 0 12px rgba(99, 102, 241, 0.1); }
+    .glow-emerald { box-shadow: 0 0 22px rgba(16, 185, 129, 0.25), inset 0 0 12px rgba(16, 185, 129, 0.1); }
+    .glow-cyan { box-shadow: 0 0 22px rgba(34, 211, 238, 0.25), inset 0 0 12px rgba(34, 211, 238, 0.1); }
+
+    .btn-arcade {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      user-select: none;
+    }
+    .btn-arcade:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Term Tile Card Styling */
+    .term-tile {
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+    .term-tile:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.4s ease-in-out; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ==================== TOP HUD HEADER ==================== -->
+  <header class="w-full border-b border-slate-800/80 bg-slate-900/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button type="button" onclick="app.returnToMenu()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-400 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h14.25M3 9h9.75M3 13.5h5.25m5.25-.75L17.25 9m0 0L21 12.75M17.25 9v12" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-lg sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-indigo-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent">
+            Polynomial Sorter &amp; Classifier
+          </h1>
+          <p class="text-[11px] text-slate-400 font-medium tracking-wider uppercase hidden sm:block">Standard Form &amp; Classification • Grade 8/9</p>
+        </div>
+      </button>
+
+      <!-- Live HUD Stats (Visible during gameplay) -->
+      <div id="hud-stats" class="hidden flex items-center gap-2 sm:gap-3">
+        <div class="bg-slate-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-2">
+          <span class="text-xs text-slate-400 uppercase font-semibold">Score</span>
+          <span id="hud-score" class="font-math font-bold text-cyan-400 text-base sm:text-lg">0</span>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+          <span class="text-amber-400 text-base">🔥</span>
+          <span id="hud-streak" class="font-math font-bold text-amber-300 text-base sm:text-lg">0</span>
+          <span id="hud-multiplier" class="text-[11px] font-bold bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded-md ml-0.5">1x</span>
+        </div>
+      </div>
+
+      <!-- Right Controls: Guide, Music & Modes -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-guide" onclick="app.toggleGuideDrawer()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 transition-colors flex items-center gap-1.5 text-xs font-bold">
+          <span>📖</span>
+          <span>Guide</span>
+        </button>
+
+        <button type="button" id="btn-music" onclick="app.toggleMusic()" title="Toggle Learning Music" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-indigo-500/40 text-indigo-300 transition-colors flex items-center gap-1.5 text-xs font-bold">
+          <svg id="icon-music-on" class="w-4 h-4 text-indigo-400 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+          </svg>
+          <svg id="icon-music-off" class="w-4 h-4 text-slate-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+          </svg>
+          <span>Music</span>
+        </button>
+
+        <button type="button" id="btn-menu" onclick="app.returnToMenu()" class="hidden px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition-colors">
+          Modes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== COLLAPSIBLE REFERENCE GUIDE DRAWER ==================== -->
+  <div id="guide-drawer" class="hidden border-b border-amber-500/30 bg-slate-900/95 backdrop-blur-lg shadow-2xl z-20 animate-pop">
+    <div class="max-w-5xl mx-auto px-4 py-5">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-amber-300 flex items-center gap-2">
+          <span>📐</span> Standard Form &amp; Classification Guide
+        </h3>
+        <button type="button" onclick="app.toggleGuideDrawer()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          Close ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <!-- Card 1: Descending / Standard Order -->
+        <div class="bg-indigo-950/40 border border-indigo-500/35 rounded-2xl p-4">
+          <div class="font-display font-bold text-indigo-300 text-base mb-2">1. Descending (Standard) Order</div>
+          <p class="text-slate-300 mb-2">Arrange terms from the <strong class="text-white">highest exponent</strong> down to the <strong class="text-white">constant term</strong> (keep each term's sign with it!):</p>
+          <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800 font-math text-xs space-y-1">
+            <div class="text-slate-400">Scrambled: <span class="text-rose-300">5x² + 7 - 3x³ - 2x</span></div>
+            <div class="text-emerald-300 font-bold">Standard: -3x³ + 5x² - 2x + 7</div>
+            <div class="text-cyan-300 pt-1">Leading Term: <strong>-3x³</strong> • Leading Coeff: <strong>-3</strong></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Classify by Degree -->
+        <div class="bg-cyan-950/35 border border-cyan-500/35 rounded-2xl p-4">
+          <div class="font-display font-bold text-cyan-300 text-base mb-2">2. Classify by Degree</div>
+          <p class="text-slate-300 mb-2">The <strong class="text-white">Degree</strong> is the highest exponent on the variable:</p>
+          <ul class="font-math text-xs space-y-1 text-slate-200 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
+            <li><span class="text-cyan-400 font-bold">Degree 0:</span> Constant <span class="text-slate-400">(e.g. 7)</span></li>
+            <li><span class="text-cyan-400 font-bold">Degree 1:</span> Linear <span class="text-slate-400">(e.g. 4x - 1)</span></li>
+            <li><span class="text-cyan-400 font-bold">Degree 2:</span> Quadratic <span class="text-slate-400">(e.g. x² + 3x)</span></li>
+            <li><span class="text-cyan-400 font-bold">Degree 3:</span> Cubic <span class="text-slate-400">(e.g. -2x³ + 5)</span></li>
+            <li><span class="text-cyan-400 font-bold">Degree 4:</span> Quartic <span class="text-slate-400">(e.g. x⁴ - x² + 1)</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Classify by Number of Terms -->
+        <div class="bg-emerald-950/35 border border-emerald-500/35 rounded-2xl p-4">
+          <div class="font-display font-bold text-emerald-300 text-base mb-2">3. Classify by Number of Terms</div>
+          <p class="text-slate-300 mb-2">Count the simplified terms separated by <span class="font-math">+</span> or <span class="font-math">-</span> signs:</p>
+          <ul class="font-math text-xs space-y-1.5 text-slate-200 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
+            <li><span class="text-emerald-400 font-bold">1 Term:</span> Monomial <span class="text-slate-400">(e.g. -6x²)</span></li>
+            <li><span class="text-emerald-400 font-bold">2 Terms:</span> Binomial <span class="text-slate-400">(e.g. 3x + 8)</span></li>
+            <li><span class="text-emerald-400 font-bold">3 Terms:</span> Trinomial <span class="text-slate-400">(e.g. x² - 4x + 2)</span></li>
+            <li><span class="text-emerald-400 font-bold">4+ Terms:</span> Polynomial <span class="text-slate-400">(4-term polynomial)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-grow flex items-center justify-center px-4 py-6">
+
+    <!-- ==================== 1. START / MODE SELECTION SCREEN ==================== -->
+    <section id="screen-menu" class="w-full max-w-4xl animate-pop">
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/35 text-indigo-300 text-xs font-semibold tracking-wide uppercase mb-3">
+          <span>📊</span> Standard Form &amp; Polynomial Classification
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-3 tracking-tight">
+          Sort &amp; Classify Polynomials
+        </h2>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+          Arrange scrambled polynomials into <span class="text-indigo-300 font-semibold">descending power order</span> using interactive term tiles or the keypad, and master classifying by <span class="text-cyan-300 font-semibold">degree</span> and <span class="text-emerald-300 font-semibold">number of terms</span>.
+        </p>
+      </div>
+
+      <!-- Step 1: Select Difficulty Rank -->
+      <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6 mb-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-display text-lg font-semibold text-slate-200 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 text-xs flex items-center justify-center font-bold">1</span>
+            Select Difficulty Rank
+          </h3>
+          <span id="difficulty-desc-badge" class="text-xs font-medium text-indigo-300 bg-indigo-950/70 border border-indigo-800/60 px-2.5 py-1 rounded-lg">
+            2–3 terms up to degree 2 (Quadratic)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button type="button" onclick="app.selectDifficulty(1)" id="diff-btn-1" class="diff-btn text-left p-4 rounded-xl border-2 border-indigo-400 bg-indigo-500/15 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Apprentice</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Starter</span>
+            </div>
+            <p class="text-xs text-slate-300 mb-2">2–3 terms, degrees 0 to 2.</p>
+            <div class="font-math text-xs text-indigo-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              5 - 2x + 3x² → 3x² - 2x + 5
+            </div>
+          </button>
+
+          <button type="button" onclick="app.selectDifficulty(2)" id="diff-btn-2" class="diff-btn text-left p-4 rounded-xl border-2 border-slate-800 bg-slate-800/40 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Builder</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Grade 8/9</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">Up to 4 terms, degrees up to 3 (Cubic) &amp; negative leads.</p>
+            <div class="font-math text-xs text-cyan-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              4x - 2x³ + 9 → -2x³ + 4x + 9
+            </div>
+          </button>
+
+          <button type="button" onclick="app.selectDifficulty(3)" id="diff-btn-3" class="diff-btn text-left p-4 rounded-xl border-2 border-slate-800 bg-slate-800/40 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Master</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">Challenge</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">Quartic (degree 4) polynomials, missing powers &amp; negative leads.</p>
+            <div class="font-math text-xs text-emerald-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              -3 + 6x² - x⁴ + 2x → -x⁴ + 6x² + 2x - 3
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Select Game Mode -->
+      <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+        <h3 class="font-display text-lg font-semibold text-slate-200 flex items-center gap-2 mb-4">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 text-xs flex items-center justify-center font-bold">2</span>
+          Choose Game Mode
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Mode 1: Descending Order Lab -->
+          <button type="button" onclick="app.startGame('order')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-indigo-500/35 hover:border-indigo-400 glow-indigo flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300 mb-4 group-hover:scale-110 transition-transform text-2xl">
+                📉
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-indigo-300 transition-colors">Descending Order Lab</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Reorder scrambled terms from highest to lowest power and identify the <strong class="text-indigo-300">Leading Coefficient</strong> &amp; <strong class="text-cyan-300">Degree</strong>.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-indigo-300">
+              <span>STANDARD FORM</span>
+              <span>PLAY →</span>
+            </div>
+          </button>
+
+          <!-- Mode 2: Polynomial Classifier -->
+          <button type="button" onclick="app.startGame('classify')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-cyan-500/35 hover:border-cyan-400 glow-cyan flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 mb-4 group-hover:scale-110 transition-transform text-2xl">
+                🏷️
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">Polynomial Classifier</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Name polynomials by <strong class="text-cyan-300">Degree</strong> (Constant to Quartic) and <strong class="text-emerald-300">Number of Terms</strong> (Monomial to 4+ Terms).
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-cyan-300">
+              <span>DEGREE &amp; TERMS</span>
+              <span>PLAY →</span>
+            </div>
+          </button>
+
+          <!-- Mode 3: Full Standard Form & Classification -->
+          <button type="button" onclick="app.startGame('full')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-emerald-500/35 hover:border-emerald-400 glow-emerald flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 mb-4 group-hover:scale-110 transition-transform text-2xl">
+                🏆
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-emerald-300 transition-colors">Full Standard Form &amp; Classification</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Complete 2-step mastery: rewrite in <strong class="text-indigo-300">descending order</strong>, then classify its <strong class="text-cyan-300">leading coefficient</strong>, <strong class="text-cyan-300">degree</strong>, and <strong class="text-emerald-300">terms</strong>!
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-emerald-300">
+              <span>2-STEP MASTERY</span>
+              <span>START →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE GAMEPLAY ARENA ==================== -->
+    <section id="screen-game" class="hidden w-full max-w-4xl animate-pop">
+      
+      <!-- Top Progress & Accuracy Bar -->
+      <div class="mb-4 bg-slate-900/85 border border-slate-800 rounded-2xl p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="badge-mode" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            Descending Order Lab
+          </span>
+          <span id="badge-level" class="text-xs font-semibold text-slate-400">
+            Apprentice
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 flex-grow max-w-xs">
+          <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-700/70">
+            <div id="mastery-bar" class="h-full bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="mastery-text" class="text-xs font-math font-bold text-slate-300 whitespace-nowrap">0/10</span>
+        </div>
+
+        <div class="text-xs text-slate-400 font-medium">
+          Accuracy: <span id="hud-accuracy" class="font-math font-bold text-emerald-400">100%</span>
+        </div>
+      </div>
+
+      <!-- Main Problem Card -->
+      <div id="problem-card" class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
+        
+        <!-- Header Instruction -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="task-instruction" class="text-sm sm:text-base font-semibold text-indigo-300 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+            Write this polynomial in descending (standard) order:
+          </p>
+          <button type="button" onclick="app.toggleGuideDrawer()" class="text-xs font-semibold text-amber-300 hover:text-amber-200 underline">
+            Open Reference Guide ↑
+          </button>
+        </div>
+
+        <!-- Given Polynomial Box -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl py-5 px-4 text-center shadow-inner">
+          <div class="text-[11px] uppercase tracking-widest text-slate-500 font-bold mb-1">Given Polynomial</div>
+          <div id="problem-expression" class="font-math text-2xl sm:text-4xl font-bold text-white tracking-wide">
+            5 - 2x + 3x²
+          </div>
+        </div>
+
+        <!-- ==================== SECTION A: DESCENDING ORDER SORTER & KEYPAD ==================== -->
+        <div id="section-order" class="space-y-4">
+          <!-- Interactive Clickable Term Cards -->
+          <div class="bg-slate-950/70 border border-slate-800/90 rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5">
+                <span>🃏</span> Click Term Cards in Descending Order (Highest Exponent → Lowest):
+              </span>
+              <button type="button" onclick="app.resetTermCards()" class="text-xs font-semibold text-slate-400 hover:text-white underline">
+                Reset Cards ↺
+              </button>
+            </div>
+            <div id="term-cards-tray" class="flex flex-wrap items-center justify-center gap-2.5 min-h-[62px]">
+              <!-- Clickable Term Cards rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Standard Form Input Box -->
+          <div>
+            <label for="answer-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+              Polynomial in Standard (Descending) Form:
+            </label>
+            <div class="relative">
+              <input 
+                type="text" 
+                id="answer-input" 
+                autocomplete="off" 
+                autocorrect="off" 
+                autocapitalize="off" 
+                spellcheck="false"
+                placeholder="Click term cards above or type here (e.g. 3x² - 2x + 5)"
+                class="w-full font-math text-lg sm:text-2xl font-bold bg-slate-950 border-2 border-slate-700 focus:border-indigo-400 rounded-2xl px-5 py-3.5 text-white placeholder-slate-600 focus:outline-none transition-colors pr-12"
+              />
+              <button type="button" onclick="app.clearInput()" title="Clear Input" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 p-1.5 rounded-lg">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Clickable On-Screen Math Keypad -->
+          <div class="space-y-2">
+            <!-- Row 1: Digits 1-9, 0, Backspace, Clear -->
+            <div class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-2">
+              <button type="button" onclick="app.insertSymbol('1')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">1</button>
+              <button type="button" onclick="app.insertSymbol('2')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">2</button>
+              <button type="button" onclick="app.insertSymbol('3')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">3</button>
+              <button type="button" onclick="app.insertSymbol('4')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">4</button>
+              <button type="button" onclick="app.insertSymbol('5')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">5</button>
+              <button type="button" onclick="app.insertSymbol('6')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">6</button>
+              <button type="button" onclick="app.insertSymbol('7')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">7</button>
+              <button type="button" onclick="app.insertSymbol('8')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">8</button>
+              <button type="button" onclick="app.insertSymbol('9')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">9</button>
+              <button type="button" onclick="app.insertSymbol('0')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">0</button>
+              <button type="button" onclick="app.backspaceSymbol()" title="Backspace" class="btn-arcade py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 font-math font-bold text-amber-300 text-sm sm:text-base">⌫</button>
+              <button type="button" onclick="app.clearInput()" title="Clear All" class="btn-arcade py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 font-math font-bold text-rose-300 text-sm sm:text-base">C</button>
+            </div>
+
+            <!-- Row 2: Powers & Signs -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button type="button" onclick="app.insertSymbol('x⁴')" class="btn-arcade px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 font-math font-bold text-indigo-300 text-sm">x⁴</button>
+              <button type="button" onclick="app.insertSymbol('x³')" class="btn-arcade px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 font-math font-bold text-indigo-300 text-sm">x³</button>
+              <button type="button" onclick="app.insertSymbol('x²')" class="btn-arcade px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 font-math font-bold text-cyan-300 text-sm">x²</button>
+              <button type="button" onclick="app.insertSymbol('x')" class="btn-arcade px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 font-math font-bold text-emerald-300 text-sm">x</button>
+              <button type="button" onclick="app.insertSymbol(' + ')" class="btn-arcade px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-emerald-400 text-sm">+</button>
+              <button type="button" onclick="app.insertSymbol(' - ')" class="btn-arcade px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-rose-400 text-sm">-</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SECTION B: LEADING COEFFICIENT SELECTOR ==================== -->
+        <div id="section-lead-coeff" class="pt-4 border-t border-slate-800 space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-300">
+            Identify the Leading Coefficient (coefficient of the highest-degree term):
+          </p>
+          <div id="lead-coeff-options" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <!-- 4 Multiple Choice Buttons populated dynamically -->
+          </div>
+        </div>
+
+        <!-- ==================== SECTION C: DEGREE CLASSIFICATION ==================== -->
+        <div id="section-degree" class="pt-4 border-t border-slate-800 space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-cyan-300">
+            Classify by Degree (Highest Exponent):
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="degree-options">
+            <button type="button" onclick="app.selectDegree(0)" data-deg="0" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+              <div class="font-display font-bold text-sm text-white">Constant</div>
+              <div class="text-[11px] text-slate-400 font-math">Degree 0</div>
+            </button>
+            <button type="button" onclick="app.selectDegree(1)" data-deg="1" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+              <div class="font-display font-bold text-sm text-white">Linear</div>
+              <div class="text-[11px] text-slate-400 font-math">Degree 1</div>
+            </button>
+            <button type="button" onclick="app.selectDegree(2)" data-deg="2" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+              <div class="font-display font-bold text-sm text-white">Quadratic</div>
+              <div class="text-[11px] text-slate-400 font-math">Degree 2</div>
+            </button>
+            <button type="button" onclick="app.selectDegree(3)" data-deg="3" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+              <div class="font-display font-bold text-sm text-white">Cubic</div>
+              <div class="text-[11px] text-slate-400 font-math">Degree 3</div>
+            </button>
+            <button type="button" onclick="app.selectDegree(4)" data-deg="4" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center col-span-2 sm:col-span-1">
+              <div class="font-display font-bold text-sm text-white">Quartic</div>
+              <div class="text-[11px] text-slate-400 font-math">Degree 4</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== SECTION D: NUMBER OF TERMS CLASSIFICATION ==================== -->
+        <div id="section-terms" class="pt-4 border-t border-slate-800 space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">
+            Classify by Number of Terms:
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="term-options">
+            <button type="button" onclick="app.selectTermCount(1)" data-terms="1" class="term-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+              <div class="font-display font-bold text-sm text-white">Monomial</div>
+              <div class="text-[11px] text-slate-400">1 term</div>
+            </button>
+            <button type="button" onclick="app.selectTermCount(2)" data-terms="2" class="term-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+              <div class="font-display font-bold text-sm text-white">Binomial</div>
+              <div class="text-[11px] text-slate-400">2 terms</div>
+            </button>
+            <button type="button" onclick="app.selectTermCount(3)" data-terms="3" class="term-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+              <div class="font-display font-bold text-sm text-white">Trinomial</div>
+              <div class="text-[11px] text-slate-400">3 terms</div>
+            </button>
+            <button type="button" onclick="app.selectTermCount(4)" data-terms="4" class="term-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+              <div class="font-display font-bold text-sm text-white">Polynomial</div>
+              <div class="text-[11px] text-slate-400">4+ terms</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Answer Button -->
+        <div class="pt-2 flex justify-end">
+          <button type="button" id="btn-submit" onclick="app.handleSubmit()" class="btn-arcade w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 hover:from-indigo-400 hover:to-emerald-400 text-slate-950 font-display font-bold text-base sm:text-lg shadow-lg shadow-indigo-500/25">
+            Check Answer ✓
+          </button>
+        </div>
+
+        <!-- Feedback & Step-by-Step Worked Solution -->
+        <div id="feedback-box" class="hidden rounded-2xl p-5 border animate-pop">
+          <div class="flex items-start gap-3.5">
+            <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 mt-0.5">
+              ✅
+            </div>
+            <div class="flex-grow">
+              <h4 id="feedback-title" class="font-display font-bold text-lg mb-1">Spot On!</h4>
+              <p id="feedback-message" class="text-sm text-slate-200 leading-relaxed"></p>
+              
+              <div id="worked-solution" class="hidden mt-3 pt-3 border-t border-slate-700/60 text-xs sm:text-sm space-y-1.5 font-math text-slate-300">
+              </div>
+
+              <div class="mt-4 flex justify-end">
+                <button type="button" id="btn-next" onclick="app.nextProblem()" class="btn-arcade px-6 py-2.5 rounded-xl bg-white text-slate-950 font-display font-bold text-sm hover:bg-slate-200 transition-colors">
+                  Next Polynomial →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. SESSION SUMMARY SCREEN ==================== -->
+    <section id="screen-summary" class="hidden w-full max-w-xl animate-pop">
+      <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg shadow-amber-500/25 mb-4">
+          🏆
+        </div>
+        <h2 id="summary-title" class="font-display text-3xl font-bold text-white mb-2">Session Complete!</h2>
+        <p class="text-slate-400 text-sm mb-6">Great work mastering standard form &amp; classification! Here is your summary:</p>
+
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Final Score</div>
+            <div id="sum-score" class="font-math text-2xl font-bold text-cyan-400">0</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Best Streak</div>
+            <div id="sum-streak" class="font-math text-2xl font-bold text-amber-400">0</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Accuracy</div>
+            <div id="sum-accuracy" class="font-math text-2xl font-bold text-emerald-400">0%</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button type="button" onclick="app.restartCurrentMode()" class="btn-arcade flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-500 text-slate-950 font-display font-bold text-base shadow-lg shadow-indigo-500/20">
+            Play Again ↻
+          </button>
+          <button type="button" onclick="app.returnToMenu()" class="btn-arcade flex-1 py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-display font-bold text-base">
+            Change Mode
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-900">
+    Mr. Boukrich Edition
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. PROCEDURAL WEB AUDIO SYNTHESIZER (Learning Music, Chimes & Water Splash)
+     * ============================================================================
+     */
+    class SoundFX {
+      constructor() {
+        this.musicEnabled = true;
+        this.ctx = null;
+        this.noiseBuffer = null;
+
+        this.musicTimer = null;
+        this.musicGain = null;
+        this.isMusicPlaying = false;
+        this.stepIndex = 0;
+        this.chordIndex = 0;
+
+        this.padChords = [
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [164.81, 196.00, 246.94, 293.66], // Em7
+          [146.83, 174.61, 220.00, 261.63], // Dm7
+          [130.81, 164.81, 196.00, 246.94]  // Cmaj7
+        ];
+        this.melodyPool = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, null, 659.25, 587.33, null];
+      }
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) {
+              this.ctx = new AudioContext();
+              this.createNoiseBuffer();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          if (this.musicEnabled && !this.isMusicPlaying && this.ctx) {
+            this.startMusic();
+          }
+        } catch (e) {}
+      }
+
+      createNoiseBuffer() {
+        if (!this.ctx || this.noiseBuffer) return;
+        const sampleRate = this.ctx.sampleRate;
+        const length = Math.floor(sampleRate * 2.5);
+        const buffer = this.ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08 + white * 0.35;
+          b6 = white * 0.115926;
+        }
+        this.noiseBuffer = buffer;
+      }
+
+      startMusic() {
+        if (!this.musicEnabled) return;
+        try {
+          if (!this.ctx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) {
+              this.ctx = new AudioContext();
+              this.createNoiseBuffer();
+            }
+          }
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          if (this.isMusicPlaying) return;
+
+          this.isMusicPlaying = true;
+          if (!this.musicGain) {
+            this.musicGain = this.ctx.createGain();
+            this.musicGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+            this.musicGain.connect(this.ctx.destination);
+          }
+          this.musicGain.gain.cancelScheduledValues(this.ctx.currentTime);
+          this.musicGain.gain.setTargetAtTime(0.22, this.ctx.currentTime, 0.8);
+
+          const tick = () => {
+            if (!this.musicEnabled || !this.isMusicPlaying || !this.ctx) return;
+            const now = this.ctx.currentTime;
+            if (this.stepIndex % 4 === 0) {
+              const chord = this.padChords[this.chordIndex % this.padChords.length];
+              this.playPadChord(chord, now, 3.8);
+              this.chordIndex++;
+            }
+            const note = this.melodyPool[(this.stepIndex + this.chordIndex) % this.melodyPool.length];
+            if (note && (this.stepIndex % 2 === 0 || Math.random() > 0.45)) {
+              this.playMusicBell(note, now, 1.6);
+            }
+            this.stepIndex++;
+          };
+
+          tick();
+          this.musicTimer = setInterval(tick, 900);
+        } catch (e) {}
+      }
+
+      stopMusic() {
+        this.isMusicPlaying = false;
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+        try {
+          if (this.musicGain && this.ctx) {
+            this.musicGain.gain.cancelScheduledValues(this.ctx.currentTime);
+            this.musicGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
+          }
+        } catch (e) {}
+      }
+
+      playPadChord(freqs, startTime, duration) {
+        if (!this.ctx || !this.musicGain) return;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, startTime);
+        filter.frequency.linearRampToValueAtTime(760, startTime + duration * 0.5);
+        filter.connect(this.musicGain);
+
+        freqs.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, startTime);
+          osc.detune.setValueAtTime((idx - 1.5) * 4, startTime);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(0.05, startTime + 0.9);
+          gain.gain.setTargetAtTime(0.0001, startTime + duration - 0.9, 0.45);
+
+          osc.connect(gain);
+          gain.connect(filter);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.2);
+        });
+      }
+
+      playMusicBell(freq, startTime, duration) {
+        if (!this.ctx || !this.musicGain) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(0.06, startTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        osc.connect(gain);
+        gain.connect(this.musicGain);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.05);
+      }
+
+      playTone(freq, type, duration, delay = 0, gainVal = 0.12) {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      playCorrect(streak = 1) {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const base = Math.min(523.25 * Math.pow(1.04, Math.min(streak - 1, 6)), 783.99);
+          const notes = [base, base * 1.25, base * 1.5, base * 2];
+          notes.forEach((freq, i) => {
+            const delay = i * 0.065;
+            this.playTone(freq, 'triangle', 0.34, delay, 0.16);
+            this.playTone(freq * 2, 'sine', 0.25, delay + 0.02, 0.06);
+          });
+        } catch (e) {}
+      }
+
+      playWrong() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          this.createNoiseBuffer();
+          const now = this.ctx.currentTime;
+
+          // Low water thud
+          const impactOsc = this.ctx.createOscillator();
+          const impactGain = this.ctx.createGain();
+          impactOsc.type = 'sine';
+          impactOsc.frequency.setValueAtTime(155, now);
+          impactOsc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
+          impactGain.gain.setValueAtTime(0.32, now);
+          impactGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          impactOsc.connect(impactGain);
+          impactGain.connect(this.ctx.destination);
+          impactOsc.start(now);
+          impactOsc.stop(now + 0.35);
+
+          // Turbulent water splash
+          const splashSrc = this.ctx.createBufferSource();
+          splashSrc.buffer = this.noiseBuffer;
+          const lowpass = this.ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.Q.setValueAtTime(2.6, now);
+          lowpass.frequency.setValueAtTime(380, now);
+          lowpass.frequency.exponentialRampToValueAtTime(2800, now + 0.09);
+          lowpass.frequency.exponentialRampToValueAtTime(420, now + 0.9);
+
+          const splashGain = this.ctx.createGain();
+          splashGain.gain.setValueAtTime(0.01, now);
+          splashGain.gain.linearRampToValueAtTime(0.45, now + 0.04);
+          splashGain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+
+          splashSrc.connect(lowpass);
+          lowpass.connect(splashGain);
+          splashGain.connect(this.ctx.destination);
+          splashSrc.start(now);
+          splashSrc.stop(now + 1.2);
+        } catch (e) {}
+      }
+
+      playClick() {
+        this.playTone(680, 'sine', 0.05, 0, 0.05);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. PARTICLE CELEBRATION SYSTEM
+     * ============================================================================
+     */
+    class ParticleSystem {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+        this.particles = [];
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        this.loop();
+      }
+
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      burst(x, y, colors = ['#6366f1', '#22d3ee', '#10b981', '#f59e0b']) {
+        for (let i = 0; i < 34; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 6.5;
+          this.particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: 4 + Math.random() * 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.018 + Math.random() * 0.015
+          });
+        }
+      }
+
+      loop() {
+        if (this.ctx && this.canvas) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.18;
+            p.alpha -= p.decay;
+            if (p.alpha <= 0) {
+              this.particles.splice(i, 1);
+            } else {
+              this.ctx.save();
+              this.ctx.globalAlpha = p.alpha;
+              this.ctx.fillStyle = p.color;
+              this.ctx.beginPath();
+              this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              this.ctx.fill();
+              this.ctx.restore();
+            }
+          }
+        }
+        requestAnimationFrame(() => this.loop());
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. STANDARD FORM & DESCENDING ORDER PARSER
+     * ============================================================================
+     */
+    const StandardPolyEngine = {
+      SUPERSCRIPTS: { 0: '', 1: '', 2: '²', 3: '³', 4: '⁴' },
+
+      formatTerm(coeff, exp, isFirst = false) {
+        if (coeff === 0) return '';
+        const abs = Math.abs(coeff);
+        const varPart = exp === 0 ? '' : (exp === 1 ? 'x' : `x${this.SUPERSCRIPTS[exp] || '^' + exp}`);
+        const numPart = (abs === 1 && exp > 0) ? '' : `${abs}`;
+        if (isFirst) {
+          return `${coeff < 0 ? '-' : ''}${numPart}${varPart}`;
+        }
+        return `${coeff < 0 ? ' - ' : ' + '}${numPart}${varPart}`;
+      },
+
+      formatPoly(termsArray) {
+        return termsArray
+          .map((t, idx) => this.formatTerm(t.coeff, t.exp, idx === 0))
+          .join('');
+      },
+
+      clean(raw) {
+        return raw
+          .replace(/\s+/g, '')
+          .replace(/²/g, '^2')
+          .replace(/³/g, '^3')
+          .replace(/⁴/g, '^4')
+          .replace(/[−–—]/g, '-')
+          .replace(/\*/g, '')
+          .toLowerCase();
+      },
+
+      /**
+       * Parses a student's polynomial string into an ordered array of { coeff, exp }
+       * and verifies:
+       *  1. Valid algebraic terms
+       *  2. Strictly descending exponent order (no uncombined like terms, no ascending/out-of-order terms)
+       *  3. Exact mathematical match to expected descending terms
+       */
+      validateDescending(rawStr, expectedDescTerms) {
+        const s = this.clean(rawStr);
+        if (!s) {
+          return { ok: false, reason: 'empty', message: 'Please enter the polynomial in descending order (or click the Term Cards above).' };
+        }
+        if (s.includes('(') || s.includes(')')) {
+          return { ok: false, reason: 'format', message: 'Write the polynomial without parentheses.' };
+        }
+
+        const rawTokens = s.replace(/([+-])/g, '|$1').split('|').filter(Boolean);
+        if (rawTokens.length === 0) {
+          return { ok: false, reason: 'format', message: 'Could not read your expression. Check your signs and exponents!' };
+        }
+
+        const parsedTerms = [];
+        for (const tok of rawTokens) {
+          const m = tok.match(/^([+-]?\d*)(?:x(?:\^(\d+))?)?$/);
+          if (!m) {
+            return { ok: false, reason: 'format', message: `Invalid term "${tok}". Use terms like -3x³, 5x², -2x, or 7.` };
+          }
+          const hasX = tok.includes('x');
+          const coeffStr = m[1];
+          let coeff = 1;
+          if (coeffStr === '' || coeffStr === '+') coeff = 1;
+          else if (coeffStr === '-') coeff = -1;
+          else coeff = parseInt(coeffStr, 10);
+
+          if (isNaN(coeff) || coeff === 0) {
+            return { ok: false, reason: 'format', message: 'Avoid zero terms or invalid coefficients.' };
+          }
+
+          let exp = 0;
+          if (hasX) {
+            exp = m[2] ? parseInt(m[2], 10) : 1;
+          }
+          parsedTerms.push({ coeff, exp });
+        }
+
+        // Check if mathematically identical set of terms
+        if (parsedTerms.length !== expectedDescTerms.length) {
+          return { ok: false, reason: 'terms', message: `Expected ${expectedDescTerms.length} terms, but you wrote ${parsedTerms.length}.` };
+        }
+
+        // Check strictly descending exponent order
+        for (let i = 0; i < parsedTerms.length - 1; i++) {
+          if (parsedTerms[i].exp <= parsedTerms[i + 1].exp) {
+            return {
+              ok: false,
+              reason: 'order',
+              message: `Not in descending order yet! Notice x^${parsedTerms[i].exp} comes before x^${parsedTerms[i + 1].exp}. Always put the highest exponent first!`
+            };
+          }
+        }
+
+        // Compare term-by-term with expected descending terms
+        for (let i = 0; i < expectedDescTerms.length; i++) {
+          if (parsedTerms[i].exp !== expectedDescTerms[i].exp || parsedTerms[i].coeff !== expectedDescTerms[i].coeff) {
+            return {
+              ok: false,
+              reason: 'coeff',
+              message: 'Check the signs or coefficients on each term—make sure every term keeps its original + or − sign!'
+            };
+          }
+        }
+
+        return { ok: true };
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 4. PROBLEM GENERATOR (DESCENDING ORDER & CLASSIFICATION)
+     * ============================================================================
+     */
+    const DEGREE_NAMES = {
+      0: 'Constant',
+      1: 'Linear',
+      2: 'Quadratic',
+      3: 'Cubic',
+      4: 'Quartic'
+    };
+
+    const TERM_NAMES = {
+      1: 'Monomial',
+      2: 'Binomial',
+      3: 'Trinomial',
+      4: '4-Term Polynomial'
+    };
+
+    const ProblemGenerator = {
+      randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      },
+
+      randNonZero(min, max) {
+        let n = 0;
+        while (n === 0) n = this.randInt(min, max);
+        return n;
+      },
+
+      shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      },
+
+      generate(mode, level) {
+        // Determine available exponent pools & term counts based on rank & mode
+        let maxExp = level === 1 ? 2 : (level === 2 ? 3 : 4);
+        let minTerms = mode === 'classify' ? 1 : 2; // Ordering needs at least 2 terms to scramble!
+        let maxTerms = level === 1 ? 3 : 4;
+
+        // Occasionally generate degree 0 constant monomial in Classify mode
+        if (mode === 'classify' && level === 1 && Math.random() < 0.2) {
+          const cVal = this.randNonZero(-12, 12);
+          const descTerms = [{ coeff: cVal, exp: 0 }];
+          return this.buildProblemObject(mode, level, descTerms, descTerms);
+        }
+
+        const numTerms = this.randInt(minTerms, maxTerms);
+        // Pick distinct exponents from 0..maxExp
+        const allExps = Array.from({ length: maxExp + 1 }, (_, i) => i);
+        const chosenExps = this.shuffle(allExps).slice(0, numTerms);
+
+        // Sort descending for standard form
+        const descExps = [...chosenExps].sort((a, b) => b - a);
+        const descTerms = descExps.map((exp, idx) => {
+          // In Builder/Master ranks, encourage negative leading coefficients ~50% of the time
+          let coeff;
+          if (idx === 0 && level >= 2 && Math.random() < 0.5) {
+            coeff = -this.randInt(1, 8);
+          } else {
+            coeff = this.randNonZero(-9, 9);
+          }
+          return { coeff, exp };
+        });
+
+        // Scramble order so it's NOT already in descending order (when numTerms >= 2)
+        let scrambledTerms = [...descTerms];
+        if (descTerms.length >= 2) {
+          let guard = 0;
+          while (guard < 20) {
+            scrambledTerms = this.shuffle(descTerms);
+            const isSameOrder = scrambledTerms.every((t, idx) => t.exp === descTerms[idx].exp);
+            if (!isSameOrder) break;
+            guard++;
+          }
+        }
+
+        return this.buildProblemObject(mode, level, descTerms, scrambledTerms);
+      },
+
+      buildProblemObject(mode, level, descTerms, scrambledTerms) {
+        const leadingTerm = descTerms[0];
+        const degree = leadingTerm.exp;
+        const leadCoeff = leadingTerm.coeff;
+        const termCount = descTerms.length;
+
+        const standardStr = StandardPolyEngine.formatPoly(descTerms);
+        // In Classify mode at Level 1, show already-ordered half the time; in Level 2/3 or Order/Full modes, show scrambled!
+        const showScrambled = (mode === 'order' || mode === 'full' || level >= 2 || Math.random() < 0.5);
+        const promptTerms = showScrambled ? scrambledTerms : descTerms;
+        const promptStr = StandardPolyEngine.formatPoly(promptTerms);
+
+        // Build 4 plausible multiple-choice distractors for Leading Coefficient
+        const distractorSet = new Set([leadCoeff]);
+        descTerms.forEach(t => distractorSet.add(t.coeff));
+        distractorSet.add(-leadCoeff);
+        distractorSet.add(degree);
+        while (distractorSet.size < 4) {
+          distractorSet.add(this.randNonZero(-9, 9));
+        }
+        const leadCoeffChoices = this.shuffle(Array.from(distractorSet)).slice(0, 4);
+        if (!leadCoeffChoices.includes(leadCoeff)) {
+          leadCoeffChoices[0] = leadCoeff;
+        }
+
+        const steps = [
+          `1. Identify the exponent on each term: ${promptTerms.map(t => `${StandardPolyEngine.formatTerm(t.coeff, t.exp, true)} (degree ${t.exp})`).join(', ')}.`,
+          `2. Arrange from highest exponent to lowest: ${standardStr}.`,
+          `3. Leading Term is ${StandardPolyEngine.formatTerm(leadCoeff, degree, true)} → Leading Coefficient = ${leadCoeff}, Degree = ${degree} (${DEGREE_NAMES[degree]}).`,
+          `4. Total terms = ${termCount} → ${TERM_NAMES[Math.min(4, termCount)]}.`
+        ];
+
+        return {
+          mode,
+          level,
+          descTerms,
+          promptTerms,
+          promptStr,
+          standardStr,
+          leadCoeff,
+          leadCoeffChoices: this.shuffle(leadCoeffChoices),
+          degree,
+          termCount: Math.min(4, termCount),
+          steps
+        };
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 5. MAIN APPLICATION CONTROLLER
+     * ============================================================================
+     */
+    const app = {
+      state: {
+        mode: 'order', // 'order' | 'classify' | 'full'
+        difficulty: 1,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        attempts: 0,
+        correctCount: 0,
+        goalCount: 10,
+        currentProblem: null,
+        awaitingNext: false,
+        // Student selections
+        usedCardIndices: new Set(),
+        selectedLeadCoeff: null,
+        selectedDegree: null,
+        selectedTerms: null
+      },
+
+      sfx: new SoundFX(),
+      particles: null,
+
+      init() {
+        this.particles = new ParticleSystem('particle-canvas');
+        this.selectDifficulty(1);
+
+        const unlockAudio = () => {
+          if (this.sfx.musicEnabled && !this.sfx.isMusicPlaying) {
+            this.sfx.startMusic();
+          }
+          document.removeEventListener('pointerdown', unlockAudio);
+          document.removeEventListener('keydown', unlockAudio);
+        };
+        document.addEventListener('pointerdown', unlockAudio);
+        document.addEventListener('keydown', unlockAudio);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && this.state.awaitingNext) {
+            e.preventDefault();
+            this.nextProblem();
+          }
+        });
+      },
+
+      toggleGuideDrawer() {
+        try { this.sfx.playClick(); } catch (e) {}
+        document.getElementById('guide-drawer')?.classList.toggle('hidden');
+      },
+
+      toggleMusic() {
+        this.sfx.musicEnabled = !this.sfx.musicEnabled;
+        const btn = document.getElementById('btn-music');
+        const iconOn = document.getElementById('icon-music-on');
+        const iconOff = document.getElementById('icon-music-off');
+
+        if (this.sfx.musicEnabled) {
+          this.sfx.startMusic();
+          btn?.classList.remove('border-slate-700', 'text-slate-400');
+          btn?.classList.add('border-indigo-500/40', 'text-indigo-300');
+          iconOn?.classList.remove('hidden');
+          iconOff?.classList.add('hidden');
+        } else {
+          this.sfx.stopMusic();
+          btn?.classList.add('border-slate-700', 'text-slate-400');
+          btn?.classList.remove('border-indigo-500/40', 'text-indigo-300');
+          iconOn?.classList.add('hidden');
+          iconOff?.classList.remove('hidden');
+        }
+        try { this.sfx.playClick(); } catch (e) {}
+      },
+
+      selectDifficulty(lvl) {
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.difficulty = lvl;
+        const descriptions = {
+          1: '2–3 terms up to degree 2 (Quadratic)',
+          2: 'Up to 4 terms, degrees up to 3 (Cubic) & negative leads',
+          3: 'Quartic (degree 4) polynomials, missing powers & negative leads'
+        };
+        const badge = document.getElementById('difficulty-desc-badge');
+        if (badge) badge.textContent = descriptions[lvl];
+
+        [1, 2, 3].forEach(i => {
+          const btn = document.getElementById(`diff-btn-${i}`);
+          if (!btn) return;
+          if (i === lvl) {
+            btn.classList.remove('border-slate-800', 'bg-slate-800/40');
+            btn.classList.add('border-indigo-400', 'bg-indigo-500/15');
+          } else {
+            btn.classList.add('border-slate-800', 'bg-slate-800/40');
+            btn.classList.remove('border-indigo-400', 'bg-indigo-500/15');
+          }
+        });
+      },
+
+      startGame(mode) {
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.mode = mode;
+        this.state.score = 0;
+        this.state.streak = 0;
+        this.state.bestStreak = 0;
+        this.state.attempts = 0;
+        this.state.correctCount = 0;
+        this.state.awaitingNext = false;
+
+        document.getElementById('screen-menu')?.classList.add('hidden');
+        document.getElementById('screen-summary')?.classList.add('hidden');
+        document.getElementById('screen-game')?.classList.remove('hidden');
+        document.getElementById('hud-stats')?.classList.remove('hidden');
+        document.getElementById('btn-menu')?.classList.remove('hidden');
+
+        const modeLabels = {
+          order: { text: 'Descending Order Lab', classes: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
+          classify: { text: 'Polynomial Classifier', classes: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30' },
+          full: { text: 'Full Standard Form & Classification', classes: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' }
+        };
+        const badge = document.getElementById('badge-mode');
+        if (badge) {
+          badge.textContent = modeLabels[mode].text;
+          badge.className = `px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border ${modeLabels[mode].classes}`;
+        }
+
+        const levelNames = { 1: 'Rank 1: Apprentice', 2: 'Rank 2: Builder', 3: 'Rank 3: Master' };
+        const lvlEl = document.getElementById('badge-level');
+        if (lvlEl) lvlEl.textContent = levelNames[this.state.difficulty];
+
+        this.updateHUD();
+        this.nextProblem();
+      },
+
+      returnToMenu() {
+        try { this.sfx.playClick(); } catch (e) {}
+        document.getElementById('screen-game')?.classList.add('hidden');
+        document.getElementById('screen-summary')?.classList.add('hidden');
+        document.getElementById('hud-stats')?.classList.add('hidden');
+        document.getElementById('btn-menu')?.classList.add('hidden');
+        document.getElementById('screen-menu')?.classList.remove('hidden');
+      },
+
+      restartCurrentMode() {
+        this.startGame(this.state.mode);
+      },
+
+      nextProblem() {
+        if (this.state.correctCount >= this.state.goalCount) {
+          this.endSession('Polynomial Mastery Achieved!');
+          return;
+        }
+
+        this.state.awaitingNext = false;
+        this.state.usedCardIndices = new Set();
+        this.state.selectedLeadCoeff = null;
+        this.state.selectedDegree = null;
+        this.state.selectedTerms = null;
+
+        const prob = ProblemGenerator.generate(this.state.mode, this.state.difficulty);
+        this.state.currentProblem = prob;
+
+        document.getElementById('feedback-box')?.classList.add('hidden');
+        const exprEl = document.getElementById('problem-expression');
+        if (exprEl) exprEl.textContent = prob.promptStr;
+
+        const input = document.getElementById('answer-input');
+        if (input) {
+          input.value = '';
+          input.disabled = false;
+          input.classList.remove('border-emerald-400', 'border-rose-500', 'border-amber-400');
+          input.classList.add('border-slate-700');
+        }
+
+        const submitBtn = document.getElementById('btn-submit');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-50');
+        }
+
+        // Show/Hide sections based on selected mode
+        const secOrder = document.getElementById('section-order');
+        const secLead = document.getElementById('section-lead-coeff');
+        const secDeg = document.getElementById('section-degree');
+        const secTerms = document.getElementById('section-terms');
+        const instEl = document.getElementById('task-instruction');
+
+        if (this.state.mode === 'order') {
+          secOrder?.classList.remove('hidden');
+          secLead?.classList.remove('hidden');
+          secDeg?.classList.remove('hidden');
+          secTerms?.classList.add('hidden');
+          if (instEl) {
+            instEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span> Write in descending order &amp; identify its Leading Coefficient and Degree:`;
+            instEl.className = 'text-sm sm:text-base font-semibold text-indigo-300 flex items-center gap-2';
+          }
+        } else if (this.state.mode === 'classify') {
+          secOrder?.classList.add('hidden');
+          secLead?.classList.add('hidden');
+          secDeg?.classList.remove('hidden');
+          secTerms?.classList.remove('hidden');
+          if (instEl) {
+            instEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Classify this polynomial by Degree and Number of Terms:`;
+            instEl.className = 'text-sm sm:text-base font-semibold text-cyan-300 flex items-center gap-2';
+          }
+        } else {
+          // Full mode
+          secOrder?.classList.remove('hidden');
+          secLead?.classList.remove('hidden');
+          secDeg?.classList.remove('hidden');
+          secTerms?.classList.remove('hidden');
+          if (instEl) {
+            instEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Step 1: Write in descending order • Step 2: Classify completely:`;
+            instEl.className = 'text-sm sm:text-base font-semibold text-emerald-300 flex items-center gap-2';
+          }
+        }
+
+        // Render clickable Term Cards
+        this.renderTermCards();
+
+        // Render Leading Coefficient choice buttons
+        this.renderLeadCoeffChoices();
+
+        // Reset Degree & Term buttons
+        document.querySelectorAll('.deg-btn').forEach(b => {
+          b.disabled = false;
+          b.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+          b.classList.add('border-slate-700', 'bg-slate-950/90');
+        });
+        document.querySelectorAll('.term-btn').forEach(b => {
+          b.disabled = false;
+          b.classList.remove('border-emerald-400', 'bg-emerald-500/20');
+          b.classList.add('border-slate-700', 'bg-slate-950/90');
+        });
+      },
+
+      // ==================== INTERACTIVE TERM CARDS ====================
+      renderTermCards() {
+        const tray = document.getElementById('term-cards-tray');
+        const prob = this.state.currentProblem;
+        if (!tray || !prob) return;
+
+        tray.innerHTML = prob.promptTerms.map((t, idx) => {
+          const isUsed = this.state.usedCardIndices.has(idx);
+          const displayTerm = StandardPolyEngine.formatTerm(t.coeff, t.exp, true);
+          const signBadge = t.coeff < 0 ? 'Negative' : 'Positive';
+          const opacityCls = isUsed ? 'opacity-35 scale-95 pointer-events-none border-slate-800' : 'border-indigo-500/40 hover:border-indigo-400 bg-slate-900';
+
+          return `
+            <button type="button" onclick="app.clickTermCard(${idx})" ${isUsed ? 'disabled' : ''} class="term-tile px-4 py-2.5 rounded-2xl border-2 ${opacityCls} flex flex-col items-center min-w-[84px]">
+              <span class="font-math font-bold text-lg sm:text-xl text-white">${displayTerm}</span>
+              <span class="mt-1 px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-math text-[10px] font-bold">
+                deg ${t.exp} • ${signBadge}
+              </span>
+            </button>
+          `;
+        }).join('');
+      },
+
+      clickTermCard(idx) {
+        if (this.state.awaitingNext) return;
+        const prob = this.state.currentProblem;
+        const input = document.getElementById('answer-input');
+        if (!prob || !input || input.disabled) return;
+        if (this.state.usedCardIndices.has(idx)) return;
+
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.usedCardIndices.add(idx);
+
+        const term = prob.promptTerms[idx];
+        const isFirstTerm = input.value.trim() === '';
+        const formatted = StandardPolyEngine.formatTerm(term.coeff, term.exp, isFirstTerm);
+        input.value = input.value + formatted;
+
+        this.renderTermCards();
+      },
+
+      resetTermCards() {
+        if (this.state.awaitingNext) return;
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.usedCardIndices.clear();
+        const input = document.getElementById('answer-input');
+        if (input && !input.disabled) input.value = '';
+        this.renderTermCards();
+      },
+
+      // ==================== KEYPAD INPUT HELPERS ====================
+      insertSymbol(sym) {
+        if (this.state.awaitingNext) return;
+        try { this.sfx.playClick(); } catch (e) {}
+        const input = document.getElementById('answer-input');
+        if (!input || input.disabled) return;
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        const val = input.value;
+        input.value = val.substring(0, start) + sym + val.substring(end);
+        input.focus();
+        const newPos = start + sym.length;
+        input.setSelectionRange(newPos, newPos);
+      },
+
+      backspaceSymbol() {
+        if (this.state.awaitingNext) return;
+        try { this.sfx.playClick(); } catch (e) {}
+        const input = document.getElementById('answer-input');
+        if (!input || input.disabled) return;
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        const val = input.value;
+
+        if (start !== end) {
+          input.value = val.substring(0, start) + val.substring(end);
+          input.focus();
+          input.setSelectionRange(start, start);
+        } else if (start > 0) {
+          input.value = val.substring(0, start - 1) + val.substring(end);
+          input.focus();
+          input.setSelectionRange(start - 1, start - 1);
+        } else {
+          input.focus();
+        }
+      },
+
+      clearInput() {
+        if (this.state.awaitingNext) return;
+        try { this.sfx.playClick(); } catch (e) {}
+        const input = document.getElementById('answer-input');
+        if (!input || input.disabled) return;
+        input.value = '';
+        this.state.usedCardIndices.clear();
+        this.renderTermCards();
+        input.focus();
+      },
+
+      // ==================== CLASSIFICATION BUTTON HANDLERS ====================
+      renderLeadCoeffChoices() {
+        const container = document.getElementById('lead-coeff-options');
+        const prob = this.state.currentProblem;
+        if (!container || !prob) return;
+
+        container.innerHTML = prob.leadCoeffChoices.map(val => `
+          <button type="button" onclick="app.selectLeadCoeff(${val})" data-lc="${val}" class="lc-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center font-math font-bold text-base text-white">
+            ${val}
+          </button>
+        `).join('');
+      },
+
+      selectLeadCoeff(val) {
+        if (this.state.awaitingNext) return;
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.selectedLeadCoeff = val;
+        document.querySelectorAll('.lc-btn').forEach(b => {
+          if (parseInt(b.dataset.lc, 10) === val) {
+            b.classList.remove('border-slate-700', 'bg-slate-950/90');
+            b.classList.add('border-indigo-400', 'bg-indigo-500/20');
+          } else {
+            b.classList.add('border-slate-700', 'bg-slate-950/90');
+            b.classList.remove('border-indigo-400', 'bg-indigo-500/20');
+          }
+        });
+      },
+
+      selectDegree(deg) {
+        if (this.state.awaitingNext) return;
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.selectedDegree = deg;
+        document.querySelectorAll('.deg-btn').forEach(b => {
+          if (parseInt(b.dataset.deg, 10) === deg) {
+            b.classList.remove('border-slate-700', 'bg-slate-950/90');
+            b.classList.add('border-cyan-400', 'bg-cyan-500/20');
+          } else {
+            b.classList.add('border-slate-700', 'bg-slate-950/90');
+            b.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+          }
+        });
+      },
+
+      selectTermCount(count) {
+        if (this.state.awaitingNext) return;
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.selectedTerms = count;
+        document.querySelectorAll('.term-btn').forEach(b => {
+          if (parseInt(b.dataset.terms, 10) === count) {
+            b.classList.remove('border-slate-700', 'bg-slate-950/90');
+            b.classList.add('border-emerald-400', 'bg-emerald-500/20');
+          } else {
+            b.classList.add('border-slate-700', 'bg-slate-950/90');
+            b.classList.remove('border-emerald-400', 'bg-emerald-500/20');
+          }
+        });
+      },
+
+      // ==================== ANSWER VALIDATION ====================
+      handleSubmit() {
+        if (this.state.awaitingNext) {
+          this.nextProblem();
+          return;
+        }
+
+        const prob = this.state.currentProblem;
+        const mode = this.state.mode;
+        if (!prob) return;
+
+        // 1. Check that all required parts for the current mode have been answered
+        if ((mode === 'order' || mode === 'full')) {
+          const input = document.getElementById('answer-input');
+          if (!input || !input.value.trim()) {
+            this.triggerShake();
+            this.showFeedback('partial', 'Missing Standard Form', 'Arrange the polynomial in descending order using the Term Cards or keypad first!', false);
+            return;
+          }
+          if (this.state.selectedLeadCoeff === null) {
+            this.triggerShake();
+            this.showFeedback('partial', 'Select Leading Coefficient', 'Please choose the Leading Coefficient before checking your answer!', false);
+            return;
+          }
+        }
+
+        if (this.state.selectedDegree === null) {
+          this.triggerShake();
+          this.showFeedback('partial', 'Select Degree Classification', 'Please choose the Degree classification (Constant, Linear, Quadratic, Cubic, or Quartic)!', false);
+          return;
+        }
+
+        if ((mode === 'classify' || mode === 'full') && this.state.selectedTerms === null) {
+          this.triggerShake();
+          this.showFeedback('partial', 'Select Term Classification', 'Please choose the Number of Terms classification (Monomial, Binomial, Trinomial, or Polynomial)!', false);
+          return;
+        }
+
+        // 2. Validate correctness
+        this.state.attempts++;
+        let orderValid = true;
+        let orderErrorMsg = '';
+
+        if (mode === 'order' || mode === 'full') {
+          const input = document.getElementById('answer-input');
+          const res = StandardPolyEngine.validateDescending(input.value, prob.descTerms);
+          orderValid = res.ok;
+          orderErrorMsg = res.message || '';
+        }
+
+        const leadOk = (mode === 'classify') ? true : (this.state.selectedLeadCoeff === prob.leadCoeff);
+        const degOk = (this.state.selectedDegree === prob.degree);
+        const termsOk = (mode === 'order') ? true : (this.state.selectedTerms === prob.termCount);
+
+        // Lock controls
+        const input = document.getElementById('answer-input');
+        if (input) input.disabled = true;
+        document.querySelectorAll('.lc-btn, .deg-btn, .term-btn').forEach(b => (b.disabled = true));
+        const subBtn = document.getElementById('btn-submit');
+        if (subBtn) {
+          subBtn.disabled = true;
+          subBtn.classList.add('opacity-50');
+        }
+
+        if (orderValid && leadOk && degOk && termsOk) {
+          this.state.correctCount++;
+          this.state.streak++;
+          if (this.state.streak > this.state.bestStreak) this.state.bestStreak = this.state.streak;
+
+          const multiplier = Math.min(4, 1 + Math.floor(this.state.streak / 3));
+          const points = 100 * this.state.difficulty * multiplier;
+          this.state.score += points;
+
+          this.sfx.playCorrect(this.state.streak);
+          const card = document.getElementById('problem-card');
+          if (card) {
+            const rect = card.getBoundingClientRect();
+            this.particles?.burst(rect.left + rect.width / 2, rect.top + 80);
+          }
+
+          if (input) {
+            input.classList.remove('border-slate-700');
+            input.classList.add('border-emerald-400');
+          }
+
+          this.state.awaitingNext = true;
+          this.updateHUD();
+          this.showFeedback(
+            'correct',
+            `Spot On! +${points} pts`,
+            `Standard Form: ${prob.standardStr} • ${DEGREE_NAMES[prob.degree]} ${TERM_NAMES[prob.termCount]} (Leading Coeff: ${prob.leadCoeff})`,
+            true
+          );
+        } else {
+          this.state.streak = 0;
+          this.sfx.playWrong();
+          this.triggerShake();
+
+          if (input && (mode === 'order' || mode === 'full')) {
+            input.classList.remove('border-slate-700');
+            input.classList.add(orderValid ? 'border-emerald-400' : 'border-rose-500');
+          }
+
+          const mistakes = [];
+          if (!orderValid) mistakes.push(orderErrorMsg);
+          if (!leadOk) mistakes.push(`Leading Coefficient is ${prob.leadCoeff} (from the highest-degree term).`);
+          if (!degOk) mistakes.push(`Degree is ${prob.degree} (${DEGREE_NAMES[prob.degree]}).`);
+          if (!termsOk) mistakes.push(`It has ${prob.termCount} terms (${TERM_NAMES[prob.termCount]}).`);
+
+          this.state.awaitingNext = true;
+          this.updateHUD();
+          this.showFeedback(
+            'wrong',
+            `Not Quite — Standard Form: ${prob.standardStr}`,
+            mistakes.join(' '),
+            true,
+            prob.steps
+          );
+        }
+      },
+
+      triggerShake() {
+        const card = document.getElementById('problem-card');
+        if (!card) return;
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+      },
+
+      showFeedback(type, title, message, showNextBtn, steps = null) {
+        const box = document.getElementById('feedback-box');
+        const icon = document.getElementById('feedback-icon');
+        const titleEl = document.getElementById('feedback-title');
+        const msgEl = document.getElementById('feedback-message');
+        const stepsEl = document.getElementById('worked-solution');
+        const nextBtn = document.getElementById('btn-next');
+        if (!box) return;
+
+        box.classList.remove('hidden', 'bg-emerald-950/50', 'border-emerald-500/40', 'bg-rose-950/50', 'border-rose-500/40', 'bg-amber-950/50', 'border-amber-500/40');
+
+        if (type === 'correct') {
+          box.classList.add('bg-emerald-950/50', 'border-emerald-500/40');
+          if (icon) {
+            icon.className = 'w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0';
+            icon.textContent = '🎉';
+          }
+          if (titleEl) titleEl.className = 'font-display font-bold text-lg mb-1 text-emerald-300';
+        } else if (type === 'partial') {
+          box.classList.add('bg-amber-950/50', 'border-amber-500/40');
+          if (icon) {
+            icon.className = 'w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0';
+            icon.textContent = '⚡';
+          }
+          if (titleEl) titleEl.className = 'font-display font-bold text-lg mb-1 text-amber-300';
+        } else {
+          box.classList.add('bg-rose-950/50', 'border-rose-500/40');
+          if (icon) {
+            icon.className = 'w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl shrink-0';
+            icon.textContent = '🌊';
+          }
+          if (titleEl) titleEl.className = 'font-display font-bold text-lg mb-1 text-rose-300';
+        }
+
+        if (titleEl) titleEl.textContent = title;
+        if (msgEl) msgEl.textContent = message;
+
+        if (stepsEl) {
+          if (steps && steps.length > 0) {
+            stepsEl.innerHTML = steps.map(s => `<div>${s}</div>`).join('');
+            stepsEl.classList.remove('hidden');
+          } else {
+            stepsEl.classList.add('hidden');
+          }
+        }
+
+        if (nextBtn) {
+          if (showNextBtn) {
+            nextBtn.classList.remove('hidden');
+            setTimeout(() => nextBtn.focus(), 60);
+          } else {
+            nextBtn.classList.add('hidden');
+          }
+        }
+      },
+
+      updateHUD() {
+        const scoreEl = document.getElementById('hud-score');
+        const streakEl = document.getElementById('hud-streak');
+        const multEl = document.getElementById('hud-multiplier');
+        const accEl = document.getElementById('hud-accuracy');
+        const barEl = document.getElementById('mastery-bar');
+        const textEl = document.getElementById('mastery-text');
+
+        if (scoreEl) scoreEl.textContent = this.state.score;
+        if (streakEl) streakEl.textContent = this.state.streak;
+        const mult = Math.min(4, 1 + Math.floor(this.state.streak / 3));
+        if (multEl) multEl.textContent = `${mult}x`;
+
+        const acc = this.state.attempts === 0 ? 100 : Math.round((this.state.correctCount / this.state.attempts) * 100);
+        if (accEl) accEl.textContent = `${acc}%`;
+
+        const pct = Math.min(100, (this.state.correctCount / this.state.goalCount) * 100);
+        if (barEl) barEl.style.width = `${pct}%`;
+        if (textEl) textEl.textContent = `${this.state.correctCount}/${this.state.goalCount}`;
+      },
+
+      endSession(titleText) {
+        this.sfx.playCorrect(5);
+        document.getElementById('screen-game')?.classList.add('hidden');
+        document.getElementById('screen-summary')?.classList.remove('hidden');
+
+        const titleEl = document.getElementById('summary-title');
+        const scoreEl = document.getElementById('sum-score');
+        const streakEl = document.getElementById('sum-streak');
+        const accEl = document.getElementById('sum-accuracy');
+
+        if (titleEl) titleEl.textContent = titleText;
+        if (scoreEl) scoreEl.textContent = this.state.score;
+        if (streakEl) streakEl.textContent = this.state.bestStreak;
+        const acc = this.state.attempts === 0 ? 100 : Math.round((this.state.correctCount / this.state.attempts) * 100);
+        if (accEl) accEl.textContent = `${acc}%`;
+
+        this.particles?.burst(window.innerWidth / 2, window.innerHeight / 3);
+      }
+    };
+
+    window.onload = () => app.init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polynomial Detective — Mr. Boukrich Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090d16;
+      --bg-panel: #111827;
+      --accent-cyan: #22d3ee;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: #f8fafc;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.1) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Fredoka', sans-serif; }
+    .font-math { font-family: 'JetBrains Mono', monospace; }
+
+    .glow-cyan { box-shadow: 0 0 20px rgba(34, 211, 238, 0.25), inset 0 0 12px rgba(34, 211, 238, 0.1); }
+    .glow-purple { box-shadow: 0 0 20px rgba(168, 85, 247, 0.25), inset 0 0 12px rgba(168, 85, 247, 0.1); }
+    .glow-emerald { box-shadow: 0 0 20px rgba(16, 185, 129, 0.25), inset 0 0 12px rgba(16, 185, 129, 0.1); }
+
+    .btn-arcade {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      user-select: none;
+    }
+    .btn-arcade:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Fraction formatting inside math expressions */
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      font-size: 0.72em;
+      line-height: 1.05;
+    }
+    .math-frac > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 0.25em 2px;
+    }
+    .math-frac > span:last-child {
+      padding: 2px 0.25em 0;
+    }
+
+    /* Radical formatting */
+    .math-rad {
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .math-rad-body {
+      border-top: 2px solid currentColor;
+      padding-left: 2px;
+      padding-right: 3px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.4s ease-in-out; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ==================== TOP HUD HEADER ==================== -->
+  <header class="w-full border-b border-slate-800/80 bg-slate-900/75 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo & Edition Badge -->
+      <button onclick="app.returnToMenu()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-cyan-300 via-white to-purple-300 bg-clip-text text-transparent">
+              POLYNOMIAL DETECTIVE
+            </h1>
+            <span class="hidden md:inline-block px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+              Mr. Boukrich Edition
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 font-medium tracking-wider uppercase hidden sm:block">What Makes an Expression a Polynomial • Grade 8/9</p>
+        </div>
+      </button>
+
+      <!-- Live HUD Stats (Visible during gameplay) -->
+      <div id="hud-stats" class="hidden flex items-center gap-2 sm:gap-3">
+        <div class="bg-slate-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-2">
+          <span class="text-xs text-slate-400 uppercase font-semibold">Score</span>
+          <span id="hud-score" class="font-math font-bold text-cyan-400 text-base sm:text-lg">0</span>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+          <span class="text-amber-400 text-base">🔥</span>
+          <span id="hud-streak" class="font-math font-bold text-amber-300 text-base sm:text-lg">0</span>
+          <span id="hud-multiplier" class="text-[11px] font-bold bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded-md ml-0.5">1x</span>
+        </div>
+      </div>
+
+      <!-- Right Controls: Rules Guide, Music, Sound FX & Modes -->
+      <div class="flex items-center gap-2">
+        <button id="btn-rules" onclick="app.toggleRulesDrawer()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 transition-colors flex items-center gap-1.5 text-xs font-bold">
+          <span>📖</span>
+          <span>Rules Guide</span>
+        </button>
+
+        <button id="btn-music" onclick="app.toggleMusic()" title="Toggle Learning Music" class="px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-purple-500/40 text-purple-300 transition-colors flex items-center gap-1.5 text-xs font-bold">
+          <svg id="icon-music-on" class="w-4 h-4 text-purple-400 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+          </svg>
+          <svg id="icon-music-off" class="w-4 h-4 text-slate-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+          </svg>
+          <span class="hidden sm:inline">Music</span>
+        </button>
+
+        <button id="btn-sound" onclick="app.toggleSound()" title="Toggle Sound Effects" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-colors">
+          <svg id="icon-sound-on" class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <svg id="icon-sound-off" class="w-5 h-5 text-slate-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+        </button>
+
+        <button id="btn-menu" onclick="app.returnToMenu()" class="hidden px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition-colors">
+          Modes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== COLLAPSIBLE POLYNOMIAL RULES LAB DRAWER ==================== -->
+  <div id="rules-drawer" class="hidden border-b border-amber-500/30 bg-slate-900/95 backdrop-blur-lg shadow-2xl z-20 animate-pop">
+    <div class="max-w-5xl mx-auto px-4 py-5">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-amber-300 flex items-center gap-2">
+          <span>🔬</span> Polynomial Rules Lab — Quick Field Guide
+        </h3>
+        <button onclick="app.toggleRulesDrawer()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          Close ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <!-- ALLOWED Column -->
+        <div class="bg-emerald-950/35 border border-emerald-500/35 rounded-2xl p-4">
+          <div class="font-display font-bold text-emerald-300 text-base mb-2 flex items-center gap-2">
+            <span>✅</span> What MAKES a Polynomial (Allowed)
+          </div>
+          <ul class="space-y-2 text-slate-200">
+            <li>• <strong class="text-emerald-300">Whole-number exponents</strong> on variables: <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">0, 1, 2, 3, 4...</span></li>
+            <li>• <strong class="text-emerald-300">Any real number coefficient</strong> (fractions, decimals, or roots of numbers!): <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">½x² + √5x - 0.4</span></li>
+            <li>• <strong class="text-emerald-300">Variables divided by a number</strong>: <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">x³/5</span> is just <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">(1/5)x³</span>!</li>
+            <li>• <strong class="text-emerald-300">Standalone constants</strong> (degree 0): <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">7</span> or <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">-12</span></li>
+          </ul>
+        </div>
+
+        <!-- FORBIDDEN Column -->
+        <div class="bg-rose-950/35 border border-rose-500/35 rounded-2xl p-4">
+          <div class="font-display font-bold text-rose-300 text-base mb-2 flex items-center gap-2">
+            <span>🚫</span> What BREAKS the Rules (NOT a Polynomial)
+          </div>
+          <ul class="space-y-2 text-slate-200">
+            <li>• <strong class="text-rose-300">Negative exponents</strong> on variables: <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">4x⁻² + 1</span></li>
+            <li>• <strong class="text-rose-300">Variables in the denominator</strong>: <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">3/x</span> or <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">5/(x + 1)</span></li>
+            <li>• <strong class="text-rose-300">Variables inside a radical</strong>: <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">2√x + 3</span></li>
+            <li>• <strong class="text-rose-300">Fractional exponents</strong> on variables: <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">x^(1/2)</span> or <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">x^0.5</span></li>
+            <li>• <strong class="text-rose-300">Variables in the exponent</strong>: <span class="font-math bg-slate-900 px-1.5 py-0.5 rounded">2ˣ + 5</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-grow flex items-center justify-center px-4 py-6">
+
+    <!-- ==================== 1. START / MODE SELECTION SCREEN ==================== -->
+    <section id="screen-menu" class="w-full max-w-4xl animate-pop">
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold tracking-wide uppercase mb-3">
+          <span>🕵️</span> Algebraic Structure &amp; Classification
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-3 tracking-tight">
+          What Makes an Expression a Polynomial?
+        </h2>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+          Put your detective skills to the test! Spot rule-breakers like negative exponents or variables in denominators, and classify valid polynomials by <span class="text-cyan-300 font-semibold">terms</span> and <span class="text-purple-300 font-semibold">degree</span>.
+        </p>
+      </div>
+
+      <!-- Step 1: Select Difficulty Level -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 mb-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-display text-lg font-semibold text-slate-200 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 text-xs flex items-center justify-center font-bold">1</span>
+            Select Investigation Rank
+          </h3>
+          <span id="difficulty-desc-badge" class="text-xs font-medium text-cyan-400 bg-cyan-950/60 border border-cyan-800/50 px-2.5 py-1 rounded-lg">
+            Clear exponents, radicals &amp; simple fractions
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button onclick="app.selectDifficulty(1)" id="diff-btn-1" class="diff-btn text-left p-4 rounded-xl border-2 border-cyan-400 bg-cyan-500/10 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Apprentice</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Starter</span>
+            </div>
+            <p class="text-xs text-slate-300 mb-2">Core rules &amp; basic single-variable polynomials.</p>
+            <div class="font-math text-xs text-cyan-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              3x² - 4x + 7 vs 2/x + 1
+            </div>
+          </button>
+
+          <button onclick="app.selectDifficulty(2)" id="diff-btn-2" class="diff-btn text-left p-4 rounded-xl border-2 border-slate-800 bg-slate-800/40 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Detective</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Grade 8/9</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">Tricky valid coefficients (√5x, x²/3) &amp; traps.</p>
+            <div class="font-math text-xs text-purple-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              √5x² - ½x vs 5√x - 1
+            </div>
+          </button>
+
+          <button onclick="app.selectDifficulty(3)" id="diff-btn-3" class="diff-btn text-left p-4 rounded-xl border-2 border-slate-800 bg-slate-800/40 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Master</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">Challenge</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">Multivariable degrees, fractional powers &amp; exponential traps.</p>
+            <div class="font-math text-xs text-amber-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              4x²y³ - 7xy vs 3ˣ + x²
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Select Game Mode -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+        <h3 class="font-display text-lg font-semibold text-slate-200 flex items-center gap-2 mb-4">
+          <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center font-bold">2</span>
+          Choose Game Mode
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Mode 1: Rule Detective -->
+          <button onclick="app.startGame('detective')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-cyan-500/30 hover:border-cyan-400 glow-cyan flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-4 group-hover:scale-110 transition-transform text-2xl">
+                🔍
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">Rule Detective</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Decide if an expression is a <strong class="text-emerald-300">Polynomial</strong> or <strong class="text-rose-300">Not</strong>—and diagnose the exact rule broken!
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-cyan-400">
+              <span>SPOT RULE BREAKERS</span>
+              <span>PLAY →</span>
+            </div>
+          </button>
+
+          <!-- Mode 2: Classifier Lab -->
+          <button onclick="app.startGame('classifier')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-purple-500/30 hover:border-purple-400 glow-purple flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform text-2xl">
+                🏷️
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-purple-300 transition-colors">Classifier Lab</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Classify valid polynomials by <strong class="text-purple-300">Number of Terms</strong> (Monomial, Binomial...) and <strong class="text-cyan-300">Degree</strong>!
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-purple-400">
+              <span>TERMS &amp; DEGREE</span>
+              <span>PLAY →</span>
+            </div>
+          </button>
+
+          <!-- Mode 3: Mixed Inspection -->
+          <button onclick="app.startGame('mixed')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-emerald-500/30 hover:border-emerald-400 glow-emerald flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-110 transition-transform text-2xl">
+                ⚡
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-emerald-300 transition-colors">Mixed Inspection</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Complete 10-case investigation combining rule detection and degree/term classification!
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-emerald-400">
+              <span>10-CASE CHALLENGE</span>
+              <span>START →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE GAMEPLAY ARENA ==================== -->
+    <section id="screen-game" class="hidden w-full max-w-3xl animate-pop">
+      
+      <!-- Top Progress & Accuracy Bar -->
+      <div class="mb-4 bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="badge-mode" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+            Rule Detective
+          </span>
+          <span id="badge-level" class="text-xs font-semibold text-slate-400">
+            Apprentice
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 flex-grow max-w-xs">
+          <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-700/70">
+            <div id="mastery-bar" class="h-full bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="mastery-text" class="text-xs font-math font-bold text-slate-300 whitespace-nowrap">0/10</span>
+        </div>
+
+        <div class="text-xs text-slate-400 font-medium">
+          Accuracy: <span id="hud-accuracy" class="font-math font-bold text-emerald-400">100%</span>
+        </div>
+      </div>
+
+      <!-- Main Investigation Card -->
+      <div id="problem-card" class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <p id="task-instruction" class="text-sm sm:text-base font-semibold text-cyan-300 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            Inspect this algebraic expression:
+          </p>
+          <button type="button" onclick="app.toggleRulesDrawer()" class="text-xs font-semibold text-amber-300 hover:text-amber-200 underline">
+            Need a refresher? Open Rules Guide ↑
+          </button>
+        </div>
+
+        <!-- Expression Showcase Box -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl py-7 px-4 text-center shadow-inner mb-6">
+          <div id="problem-expression" class="font-math text-3xl sm:text-5xl font-bold text-white tracking-wide">
+            3x² - 4x + 7
+          </div>
+        </div>
+
+        <!-- ==================== QUESTION TYPE A: RULE DETECTIVE ==================== -->
+        <div id="ui-detective" class="space-y-5">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 text-center">
+              Step 1: Is this expression a Polynomial?
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <button type="button" id="btn-choice-yes" onclick="app.choosePolyStatus(true)" class="btn-arcade p-4 rounded-2xl bg-slate-800/80 hover:bg-emerald-500/15 border-2 border-slate-700 hover:border-emerald-400 text-left flex items-center gap-3.5 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl font-bold shrink-0">✓</div>
+                <div>
+                  <div class="font-display font-bold text-base sm:text-lg text-white">YES, It's a Polynomial</div>
+                  <div class="text-xs text-slate-400">Follows all exponent &amp; variable rules</div>
+                </div>
+              </button>
+
+              <button type="button" id="btn-choice-no" onclick="app.choosePolyStatus(false)" class="btn-arcade p-4 rounded-2xl bg-slate-800/80 hover:bg-rose-500/15 border-2 border-slate-700 hover:border-rose-400 text-left flex items-center gap-3.5 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl font-bold shrink-0">✕</div>
+                <div>
+                  <div class="font-display font-bold text-base sm:text-lg text-white">NO, Not a Polynomial</div>
+                  <div class="text-xs text-slate-400">Breaks one of the polynomial rules</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2 (Revealed when student clicks "NO, Not a Polynomial") -->
+          <div id="violation-selector" class="hidden pt-4 border-t border-slate-800 animate-pop">
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-300 mb-3 text-center">
+              Step 2: Which rule does it break?
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="violation-options">
+              <button type="button" onclick="app.selectViolation('neg_exp')" data-reason="neg_exp" class="reason-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-left text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2.5">
+                <span class="text-rose-400 font-math font-bold">x⁻ⁿ</span>
+                <span>Negative exponent on a variable</span>
+              </button>
+              <button type="button" onclick="app.selectViolation('var_denom')" data-reason="var_denom" class="reason-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-left text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2.5">
+                <span class="text-rose-400 font-math font-bold">1/x</span>
+                <span>Variable in the denominator</span>
+              </button>
+              <button type="button" onclick="app.selectViolation('var_radical')" data-reason="var_radical" class="reason-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-left text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2.5">
+                <span class="text-rose-400 font-math font-bold">√x</span>
+                <span>Variable inside a radical (root)</span>
+              </button>
+              <button type="button" onclick="app.selectViolation('frac_exp')" data-reason="frac_exp" class="reason-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-left text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2.5">
+                <span class="text-rose-400 font-math font-bold">x^½</span>
+                <span>Fractional / decimal exponent</span>
+              </button>
+              <button type="button" onclick="app.selectViolation('var_exp')" data-reason="var_exp" class="reason-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-left text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2.5 sm:col-span-2">
+                <span class="text-rose-400 font-math font-bold">2ˣ</span>
+                <span>Variable in the exponent</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== QUESTION TYPE B: CLASSIFIER LAB ==================== -->
+        <div id="ui-classifier" class="hidden space-y-5">
+          <!-- Part 1: Number of Terms -->
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-2.5">
+              1. Classify by Number of Terms:
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="term-options">
+              <button type="button" onclick="app.selectTermClass('Monomial')" data-term="Monomial" class="term-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+                <div class="font-display font-bold text-sm sm:text-base text-white">Monomial</div>
+                <div class="text-[11px] text-slate-400">1 term</div>
+              </button>
+              <button type="button" onclick="app.selectTermClass('Binomial')" data-term="Binomial" class="term-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+                <div class="font-display font-bold text-sm sm:text-base text-white">Binomial</div>
+                <div class="text-[11px] text-slate-400">2 terms</div>
+              </button>
+              <button type="button" onclick="app.selectTermClass('Trinomial')" data-term="Trinomial" class="term-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+                <div class="font-display font-bold text-sm sm:text-base text-white">Trinomial</div>
+                <div class="text-[11px] text-slate-400">3 terms</div>
+              </button>
+              <button type="button" onclick="app.selectTermClass('4-Term Polynomial')" data-term="4-Term Polynomial" class="term-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+                <div class="font-display font-bold text-sm sm:text-base text-white">Polynomial</div>
+                <div class="text-[11px] text-slate-400">4+ terms</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Part 2: Degree of Polynomial -->
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-2.5">
+              2. Classify by Degree (Highest Exponent Sum):
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="degree-options">
+              <button type="button" onclick="app.selectDegreeClass(0)" data-deg="0" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+                <div class="font-display font-bold text-sm text-white">Constant</div>
+                <div class="text-[11px] text-slate-400 font-math">Degree 0</div>
+              </button>
+              <button type="button" onclick="app.selectDegreeClass(1)" data-deg="1" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+                <div class="font-display font-bold text-sm text-white">Linear</div>
+                <div class="text-[11px] text-slate-400 font-math">Degree 1</div>
+              </button>
+              <button type="button" onclick="app.selectDegreeClass(2)" data-deg="2" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+                <div class="font-display font-bold text-sm text-white">Quadratic</div>
+                <div class="text-[11px] text-slate-400 font-math">Degree 2</div>
+              </button>
+              <button type="button" onclick="app.selectDegreeClass(3)" data-deg="3" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+                <div class="font-display font-bold text-sm text-white">Cubic</div>
+                <div class="text-[11px] text-slate-400 font-math">Degree 3</div>
+              </button>
+              <button type="button" onclick="app.selectDegreeClass(4)" data-deg="4" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+                <div class="font-display font-bold text-sm text-white">Quartic</div>
+                <div class="text-[11px] text-slate-400 font-math">Degree 4</div>
+              </button>
+              <button type="button" onclick="app.selectDegreeClass(5)" data-deg="5" class="deg-btn btn-arcade p-3 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-center">
+                <div class="font-display font-bold text-sm text-white">Quintic</div>
+                <div class="text-[11px] text-slate-400 font-math">Degree 5</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button type="button" id="btn-submit-classifier" onclick="app.submitClassifier()" class="btn-arcade w-full sm:w-auto px-7 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-slate-950 font-display font-bold text-base shadow-lg shadow-purple-500/25">
+              Submit Classification ✓
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== FEEDBACK & EXPLANATION BANNER ==================== -->
+        <div id="feedback-box" class="hidden mt-6 rounded-2xl p-5 border animate-pop">
+          <div class="flex items-start gap-3.5">
+            <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 mt-0.5">
+              ✅
+            </div>
+            <div class="flex-grow">
+              <h4 id="feedback-title" class="font-display font-bold text-lg mb-1">Spot On!</h4>
+              <p id="feedback-message" class="text-sm text-slate-200 leading-relaxed"></p>
+              
+              <div id="worked-solution" class="hidden mt-3 pt-3 border-t border-slate-700/60 text-xs sm:text-sm space-y-1.5 text-slate-300">
+              </div>
+
+              <div class="mt-4 flex justify-end">
+                <button type="button" id="btn-next" onclick="app.nextProblem()" class="btn-arcade px-6 py-2.5 rounded-xl bg-white text-slate-950 font-display font-bold text-sm hover:bg-slate-200 transition-colors">
+                  Next Case →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. SESSION SUMMARY SCREEN ==================== -->
+    <section id="screen-summary" class="hidden w-full max-w-xl animate-pop">
+      <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg shadow-amber-500/25 mb-4">
+          🏆
+        </div>
+        <h2 id="summary-title" class="font-display text-3xl font-bold text-white mb-2">Case Closed!</h2>
+        <p class="text-slate-400 text-sm mb-6">Outstanding detective work! Here is your final investigation report:</p>
+
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Final Score</div>
+            <div id="sum-score" class="font-math text-2xl font-bold text-cyan-400">0</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Best Streak</div>
+            <div id="sum-streak" class="font-math text-2xl font-bold text-amber-400">0</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Accuracy</div>
+            <div id="sum-accuracy" class="font-math text-2xl font-bold text-emerald-400">0%</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="app.restartCurrentMode()" class="btn-arcade flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-500 text-slate-950 font-display font-bold text-base shadow-lg shadow-cyan-500/20">
+            Play Again ↻
+          </button>
+          <button onclick="app.returnToMenu()" class="btn-arcade flex-1 py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-display font-bold text-base">
+            Change Mode
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-900">
+    Mr. Boukrich Edition
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. PROCEDURAL WEB AUDIO SYNTHESIZER (Learning Music, Chimes & Water Crash)
+     * ============================================================================
+     */
+    class SoundFX {
+      constructor() {
+        this.enabled = true;
+        this.musicEnabled = true;
+        this.ctx = null;
+        this.noiseBuffer = null;
+
+        this.musicTimer = null;
+        this.musicGain = null;
+        this.isMusicPlaying = false;
+        this.stepIndex = 0;
+        this.chordIndex = 0;
+
+        this.padChords = [
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [164.81, 196.00, 246.94, 293.66], // Em7
+          [146.83, 174.61, 220.00, 261.63], // Dm7
+          [130.81, 164.81, 196.00, 246.94]  // Cmaj7
+        ];
+        this.melodyPool = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, null, 659.25, 587.33, null];
+      }
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) {
+              this.ctx = new AudioContext();
+              this.createNoiseBuffer();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          if (this.musicEnabled && !this.isMusicPlaying && this.ctx) {
+            this.startMusic();
+          }
+        } catch (e) {}
+      }
+
+      createNoiseBuffer() {
+        if (!this.ctx || this.noiseBuffer) return;
+        const sampleRate = this.ctx.sampleRate;
+        const length = Math.floor(sampleRate * 2.5);
+        const buffer = this.ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08 + white * 0.35;
+          b6 = white * 0.115926;
+        }
+        this.noiseBuffer = buffer;
+      }
+
+      startMusic() {
+        if (!this.musicEnabled) return;
+        try {
+          if (!this.ctx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) {
+              this.ctx = new AudioContext();
+              this.createNoiseBuffer();
+            }
+          }
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          if (this.isMusicPlaying) return;
+
+          this.isMusicPlaying = true;
+          if (!this.musicGain) {
+            this.musicGain = this.ctx.createGain();
+            this.musicGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+            this.musicGain.connect(this.ctx.destination);
+          }
+          this.musicGain.gain.cancelScheduledValues(this.ctx.currentTime);
+          this.musicGain.gain.setTargetAtTime(0.22, this.ctx.currentTime, 0.8);
+
+          const tick = () => {
+            if (!this.musicEnabled || !this.isMusicPlaying || !this.ctx) return;
+            const now = this.ctx.currentTime;
+            if (this.stepIndex % 4 === 0) {
+              const chord = this.padChords[this.chordIndex % this.padChords.length];
+              this.playPadChord(chord, now, 3.8);
+              this.chordIndex++;
+            }
+            const note = this.melodyPool[(this.stepIndex + this.chordIndex) % this.melodyPool.length];
+            if (note && (this.stepIndex % 2 === 0 || Math.random() > 0.45)) {
+              this.playMusicBell(note, now, 1.6);
+            }
+            this.stepIndex++;
+          };
+
+          tick();
+          this.musicTimer = setInterval(tick, 900);
+        } catch (e) {}
+      }
+
+      stopMusic() {
+        this.isMusicPlaying = false;
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+        try {
+          if (this.musicGain && this.ctx) {
+            this.musicGain.gain.cancelScheduledValues(this.ctx.currentTime);
+            this.musicGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
+          }
+        } catch (e) {}
+      }
+
+      playPadChord(freqs, startTime, duration) {
+        if (!this.ctx || !this.musicGain) return;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, startTime);
+        filter.frequency.linearRampToValueAtTime(760, startTime + duration * 0.5);
+        filter.connect(this.musicGain);
+
+        freqs.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, startTime);
+          osc.detune.setValueAtTime((idx - 1.5) * 4, startTime);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(0.05, startTime + 0.9);
+          gain.gain.setTargetAtTime(0.0001, startTime + duration - 0.9, 0.45);
+
+          osc.connect(gain);
+          gain.connect(filter);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.2);
+        });
+      }
+
+      playMusicBell(freq, startTime, duration) {
+        if (!this.ctx || !this.musicGain) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(0.06, startTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        osc.connect(gain);
+        gain.connect(this.musicGain);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.05);
+      }
+
+      playTone(freq, type, duration, delay = 0, gainVal = 0.12) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      playCorrect(streak = 1) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const base = Math.min(523.25 * Math.pow(1.04, Math.min(streak - 1, 6)), 783.99);
+          const notes = [base, base * 1.25, base * 1.5, base * 2];
+          notes.forEach((freq, i) => {
+            const delay = i * 0.065;
+            this.playTone(freq, 'triangle', 0.34, delay, 0.16);
+            this.playTone(freq * 2, 'sine', 0.25, delay + 0.02, 0.06);
+          });
+        } catch (e) {}
+      }
+
+      playWrong() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          this.createNoiseBuffer();
+          const now = this.ctx.currentTime;
+
+          // Low water thud
+          const impactOsc = this.ctx.createOscillator();
+          const impactGain = this.ctx.createGain();
+          impactOsc.type = 'sine';
+          impactOsc.frequency.setValueAtTime(155, now);
+          impactOsc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
+          impactGain.gain.setValueAtTime(0.3, now);
+          impactGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          impactOsc.connect(impactGain);
+          impactGain.connect(this.ctx.destination);
+          impactOsc.start(now);
+          impactOsc.stop(now + 0.35);
+
+          // Turbulent water splash
+          const splashSrc = this.ctx.createBufferSource();
+          splashSrc.buffer = this.noiseBuffer;
+          const lowpass = this.ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.Q.setValueAtTime(2.6, now);
+          lowpass.frequency.setValueAtTime(380, now);
+          lowpass.frequency.exponentialRampToValueAtTime(2800, now + 0.09);
+          lowpass.frequency.exponentialRampToValueAtTime(420, now + 0.9);
+
+          const splashGain = this.ctx.createGain();
+          splashGain.gain.setValueAtTime(0.01, now);
+          splashGain.gain.linearRampToValueAtTime(0.42, now + 0.04);
+          splashGain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+
+          splashSrc.connect(lowpass);
+          lowpass.connect(splashGain);
+          splashGain.connect(this.ctx.destination);
+          splashSrc.start(now);
+          splashSrc.stop(now + 1.15);
+        } catch (e) {}
+      }
+
+      playClick() {
+        this.playTone(680, 'sine', 0.05, 0, 0.05);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. PARTICLE CELEBRATION SYSTEM
+     * ============================================================================
+     */
+    class ParticleSystem {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+        this.particles = [];
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        this.loop();
+      }
+
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      burst(x, y, colors = ['#22d3ee', '#a855f7', '#10b981', '#f59e0b']) {
+        for (let i = 0; i < 34; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 6.5;
+          this.particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: 4 + Math.random() * 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.018 + Math.random() * 0.015
+          });
+        }
+      }
+
+      loop() {
+        if (this.ctx && this.canvas) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.18;
+            p.alpha -= p.decay;
+            if (p.alpha <= 0) {
+              this.particles.splice(i, 1);
+            } else {
+              this.ctx.save();
+              this.ctx.globalAlpha = p.alpha;
+              this.ctx.fillStyle = p.color;
+              this.ctx.beginPath();
+              this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              this.ctx.fill();
+              this.ctx.restore();
+            }
+          }
+        }
+        requestAnimationFrame(() => this.loop());
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. CURRICULUM QUESTION BANK & PROCEDURAL GENERATOR
+     * ============================================================================
+     */
+    const REASON_LABELS = {
+      neg_exp: 'Negative exponent on a variable',
+      var_denom: 'Variable in the denominator',
+      var_radical: 'Variable inside a radical (root)',
+      frac_exp: 'Fractional / decimal exponent on a variable',
+      var_exp: 'Variable in the exponent'
+    };
+
+    const QuestionGenerator = {
+      randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      },
+
+      pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      },
+
+      fracHTML(num, den) {
+        return `<span class="math-frac"><span>${num}</span><span>${den}</span></span>`;
+      },
+
+      radHTML(inner) {
+        return `<span class="math-rad"><span>√</span><span class="math-rad-body">${inner}</span></span>`;
+      },
+
+      // Generate a Rule Detective question (Is it a polynomial? + Why/Why not?)
+      generateDetective(level) {
+        const a = this.randInt(2, 9);
+        const b = this.randInt(1, 8);
+        const c = this.randInt(2, 7);
+        const v = this.pick(['x', 'y', 'n', 'a']);
+
+        const validPoolL1 = [
+          {
+            html: `${a}${v}² - ${b}${v} + ${c}`,
+            explanation: `Every variable (${v}) has a whole-number exponent (2 and 1), and ${c} is a constant term.`
+          },
+          {
+            html: `-${a}${v}³ + ${b}${v}`,
+            explanation: `Negative coefficients like -${a} are completely allowed! All exponents (3 and 1) are whole numbers.`
+          },
+          {
+            html: `${c}`,
+            explanation: `A standalone number like ${c} is a constant polynomial (degree 0).`
+          },
+          {
+            html: `${a}${v}⁴ - ${b}${v}² + 1`,
+            explanation: `All exponents (4, 2, and 0) are non-negative whole numbers.`
+          }
+        ];
+
+        const validPoolL2 = [
+          {
+            html: `${this.fracHTML(1, 2)}${v}² + ${b}${v} - ${c}`,
+            explanation: `Fractions like 1/2 are allowed as coefficients! The variable ${v} only has whole-number exponents (2 and 1).`
+          },
+          {
+            html: `${this.radHTML(c)}${v} + ${a}`,
+            explanation: `Look closely: the square root is ONLY around the number ${c}, NOT the variable ${v}! √${c} is just a real number coefficient.`
+          },
+          {
+            html: `${this.fracHTML(`${v}³`, 4)} - 2${v} + 5`,
+            explanation: `Dividing by a constant number (4) is allowed because ${v}³/4 is the same as (1/4)${v}³. The variable is in the numerator!`
+          },
+          {
+            html: `0.75${v}² - 1.5${v} + ${b}`,
+            explanation: `Decimal coefficients like 0.75 and -1.5 are completely valid in a polynomial.`
+          }
+        ];
+
+        const validPoolL3 = [
+          {
+            html: `${a}x²y³ - ${b}xy + ${this.radHTML(3)}`,
+            explanation: `Multivariable terms are valid polynomials as long as every variable has a whole-number exponent (2, 3, and 1).`
+          },
+          {
+            html: `${this.fracHTML(`-${a}x⁴`, 7)} + ${this.radHTML(5)}x² - ${c}`,
+            explanation: `Valid! -${a}/7 and √5 are real coefficients, and the exponents on x are whole numbers (4 and 2).`
+          },
+          {
+            html: `π${v}² - ${b}${v} + 1`,
+            explanation: `π (pi) is a real number constant, so π${v}² is a valid quadratic term!`
+          }
+        ];
+
+        const invalidPoolL1 = [
+          {
+            html: `${a}${v}⁻² + ${b}${v} - 1`,
+            reason: 'neg_exp',
+            explanation: `The term ${a}${v}⁻² has a negative exponent (-2). Polynomials can only have whole-number exponents (0, 1, 2, 3...).`
+          },
+          {
+            html: `${this.fracHTML(a, v)} + ${b}${v} - 3`,
+            reason: 'var_denom',
+            explanation: `The term ${a}/${v} has a variable in the denominator (which is equivalent to ${a}${v}⁻¹).`
+          },
+          {
+            html: `${a}${this.radHTML(v)} + ${b}`,
+            reason: 'var_radical',
+            explanation: `The variable ${v} is inside a square root (${this.radHTML(v)} = ${v}^½), which disqualifies it from being a polynomial.`
+          }
+        ];
+
+        const invalidPoolL2 = [
+          {
+            html: `${a}${v}² + ${this.fracHTML(b, `${v} + 1`)}`,
+            reason: 'var_denom',
+            explanation: `Having a variable expression (${v} + 1) in the denominator makes this a rational expression, NOT a polynomial.`
+          },
+          {
+            html: `${a}${v}<sup>1/2</sup> - ${b}${v} + 4`,
+            reason: 'frac_exp',
+            explanation: `The exponent 1/2 is a fraction, not a whole number.`
+          },
+          {
+            html: `3${v}⁻³ + ${a}${v}² - ${c}`,
+            reason: 'neg_exp',
+            explanation: `The negative exponent -3 in 3${v}⁻³ violates the whole-number exponent rule.`
+          },
+          {
+            html: `${this.radHTML(`${a}${v}`)} - 5`,
+            reason: 'var_radical',
+            explanation: `Because ${v} is underneath the radical sign along with ${a}, it has a fractional power and is not a polynomial.`
+          }
+        ];
+
+        const invalidPoolL3 = [
+          {
+            html: `${c}<sup>${v}</sup> + ${a}${v}² - 1`,
+            reason: 'var_exp',
+            explanation: `In ${c}<sup>${v}</sup>, the variable ${v} is in the exponent! That makes it an exponential expression, not a polynomial.`
+          },
+          {
+            html: `${a}x<sup>0.5</sup> + ${b}y²`,
+            reason: 'frac_exp',
+            explanation: `The decimal exponent 0.5 (= 1/2) is not a whole number.`
+          },
+          {
+            html: `${a}x²y⁻¹ + ${b}x`,
+            reason: 'neg_exp',
+            explanation: `Even though x has exponent 2, y has a negative exponent (-1), so the expression is not a polynomial.`
+          }
+        ];
+
+        const isPoly = Math.random() < 0.5;
+        let pool;
+        if (isPoly) {
+          pool = level === 1 ? validPoolL1 : (level === 2 ? [...validPoolL1, ...validPoolL2] : [...validPoolL2, ...validPoolL3]);
+        } else {
+          pool = level === 1 ? invalidPoolL1 : (level === 2 ? [...invalidPoolL1, ...invalidPoolL2] : [...invalidPoolL2, ...invalidPoolL3]);
+        }
+
+        const chosen = this.pick(pool);
+        return {
+          kind: 'detective',
+          isPoly,
+          html: chosen.html,
+          reason: chosen.reason || null,
+          explanation: chosen.explanation
+        };
+      },
+
+      // Generate a Classifier Lab question (Number of Terms + Degree)
+      generateClassifier(level) {
+        const a = this.randInt(2, 9);
+        const b = this.randInt(2, 8);
+        const c = this.randInt(1, 9);
+        const d = this.randInt(1, 7);
+
+        const casesL1 = [
+          {
+            html: `-${a}x²`,
+            termClass: 'Monomial',
+            degree: 2,
+            explanation: `There is 1 term (-${a}x²), making it a Monomial. The highest exponent on x is 2 (Quadratic).`
+          },
+          {
+            html: `${a}x - ${b}`,
+            termClass: 'Binomial',
+            degree: 1,
+            explanation: `There are 2 terms (${a}x and -${b}), making it a Binomial. The exponent on x is 1 (Linear).`
+          },
+          {
+            html: `${a}x² + ${b}x - ${c}`,
+            termClass: 'Trinomial',
+            degree: 2,
+            explanation: `There are 3 terms, making it a Trinomial. The highest exponent is 2 (Quadratic).`
+          },
+          {
+            html: `-${c}`,
+            termClass: 'Monomial',
+            degree: 0,
+            explanation: `A single constant number (-${c}) has 1 term (Monomial) and no variables, so its degree is 0 (Constant).`
+          }
+        ];
+
+        const casesL2 = [
+          {
+            html: `${b}x + ${a}x³ - ${c}`,
+            termClass: 'Trinomial',
+            degree: 3,
+            explanation: `Watch out for term order! It has 3 terms (Trinomial), and the highest exponent is 3 in ${a}x³ (Cubic).`
+          },
+          {
+            html: `${a}x⁴ - ${b}x² + ${c}x - ${d}`,
+            termClass: '4-Term Polynomial',
+            degree: 4,
+            explanation: `There are 4 distinct terms (4-Term Polynomial), and the highest exponent is 4 (Quartic).`
+          },
+          {
+            html: `${this.fracHTML(1, 3)}x³ - ${b}x`,
+            termClass: 'Binomial',
+            degree: 3,
+            explanation: `There are 2 terms (Binomial) and the highest power of x is 3 (Cubic).`
+          },
+          {
+            html: `${a}x⁵ + ${c}`,
+            termClass: 'Binomial',
+            degree: 5,
+            explanation: `There are 2 terms (Binomial) and the highest exponent is 5 (Quintic).`
+          }
+        ];
+
+        const casesL3 = [
+          {
+            html: `${a}x²y³ - ${b}xy + ${c}`,
+            termClass: 'Trinomial',
+            degree: 5,
+            explanation: `There are 3 terms (Trinomial). For multivariable terms, ADD the exponents in each term: ${a}x²y³ has degree 2 + 3 = 5 (Quintic)!`
+          },
+          {
+            html: `-${a}x²y² + ${b}x³ - ${c}y + ${d}`,
+            termClass: '4-Term Polynomial',
+            degree: 4,
+            explanation: `There are 4 terms. The highest degree term is -${a}x²y² with degree 2 + 2 = 4 (Quartic).`
+          },
+          {
+            html: `${a}xy²`,
+            termClass: 'Monomial',
+            degree: 3,
+            explanation: `There is 1 term (Monomial). Adding the variable exponents gives 1 + 2 = 3 (Cubic).`
+          }
+        ];
+
+        const pool = level === 1 ? casesL1 : (level === 2 ? [...casesL1, ...casesL2] : [...casesL2, ...casesL3]);
+        const chosen = this.pick(pool);
+        return {
+          kind: 'classifier',
+          html: chosen.html,
+          termClass: chosen.termClass,
+          degree: chosen.degree,
+          explanation: chosen.explanation
+        };
+      },
+
+      generate(mode, level) {
+        if (mode === 'detective') return this.generateDetective(level);
+        if (mode === 'classifier') return this.generateClassifier(level);
+        return Math.random() < 0.5 ? this.generateDetective(level) : this.generateClassifier(level);
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 4. MAIN APPLICATION CONTROLLER
+     * ============================================================================
+     */
+    const app = {
+      state: {
+        mode: 'detective', // 'detective' | 'classifier' | 'mixed'
+        difficulty: 1,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        attempts: 0,
+        correctCount: 0,
+        goalCount: 10,
+        currentProblem: null,
+        awaitingNext: false,
+        // Classifier selections
+        selectedTerm: null,
+        selectedDegree: null
+      },
+
+      sfx: new SoundFX(),
+      particles: null,
+
+      init() {
+        this.particles = new ParticleSystem('particle-canvas');
+        this.selectDifficulty(1);
+
+        const unlockAudio = () => {
+          if (this.sfx.musicEnabled && !this.sfx.isMusicPlaying) {
+            this.sfx.startMusic();
+          }
+          document.removeEventListener('pointerdown', unlockAudio);
+          document.removeEventListener('keydown', unlockAudio);
+        };
+        document.addEventListener('pointerdown', unlockAudio);
+        document.addEventListener('keydown', unlockAudio);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && this.state.awaitingNext) {
+            e.preventDefault();
+            this.nextProblem();
+          }
+        });
+      },
+
+      toggleRulesDrawer() {
+        try { this.sfx.playClick(); } catch (e) {}
+        document.getElementById('rules-drawer')?.classList.toggle('hidden');
+      },
+
+      toggleMusic() {
+        this.sfx.musicEnabled = !this.sfx.musicEnabled;
+        const btn = document.getElementById('btn-music');
+        const iconOn = document.getElementById('icon-music-on');
+        const iconOff = document.getElementById('icon-music-off');
+
+        if (this.sfx.musicEnabled) {
+          this.sfx.startMusic();
+          btn?.classList.remove('border-slate-700', 'text-slate-400');
+          btn?.classList.add('border-purple-500/40', 'text-purple-300');
+          iconOn?.classList.remove('hidden');
+          iconOff?.classList.add('hidden');
+        } else {
+          this.sfx.stopMusic();
+          btn?.classList.add('border-slate-700', 'text-slate-400');
+          btn?.classList.remove('border-purple-500/40', 'text-purple-300');
+          iconOn?.classList.add('hidden');
+          iconOff?.classList.remove('hidden');
+        }
+        try { this.sfx.playClick(); } catch (e) {}
+      },
+
+      toggleSound() {
+        this.sfx.enabled = !this.sfx.enabled;
+        document.getElementById('icon-sound-on')?.classList.toggle('hidden', !this.sfx.enabled);
+        document.getElementById('icon-sound-off')?.classList.toggle('hidden', this.sfx.enabled);
+        if (this.sfx.enabled) this.sfx.playClick();
+      },
+
+      selectDifficulty(lvl) {
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.difficulty = lvl;
+        const descriptions = {
+          1: 'Core polynomial rules & single-variable expressions',
+          2: 'Tricky valid coefficients (√5x, x³/4) & rational traps',
+          3: 'Multivariable degree sums, fractional & exponential powers'
+        };
+        const badge = document.getElementById('difficulty-desc-badge');
+        if (badge) badge.textContent = descriptions[lvl];
+
+        [1, 2, 3].forEach(i => {
+          const btn = document.getElementById(`diff-btn-${i}`);
+          if (!btn) return;
+          if (i === lvl) {
+            btn.classList.remove('border-slate-800', 'bg-slate-800/40');
+            btn.classList.add('border-cyan-400', 'bg-cyan-500/10');
+          } else {
+            btn.classList.add('border-slate-800', 'bg-slate-800/40');
+            btn.classList.remove('border-cyan-400', 'bg-cyan-500/10');
+          }
+        });
+      },
+
+      startGame(mode) {
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.mode = mode;
+        this.state.score = 0;
+        this.state.streak = 0;
+        this.state.bestStreak = 0;
+        this.state.attempts = 0;
+        this.state.correctCount = 0;
+        this.state.awaitingNext = false;
+
+        document.getElementById('screen-menu')?.classList.add('hidden');
+        document.getElementById('screen-summary')?.classList.add('hidden');
+        document.getElementById('screen-game')?.classList.remove('hidden');
+        document.getElementById('hud-stats')?.classList.remove('hidden');
+        document.getElementById('btn-menu')?.classList.remove('hidden');
+
+        const modeLabels = {
+          detective: { text: 'Rule Detective', classes: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30' },
+          classifier: { text: 'Classifier Lab', classes: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
+          mixed: { text: 'Mixed Inspection', classes: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' }
+        };
+        const badge = document.getElementById('badge-mode');
+        if (badge) {
+          badge.textContent = modeLabels[mode].text;
+          badge.className = `px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border ${modeLabels[mode].classes}`;
+        }
+
+        const levelNames = { 1: 'Rank 1: Apprentice', 2: 'Rank 2: Detective', 3: 'Rank 3: Master' };
+        const lvlEl = document.getElementById('badge-level');
+        if (lvlEl) lvlEl.textContent = levelNames[this.state.difficulty];
+
+        this.updateHUD();
+        this.nextProblem();
+      },
+
+      returnToMenu() {
+        try { this.sfx.playClick(); } catch (e) {}
+        document.getElementById('screen-game')?.classList.add('hidden');
+        document.getElementById('screen-summary')?.classList.add('hidden');
+        document.getElementById('hud-stats')?.classList.add('hidden');
+        document.getElementById('btn-menu')?.classList.add('hidden');
+        document.getElementById('screen-menu')?.classList.remove('hidden');
+      },
+
+      restartCurrentMode() {
+        this.startGame(this.state.mode);
+      },
+
+      nextProblem() {
+        if (this.state.correctCount >= this.state.goalCount) {
+          this.endSession('Investigation Complete!');
+          return;
+        }
+
+        this.state.awaitingNext = false;
+        this.state.selectedTerm = null;
+        this.state.selectedDegree = null;
+
+        const prob = QuestionGenerator.generate(this.state.mode, this.state.difficulty);
+        this.state.currentProblem = prob;
+
+        document.getElementById('feedback-box')?.classList.add('hidden');
+        document.getElementById('problem-expression').innerHTML = prob.html;
+
+        const detUI = document.getElementById('ui-detective');
+        const clsUI = document.getElementById('ui-classifier');
+        const instEl = document.getElementById('task-instruction');
+
+        if (prob.kind === 'detective') {
+          detUI?.classList.remove('hidden');
+          clsUI?.classList.add('hidden');
+          document.getElementById('violation-selector')?.classList.add('hidden');
+
+          // Reset YES/NO button styling
+          const yesBtn = document.getElementById('btn-choice-yes');
+          const noBtn = document.getElementById('btn-choice-no');
+          [yesBtn, noBtn].forEach(b => {
+            if (!b) return;
+            b.disabled = false;
+            b.classList.remove('border-emerald-400', 'bg-emerald-500/20', 'border-rose-400', 'bg-rose-500/20', 'opacity-60');
+            b.classList.add('border-slate-700', 'bg-slate-800/80');
+          });
+          document.querySelectorAll('.reason-btn').forEach(b => {
+            b.disabled = false;
+            b.classList.remove('border-rose-400', 'bg-rose-500/20', 'border-emerald-400', 'bg-emerald-500/20');
+            b.classList.add('border-slate-700', 'bg-slate-950/90');
+          });
+
+          if (instEl) {
+            instEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Case #${this.state.correctCount + 1}: Determine if this expression is a polynomial:`;
+            instEl.className = 'text-sm sm:text-base font-semibold text-cyan-300 flex items-center gap-2';
+          }
+        } else {
+          detUI?.classList.add('hidden');
+          clsUI?.classList.remove('hidden');
+
+          const subBtn = document.getElementById('btn-submit-classifier');
+          if (subBtn) {
+            subBtn.disabled = false;
+            subBtn.classList.remove('opacity-50');
+          }
+
+          document.querySelectorAll('.term-btn').forEach(b => {
+            b.disabled = false;
+            b.classList.remove('border-purple-400', 'bg-purple-500/20');
+            b.classList.add('border-slate-700', 'bg-slate-950/90');
+          });
+          document.querySelectorAll('.deg-btn').forEach(b => {
+            b.disabled = false;
+            b.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+            b.classList.add('border-slate-700', 'bg-slate-950/90');
+          });
+
+          if (instEl) {
+            instEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> Case #${this.state.correctCount + 1}: Classify this polynomial by terms &amp; degree:`;
+            instEl.className = 'text-sm sm:text-base font-semibold text-purple-300 flex items-center gap-2';
+          }
+        }
+      },
+
+      // ==================== MODE A: RULE DETECTIVE HANDLERS ====================
+      choosePolyStatus(userSaysIsPoly) {
+        if (this.state.awaitingNext) return;
+        const prob = this.state.currentProblem;
+        if (!prob || prob.kind !== 'detective') return;
+
+        const yesBtn = document.getElementById('btn-choice-yes');
+        const noBtn = document.getElementById('btn-choice-no');
+
+        if (userSaysIsPoly) {
+          // User claims it IS a polynomial
+          this.state.attempts++;
+          yesBtn.disabled = true;
+          noBtn.disabled = true;
+
+          if (prob.isPoly) {
+            yesBtn.classList.remove('border-slate-700', 'bg-slate-800/80');
+            yesBtn.classList.add('border-emerald-400', 'bg-emerald-500/20');
+            noBtn.classList.add('opacity-60');
+            this.awardCorrect('Spot On! Valid Polynomial', prob.explanation);
+          } else {
+            yesBtn.classList.remove('border-slate-700', 'bg-slate-800/80');
+            yesBtn.classList.add('border-rose-400', 'bg-rose-500/20');
+            noBtn.classList.add('opacity-60');
+            this.handleWrong(
+              `Actually, this is NOT a polynomial (${REASON_LABELS[prob.reason]})`,
+              prob.explanation
+            );
+          }
+        } else {
+          // User says NO, Not a polynomial
+          try { this.sfx.playClick(); } catch (e) {}
+          if (prob.isPoly) {
+            // Immediate mistake because it WAS a valid polynomial!
+            this.state.attempts++;
+            yesBtn.disabled = true;
+            noBtn.disabled = true;
+            noBtn.classList.remove('border-slate-700', 'bg-slate-800/80');
+            noBtn.classList.add('border-rose-400', 'bg-rose-500/20');
+            yesBtn.classList.add('opacity-60');
+            this.handleWrong(
+              'Tricky! This expression actually IS a valid polynomial.',
+              prob.explanation
+            );
+          } else {
+            // Correct first step! Open Step 2 to diagnose the exact rule broken
+            noBtn.classList.remove('border-slate-700', 'bg-slate-800/80');
+            noBtn.classList.add('border-rose-400', 'bg-rose-500/20');
+            yesBtn.classList.add('opacity-60');
+            document.getElementById('violation-selector')?.classList.remove('hidden');
+          }
+        }
+      },
+
+      selectViolation(chosenReason) {
+        if (this.state.awaitingNext) return;
+        const prob = this.state.currentProblem;
+        if (!prob || prob.kind !== 'detective') return;
+
+        this.state.attempts++;
+        document.getElementById('btn-choice-yes').disabled = true;
+        document.getElementById('btn-choice-no').disabled = true;
+        document.querySelectorAll('.reason-btn').forEach(b => {
+          b.disabled = true;
+          if (b.dataset.reason === prob.reason) {
+            b.classList.remove('border-slate-700', 'bg-slate-950/90');
+            b.classList.add('border-emerald-400', 'bg-emerald-500/20');
+          } else if (b.dataset.reason === chosenReason && chosenReason !== prob.reason) {
+            b.classList.remove('border-slate-700', 'bg-slate-950/90');
+            b.classList.add('border-rose-400', 'bg-rose-500/20');
+          }
+        });
+
+        if (chosenReason === prob.reason) {
+          this.awardCorrect(
+            `Rule Violation Diagnosed: ${REASON_LABELS[prob.reason]}!`,
+            prob.explanation
+          );
+        } else {
+          this.handleWrong(
+            `Good catch that it's not a polynomial, but the rule broken is: ${REASON_LABELS[prob.reason]}`,
+            prob.explanation
+          );
+        }
+      },
+
+      // ==================== MODE B: CLASSIFIER LAB HANDLERS ====================
+      selectTermClass(termName) {
+        if (this.state.awaitingNext) return;
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.selectedTerm = termName;
+        document.querySelectorAll('.term-btn').forEach(b => {
+          if (b.dataset.term === termName) {
+            b.classList.remove('border-slate-700', 'bg-slate-950/90');
+            b.classList.add('border-purple-400', 'bg-purple-500/20');
+          } else {
+            b.classList.add('border-slate-700', 'bg-slate-950/90');
+            b.classList.remove('border-purple-400', 'bg-purple-500/20');
+          }
+        });
+      },
+
+      selectDegreeClass(degNum) {
+        if (this.state.awaitingNext) return;
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.selectedDegree = degNum;
+        document.querySelectorAll('.deg-btn').forEach(b => {
+          if (parseInt(b.dataset.deg, 10) === degNum) {
+            b.classList.remove('border-slate-700', 'bg-slate-950/90');
+            b.classList.add('border-cyan-400', 'bg-cyan-500/20');
+          } else {
+            b.classList.add('border-slate-700', 'bg-slate-950/90');
+            b.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+          }
+        });
+      },
+
+      submitClassifier() {
+        if (this.state.awaitingNext) {
+          this.nextProblem();
+          return;
+        }
+        const prob = this.state.currentProblem;
+        if (!prob || prob.kind !== 'classifier') return;
+
+        if (this.state.selectedTerm === null || this.state.selectedDegree === null) {
+          this.triggerShake();
+          this.showFeedback('partial', 'Select Both Classifications', 'Please choose both the Number of Terms and the Degree before submitting.', false);
+          return;
+        }
+
+        this.state.attempts++;
+        document.querySelectorAll('.term-btn, .deg-btn').forEach(b => (b.disabled = true));
+        const subBtn = document.getElementById('btn-submit-classifier');
+        if (subBtn) {
+          subBtn.disabled = true;
+          subBtn.classList.add('opacity-50');
+        }
+
+        const degreeNames = ['Constant (0)', 'Linear (1)', 'Quadratic (2)', 'Cubic (3)', 'Quartic (4)', 'Quintic (5)'];
+        const isCorrect = this.state.selectedTerm === prob.termClass && this.state.selectedDegree === prob.degree;
+
+        if (isCorrect) {
+          this.awardCorrect(
+            `${prob.termClass} • ${degreeNames[prob.degree]}`,
+            prob.explanation
+          );
+        } else {
+          this.handleWrong(
+            `Correct Classification: ${prob.termClass} • ${degreeNames[prob.degree]}`,
+            prob.explanation
+          );
+        }
+      },
+
+      // ==================== SHARED SCORING & FEEDBACK ====================
+      awardCorrect(title, explanation) {
+        this.state.correctCount++;
+        this.state.streak++;
+        if (this.state.streak > this.state.bestStreak) this.state.bestStreak = this.state.streak;
+
+        const multiplier = Math.min(4, 1 + Math.floor(this.state.streak / 3));
+        const points = 100 * this.state.difficulty * multiplier;
+        this.state.score += points;
+
+        this.sfx.playCorrect(this.state.streak);
+        const card = document.getElementById('problem-card');
+        if (card) {
+          const rect = card.getBoundingClientRect();
+          this.particles?.burst(rect.left + rect.width / 2, rect.top + 80);
+        }
+
+        this.state.awaitingNext = true;
+        this.updateHUD();
+        this.showFeedback('correct', `${title} (+${points} pts)`, explanation, true);
+      },
+
+      handleWrong(title, explanation) {
+        this.state.streak = 0;
+        this.sfx.playWrong();
+        this.triggerShake();
+        this.state.awaitingNext = true;
+        this.updateHUD();
+        this.showFeedback('wrong', title, explanation, true);
+      },
+
+      triggerShake() {
+        const card = document.getElementById('problem-card');
+        if (!card) return;
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+      },
+
+      showFeedback(type, title, message, showNextBtn) {
+        const box = document.getElementById('feedback-box');
+        const icon = document.getElementById('feedback-icon');
+        const titleEl = document.getElementById('feedback-title');
+        const msgEl = document.getElementById('feedback-message');
+        const nextBtn = document.getElementById('btn-next');
+        if (!box) return;
+
+        box.classList.remove('hidden', 'bg-emerald-950/50', 'border-emerald-500/40', 'bg-rose-950/50', 'border-rose-500/40', 'bg-amber-950/50', 'border-amber-500/40');
+
+        if (type === 'correct') {
+          box.classList.add('bg-emerald-950/50', 'border-emerald-500/40');
+          if (icon) {
+            icon.className = 'w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0';
+            icon.textContent = '🎉';
+          }
+          if (titleEl) titleEl.className = 'font-display font-bold text-lg mb-1 text-emerald-300';
+        } else if (type === 'partial') {
+          box.classList.add('bg-amber-950/50', 'border-amber-500/40');
+          if (icon) {
+            icon.className = 'w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0';
+            icon.textContent = '⚡';
+          }
+          if (titleEl) titleEl.className = 'font-display font-bold text-lg mb-1 text-amber-300';
+        } else {
+          box.classList.add('bg-rose-950/50', 'border-rose-500/40');
+          if (icon) {
+            icon.className = 'w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl shrink-0';
+            icon.textContent = '🌊';
+          }
+          if (titleEl) titleEl.className = 'font-display font-bold text-lg mb-1 text-rose-300';
+        }
+
+        if (titleEl) titleEl.textContent = title;
+        if (msgEl) msgEl.textContent = message;
+
+        if (nextBtn) {
+          if (showNextBtn) {
+            nextBtn.classList.remove('hidden');
+            setTimeout(() => nextBtn.focus(), 60);
+          } else {
+            nextBtn.classList.add('hidden');
+          }
+        }
+      },
+
+      updateHUD() {
+        const scoreEl = document.getElementById('hud-score');
+        const streakEl = document.getElementById('hud-streak');
+        const multEl = document.getElementById('hud-multiplier');
+        const accEl = document.getElementById('hud-accuracy');
+        const barEl = document.getElementById('mastery-bar');
+        const textEl = document.getElementById('mastery-text');
+
+        if (scoreEl) scoreEl.textContent = this.state.score;
+        if (streakEl) streakEl.textContent = this.state.streak;
+        const mult = Math.min(4, 1 + Math.floor(this.state.streak / 3));
+        if (multEl) multEl.textContent = `${mult}x`;
+
+        const acc = this.state.attempts === 0 ? 100 : Math.round((this.state.correctCount / this.state.attempts) * 100);
+        if (accEl) accEl.textContent = `${acc}%`;
+
+        const pct = Math.min(100, (this.state.correctCount / this.state.goalCount) * 100);
+        if (barEl) barEl.style.width = `${pct}%`;
+        if (textEl) textEl.textContent = `${this.state.correctCount}/${this.state.goalCount}`;
+      },
+
+      endSession(titleText) {
+        this.sfx.playCorrect(5);
+        document.getElementById('screen-game')?.classList.add('hidden');
+        document.getElementById('screen-summary')?.classList.remove('hidden');
+
+        const titleEl = document.getElementById('summary-title');
+        const scoreEl = document.getElementById('sum-score');
+        const streakEl = document.getElementById('sum-streak');
+        const accEl = document.getElementById('sum-accuracy');
+
+        if (titleEl) titleEl.textContent = titleText;
+        if (scoreEl) scoreEl.textContent = this.state.score;
+        if (streakEl) streakEl.textContent = this.state.bestStreak;
+        const acc = this.state.attempts === 0 ? 100 : Math.round((this.state.correctCount / this.state.attempts) * 100);
+        if (accEl) accEl.textContent = `${acc}%`;
+
+        this.particles?.burst(window.innerWidth / 2, window.innerHeight / 3);
+      }
+    };
+
+    window.onload = () => app.init();
+  </script>
+</body>
+</html>

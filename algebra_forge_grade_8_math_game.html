@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algebra Forge — Grade 8 Distribution & Factorization</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090d16;
+      --bg-panel: #111827;
+      --accent-cyan: #22d3ee;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: #f8fafc;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.1) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-math {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Neon Glow Utilities */
+    .glow-cyan {
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.25), inset 0 0 12px rgba(34, 211, 238, 0.1);
+    }
+    .glow-purple {
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.25), inset 0 0 12px rgba(168, 85, 247, 0.1);
+    }
+    .glow-emerald {
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.35);
+    }
+    .glow-rose {
+      box-shadow: 0 0 25px rgba(244, 63, 94, 0.35);
+    }
+
+    /* Arcade Tactile Buttons */
+    .btn-arcade {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+    .btn-arcade:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(34, 211, 238, 0.2); }
+      50% { box-shadow: 0 0 28px rgba(34, 211, 238, 0.45); }
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 2.5s infinite ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+
+    /* Particle Canvas */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Particle Effects Overlay -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Top Navigation / HUD Bar -->
+  <header class="w-full border-b border-slate-800/80 bg-slate-900/75 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button onclick="app.returnToMenu()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-cyan-300 via-white to-purple-300 bg-clip-text text-transparent">
+            ALGEBRA FORGE
+          </h1>
+          <p class="text-[11px] text-slate-400 font-medium tracking-wider uppercase hidden sm:block">Grade 8 Expression Lab</p>
+        </div>
+      </button>
+
+      <!-- Live HUD Stats (Visible during gameplay) -->
+      <div id="hud-stats" class="hidden flex items-center gap-2 sm:gap-4">
+        <!-- Score -->
+        <div class="bg-slate-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-2">
+          <span class="text-xs text-slate-400 uppercase font-semibold">Score</span>
+          <span id="hud-score" class="font-math font-bold text-cyan-400 text-base sm:text-lg">0</span>
+        </div>
+
+        <!-- Streak -->
+        <div class="bg-slate-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+          <span class="text-amber-400 text-base">🔥</span>
+          <span id="hud-streak" class="font-math font-bold text-amber-300 text-base sm:text-lg">0</span>
+          <span id="hud-multiplier" class="text-[11px] font-bold bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded-md ml-0.5">1x</span>
+        </div>
+
+        <!-- Arcade Rush Timer & Hearts -->
+        <div id="hud-rush-container" class="hidden items-center gap-2 sm:gap-3">
+          <div class="bg-slate-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+            <span class="text-xs text-slate-400 uppercase font-semibold">Time</span>
+            <span id="hud-timer" class="font-math font-bold text-rose-400 text-base sm:text-lg">60s</span>
+          </div>
+          <div id="hud-hearts" class="bg-slate-800/90 border border-slate-700/80 px-2.5 py-1.5 rounded-xl text-sm tracking-tighter">
+            ❤️❤️❤️
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Controls: Music, Sound FX & Mode Switcher -->
+      <div class="flex items-center gap-2">
+        <button id="btn-music" onclick="app.toggleMusic()" title="Toggle Learning Music" class="px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-purple-500/40 text-purple-300 transition-colors flex items-center gap-1.5 text-xs font-bold">
+          <svg id="icon-music-on" class="w-4 h-4 text-purple-400 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+          </svg>
+          <svg id="icon-music-off" class="w-4 h-4 text-slate-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+          </svg>
+          <span id="music-label" class="hidden sm:inline">Music</span>
+        </button>
+
+        <button id="btn-sound" onclick="app.toggleSound()" title="Toggle Sound Effects" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-colors">
+          <svg id="icon-sound-on" class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <svg id="icon-sound-off" class="w-5 h-5 text-slate-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+        </button>
+
+        <button id="btn-menu" onclick="app.returnToMenu()" class="hidden px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition-colors">
+          Modes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow flex items-center justify-center px-4 py-6 sm:py-10">
+    
+    <!-- ==================== 1. START / MODE SELECTION SCREEN ==================== -->
+    <section id="screen-menu" class="w-full max-w-4xl animate-pop">
+      <div class="text-center mb-8 sm:mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold tracking-wide uppercase mb-4">
+          <span>⚡</span> Interactive Algebra Mastery
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-3 tracking-tight">
+          Master Distribution &amp; Factorization
+        </h2>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+          Expand brackets using the distributive property or reverse the process to factor out the Greatest Common Factor and quadratics. Choose your rank and training mode below!
+        </p>
+      </div>
+
+      <!-- Step 1: Select Difficulty Level -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 mb-6 shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-lg font-semibold text-slate-200 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 text-xs flex items-center justify-center font-bold">1</span>
+            Select Difficulty Rank
+          </h3>
+          <span id="difficulty-desc-badge" class="text-xs font-medium text-cyan-400 bg-cyan-950/60 border border-cyan-800/50 px-2.5 py-1 rounded-lg">
+            Positive integers &amp; single variables
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button onclick="app.selectDifficulty(1)" id="diff-btn-1" class="diff-btn text-left p-4 rounded-xl border-2 border-cyan-400 bg-cyan-500/10 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Level 1: Apprentice</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Starter</span>
+            </div>
+            <p class="text-xs text-slate-300 mb-2">Positive numbers &amp; single variables.</p>
+            <div class="font-math text-xs text-cyan-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              3(x + 4) ↔ 3x + 12
+            </div>
+          </button>
+
+          <button onclick="app.selectDifficulty(2)" id="diff-btn-2" class="diff-btn text-left p-4 rounded-xl border-2 border-slate-800 bg-slate-800/40 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Level 2: Explorer</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Core Gr. 8</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">Negative signs &amp; variable GCFs.</p>
+            <div class="font-math text-xs text-purple-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              -3x(2x - 4) ↔ -6x² + 12x
+            </div>
+          </button>
+
+          <button onclick="app.selectDifficulty(3)" id="diff-btn-3" class="diff-btn text-left p-4 rounded-xl border-2 border-slate-800 bg-slate-800/40 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Level 3: Master</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">Challenge</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">Multi-variables &amp; simple quadratics.</p>
+            <div class="font-math text-xs text-amber-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              x² + 7x + 12 ↔ (x + 3)(x + 4)
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Select Game Mode -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+        <h3 class="font-display text-lg font-semibold text-slate-200 flex items-center gap-2 mb-4">
+          <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center font-bold">2</span>
+          Choose Game Mode to Launch
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Mode 1: Distribution -->
+          <button onclick="app.startGame('distribute')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-cyan-500/30 hover:border-cyan-400 glow-cyan flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-4 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                </svg>
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">Distribution Lab</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Multiply outside terms across parentheses to expand expressions cleanly.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-cyan-400">
+              <span>EXPAND BRACKETS</span>
+              <span>PLAY →</span>
+            </div>
+          </button>
+
+          <!-- Mode 2: Factorization -->
+          <button onclick="app.startGame('factor')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-purple-500/30 hover:border-purple-400 glow-purple flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
+                </svg>
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-purple-300 transition-colors">Factor Foundry</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Extract the Greatest Common Factor (GCF) or factor trinomials completely.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-purple-400">
+              <span>FACTOR COMPLETELY</span>
+              <span>PLAY →</span>
+            </div>
+          </button>
+
+          <!-- Mode 3: Arcade Rush -->
+          <button onclick="app.startGame('rush')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-amber-500/30 hover:border-amber-400 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-4 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                </svg>
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-amber-300 transition-colors">Arcade Rush</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Mixed distribution &amp; factorization! Beat the 60-second clock with 3 hearts.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-amber-400">
+              <span>60s + 3 HEARTS</span>
+              <span>RUSH →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE GAMEPLAY ARENA ==================== -->
+    <section id="screen-game" class="hidden w-full max-w-3xl animate-pop">
+      
+      <!-- Top Progress & Accuracy Bar -->
+      <div class="mb-4 bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="badge-mode" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+            Distribution
+          </span>
+          <span id="badge-level" class="text-xs font-semibold text-slate-400">
+            Level 1: Apprentice
+          </span>
+        </div>
+
+        <!-- Mastery Progress Bar -->
+        <div class="flex items-center gap-3 flex-grow max-w-xs">
+          <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-700/70">
+            <div id="mastery-bar" class="h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="mastery-text" class="text-xs font-math font-bold text-slate-300 whitespace-nowrap">0/10</span>
+        </div>
+
+        <!-- Accuracy Pill -->
+        <div class="text-xs text-slate-400 font-medium">
+          Accuracy: <span id="hud-accuracy" class="font-math font-bold text-emerald-400">100%</span>
+        </div>
+      </div>
+
+      <!-- Main Problem Card -->
+      <div id="problem-card" class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        
+        <!-- Instruction Prompt -->
+        <div class="flex items-center justify-between mb-4">
+          <p id="task-instruction" class="text-sm sm:text-base font-semibold text-cyan-300 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            Expand the expression:
+          </p>
+          <button id="btn-hint" onclick="app.toggleHint()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 transition-colors">
+            <span>💡</span>
+            <span id="btn-hint-text">Area Model Hint</span>
+          </button>
+        </div>
+
+        <!-- Expression Display Box -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl py-6 px-4 mb-6 text-center shadow-inner">
+          <div id="problem-expression" class="font-math text-3xl sm:text-5xl font-bold text-white tracking-wide select-all">
+            3(x + 4)
+          </div>
+        </div>
+
+        <!-- Visual Area Model / GCF Hint Drawer (Collapsible) -->
+        <div id="hint-box" class="hidden mb-6 bg-amber-950/25 border border-amber-500/30 rounded-2xl p-4 sm:p-5 animate-pop">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <span>📐</span> Visual Breakdown
+            </span>
+            <span class="text-[11px] text-amber-300/70">Multiply outside × inside terms</span>
+          </div>
+          <div id="hint-content" class="text-sm text-slate-200">
+            <!-- Populated dynamically with SVG/HTML Area Model Box -->
+          </div>
+        </div>
+
+        <!-- Input & Quick-Insert Keypad -->
+        <form id="answer-form" onsubmit="app.handleSubmit(event)" class="space-y-4">
+          <div class="relative">
+            <input 
+              type="text" 
+              id="answer-input" 
+              autocomplete="off" 
+              autocorrect="off" 
+              autocapitalize="off" 
+              spellcheck="false"
+              placeholder="Type your expression here (e.g. 3x + 12)..."
+              class="w-full font-math text-xl sm:text-2xl font-bold bg-slate-950 border-2 border-slate-700 focus:border-cyan-400 rounded-2xl px-5 py-4 text-white placeholder-slate-600 focus:outline-none transition-colors pr-12"
+            />
+            <button type="button" onclick="app.clearInput()" title="Clear Input" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 p-1.5 rounded-lg">
+              ✕
+            </button>
+          </div>
+
+          <!-- Quick-Insert Algebra Keypad -->
+          <div class="space-y-2.5">
+            <!-- Row 1: Numbers 1-9, 0, Backspace, Clear -->
+            <div class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-2">
+              <button type="button" onclick="app.insertSymbol('1')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">1</button>
+              <button type="button" onclick="app.insertSymbol('2')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">2</button>
+              <button type="button" onclick="app.insertSymbol('3')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">3</button>
+              <button type="button" onclick="app.insertSymbol('4')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">4</button>
+              <button type="button" onclick="app.insertSymbol('5')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">5</button>
+              <button type="button" onclick="app.insertSymbol('6')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">6</button>
+              <button type="button" onclick="app.insertSymbol('7')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">7</button>
+              <button type="button" onclick="app.insertSymbol('8')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">8</button>
+              <button type="button" onclick="app.insertSymbol('9')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">9</button>
+              <button type="button" onclick="app.insertSymbol('0')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">0</button>
+              <button type="button" onclick="app.backspaceSymbol()" title="Backspace" class="btn-arcade py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 font-math font-bold text-amber-300 text-sm sm:text-base">⌫</button>
+              <button type="button" onclick="app.clearInput()" title="Clear All" class="btn-arcade py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 font-math font-bold text-rose-300 text-sm sm:text-base">C</button>
+            </div>
+
+            <!-- Row 2: Algebra Symbols & Submit Button -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="quick-keys" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="app.insertSymbol('²')" class="btn-arcade px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-cyan-300 text-sm sm:text-base">x²</button>
+                <button type="button" onclick="app.insertSymbol('(')" class="btn-arcade px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-slate-200 text-sm sm:text-base">(</button>
+                <button type="button" onclick="app.insertSymbol(')')" class="btn-arcade px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-slate-200 text-sm sm:text-base">)</button>
+                <button type="button" onclick="app.insertSymbol(' + ')" class="btn-arcade px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-emerald-400 text-sm sm:text-base">+</button>
+                <button type="button" onclick="app.insertSymbol(' - ')" class="btn-arcade px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-rose-400 text-sm sm:text-base">-</button>
+                <button type="button" onclick="app.insertSymbol('x')" class="btn-arcade px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-purple-300 text-sm sm:text-base">x</button>
+                <button type="button" onclick="app.insertSymbol('y')" class="btn-arcade px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-purple-300 text-sm sm:text-base">y</button>
+              </div>
+
+              <button type="submit" id="btn-submit" class="btn-arcade w-full sm:w-auto px-7 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-display font-bold text-base sm:text-lg shadow-lg shadow-cyan-500/25">
+                Check Answer ✓
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Feedback & Worked Solution Banner -->
+        <div id="feedback-box" class="hidden mt-6 rounded-2xl p-5 border animate-pop">
+          <div class="flex items-start gap-3.5">
+            <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 mt-0.5">
+              ✅
+            </div>
+            <div class="flex-grow">
+              <h4 id="feedback-title" class="font-display font-bold text-lg mb-1">Spot On!</h4>
+              <p id="feedback-message" class="text-sm text-slate-200 leading-relaxed"></p>
+              
+              <!-- Step-by-Step Worked Solution -->
+              <div id="worked-solution" class="hidden mt-3 pt-3 border-t border-slate-700/60 text-xs sm:text-sm space-y-1.5 font-math text-slate-300">
+              </div>
+
+              <div class="mt-4 flex justify-end">
+                <button type="button" id="btn-next" onclick="app.nextProblem()" class="btn-arcade px-6 py-2.5 rounded-xl bg-white text-slate-950 font-display font-bold text-sm hover:bg-slate-200 transition-colors">
+                  Next Problem →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. SUMMARY / RESULTS MODAL SCREEN ==================== -->
+    <section id="screen-summary" class="hidden w-full max-w-xl animate-pop">
+      <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+        <div id="summary-badge-icon" class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg shadow-amber-500/25 mb-4">
+          🏆
+        </div>
+        <h2 id="summary-title" class="font-display text-3xl font-bold text-white mb-2">Session Complete!</h2>
+        <p id="summary-subtitle" class="text-slate-400 text-sm mb-6">Awesome algebraic forge work! Here is your breakdown:</p>
+
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Final Score</div>
+            <div id="sum-score" class="font-math text-2xl font-bold text-cyan-400">0</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Best Streak</div>
+            <div id="sum-streak" class="font-math text-2xl font-bold text-amber-400">0</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Accuracy</div>
+            <div id="sum-accuracy" class="font-math text-2xl font-bold text-emerald-400">0%</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="app.restartCurrentMode()" class="btn-arcade flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-display font-bold text-base shadow-lg shadow-cyan-500/20">
+            Play Again ↻
+          </button>
+          <button onclick="app.returnToMenu()" class="btn-arcade flex-1 py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-display font-bold text-base">
+            Change Mode
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-900">
+    Algebra Forge • Built for Grade 8 Math Mastery • Tip: Use <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300 font-math">^2</kbd> or the <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-300 font-math">x²</kbd> button for exponents
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. PROCEDURAL WEB AUDIO SYNTHESIZER (Learning Music, Celebratory Chimes & Water Crash)
+     * ============================================================================
+     */
+    class SoundFX {
+      constructor() {
+        this.enabled = true;
+        this.musicEnabled = true;
+        this.ctx = null;
+        this.noiseBuffer = null;
+
+        // Ambient Learning Music scheduler state
+        this.musicTimer = null;
+        this.musicGain = null;
+        this.isMusicPlaying = false;
+        this.stepIndex = 0;
+        this.chordIndex = 0;
+
+        // Warm Fmaj7 -> Em7 -> Dm7 -> Cmaj7 progression (Hz) for calm focus
+        this.padChords = [
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [164.81, 196.00, 246.94, 293.66], // Em7
+          [146.83, 174.61, 220.00, 261.63], // Dm7
+          [130.81, 164.81, 196.00, 246.94]  // Cmaj7
+        ];
+
+        // Gentle C-major pentatonic bell notes (Hz)
+        this.melodyPool = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, null, 659.25, 587.33, null];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+            this.createNoiseBuffer();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        if (this.musicEnabled && !this.isMusicPlaying && this.ctx) {
+          this.startMusic();
+        }
+      }
+
+      // Pre-generate 2.5 seconds of pink-ish/white noise for realistic water splash synthesis
+      createNoiseBuffer() {
+        if (!this.ctx || this.noiseBuffer) return;
+        const sampleRate = this.ctx.sampleRate;
+        const length = Math.floor(sampleRate * 2.5);
+        const buffer = this.ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08 + white * 0.35;
+          b6 = white * 0.115926;
+        }
+        this.noiseBuffer = buffer;
+      }
+
+      // ==================== CALMING LEARNING MUSIC ENGINE ====================
+      startMusic() {
+        if (!this.musicEnabled) return;
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+            this.createNoiseBuffer();
+          }
+        }
+        if (!this.ctx) return;
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        if (this.isMusicPlaying) return;
+
+        this.isMusicPlaying = true;
+        if (!this.musicGain) {
+          this.musicGain = this.ctx.createGain();
+          this.musicGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+          this.musicGain.connect(this.ctx.destination);
+        }
+        this.musicGain.gain.cancelScheduledValues(this.ctx.currentTime);
+        this.musicGain.gain.setTargetAtTime(0.24, this.ctx.currentTime, 0.8);
+
+        const tick = () => {
+          if (!this.musicEnabled || !this.isMusicPlaying) return;
+          const now = this.ctx.currentTime;
+
+          // Every 4 steps (~3.6s), play a warm, lush ambient synth chord pad
+          if (this.stepIndex % 4 === 0) {
+            const chord = this.padChords[this.chordIndex % this.padChords.length];
+            this.playPadChord(chord, now, 3.8);
+            this.chordIndex++;
+          }
+
+          // Soft lo-fi electric piano / bell melody note on gentle rhythm
+          const note = this.melodyPool[(this.stepIndex + this.chordIndex) % this.melodyPool.length];
+          if (note && (this.stepIndex % 2 === 0 || Math.random() > 0.45)) {
+            this.playMusicBell(note, now, 1.6);
+          }
+
+          this.stepIndex++;
+        };
+
+        tick();
+        this.musicTimer = setInterval(tick, 900);
+      }
+
+      stopMusic() {
+        this.isMusicPlaying = false;
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+        if (this.musicGain && this.ctx) {
+          this.musicGain.gain.cancelScheduledValues(this.ctx.currentTime);
+          this.musicGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
+        }
+      }
+
+      playPadChord(freqs, startTime, duration) {
+        if (!this.ctx || !this.musicGain) return;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, startTime);
+        filter.frequency.linearRampToValueAtTime(780, startTime + duration * 0.5);
+        filter.frequency.linearRampToValueAtTime(480, startTime + duration);
+        filter.connect(this.musicGain);
+
+        freqs.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, startTime);
+          // Slight detune chorus warmth
+          osc.detune.setValueAtTime((idx - 1.5) * 4, startTime);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(0.055, startTime + 0.9);
+          gain.gain.setTargetAtTime(0.0001, startTime + duration - 0.9, 0.45);
+
+          osc.connect(gain);
+          gain.connect(filter);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.2);
+        });
+      }
+
+      playMusicBell(freq, startTime, duration) {
+        if (!this.ctx || !this.musicGain) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(0.065, startTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(this.musicGain);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.05);
+      }
+
+      // ==================== SOUND EFFECTS (CORRECT, PARTIAL, WATER CRASH) ====================
+      playTone(freq, type, duration, delay = 0, gainVal = 0.12) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {
+          // Ignore audio context errors on restricted browsers
+        }
+      }
+
+      // Bright celebratory ascending chime + harmonic sparkle when student gets it right
+      playCorrect(streak = 1) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const base = Math.min(523.25 * Math.pow(1.04, Math.min(streak - 1, 6)), 783.99);
+          const notes = [base, base * 1.25, base * 1.5, base * 2]; // Major triad + octave
+
+          notes.forEach((freq, i) => {
+            const delay = i * 0.065;
+            this.playTone(freq, 'triangle', 0.34, delay, 0.16);
+            this.playTone(freq * 2, 'sine', 0.25, delay + 0.02, 0.06); // Shimmer overtone
+          });
+
+          // Extra celebratory sparkle on streaks of 3+
+          if (streak >= 3) {
+            this.playTone(base * 2.5, 'sine', 0.45, 0.28, 0.09);
+          }
+        } catch (e) {}
+      }
+
+      playPartial() {
+        this.playTone(440, 'sine', 0.16, 0, 0.12);
+        this.playTone(493.88, 'sine', 0.22, 0.12, 0.12);
+      }
+
+      // Realistic procedural Water Crash / Big Splash when student gets it wrong
+      playWrong() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          this.createNoiseBuffer();
+          const now = this.ctx.currentTime;
+
+          // 1. Heavy low-end water impact thud ("ker-splash")
+          const impactOsc = this.ctx.createOscillator();
+          const impactGain = this.ctx.createGain();
+          impactOsc.type = 'sine';
+          impactOsc.frequency.setValueAtTime(155, now);
+          impactOsc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
+
+          impactGain.gain.setValueAtTime(0.32, now);
+          impactGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+
+          impactOsc.connect(impactGain);
+          impactGain.connect(this.ctx.destination);
+          impactOsc.start(now);
+          impactOsc.stop(now + 0.35);
+
+          // 2. Main turbulent water crash noise through sweeping lowpass filter
+          const splashSrc = this.ctx.createBufferSource();
+          splashSrc.buffer = this.noiseBuffer;
+
+          const lowpass = this.ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.Q.setValueAtTime(2.8, now);
+          lowpass.frequency.setValueAtTime(380, now);
+          lowpass.frequency.exponentialRampToValueAtTime(2900, now + 0.09); // Splash burst open
+          lowpass.frequency.exponentialRampToValueAtTime(420, now + 0.95);  // Water settling
+
+          const splashGain = this.ctx.createGain();
+          splashGain.gain.setValueAtTime(0.01, now);
+          splashGain.gain.linearRampToValueAtTime(0.45, now + 0.04);
+          splashGain.gain.exponentialRampToValueAtTime(0.14, now + 0.35);
+          splashGain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+
+          splashSrc.connect(lowpass);
+          lowpass.connect(splashGain);
+          splashGain.connect(this.ctx.destination);
+          splashSrc.start(now);
+          splashSrc.stop(now + 1.2);
+
+          // 3. Secondary high-frequency spray / fizz layer
+          const spraySrc = this.ctx.createBufferSource();
+          spraySrc.buffer = this.noiseBuffer;
+
+          const bandpass = this.ctx.createBiquadFilter();
+          bandpass.type = 'bandpass';
+          bandpass.Q.setValueAtTime(1.6, now);
+          bandpass.frequency.setValueAtTime(2400, now + 0.05);
+          bandpass.frequency.exponentialRampToValueAtTime(950, now + 0.85);
+
+          const sprayGain = this.ctx.createGain();
+          sprayGain.gain.setValueAtTime(0.001, now);
+          sprayGain.gain.linearRampToValueAtTime(0.24, now + 0.08);
+          sprayGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+
+          spraySrc.connect(bandpass);
+          bandpass.connect(sprayGain);
+          sprayGain.connect(this.ctx.destination);
+          spraySrc.start(now + 0.03);
+          spraySrc.stop(now + 0.95);
+
+          // 4. Water droplet bubbles popping after the splash
+          const bubbleTimes = [0.22, 0.34, 0.46, 0.58, 0.72];
+          bubbleTimes.forEach((offset, idx) => {
+            const bTime = now + offset;
+            const bOsc = this.ctx.createOscillator();
+            const bGain = this.ctx.createGain();
+            const startF = 380 + idx * 95 + Math.random() * 80;
+            bOsc.type = 'sine';
+            bOsc.frequency.setValueAtTime(startF, bTime);
+            bOsc.frequency.exponentialRampToValueAtTime(startF * 1.85, bTime + 0.065);
+
+            bGain.gain.setValueAtTime(0.001, bTime);
+            bGain.gain.linearRampToValueAtTime(0.075, bTime + 0.01);
+            bGain.gain.exponentialRampToValueAtTime(0.0008, bTime + 0.075);
+
+            bOsc.connect(bGain);
+            bGain.connect(this.ctx.destination);
+            bOsc.start(bTime);
+            bOsc.stop(bTime + 0.08);
+          });
+        } catch (e) {}
+      }
+
+      playClick() {
+        this.playTone(680, 'sine', 0.05, 0, 0.05);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. PARTICLE CELEBRATION SYSTEM
+     * ============================================================================
+     */
+    class ParticleSystem {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext('2d');
+        this.particles = [];
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        this.loop();
+      }
+
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      burst(x, y, colors = ['#22d3ee', '#a855f7', '#10b981', '#f59e0b']) {
+        for (let i = 0; i < 36; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 6.5;
+          this.particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: 4 + Math.random() * 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.018 + Math.random() * 0.015
+          });
+        }
+      }
+
+      loop() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.18; // subtle gravity
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            this.particles.splice(i, 1);
+          } else {
+            this.ctx.save();
+            this.ctx.globalAlpha = p.alpha;
+            this.ctx.fillStyle = p.color;
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            this.ctx.fill();
+            this.ctx.restore();
+          }
+        }
+        requestAnimationFrame(() => this.loop());
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. SMART ALGEBRAIC PARSER & EQUIVALENCE ENGINE
+     * ============================================================================
+     * Parses polynomial expressions into canonical maps of { signature: coeff }
+     * e.g. "3x^2 - 5x + 2" -> { "x^2": 3, "x^1": -5, "": 2 }
+     * Also validates factored structures like "4(x + 2)" vs partial "2(2x + 4)".
+     */
+    const AlgebraEngine = {
+      gcd(a, b) {
+        a = Math.abs(Math.round(a));
+        b = Math.abs(Math.round(b));
+        while (b !== 0) {
+          const t = b;
+          b = a % b;
+          a = t;
+        }
+        return a;
+      },
+
+      gcdArray(arr) {
+        return arr.reduce((acc, val) => this.gcd(acc, val));
+      },
+
+      // Normalize input string: convert superscripts, unicode minus, remove spaces
+      cleanInput(raw) {
+        return raw
+          .replace(/\s+/g, '')
+          .replace(/²/g, '^2')
+          .replace(/³/g, '^3')
+          .replace(/[−–—]/g, '-')
+          .replace(/\*/g, '')
+          .toLowerCase();
+      },
+
+      // Parse a single monomial like "-4x^2y" into { coeff: -4, vars: { x: 2, y: 1 } }
+      parseMonomial(termStr) {
+        if (!termStr) return null;
+        // Match optional sign + digits, followed by variable/exponent pairs
+        const match = termStr.match(/^([+-]?\d*(?:\.\d+)?)([a-z0-9^]*)$/);
+        if (!match) return null;
+
+        let coeffStr = match[1];
+        const varPart = match[2];
+
+        let coeff = 1;
+        if (coeffStr === '' || coeffStr === '+') coeff = 1;
+        else if (coeffStr === '-') coeff = -1;
+        else coeff = parseFloat(coeffStr);
+
+        if (isNaN(coeff)) return null;
+
+        const vars = {};
+        if (varPart) {
+          const varRegex = /([a-z])(?:\^(\d+))?/g;
+          let m;
+          let matchedLength = 0;
+          while ((m = varRegex.exec(varPart)) !== null) {
+            matchedLength += m[0].length;
+            const vName = m[1];
+            const exp = m[2] ? parseInt(m[2], 10) : 1;
+            if (exp > 0) {
+              vars[vName] = (vars[vName] || 0) + exp;
+            }
+          }
+          if (matchedLength !== varPart.length) return null; // Invalid syntax inside variables
+        }
+
+        return { coeff, vars };
+      },
+
+      // Convert vars object { y: 1, x: 2 } -> canonical sorted string "x^2y^1"
+      varSignature(vars) {
+        return Object.keys(vars)
+          .filter(k => vars[k] !== 0)
+          .sort()
+          .map(k => `${k}^${vars[k]}`)
+          .join('');
+      },
+
+      // Multiply two monomial objects
+      multiplyMonomials(m1, m2) {
+        const coeff = m1.coeff * m2.coeff;
+        const vars = { ...m1.vars };
+        for (const [v, exp] of Object.entries(m2.vars)) {
+          vars[v] = (vars[v] || 0) + exp;
+        }
+        return { coeff, vars };
+      },
+
+      // Parse an expanded sum of monomials (no parentheses) into canonical map
+      parseSum(expr) {
+        if (!expr) return null;
+        // Split on + or - that are NOT immediately after ^
+        const rawTerms = expr.replace(/([+-])/g, '|$1').split('|').filter(Boolean);
+        if (rawTerms.length === 0) return null;
+
+        const poly = {};
+        for (const t of rawTerms) {
+          const mono = this.parseMonomial(t);
+          if (!mono) return null;
+          const sig = this.varSignature(mono.vars);
+          poly[sig] = (poly[sig] || 0) + mono.coeff;
+        }
+
+        // Remove zero terms
+        for (const k of Object.keys(poly)) {
+          if (Math.abs(poly[k]) < 1e-9) delete poly[k];
+        }
+        return poly;
+      },
+
+      // Multiply two polynomial maps
+      multiplyPolys(p1, p2) {
+        const result = {};
+        for (const [sig1, c1] of Object.entries(p1)) {
+          for (const [sig2, c2] of Object.entries(p2)) {
+            const m1 = this.sigToVars(sig1);
+            const m2 = this.sigToVars(sig2);
+            const prod = this.multiplyMonomials({ coeff: c1, vars: m1 }, { coeff: c2, vars: m2 });
+            const newSig = this.varSignature(prod.vars);
+            result[newSig] = (result[newSig] || 0) + prod.coeff;
+          }
+        }
+        for (const k of Object.keys(result)) {
+          if (Math.abs(result[k]) < 1e-9) delete result[k];
+        }
+        return result;
+      },
+
+      sigToVars(sig) {
+        const vars = {};
+        if (!sig) return vars;
+        const regex = /([a-z])\^(\d+)/g;
+        let m;
+        while ((m = regex.exec(sig)) !== null) {
+          vars[m[1]] = parseInt(m[2], 10);
+        }
+        return vars;
+      },
+
+      // Expand any algebraic expression (supports outer monomial * (sum) OR (binomial)(binomial))
+      expandToPoly(rawStr) {
+        const s = this.cleanInput(rawStr);
+        if (!s) return null;
+
+        // Case A: Binomial product like (x+2)(x+3) or -(x-2)(x+4)
+        const binomMatch = s.match(/^([+-]?\d*[a-z]?(?:\^\d+)?)\(([^()]+)\)\(([^()]+)\)$/);
+        if (binomMatch) {
+          const leadStr = binomMatch[1];
+          const p1 = this.parseSum(binomMatch[2]);
+          const p2 = this.parseSum(binomMatch[3]);
+          if (!p1 || !p2) return null;
+          let prod = this.multiplyPolys(p1, p2);
+          if (leadStr) {
+            const leadPoly = this.parseSum(leadStr);
+            if (!leadPoly) return null;
+            prod = this.multiplyPolys(leadPoly, prod);
+          }
+          return prod;
+        }
+
+        // Case B: Monomial * (Polynomial) e.g., -3x(2x - 4)
+        const singleParenMatch = s.match(/^([+-]?[^()]+)\(([^()]+)\)$/);
+        if (singleParenMatch) {
+          const outside = this.parseSum(singleParenMatch[1]);
+          const inside = this.parseSum(singleParenMatch[2]);
+          if (!outside || !inside) return null;
+          return this.multiplyPolys(outside, inside);
+        }
+
+        // Case C: Pure expanded polynomial (no parentheses)
+        if (!s.includes('(') && !s.includes(')')) {
+          return this.parseSum(s);
+        }
+
+        return null;
+      },
+
+      arePolysEqual(p1, p2) {
+        if (!p1 || !p2) return false;
+        const k1 = Object.keys(p1);
+        const k2 = Object.keys(p2);
+        if (k1.length !== k2.length) return false;
+        for (const k of k1) {
+          if (p2[k] === undefined || Math.abs(p1[k] - p2[k]) > 1e-6) return false;
+        }
+        return true;
+      },
+
+      /**
+       * Validate student answer against problem
+       * Returns { status: 'correct' | 'partial' | 'wrong' | 'invalid', feedback: string }
+       */
+      validate(userRaw, problem) {
+        const cleaned = this.cleanInput(userRaw);
+        if (!cleaned) {
+          return { status: 'invalid', feedback: 'Please enter an algebraic expression first.' };
+        }
+
+        const studentPoly = this.expandToPoly(cleaned);
+        const targetPoly = this.expandToPoly(problem.answer);
+
+        if (!studentPoly) {
+          return {
+            status: 'invalid',
+            feedback: 'Check your formatting! Make sure parentheses are closed and terms look like 3x + 6 or 2(x + 3).'
+          };
+        }
+
+        // 1. Check algebraic equivalence first
+        const isEquivalent = this.arePolysEqual(studentPoly, targetPoly);
+        if (!isEquivalent) {
+          return { status: 'wrong', feedback: 'Not quite equivalent. Check your signs and multiplication!' };
+        }
+
+        // 2. Mode-specific structural checks
+        if (problem.type === 'distribute') {
+          // Ensure parentheses were actually expanded!
+          if (cleaned.includes('(') || cleaned.includes(')')) {
+            return {
+              status: 'partial',
+              feedback: 'Your expression is equivalent, but you still have brackets! Multiply through to remove the parentheses.'
+            };
+          }
+          return { status: 'correct', feedback: 'Clean expansion! Every term was multiplied accurately.' };
+        }
+
+        if (problem.type === 'factor') {
+          // Must contain parentheses (factored form)
+          if (!cleaned.includes('(') || !cleaned.includes(')')) {
+            return {
+              status: 'partial',
+              feedback: 'That is the expanded form! Factor out the Greatest Common Factor using parentheses.'
+            };
+          }
+
+          // If it's a quadratic (x+a)(x+b), verify two bracket groups exist
+          if (problem.isQuadratic) {
+            const groups = cleaned.match(/\([^()]+\)/g);
+            if (!groups || groups.length < 2) {
+              return {
+                status: 'partial',
+                feedback: 'Almost! Factor the trinomial into two binomial brackets like (x + a)(x + b).'
+              };
+            }
+            return { status: 'correct', feedback: 'Brilliant! You factored the quadratic trinomial completely.' };
+          }
+
+          // For GCF factoring: check if inside parentheses still has a common factor > 1 or common variable
+          const parenMatch = cleaned.match(/^([+-]?[^()]+)\(([^()]+)\)$/);
+          if (parenMatch) {
+            const insideStr = parenMatch[2];
+            const insideTerms = insideStr.replace(/([+-])/g, '|$1').split('|').filter(Boolean).map(t => this.parseMonomial(t));
+            if (insideTerms.every(Boolean) && insideTerms.length >= 2) {
+              // Check numerical GCF inside brackets
+              const coeffs = insideTerms.map(t => Math.abs(t.coeff));
+              const remainingGcd = this.gcdArray(coeffs);
+              if (remainingGcd > 1) {
+                return {
+                  status: 'partial',
+                  feedback: `Good start! Your expression is equivalent, but the terms inside (${this.formatPretty(insideStr)}) still share a common factor of ${remainingGcd}. Factor completely!`
+                };
+              }
+
+              // Check variable GCF inside brackets
+              const firstVars = Object.keys(insideTerms[0].vars);
+              for (const v of firstVars) {
+                if (insideTerms.every(t => (t.vars[v] || 0) >= 1)) {
+                  return {
+                    status: 'partial',
+                    feedback: `Almost there! Every term inside the brackets still has the variable "${v}". Factor out "${v}" as well!`
+                  };
+                }
+              }
+            }
+          }
+
+          return { status: 'correct', feedback: 'Masterfully factored! You extracted the Greatest Common Factor completely.' };
+        }
+
+        return { status: 'correct', feedback: 'Great job!' };
+      },
+
+      formatPretty(str) {
+        return str
+          .replace(/\^2/g, '²')
+          .replace(/([+-])/g, ' $1 ')
+          .replace(/^\s*\+\s*/, '')
+          .replace(/^\s*-\s*/, '-')
+          .replace(/\(\s*-\s*/g, '(-')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 4. GRADE 8 CURRICULUM PROBLEM GENERATOR
+     * ============================================================================
+     */
+    const ProblemGenerator = {
+      randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      },
+
+      randNonZero(min, max) {
+        let n = 0;
+        while (n === 0) n = this.randInt(min, max);
+        return n;
+      },
+
+      pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      },
+
+      formatTerm(coeff, varPart, isFirst = false) {
+        if (coeff === 0) return '';
+        const sign = coeff < 0 ? (isFirst ? '-' : ' - ') : (isFirst ? '' : ' + ');
+        const absC = Math.abs(coeff);
+        const coeffStr = (absC === 1 && varPart !== '') ? '' : `${absC}`;
+        return `${sign}${coeffStr}${varPart}`;
+      },
+
+      generate(mode, level) {
+        const actualType = mode === 'rush' ? this.pick(['distribute', 'factor']) : mode;
+
+        if (level === 1) return this.generateLevel1(actualType);
+        if (level === 2) return this.generateLevel2(actualType);
+        return this.generateLevel3(actualType);
+      },
+
+      // Level 1 (Apprentice): Positive integers, single variable: a(x + b) <-> ax + ab
+      generateLevel1(type) {
+        const v = this.pick(['x', 'y', 'a', 'n']);
+        const a = this.randInt(2, 8);
+        const b = this.randInt(1, 9);
+        const coeffX = this.pick([1, 1, 2, 3]); // mostly x, sometimes 2x
+        // Ensure gcd(coeffX, b) === 1 so GCF is strictly 'a'
+        const safeB = AlgebraEngine.gcd(coeffX, b) === 1 ? b : b + 1;
+
+        const insideLeft = this.formatTerm(coeffX, v, true);
+        const insideRight = this.formatTerm(safeB, '', false);
+        const factored = `${a}(${insideLeft}${insideRight})`;
+
+        const expLeft = this.formatTerm(a * coeffX, v, true);
+        const expRight = this.formatTerm(a * safeB, '', false);
+        const expanded = `${expLeft}${expRight}`;
+
+        if (type === 'distribute') {
+          return {
+            type: 'distribute',
+            prompt: factored,
+            answer: expanded,
+            isQuadratic: false,
+            hintParts: {
+              outer: `${a}`,
+              term1: `${insideLeft}`,
+              term2: `${safeB}`,
+              prod1: `${expLeft}`,
+              prod2: `${a * safeB}`
+            },
+            steps: [
+              `Multiply the outside number (${a}) by each term inside the brackets:`,
+              `• ${a} × ${insideLeft} = ${expLeft}`,
+              `• ${a} × ${safeB} = ${a * safeB}`,
+              `Combine results: ${expanded}`
+            ]
+          };
+        } else {
+          return {
+            type: 'factor',
+            prompt: expanded,
+            answer: factored,
+            isQuadratic: false,
+            hintParts: {
+              outer: `${a}`,
+              term1: `${insideLeft}`,
+              term2: `${safeB}`,
+              prod1: `${expLeft}`,
+              prod2: `${a * safeB}`
+            },
+            steps: [
+              `Find the Greatest Common Factor (GCF) of ${a * coeffX} and ${a * safeB}, which is ${a}.`,
+              `Divide each term by ${a}:`,
+              `• ${expLeft} ÷ ${a} = ${insideLeft}`,
+              `• ${a * safeB} ÷ ${a} = ${safeB}`,
+              `Write in factored form: ${factored}`
+            ]
+          };
+        }
+      },
+
+      // Level 2 (Explorer): Negative numbers & variable coefficients: -3(2x - 4) or 4x(x - 3)
+      generateLevel2(type) {
+        const v = this.pick(['x', 'y', 'm', 'k']);
+        const subType = this.pick(['negConst', 'varGcf']);
+
+        if (subType === 'negConst') {
+          const a = -this.randInt(2, 7);
+          const c1 = this.pick([1, 2, 3]);
+          let c2 = this.randNonZero(-8, 8);
+          if (AlgebraEngine.gcd(c1, Math.abs(c2)) !== 1) c2 = c2 > 0 ? c2 + 1 : c2 - 1;
+
+          const in1 = this.formatTerm(c1, v, true);
+          const in2 = this.formatTerm(c2, '', false);
+          const factored = `${a}(${in1}${in2})`;
+
+          const out1 = this.formatTerm(a * c1, v, true);
+          const out2 = this.formatTerm(a * c2, '', false);
+          const expanded = `${out1}${out2}`;
+
+          if (type === 'distribute') {
+            return {
+              type: 'distribute',
+              prompt: factored,
+              answer: expanded,
+              isQuadratic: false,
+              hintParts: {
+                outer: `${a}`,
+                term1: `${in1}`,
+                term2: `${c2}`,
+                prod1: `${out1}`,
+                prod2: `${a * c2}`
+              },
+              steps: [
+                `Watch the negative sign! Multiply (${a}) by each term inside:`,
+                `• (${a}) × (${in1}) = ${out1}`,
+                `• (${a}) × (${c2}) = ${a * c2} ${c2 < 0 ? '(negative × negative = positive!)' : ''}`,
+                `Final expanded expression: ${expanded}`
+              ]
+            };
+          } else {
+            // Factor out negative GCF when leading term is negative
+            return {
+              type: 'factor',
+              prompt: expanded,
+              answer: factored,
+              isQuadratic: false,
+              hintParts: {
+                outer: `${a}`,
+                term1: `${in1}`,
+                term2: `${c2}`,
+                prod1: `${out1}`,
+                prod2: `${a * c2}`
+              },
+              steps: [
+                `Since the first term is negative, factor out the negative GCF: ${a}.`,
+                `• (${out1}) ÷ (${a}) = ${in1}`,
+                `• (${a * c2}) ÷ (${a}) = ${c2}`,
+                `Factored form: ${factored}`
+              ]
+            };
+          }
+        } else {
+          // Variable GCF: e.g. 4x(x - 3) <-> 4x² - 12x
+          const a = this.randInt(2, 6);
+          const c1 = this.pick([1, 2, 3]);
+          let c2 = this.randNonZero(-7, 7);
+          if (AlgebraEngine.gcd(c1, Math.abs(c2)) !== 1) c2 = c2 > 0 ? c2 + 1 : c2 - 1;
+
+          const outerStr = `${a}${v}`;
+          const in1 = this.formatTerm(c1, v, true);
+          const in2 = this.formatTerm(c2, '', false);
+          const factored = `${outerStr}(${in1}${in2})`;
+
+          const out1 = this.formatTerm(a * c1, `${v}²`, true);
+          const out2 = this.formatTerm(a * c2, v, false);
+          const expanded = `${out1}${out2}`;
+
+          if (type === 'distribute') {
+            return {
+              type: 'distribute',
+              prompt: factored,
+              answer: expanded,
+              isQuadratic: false,
+              hintParts: {
+                outer: outerStr,
+                term1: in1,
+                term2: `${c2}`,
+                prod1: out1,
+                prod2: `${a * c2}${v}`
+              },
+              steps: [
+                `Remember: ${v} × ${v} = ${v}². Multiply ${outerStr} across both terms:`,
+                `• ${outerStr} × ${in1} = ${out1}`,
+                `• ${outerStr} × (${c2}) = ${a * c2}${v}`,
+                `Result: ${expanded}`
+              ]
+            };
+          } else {
+            return {
+              type: 'factor',
+              prompt: expanded,
+              answer: factored,
+              isQuadratic: false,
+              hintParts: {
+                outer: outerStr,
+                term1: in1,
+                term2: `${c2}`,
+                prod1: out1,
+                prod2: `${a * c2}${v}`
+              },
+              steps: [
+                `Both terms share a number factor (${a}) AND a variable factor (${v}).`,
+                `So the Greatest Common Factor is ${outerStr}.`,
+                `Divide each term by ${outerStr}: (${out1} ÷ ${outerStr} = ${in1}) and (${a * c2}${v} ÷ ${outerStr} = ${c2}).`,
+                `Factored form: ${factored}`
+              ]
+            };
+          }
+        }
+      },
+
+      // Level 3 (Master): Multi-variable monomials OR simple quadratics (x + p)(x + q)
+      generateLevel3(type) {
+        const subType = this.pick(['quadratic', 'multiVar']);
+
+        if (subType === 'quadratic') {
+          let p = this.randNonZero(-7, 7);
+          let q = this.randNonZero(-7, 7);
+          if (p + q === 0) q += 1; // avoid difference of squares edge case unless intended
+
+          const f1 = `(x${this.formatTerm(p, '', false)})`;
+          const f2 = `(x${this.formatTerm(q, '', false)})`;
+          const factored = `${f1}${f2}`;
+
+          const b = p + q;
+          const c = p * q;
+          const expanded = `x²${this.formatTerm(b, 'x', false)}${this.formatTerm(c, '', false)}`;
+
+          if (type === 'distribute') {
+            return {
+              type: 'distribute',
+              prompt: factored,
+              answer: expanded,
+              isQuadratic: true,
+              hintParts: {
+                isQuad: true,
+                p,
+                q,
+                b,
+                c
+              },
+              steps: [
+                `Use FOIL or the Area Model to multiply ${f1} and ${f2}:`,
+                `• First: x · x = x²`,
+                `• Outer + Inner: (${q}x) + (${p}x) = ${b}x`,
+                `• Last: (${p}) · (${q}) = ${c}`,
+                `Combine like terms: ${expanded}`
+              ]
+            };
+          } else {
+            return {
+              type: 'factor',
+              prompt: expanded,
+              answer: factored,
+              isQuadratic: true,
+              hintParts: {
+                isQuad: true,
+                p,
+                q,
+                b,
+                c
+              },
+              steps: [
+                `Find two numbers that MULTIPLY to ${c} and ADD to ${b}:`,
+                `• ${p} × ${q} = ${c}`,
+                `• ${p} + ${q} = ${b}`,
+                `Write as two binomials: ${factored}`
+              ]
+            };
+          }
+        } else {
+          // Multi-variable: e.g. -3xy(2x - 4y) <-> -6x²y + 12xy²
+          const a = -this.randInt(2, 5);
+          const c1 = this.pick([1, 2, 3]);
+          let c2 = this.randNonZero(-5, 5);
+          if (AlgebraEngine.gcd(c1, Math.abs(c2)) !== 1) c2 = c2 > 0 ? c2 + 1 : c2 - 1;
+
+          const outer = `${a}xy`;
+          const in1 = this.formatTerm(c1, 'x', true);
+          const in2 = this.formatTerm(c2, 'y', false);
+          const factored = `${outer}(${in1}${in2})`;
+
+          const out1 = this.formatTerm(a * c1, 'x²y', true);
+          const out2 = this.formatTerm(a * c2, 'xy²', false);
+          const expanded = `${out1}${out2}`;
+
+          if (type === 'distribute') {
+            return {
+              type: 'distribute',
+              prompt: factored,
+              answer: expanded,
+              isQuadratic: false,
+              hintParts: {
+                outer,
+                term1: in1,
+                term2: in2.trim(),
+                prod1: out1,
+                prod2: out2.trim()
+              },
+              steps: [
+                `Multiply ${outer} by each term inside:`,
+                `• (${outer}) × (${in1}) = ${out1}`,
+                `• (${outer}) × (${in2.trim()}) = ${out2.trim()}`,
+                `Result: ${expanded}`
+              ]
+            };
+          } else {
+            return {
+              type: 'factor',
+              prompt: expanded,
+              answer: factored,
+              isQuadratic: false,
+              hintParts: {
+                outer,
+                term1: in1,
+                term2: in2.trim(),
+                prod1: out1,
+                prod2: out2.trim()
+              },
+              steps: [
+                `Identify the GCF of both terms: coefficient ${a}, plus shared variables x and y → ${outer}.`,
+                `Divide each term by ${outer}: (${in1}) and (${in2.trim()}).`,
+                `Factored form: ${factored}`
+              ]
+            };
+          }
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 5. MAIN APPLICATION CONTROLLER
+     * ============================================================================
+     */
+    const app = {
+      state: {
+        mode: 'distribute', // 'distribute' | 'factor' | 'rush'
+        difficulty: 1,      // 1 | 2 | 3
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        attempts: 0,
+        correctCount: 0,
+        goalCount: 10,
+        hearts: 3,
+        timeLeft: 60,
+        timerInterval: null,
+        currentProblem: null,
+        awaitingNext: false,
+        hintVisible: false
+      },
+
+      sfx: new SoundFX(),
+      particles: null,
+
+      init() {
+        this.particles = new ParticleSystem('particle-canvas');
+        this.selectDifficulty(1);
+
+        // Start ambient learning music automatically on the very first user gesture
+        const unlockAudio = () => {
+          if (this.sfx.musicEnabled && !this.sfx.isMusicPlaying) {
+            this.sfx.startMusic();
+          }
+          document.removeEventListener('pointerdown', unlockAudio);
+          document.removeEventListener('keydown', unlockAudio);
+        };
+        document.addEventListener('pointerdown', unlockAudio);
+        document.addEventListener('keydown', unlockAudio);
+
+        // Allow pressing Enter when awaiting next problem
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && this.state.awaitingNext) {
+            e.preventDefault();
+            this.nextProblem();
+          }
+        });
+      },
+
+      toggleMusic() {
+        this.sfx.musicEnabled = !this.sfx.musicEnabled;
+        const btn = document.getElementById('btn-music');
+        const iconOn = document.getElementById('icon-music-on');
+        const iconOff = document.getElementById('icon-music-off');
+
+        if (this.sfx.musicEnabled) {
+          this.sfx.startMusic();
+          btn.classList.remove('border-slate-700', 'text-slate-400');
+          btn.classList.add('border-purple-500/40', 'text-purple-300');
+          iconOn.classList.remove('hidden');
+          iconOff.classList.add('hidden');
+        } else {
+          this.sfx.stopMusic();
+          btn.classList.add('border-slate-700', 'text-slate-400');
+          btn.classList.remove('border-purple-500/40', 'text-purple-300');
+          iconOn.classList.add('hidden');
+          iconOff.classList.remove('hidden');
+        }
+        this.sfx.playClick();
+      },
+
+      toggleSound() {
+        this.sfx.enabled = !this.sfx.enabled;
+        document.getElementById('icon-sound-on').classList.toggle('hidden', !this.sfx.enabled);
+        document.getElementById('icon-sound-off').classList.toggle('hidden', this.sfx.enabled);
+        if (this.sfx.enabled) this.sfx.playClick();
+      },
+
+      selectDifficulty(lvl) {
+        this.sfx.playClick();
+        this.state.difficulty = lvl;
+        const descriptions = {
+          1: 'Positive integers & single variables',
+          2: 'Negative numbers & variable GCFs',
+          3: 'Multi-variables & quadratic trinomials'
+        };
+        document.getElementById('difficulty-desc-badge').textContent = descriptions[lvl];
+
+        [1, 2, 3].forEach(i => {
+          const btn = document.getElementById(`diff-btn-${i}`);
+          if (i === lvl) {
+            btn.classList.remove('border-slate-800', 'bg-slate-800/40');
+            btn.classList.add('border-cyan-400', 'bg-cyan-500/10');
+          } else {
+            btn.classList.add('border-slate-800', 'bg-slate-800/40');
+            btn.classList.remove('border-cyan-400', 'bg-cyan-500/10');
+          }
+        });
+      },
+
+      startGame(mode) {
+        try { this.sfx.playClick(); } catch (e) {}
+        this.clearTimer();
+
+        this.state.mode = mode;
+        this.state.score = 0;
+        this.state.streak = 0;
+        this.state.bestStreak = 0;
+        this.state.attempts = 0;
+        this.state.correctCount = 0;
+        this.state.hearts = 3;
+        this.state.timeLeft = 60;
+        this.state.awaitingNext = false;
+
+        // Switch UI screens
+        document.getElementById('screen-menu').classList.add('hidden');
+        document.getElementById('screen-summary').classList.add('hidden');
+        document.getElementById('screen-game').classList.remove('hidden');
+        document.getElementById('hud-stats').classList.remove('hidden');
+        document.getElementById('btn-menu').classList.remove('hidden');
+
+        // Configure mode badges
+        const modeLabels = {
+          distribute: { text: 'Distribution Lab', classes: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30' },
+          factor: { text: 'Factor Foundry', classes: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
+          rush: { text: 'Arcade Rush', classes: 'bg-amber-500/20 text-amber-300 border-amber-500/30' }
+        };
+        const badge = document.getElementById('badge-mode');
+        badge.textContent = modeLabels[mode].text;
+        badge.className = `px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border ${modeLabels[mode].classes}`;
+
+        const levelNames = { 1: 'Level 1: Apprentice', 2: 'Level 2: Explorer', 3: 'Level 3: Master' };
+        document.getElementById('badge-level').textContent = levelNames[this.state.difficulty];
+
+        // Setup Arcade Rush HUD
+        const rushHud = document.getElementById('hud-rush-container');
+        if (rushHud) {
+          if (mode === 'rush') {
+            rushHud.classList.remove('hidden');
+            rushHud.classList.add('flex');
+            this.updateHeartsUI();
+            this.startRushTimer();
+          } else {
+            rushHud.classList.add('hidden');
+            rushHud.classList.remove('flex');
+          }
+        }
+
+        this.updateHUD();
+        this.nextProblem();
+      },
+
+      startRushTimer() {
+        const timerEl = document.getElementById('hud-timer');
+        if (timerEl) timerEl.textContent = `${this.state.timeLeft}s`;
+        this.state.timerInterval = setInterval(() => {
+          this.state.timeLeft--;
+          const el = document.getElementById('hud-timer');
+          if (el) {
+            el.textContent = `${this.state.timeLeft}s`;
+            if (this.state.timeLeft <= 10) {
+              el.classList.add('text-rose-500', 'animate-pulse');
+            }
+          }
+          if (this.state.timeLeft <= 0) {
+            this.endSession("Time's Up!");
+          }
+        }, 1000);
+      },
+
+      clearTimer() {
+        if (this.state.timerInterval) {
+          clearInterval(this.state.timerInterval);
+          this.state.timerInterval = null;
+        }
+        const timerEl = document.getElementById('hud-timer');
+        if (timerEl) timerEl.classList.remove('text-rose-500', 'animate-pulse');
+      },
+
+      updateHeartsUI() {
+        const heartsEl = document.getElementById('hud-hearts');
+        if (!heartsEl) return;
+        const heartsStr = '❤️'.repeat(Math.max(0, this.state.hearts)) + '🖤'.repeat(Math.max(0, 3 - this.state.hearts));
+        heartsEl.textContent = heartsStr;
+      },
+
+      startRushTimer() {
+        document.getElementById('hud-timer').textContent = `${this.state.timeLeft}s`;
+        this.state.timerInterval = setInterval(() => {
+          this.state.timeLeft--;
+          document.getElementById('hud-timer').textContent = `${this.state.timeLeft}s`;
+          if (this.state.timeLeft <= 10) {
+            document.getElementById('hud-timer').classList.add('text-rose-500', 'animate-pulse');
+          }
+          if (this.state.timeLeft <= 0) {
+            this.endSession("Time's Up!");
+          }
+        }, 1000);
+      },
+
+      clearTimer() {
+        if (this.state.timerInterval) {
+          clearInterval(this.state.timerInterval);
+          this.state.timerInterval = null;
+        }
+        document.getElementById('hud-timer').classList.remove('text-rose-500', 'animate-pulse');
+      },
+
+      updateHeartsUI() {
+        const heartsStr = '❤️'.repeat(Math.max(0, this.state.hearts)) + '🖤'.repeat(Math.max(0, 3 - this.state.hearts));
+        document.getElementById('hud-hearts').textContent = heartsStr;
+      },
+
+      returnToMenu() {
+        this.sfx.playClick();
+        this.clearTimer();
+        document.getElementById('screen-game').classList.add('hidden');
+        document.getElementById('screen-summary').classList.add('hidden');
+        document.getElementById('hud-stats').classList.add('hidden');
+        document.getElementById('btn-menu').classList.add('hidden');
+        document.getElementById('screen-menu').classList.remove('hidden');
+      },
+
+      restartCurrentMode() {
+        this.startGame(this.state.mode);
+      },
+
+      nextProblem() {
+        // Check completion condition for standard modes
+        if (this.state.mode !== 'rush' && this.state.correctCount >= this.state.goalCount) {
+          this.endSession('Mastery Rank Achieved!');
+          return;
+        }
+
+        this.state.awaitingNext = false;
+        this.state.hintVisible = false;
+
+        const prob = ProblemGenerator.generate(this.state.mode, this.state.difficulty);
+        this.state.currentProblem = prob;
+
+        // Reset UI elements
+        const input = document.getElementById('answer-input');
+        input.value = '';
+        input.disabled = false;
+        input.classList.remove('border-emerald-400', 'border-rose-500', 'border-amber-400');
+        input.classList.add('border-slate-700');
+
+        document.getElementById('btn-submit').disabled = false;
+        document.getElementById('btn-submit').classList.remove('opacity-50');
+        document.getElementById('feedback-box').classList.add('hidden');
+        document.getElementById('hint-box').classList.add('hidden');
+        document.getElementById('btn-hint-text').textContent = prob.type === 'distribute' ? 'Area Model Hint' : 'GCF Breakdown Hint';
+
+        // Update prompt text & styling
+        const instructionEl = document.getElementById('task-instruction');
+        if (prob.type === 'distribute') {
+          instructionEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Expand the brackets (Distribute):`;
+          instructionEl.className = 'text-sm sm:text-base font-semibold text-cyan-300 flex items-center gap-2';
+          input.placeholder = 'e.g. 3x + 12';
+        } else {
+          instructionEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> Factor completely:`;
+          instructionEl.className = 'text-sm sm:text-base font-semibold text-purple-300 flex items-center gap-2';
+          input.placeholder = prob.isQuadratic ? 'e.g. (x + 3)(x + 4)' : 'e.g. 3(x + 4)';
+        }
+
+        document.getElementById('problem-expression').textContent = prob.prompt;
+        this.buildHintContent(prob);
+
+        setTimeout(() => input.focus(), 50);
+      },
+
+      buildHintContent(prob) {
+        const container = document.getElementById('hint-content');
+        const h = prob.hintParts;
+
+        if (h.isQuad) {
+          container.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800 font-math text-xs space-y-1">
+                <div class="text-slate-400">Target Sum (b): <span class="text-cyan-300 font-bold">${h.b}</span></div>
+                <div class="text-slate-400">Target Product (c): <span class="text-purple-300 font-bold">${h.c}</span></div>
+                <div class="text-amber-300 pt-1">Think: Which two integers multiply to ${h.c} and add to ${h.b}?</div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 font-math text-center text-xs">
+                <div class="bg-slate-900 p-2 rounded border border-slate-700"><span class="text-slate-400">x · x =</span> <span class="text-white font-bold">x²</span></div>
+                <div class="bg-slate-900 p-2 rounded border border-slate-700"><span class="text-slate-400">x · ? =</span> <span class="text-cyan-300">?x</span></div>
+                <div class="bg-slate-900 p-2 rounded border border-slate-700"><span class="text-slate-400">? · x =</span> <span class="text-cyan-300">?x</span></div>
+                <div class="bg-slate-900 p-2 rounded border border-slate-700"><span class="text-slate-400">? · ? =</span> <span class="text-purple-300 font-bold">${h.c}</span></div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Visual Area Model Box for Monomial * Binomial
+        if (prob.type === 'distribute') {
+          container.innerHTML = `
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="grid grid-cols-[auto_1fr_1fr] gap-1.5 font-math text-center text-xs sm:text-sm w-full max-w-md">
+                <div></div>
+                <div class="bg-slate-900/90 px-3 py-1.5 rounded-lg text-cyan-300 font-bold border border-slate-700">${h.term1}</div>
+                <div class="bg-slate-900/90 px-3 py-1.5 rounded-lg text-cyan-300 font-bold border border-slate-700">${h.term2}</div>
+                
+                <div class="bg-slate-900/90 px-3 py-3 rounded-lg text-purple-300 font-bold border border-slate-700 flex items-center justify-center">${h.outer}</div>
+                <div class="bg-amber-500/10 px-3 py-3 rounded-lg text-amber-200 border border-amber-500/30">${h.outer} × (${h.term1})</div>
+                <div class="bg-amber-500/10 px-3 py-3 rounded-lg text-amber-200 border border-amber-500/30">${h.outer} × (${h.term2})</div>
+              </div>
+              <p class="text-xs text-slate-300">Multiply the outside term <strong class="text-purple-300 font-math">${h.outer}</strong> by each column header, then add the boxes together!</p>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="grid grid-cols-[auto_1fr_1fr] gap-1.5 font-math text-center text-xs sm:text-sm w-full max-w-md">
+                <div></div>
+                <div class="bg-slate-900/90 px-3 py-1.5 rounded-lg text-slate-400 border border-slate-700">?</div>
+                <div class="bg-slate-900/90 px-3 py-1.5 rounded-lg text-slate-400 border border-slate-700">?</div>
+                
+                <div class="bg-purple-500/20 px-3 py-3 rounded-lg text-purple-300 font-bold border border-purple-500/40 flex items-center justify-center">GCF: ${h.outer}</div>
+                <div class="bg-slate-950/80 px-3 py-3 rounded-lg text-white font-bold border border-slate-800">${h.prod1}</div>
+                <div class="bg-slate-950/80 px-3 py-3 rounded-lg text-white font-bold border border-slate-800">${h.prod2}</div>
+              </div>
+              <p class="text-xs text-slate-300">The Greatest Common Factor is <strong class="text-purple-300 font-math">${h.outer}</strong>. Divide each box inside by <strong class="text-purple-300 font-math">${h.outer}</strong> to find the terms inside the brackets!</p>
+            </div>
+          `;
+        }
+      },
+
+      toggleHint() {
+        this.sfx.playClick();
+        this.state.hintVisible = !this.state.hintVisible;
+        document.getElementById('hint-box').classList.toggle('hidden', !this.state.hintVisible);
+      },
+
+      insertSymbol(sym) {
+        this.sfx.playClick();
+        const input = document.getElementById('answer-input');
+        if (input.disabled) return;
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        const val = input.value;
+        input.value = val.substring(0, start) + sym + val.substring(end);
+        input.focus();
+        const newPos = start + sym.length;
+        input.setSelectionRange(newPos, newPos);
+      },
+
+      backspaceSymbol() {
+        this.sfx.playClick();
+        const input = document.getElementById('answer-input');
+        if (input.disabled) return;
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        const val = input.value;
+
+        if (start !== end) {
+          input.value = val.substring(0, start) + val.substring(end);
+          input.focus();
+          input.setSelectionRange(start, start);
+        } else if (start > 0) {
+          input.value = val.substring(0, start - 1) + val.substring(end);
+          input.focus();
+          input.setSelectionRange(start - 1, start - 1);
+        } else {
+          input.focus();
+        }
+      },
+
+      clearInput() {
+        this.sfx.playClick();
+        const input = document.getElementById('answer-input');
+        if (input.disabled) return;
+        input.value = '';
+        input.focus();
+      },
+
+      handleSubmit(e) {
+        e.preventDefault();
+        if (this.state.awaitingNext) {
+          this.nextProblem();
+          return;
+        }
+
+        const input = document.getElementById('answer-input');
+        const userVal = input.value;
+        const result = AlgebraEngine.validate(userVal, this.state.currentProblem);
+
+        if (result.status === 'invalid') {
+          this.triggerShake();
+          this.showFeedback('partial', 'Check Formatting', result.feedback, false);
+          return;
+        }
+
+        if (result.status === 'partial') {
+          // Give student a chance to fix incomplete factoring without losing streak!
+          this.sfx.playPartial();
+          this.triggerShake();
+          input.classList.remove('border-slate-700', 'border-rose-500');
+          input.classList.add('border-amber-400');
+          this.showFeedback('partial', 'Almost There — Keep Going!', result.feedback, false);
+          input.focus();
+          return;
+        }
+
+        this.state.attempts++;
+
+        if (result.status === 'correct') {
+          this.state.correctCount++;
+          this.state.streak++;
+          if (this.state.streak > this.state.bestStreak) {
+            this.state.bestStreak = this.state.streak;
+          }
+
+          const multiplier = Math.min(4, 1 + Math.floor(this.state.streak / 3));
+          const pointsEarned = 100 * this.state.difficulty * multiplier;
+          this.state.score += pointsEarned;
+
+          this.sfx.playCorrect(this.state.streak);
+          const rect = input.getBoundingClientRect();
+          this.particles.burst(rect.left + rect.width / 2, rect.top);
+
+          input.disabled = true;
+          input.classList.remove('border-slate-700', 'border-amber-400', 'border-rose-500');
+          input.classList.add('border-emerald-400');
+          document.getElementById('btn-submit').disabled = true;
+          document.getElementById('btn-submit').classList.add('opacity-50');
+
+          this.state.awaitingNext = true;
+          this.updateHUD();
+          this.showFeedback(
+            'correct',
+            `Awesome! +${pointsEarned} pts`,
+            result.feedback,
+            true
+          );
+        } else {
+          // Wrong answer
+          this.state.streak = 0;
+          this.sfx.playWrong();
+          this.triggerShake();
+
+          input.disabled = true;
+          input.classList.remove('border-slate-700', 'border-amber-400');
+          input.classList.add('border-rose-500');
+          document.getElementById('btn-submit').disabled = true;
+          document.getElementById('btn-submit').classList.add('opacity-50');
+
+          if (this.state.mode === 'rush') {
+            this.state.hearts--;
+            this.updateHeartsUI();
+            if (this.state.hearts <= 0) {
+              this.updateHUD();
+              setTimeout(() => this.endSession('Out of Hearts!'), 1400);
+              return;
+            }
+          }
+
+          this.state.awaitingNext = true;
+          this.updateHUD();
+          this.showFeedback(
+            'wrong',
+            `Not Quite — Correct Answer: ${this.state.currentProblem.answer}`,
+            'Review the step-by-step breakdown below before moving on:',
+            true,
+            this.state.currentProblem.steps
+          );
+        }
+      },
+
+      triggerShake() {
+        const card = document.getElementById('problem-card');
+        card.classList.remove('animate-shake');
+        void card.offsetWidth; // trigger reflow
+        card.classList.add('animate-shake');
+      },
+
+      showFeedback(type, title, message, showNextBtn, steps = null) {
+        const box = document.getElementById('feedback-box');
+        const icon = document.getElementById('feedback-icon');
+        const titleEl = document.getElementById('feedback-title');
+        const msgEl = document.getElementById('feedback-message');
+        const stepsEl = document.getElementById('worked-solution');
+        const nextBtn = document.getElementById('btn-next');
+
+        box.classList.remove('hidden', 'bg-emerald-950/50', 'border-emerald-500/40', 'bg-rose-950/50', 'border-rose-500/40', 'bg-amber-950/50', 'border-amber-500/40');
+
+        if (type === 'correct') {
+          box.classList.add('bg-emerald-950/50', 'border-emerald-500/40');
+          icon.className = 'w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0';
+          icon.textContent = '🎉';
+          titleEl.className = 'font-display font-bold text-lg mb-1 text-emerald-300';
+        } else if (type === 'partial') {
+          box.classList.add('bg-amber-950/50', 'border-amber-500/40');
+          icon.className = 'w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0';
+          icon.textContent = '⚡';
+          titleEl.className = 'font-display font-bold text-lg mb-1 text-amber-300';
+        } else {
+          box.classList.add('bg-rose-950/50', 'border-rose-500/40');
+          icon.className = 'w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl shrink-0';
+          icon.textContent = '🔍';
+          titleEl.className = 'font-display font-bold text-lg mb-1 text-rose-300';
+        }
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+
+        if (steps && steps.length > 0) {
+          stepsEl.innerHTML = steps.map(s => `<div>${s}</div>`).join('');
+          stepsEl.classList.remove('hidden');
+        } else {
+          stepsEl.classList.add('hidden');
+        }
+
+        if (showNextBtn) {
+          nextBtn.classList.remove('hidden');
+          setTimeout(() => nextBtn.focus(), 60);
+        } else {
+          nextBtn.classList.add('hidden');
+        }
+      },
+
+      updateHUD() {
+        document.getElementById('hud-score').textContent = this.state.score;
+        document.getElementById('hud-streak').textContent = this.state.streak;
+        const mult = Math.min(4, 1 + Math.floor(this.state.streak / 3));
+        document.getElementById('hud-multiplier').textContent = `${mult}x`;
+
+        const acc = this.state.attempts === 0
+          ? 100
+          : Math.round((this.state.correctCount / this.state.attempts) * 100);
+        document.getElementById('hud-accuracy').textContent = `${acc}%`;
+
+        if (this.state.mode === 'rush') {
+          document.getElementById('mastery-bar').style.width = `${Math.min(100, this.state.correctCount * 10)}%`;
+          document.getElementById('mastery-text').textContent = `${this.state.correctCount} solved`;
+        } else {
+          const pct = Math.min(100, (this.state.correctCount / this.state.goalCount) * 100);
+          document.getElementById('mastery-bar').style.width = `${pct}%`;
+          document.getElementById('mastery-text').textContent = `${this.state.correctCount}/${this.state.goalCount}`;
+        }
+      },
+
+      endSession(titleText) {
+        this.clearTimer();
+        this.sfx.playCorrect(5);
+
+        document.getElementById('screen-game').classList.add('hidden');
+        document.getElementById('screen-summary').classList.remove('hidden');
+
+        document.getElementById('summary-title').textContent = titleText;
+        document.getElementById('sum-score').textContent = this.state.score;
+        document.getElementById('sum-streak').textContent = this.state.bestStreak;
+        const acc = this.state.attempts === 0
+          ? 100
+          : Math.round((this.state.correctCount / this.state.attempts) * 100);
+        document.getElementById('sum-accuracy').textContent = `${acc}%`;
+
+        this.particles.burst(window.innerWidth / 2, window.innerHeight / 3);
+      }
+    };
+
+    window.onload = () => app.init();
+  </script>
+</body>
+</html>

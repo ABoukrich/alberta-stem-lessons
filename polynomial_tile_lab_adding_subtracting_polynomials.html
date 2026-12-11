@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polynomial Tile Lab — Grade 8/9 Algebra Tiles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090d16;
+      --bg-panel: #111827;
+      --accent-cyan: #22d3ee;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: #f8fafc;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.1) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Fredoka', sans-serif; }
+    .font-math { font-family: 'JetBrains Mono', monospace; }
+
+    /* Neon Glow Utilities */
+    .glow-cyan { box-shadow: 0 0 20px rgba(34, 211, 238, 0.25), inset 0 0 12px rgba(34, 211, 238, 0.1); }
+    .glow-purple { box-shadow: 0 0 20px rgba(168, 85, 247, 0.25), inset 0 0 12px rgba(168, 85, 247, 0.1); }
+    .glow-amber { box-shadow: 0 0 22px rgba(245, 158, 11, 0.3), inset 0 0 10px rgba(245, 158, 11, 0.12); }
+
+    /* Tactile Arcade Buttons */
+    .btn-arcade {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      user-select: none;
+    }
+    .btn-arcade:active {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    /* Proportional Algebra Tiles */
+    .algebra-tile {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.55rem;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+    .algebra-tile:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    /* +x^2: Large Blue Square */
+    .tile-pos-x2 {
+      width: 62px;
+      height: 62px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: 2px solid #60a5fa;
+      color: #eff6ff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      font-size: 0.85rem;
+    }
+    /* -x^2: Large Red Square */
+    .tile-neg-x2 {
+      width: 62px;
+      height: 62px;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border: 2px dashed #fca5a5;
+      color: #fef2f2;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+      font-size: 0.85rem;
+    }
+
+    /* +x: Green Rectangle */
+    .tile-pos-x {
+      width: 28px;
+      height: 62px;
+      background: linear-gradient(180deg, #10b981, #047857);
+      border: 2px solid #6ee7b7;
+      color: #ecfdf5;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.32);
+      font-size: 0.78rem;
+    }
+    /* -x: Red Rectangle */
+    .tile-neg-x {
+      width: 28px;
+      height: 62px;
+      background: linear-gradient(180deg, #e11d48, #9f1239);
+      border: 2px dashed #fda4af;
+      color: #fff1f2;
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.32);
+      font-size: 0.78rem;
+    }
+
+    /* +1: Small Yellow/Amber Square */
+    .tile-pos-1 {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border: 2px solid #fde68a;
+      color: #fffbeb;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.32);
+      font-size: 0.75rem;
+    }
+    /* -1: Small Red Square */
+    .tile-neg-1 {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border: 2px dashed #fecaca;
+      color: #fef2f2;
+      box-shadow: 0 3px 8px rgba(239, 68, 68, 0.32);
+      font-size: 0.75rem;
+    }
+
+    /* Zero Pair Highlight Pulse */
+    .zero-pair-ready {
+      ring: 2px;
+      box-shadow: 0 0 0 2px #fde047, 0 0 14px rgba(250, 204, 21, 0.65) !important;
+    }
+
+    /* Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.4s ease-in-out; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes flipTile {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(90deg) scale(1.15); }
+      100% { transform: rotateY(0deg) scale(1); }
+    }
+    .animate-flip { animation: flipTile 0.42s ease-in-out; }
+
+    @keyframes zapOut {
+      0% { transform: scale(1); opacity: 1; filter: brightness(1.8); }
+      50% { transform: scale(1.25); opacity: 0.8; filter: brightness(2.5); }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    .animate-zap { animation: zapOut 0.32s ease-in forwards; }
+
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Particle Effects Overlay -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ==================== TOP HUD HEADER ==================== -->
+  <header class="w-full border-b border-slate-800/80 bg-slate-900/75 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button onclick="app.returnToMenu()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-emerald-400 to-amber-400 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-cyan-300 via-emerald-200 to-amber-300 bg-clip-text text-transparent">
+            POLYNOMIAL TILE LAB
+          </h1>
+          <p class="text-[11px] text-slate-400 font-medium tracking-wider uppercase hidden sm:block">Visual Algebra Tiles • Grade 8/9</p>
+        </div>
+      </button>
+
+      <!-- Live HUD Stats (Visible during gameplay) -->
+      <div id="hud-stats" class="hidden flex items-center gap-2 sm:gap-3">
+        <div class="bg-slate-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-2">
+          <span class="text-xs text-slate-400 uppercase font-semibold">Score</span>
+          <span id="hud-score" class="font-math font-bold text-cyan-400 text-base sm:text-lg">0</span>
+        </div>
+
+        <div class="bg-slate-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+          <span class="text-amber-400 text-base">🔥</span>
+          <span id="hud-streak" class="font-math font-bold text-amber-300 text-base sm:text-lg">0</span>
+          <span id="hud-multiplier" class="text-[11px] font-bold bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded-md ml-0.5">1x</span>
+        </div>
+
+        <div id="hud-rush-container" class="hidden items-center gap-2 sm:gap-3">
+          <div class="bg-slate-800/90 border border-slate-700/80 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+            <span class="text-xs text-slate-400 uppercase font-semibold">Time</span>
+            <span id="hud-timer" class="font-math font-bold text-rose-400 text-base sm:text-lg">75s</span>
+          </div>
+          <div id="hud-hearts" class="bg-slate-800/90 border border-slate-700/80 px-2.5 py-1.5 rounded-xl text-sm tracking-tighter">
+            ❤️❤️❤️
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Controls: Music, SFX & Mode Menu -->
+      <div class="flex items-center gap-2">
+        <button id="btn-music" onclick="app.toggleMusic()" title="Toggle Learning Music" class="px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-purple-500/40 text-purple-300 transition-colors flex items-center gap-1.5 text-xs font-bold">
+          <svg id="icon-music-on" class="w-4 h-4 text-purple-400 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+          </svg>
+          <svg id="icon-music-off" class="w-4 h-4 text-slate-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+          </svg>
+          <span class="hidden sm:inline">Music</span>
+        </button>
+
+        <button id="btn-sound" onclick="app.toggleSound()" title="Toggle Sound Effects" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-colors">
+          <svg id="icon-sound-on" class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <svg id="icon-sound-off" class="w-5 h-5 text-slate-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+        </button>
+
+        <button id="btn-menu" onclick="app.returnToMenu()" class="hidden px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition-colors">
+          Modes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-grow flex items-center justify-center px-4 py-6">
+
+    <!-- ==================== 1. START / MODE SELECTION SCREEN ==================== -->
+    <section id="screen-menu" class="w-full max-w-4xl animate-pop">
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold tracking-wide uppercase mb-3">
+          <span>🧩</span> Hands-On Algebra Tiles Workspace
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-3 tracking-tight">
+          Add &amp; Subtract Polynomials
+        </h2>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+          Model polynomials with proportional <span class="text-blue-400 font-semibold">x²</span>, <span class="text-emerald-400 font-semibold">x</span>, and <span class="text-amber-400 font-semibold">1</span> tiles! Flip signs to distribute subtraction and zap <span class="text-yellow-300 font-semibold">Zero Pairs</span> to simplify.
+        </p>
+      </div>
+
+      <!-- Visual Legend Preview Card -->
+      <div class="bg-slate-900/75 border border-slate-800 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-center gap-4 sm:gap-7">
+        <div class="flex items-center gap-2.5">
+          <div class="tile-pos-x2 !w-10 !h-10 !text-xs pointer-events-none">+x²</div>
+          <div class="tile-neg-x2 !w-10 !h-10 !text-xs pointer-events-none">-x²</div>
+          <span class="text-xs text-slate-400 font-medium">x² Squares</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="tile-pos-x !w-5 !h-10 !text-[10px] pointer-events-none">+x</div>
+          <div class="tile-neg-x !w-5 !h-10 !text-[10px] pointer-events-none">-x</div>
+          <span class="text-xs text-slate-400 font-medium">x Bars</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="tile-pos-1 !w-7 !h-7 !text-[10px] pointer-events-none">+1</div>
+          <div class="tile-neg-1 !w-7 !h-7 !text-[10px] pointer-events-none">-1</div>
+          <span class="text-xs text-slate-400 font-medium">Unit Tiles</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Select Difficulty Rank -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 mb-6 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-display text-lg font-semibold text-slate-200 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 text-xs flex items-center justify-center font-bold">1</span>
+            Select Difficulty Level
+          </h3>
+          <span id="difficulty-desc-badge" class="text-xs font-medium text-cyan-400 bg-cyan-950/60 border border-cyan-800/50 px-2.5 py-1 rounded-lg">
+            Linear binomials (x and 1 tiles only)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button onclick="app.selectDifficulty(1)" id="diff-btn-1" class="diff-btn text-left p-4 rounded-xl border-2 border-cyan-400 bg-cyan-500/10 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Apprentice</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Linear</span>
+            </div>
+            <p class="text-xs text-slate-300 mb-2">Focus on x-bars and unit tiles.</p>
+            <div class="font-math text-xs text-cyan-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              (3x + 2) + (2x - 5)
+            </div>
+          </button>
+
+          <button onclick="app.selectDifficulty(2)" id="diff-btn-2" class="diff-btn text-left p-4 rounded-xl border-2 border-slate-800 bg-slate-800/40 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Journeyman</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Quadratics</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">Full x², x, and 1 trinomials.</p>
+            <div class="font-math text-xs text-purple-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              (2x² - 3x + 4) - (x² + 2x - 1)
+            </div>
+          </button>
+
+          <button onclick="app.selectDifficulty(3)" id="diff-btn-3" class="diff-btn text-left p-4 rounded-xl border-2 border-slate-800 bg-slate-800/40 hover:border-slate-700 transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-display font-bold text-base text-white">Master</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">Challenge</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-2">Negative leads, missing terms &amp; zero sums.</p>
+            <div class="font-math text-xs text-amber-300 bg-slate-950/60 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              (-2x² + 5) - (-2x² + 3x - 4)
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Select Game Mode -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+        <h3 class="font-display text-lg font-semibold text-slate-200 flex items-center gap-2 mb-4">
+          <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center font-bold">2</span>
+          Choose Game Mode
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Mode 1: Adding Polynomials -->
+          <button onclick="app.startGame('add')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-emerald-500/30 hover:border-emerald-400 glow-cyan flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-110 transition-transform font-math text-2xl font-bold">
+                +
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-emerald-300 transition-colors">Adding Polynomials</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Combine two polynomials on the tile mat and cancel opposite Zero Pairs.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-emerald-400">
+              <span>COMBINE LIKE TERMS</span>
+              <span>PLAY →</span>
+            </div>
+          </button>
+
+          <!-- Mode 2: Subtracting Polynomials -->
+          <button onclick="app.startGame('subtract')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-purple-500/30 hover:border-purple-400 glow-purple flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform font-math text-2xl font-bold">
+                −
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-purple-300 transition-colors">Subtracting Polynomials</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                Use the <strong class="text-purple-300">Flip Signs</strong> tool to distribute the negative across the second polynomial!
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-purple-400">
+              <span>DISTRIBUTE &amp; FLIP</span>
+              <span>PLAY →</span>
+            </div>
+          </button>
+
+          <!-- Mode 3: Arcade Tile Rush -->
+          <button onclick="app.startGame('rush')" class="btn-arcade group text-left p-5 rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-900 border border-amber-500/30 hover:border-amber-400 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-4 group-hover:scale-110 transition-transform text-2xl">
+                ⚡
+              </div>
+              <h4 class="font-display text-xl font-bold text-white mb-1 group-hover:text-amber-300 transition-colors">Arcade Tile Rush</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                75-second mixed addition &amp; subtraction speed challenge with 3 hearts and streak multipliers!
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-bold text-amber-400">
+              <span>75s + 3 HEARTS</span>
+              <span>RUSH →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE GAMEPLAY ARENA ==================== -->
+    <section id="screen-game" class="hidden w-full max-w-5xl animate-pop">
+      
+      <!-- Top Progress & Accuracy Bar -->
+      <div class="mb-4 bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="badge-mode" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            Adding Polynomials
+          </span>
+          <span id="badge-level" class="text-xs font-semibold text-slate-400">
+            Apprentice
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 flex-grow max-w-xs">
+          <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-700/70">
+            <div id="mastery-bar" class="h-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <span id="mastery-text" class="text-xs font-math font-bold text-slate-300 whitespace-nowrap">0/8</span>
+        </div>
+
+        <div class="text-xs text-slate-400 font-medium">
+          Accuracy: <span id="hud-accuracy" class="font-math font-bold text-emerald-400">100%</span>
+        </div>
+      </div>
+
+      <!-- Problem Display Banner -->
+      <div id="problem-card" class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <p id="task-instruction" class="text-sm sm:text-base font-semibold text-cyan-300 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+            Simplify the polynomial expression:
+          </p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="app.autoPlaceTiles()" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold flex items-center gap-1.5 transition-colors">
+              <span>✨</span> Auto-Place Given Tiles
+            </button>
+            <button type="button" onclick="app.clearWorkspaceTiles()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold transition-colors">
+              Reset Mat
+            </button>
+          </div>
+        </div>
+
+        <!-- Expression Prompt Box -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl py-4 px-4 text-center shadow-inner">
+          <div id="problem-expression" class="font-math text-2xl sm:text-4xl font-bold text-white tracking-wide select-all">
+            (2x² + 3x - 1) + (x² - 2x + 4)
+          </div>
+        </div>
+
+        <!-- ==================== INTERACTIVE ALGEBRA TILE WORKSPACE ==================== -->
+        <div class="mt-5 space-y-4">
+          
+          <!-- Tile Bank / Spawner Tray -->
+          <div class="bg-slate-950/70 border border-slate-800/90 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Add Tile to Mat:</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+              <button type="button" onclick="app.addTileToMat('x2', 1)" class="btn-arcade px-3 py-1.5 rounded-xl bg-blue-600/25 hover:bg-blue-600/40 border border-blue-400/50 font-math font-bold text-blue-200 text-xs sm:text-sm">+x²</button>
+              <button type="button" onclick="app.addTileToMat('x2', -1)" class="btn-arcade px-3 py-1.5 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 border border-rose-400/50 font-math font-bold text-rose-200 text-xs sm:text-sm">-x²</button>
+              <div class="h-5 w-px bg-slate-800"></div>
+              <button type="button" onclick="app.addTileToMat('x', 1)" class="btn-arcade px-3 py-1.5 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/50 font-math font-bold text-emerald-200 text-xs sm:text-sm">+x</button>
+              <button type="button" onclick="app.addTileToMat('x', -1)" class="btn-arcade px-3 py-1.5 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 border border-rose-400/50 font-math font-bold text-rose-200 text-xs sm:text-sm">-x</button>
+              <div class="h-5 w-px bg-slate-800"></div>
+              <button type="button" onclick="app.addTileToMat('1', 1)" class="btn-arcade px-3 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 font-math font-bold text-amber-200 text-xs sm:text-sm">+1</button>
+              <button type="button" onclick="app.addTileToMat('1', -1)" class="btn-arcade px-3 py-1.5 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 border border-rose-400/50 font-math font-bold text-rose-200 text-xs sm:text-sm">-1</button>
+            </div>
+          </div>
+
+          <!-- Subtract Group Tray (Shown during Subtraction problems when Poly 2 hasn't been flipped yet!) -->
+          <div id="subtract-tray" class="hidden bg-purple-950/30 border-2 border-dashed border-purple-500/50 rounded-2xl p-4 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
+                  <span>➖</span> Polynomial 2 (To Be Subtracted)
+                </span>
+                <p class="text-xs text-slate-300 mt-0.5">Subtracting means adding the opposite! Flip every sign to move these tiles onto the Work Mat.</p>
+              </div>
+              <button type="button" onclick="app.flipSubtractTiles()" class="btn-arcade px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-400 hover:to-pink-400 text-white font-display font-bold text-xs sm:text-sm shadow-lg shadow-purple-500/30 flex items-center gap-2">
+                <span>🔄</span> Flip Signs (Distribute Negative)
+              </button>
+            </div>
+            <div id="subtract-tiles-container" class="flex flex-wrap items-center gap-2.5 min-h-[48px] bg-slate-950/60 rounded-xl p-3 border border-purple-500/20">
+              <!-- Subtract group tiles rendered here -->
+            </div>
+          </div>
+
+          <!-- Main Work Mat (Organized into Like-Term Columns: x², x, 1) -->
+          <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Work Mat (Like Terms Grouped)</span>
+                <span id="mat-live-readout" class="font-math text-xs bg-slate-800 text-cyan-300 px-2.5 py-0.5 rounded-md border border-slate-700">
+                  Mat Value: 0
+                </span>
+              </div>
+
+              <!-- Cancel Zero Pairs Action Button -->
+              <button type="button" id="btn-cancel-zeros" onclick="app.cancelZeroPairs()" class="hidden btn-arcade px-3.5 py-1.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-display font-bold text-xs shadow-lg shadow-yellow-500/25 flex items-center gap-1.5">
+                <span>⚡</span> Cancel Zero Pairs (<span id="zero-pair-count">0</span>)
+              </button>
+            </div>
+
+            <!-- 3-Column Grid for x², x, and 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <!-- Column 1: x^2 -->
+              <div class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 flex flex-col">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2.5">
+                  <span class="font-math text-xs font-bold text-blue-400">x² Terms</span>
+                  <span id="col-count-x2" class="font-math text-[11px] text-slate-400">0</span>
+                </div>
+                <div id="mat-col-x2" class="flex flex-wrap content-start gap-2 min-h-[82px]">
+                  <span class="text-xs text-slate-600 italic m-auto">Empty</span>
+                </div>
+              </div>
+
+              <!-- Column 2: x -->
+              <div class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 flex flex-col">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2.5">
+                  <span class="font-math text-xs font-bold text-emerald-400">x Terms</span>
+                  <span id="col-count-x" class="font-math text-[11px] text-slate-400">0</span>
+                </div>
+                <div id="mat-col-x" class="flex flex-wrap content-start gap-2 min-h-[82px]">
+                  <span class="text-xs text-slate-600 italic m-auto">Empty</span>
+                </div>
+              </div>
+
+              <!-- Column 3: Constants (1) -->
+              <div class="bg-slate-900/75 border border-slate-800/90 rounded-xl p-3 flex flex-col">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2.5">
+                  <span class="font-math text-xs font-bold text-amber-400">Constants (1s)</span>
+                  <span id="col-count-1" class="font-math text-[11px] text-slate-400">0</span>
+                </div>
+                <div id="mat-col-1" class="flex flex-wrap content-start gap-2 min-h-[82px]">
+                  <span class="text-xs text-slate-600 italic m-auto">Empty</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2 text-right">Tip: Click any tile on the mat to remove it, or click "Cancel Zero Pairs" to zap opposite pairs!</p>
+          </div>
+        </div>
+
+        <!-- ==================== FINAL ANSWER INPUT & KEYPAD ==================== -->
+        <form id="answer-form" onsubmit="app.handleSubmit(event)" class="mt-6 pt-5 border-t border-slate-800 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <label for="answer-input" class="text-sm font-bold text-slate-200">
+              Final Simplified Polynomial:
+            </label>
+            <button type="button" onclick="app.copyMatToInput()" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 underline text-left sm:text-right">
+              Use current Work Mat total ↑
+            </button>
+          </div>
+
+          <div class="relative">
+            <input 
+              type="text" 
+              id="answer-input" 
+              autocomplete="off" 
+              autocorrect="off" 
+              autocapitalize="off" 
+              spellcheck="false"
+              placeholder="e.g. 3x² + x + 3 (or 0 if all cancel)"
+              class="w-full font-math text-xl sm:text-2xl font-bold bg-slate-950 border-2 border-slate-700 focus:border-cyan-400 rounded-2xl px-5 py-3.5 text-white placeholder-slate-600 focus:outline-none transition-colors pr-12"
+            />
+            <button type="button" onclick="app.clearInput()" title="Clear Input" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 p-1.5 rounded-lg">
+              ✕
+            </button>
+          </div>
+
+          <!-- Full Clickable On-Screen Math Keypad (Numbers + Algebra Symbols) -->
+          <div class="space-y-2.5">
+            <!-- Row 1: Numbers 1-9, 0, Backspace, Clear -->
+            <div class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-2">
+              <button type="button" onclick="app.insertSymbol('1')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">1</button>
+              <button type="button" onclick="app.insertSymbol('2')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">2</button>
+              <button type="button" onclick="app.insertSymbol('3')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">3</button>
+              <button type="button" onclick="app.insertSymbol('4')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">4</button>
+              <button type="button" onclick="app.insertSymbol('5')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">5</button>
+              <button type="button" onclick="app.insertSymbol('6')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">6</button>
+              <button type="button" onclick="app.insertSymbol('7')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">7</button>
+              <button type="button" onclick="app.insertSymbol('8')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">8</button>
+              <button type="button" onclick="app.insertSymbol('9')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">9</button>
+              <button type="button" onclick="app.insertSymbol('0')" class="btn-arcade py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 font-math font-bold text-slate-100 text-sm sm:text-base">0</button>
+              <button type="button" onclick="app.backspaceSymbol()" title="Backspace" class="btn-arcade py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 font-math font-bold text-amber-300 text-sm sm:text-base">⌫</button>
+              <button type="button" onclick="app.clearInput()" title="Clear All" class="btn-arcade py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 font-math font-bold text-rose-300 text-sm sm:text-base">C</button>
+            </div>
+
+            <!-- Row 2: Algebra Symbols & Submit Button -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="app.insertSymbol('x²')" class="btn-arcade px-4 py-2.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 font-math font-bold text-blue-300 text-sm sm:text-base">x²</button>
+                <button type="button" onclick="app.insertSymbol('x')" class="btn-arcade px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 font-math font-bold text-emerald-300 text-sm sm:text-base">x</button>
+                <button type="button" onclick="app.insertSymbol(' + ')" class="btn-arcade px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-emerald-400 text-sm sm:text-base">+</button>
+                <button type="button" onclick="app.insertSymbol(' - ')" class="btn-arcade px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-math font-bold text-rose-400 text-sm sm:text-base">-</button>
+              </div>
+
+              <button type="submit" id="btn-submit" class="btn-arcade w-full sm:w-auto px-7 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-display font-bold text-base sm:text-lg shadow-lg shadow-emerald-500/25">
+                Check Answer ✓
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Feedback & Step-by-Step Worked Solution -->
+        <div id="feedback-box" class="hidden mt-6 rounded-2xl p-5 border animate-pop">
+          <div class="flex items-start gap-3.5">
+            <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 mt-0.5">
+              ✅
+            </div>
+            <div class="flex-grow">
+              <h4 id="feedback-title" class="font-display font-bold text-lg mb-1">Spot On!</h4>
+              <p id="feedback-message" class="text-sm text-slate-200 leading-relaxed"></p>
+              
+              <div id="worked-solution" class="hidden mt-3 pt-3 border-t border-slate-700/60 text-xs sm:text-sm space-y-1.5 font-math text-slate-300">
+              </div>
+
+              <div class="mt-4 flex justify-end">
+                <button type="button" id="btn-next" onclick="app.nextProblem()" class="btn-arcade px-6 py-2.5 rounded-xl bg-white text-slate-950 font-display font-bold text-sm hover:bg-slate-200 transition-colors">
+                  Next Problem →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SESSION SUMMARY SCREEN ==================== -->
+    <section id="screen-summary" class="hidden w-full max-w-xl animate-pop">
+      <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg shadow-amber-500/25 mb-4">
+          🏆
+        </div>
+        <h2 id="summary-title" class="font-display text-3xl font-bold text-white mb-2">Session Complete!</h2>
+        <p class="text-slate-400 text-sm mb-6">Awesome work with Algebra Tiles! Here is your lab summary:</p>
+
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Final Score</div>
+            <div id="sum-score" class="font-math text-2xl font-bold text-cyan-400">0</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Best Streak</div>
+            <div id="sum-streak" class="font-math text-2xl font-bold text-amber-400">0</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl">
+            <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Accuracy</div>
+            <div id="sum-accuracy" class="font-math text-2xl font-bold text-emerald-400">0%</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="app.restartCurrentMode()" class="btn-arcade flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-display font-bold text-base shadow-lg shadow-cyan-500/20">
+            Play Again ↻
+          </button>
+          <button onclick="app.returnToMenu()" class="btn-arcade flex-1 py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-display font-bold text-base">
+            Change Mode
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-900">
+    Mr. Boukrich Edition
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. PROCEDURAL WEB AUDIO SYNTHESIZER (Music, Tile Clicks, Flip, Zap, Splash)
+     * ============================================================================
+     */
+    class SoundFX {
+      constructor() {
+        this.enabled = true;
+        this.musicEnabled = true;
+        this.ctx = null;
+        this.noiseBuffer = null;
+
+        this.musicTimer = null;
+        this.musicGain = null;
+        this.isMusicPlaying = false;
+        this.stepIndex = 0;
+        this.chordIndex = 0;
+
+        this.padChords = [
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [164.81, 196.00, 246.94, 293.66], // Em7
+          [146.83, 174.61, 220.00, 261.63], // Dm7
+          [130.81, 164.81, 196.00, 246.94]  // Cmaj7
+        ];
+        this.melodyPool = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, null, 659.25, 587.33, null];
+      }
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) {
+              this.ctx = new AudioContext();
+              this.createNoiseBuffer();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          if (this.musicEnabled && !this.isMusicPlaying && this.ctx) {
+            this.startMusic();
+          }
+        } catch (e) {}
+      }
+
+      createNoiseBuffer() {
+        if (!this.ctx || this.noiseBuffer) return;
+        const sampleRate = this.ctx.sampleRate;
+        const length = Math.floor(sampleRate * 2.5);
+        const buffer = this.ctx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08 + white * 0.35;
+          b6 = white * 0.115926;
+        }
+        this.noiseBuffer = buffer;
+      }
+
+      startMusic() {
+        if (!this.musicEnabled) return;
+        try {
+          if (!this.ctx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) {
+              this.ctx = new AudioContext();
+              this.createNoiseBuffer();
+            }
+          }
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          if (this.isMusicPlaying) return;
+
+          this.isMusicPlaying = true;
+          if (!this.musicGain) {
+            this.musicGain = this.ctx.createGain();
+            this.musicGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+            this.musicGain.connect(this.ctx.destination);
+          }
+          this.musicGain.gain.cancelScheduledValues(this.ctx.currentTime);
+          this.musicGain.gain.setTargetAtTime(0.22, this.ctx.currentTime, 0.8);
+
+          const tick = () => {
+            if (!this.musicEnabled || !this.isMusicPlaying || !this.ctx) return;
+            const now = this.ctx.currentTime;
+            if (this.stepIndex % 4 === 0) {
+              const chord = this.padChords[this.chordIndex % this.padChords.length];
+              this.playPadChord(chord, now, 3.8);
+              this.chordIndex++;
+            }
+            const note = this.melodyPool[(this.stepIndex + this.chordIndex) % this.melodyPool.length];
+            if (note && (this.stepIndex % 2 === 0 || Math.random() > 0.45)) {
+              this.playMusicBell(note, now, 1.6);
+            }
+            this.stepIndex++;
+          };
+
+          tick();
+          this.musicTimer = setInterval(tick, 900);
+        } catch (e) {}
+      }
+
+      stopMusic() {
+        this.isMusicPlaying = false;
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+        try {
+          if (this.musicGain && this.ctx) {
+            this.musicGain.gain.cancelScheduledValues(this.ctx.currentTime);
+            this.musicGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
+          }
+        } catch (e) {}
+      }
+
+      playPadChord(freqs, startTime, duration) {
+        if (!this.ctx || !this.musicGain) return;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, startTime);
+        filter.frequency.linearRampToValueAtTime(760, startTime + duration * 0.5);
+        filter.connect(this.musicGain);
+
+        freqs.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, startTime);
+          osc.detune.setValueAtTime((idx - 1.5) * 4, startTime);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(0.05, startTime + 0.9);
+          gain.gain.setTargetAtTime(0.0001, startTime + duration - 0.9, 0.45);
+
+          osc.connect(gain);
+          gain.connect(filter);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.2);
+        });
+      }
+
+      playMusicBell(freq, startTime, duration) {
+        if (!this.ctx || !this.musicGain) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(0.06, startTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        osc.connect(gain);
+        gain.connect(this.musicGain);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.05);
+      }
+
+      playTone(freq, type, duration, delay = 0, gainVal = 0.12) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      playTilePop(sign = 1) {
+        this.playTone(sign > 0 ? 540 : 410, 'triangle', 0.08, 0, 0.09);
+      }
+
+      playFlip() {
+        this.playTone(330, 'sine', 0.12, 0, 0.12);
+        this.playTone(660, 'triangle', 0.18, 0.08, 0.14);
+      }
+
+      playZap() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(920, now);
+          osc.frequency.exponentialRampToValueAtTime(190, now + 0.22);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } catch (e) {}
+      }
+
+      playCorrect(streak = 1) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const base = Math.min(523.25 * Math.pow(1.04, Math.min(streak - 1, 6)), 783.99);
+          const notes = [base, base * 1.25, base * 1.5, base * 2];
+          notes.forEach((freq, i) => {
+            const delay = i * 0.065;
+            this.playTone(freq, 'triangle', 0.34, delay, 0.16);
+            this.playTone(freq * 2, 'sine', 0.25, delay + 0.02, 0.06);
+          });
+        } catch (e) {}
+      }
+
+      playWrong() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          this.createNoiseBuffer();
+          const now = this.ctx.currentTime;
+
+          // Low water thud
+          const impactOsc = this.ctx.createOscillator();
+          const impactGain = this.ctx.createGain();
+          impactOsc.type = 'sine';
+          impactOsc.frequency.setValueAtTime(155, now);
+          impactOsc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
+          impactGain.gain.setValueAtTime(0.3, now);
+          impactGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          impactOsc.connect(impactGain);
+          impactGain.connect(this.ctx.destination);
+          impactOsc.start(now);
+          impactOsc.stop(now + 0.35);
+
+          // Turbulent water splash
+          const splashSrc = this.ctx.createBufferSource();
+          splashSrc.buffer = this.noiseBuffer;
+          const lowpass = this.ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.Q.setValueAtTime(2.6, now);
+          lowpass.frequency.setValueAtTime(380, now);
+          lowpass.frequency.exponentialRampToValueAtTime(2800, now + 0.09);
+          lowpass.frequency.exponentialRampToValueAtTime(420, now + 0.9);
+
+          const splashGain = this.ctx.createGain();
+          splashGain.gain.setValueAtTime(0.01, now);
+          splashGain.gain.linearRampToValueAtTime(0.42, now + 0.04);
+          splashGain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+
+          splashSrc.connect(lowpass);
+          lowpass.connect(splashGain);
+          splashGain.connect(this.ctx.destination);
+          splashSrc.start(now);
+          splashSrc.stop(now + 1.15);
+        } catch (e) {}
+      }
+
+      playClick() {
+        this.playTone(680, 'sine', 0.05, 0, 0.05);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. PARTICLE CELEBRATION SYSTEM
+     * ============================================================================
+     */
+    class ParticleSystem {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+        this.particles = [];
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        this.loop();
+      }
+
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      burst(x, y, colors = ['#3b82f6', '#10b981', '#f59e0b', '#22d3ee']) {
+        for (let i = 0; i < 34; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 6.5;
+          this.particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: 4 + Math.random() * 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.018 + Math.random() * 0.015
+          });
+        }
+      }
+
+      loop() {
+        if (this.ctx && this.canvas) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.18;
+            p.alpha -= p.decay;
+            if (p.alpha <= 0) {
+              this.particles.splice(i, 1);
+            } else {
+              this.ctx.save();
+              this.ctx.globalAlpha = p.alpha;
+              this.ctx.fillStyle = p.color;
+              this.ctx.beginPath();
+              this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              this.ctx.fill();
+              this.ctx.restore();
+            }
+          }
+        }
+        requestAnimationFrame(() => this.loop());
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. POLYNOMIAL PARSER & FORMATTING ENGINE
+     * ============================================================================
+     */
+    const PolyEngine = {
+      clean(raw) {
+        return raw
+          .replace(/\s+/g, '')
+          .replace(/²/g, '^2')
+          .replace(/[−–—]/g, '-')
+          .replace(/\*/g, '')
+          .toLowerCase();
+      },
+
+      // Parse a polynomial sum like "2x^2 - 3x + 5" or "0" into { x2: 2, x: -3, c: 5 }
+      parse(raw) {
+        const s = this.clean(raw);
+        if (!s) return null;
+        if (s.includes('(') || s.includes(')')) return null; // Must be simplified without brackets
+
+        const rawTerms = s.replace(/([+-])/g, '|$1').split('|').filter(Boolean);
+        if (rawTerms.length === 0) return null;
+
+        const result = { x2: 0, x: 0, c: 0 };
+        for (const t of rawTerms) {
+          const m = t.match(/^([+-]?\d*)(x\^2|x)?$/);
+          if (!m) return null;
+
+          const coeffStr = m[1];
+          const varPart = m[2] || '';
+
+          let coeff = 1;
+          if (coeffStr === '' || coeffStr === '+') coeff = 1;
+          else if (coeffStr === '-') coeff = -1;
+          else coeff = parseInt(coeffStr, 10);
+
+          if (isNaN(coeff)) return null;
+
+          if (varPart === 'x^2') result.x2 += coeff;
+          else if (varPart === 'x') result.x += coeff;
+          else result.c += coeff;
+        }
+        return result;
+      },
+
+      isEqual(p1, p2) {
+        if (!p1 || !p2) return false;
+        return p1.x2 === p2.x2 && p1.x === p2.x && p1.c === p2.c;
+      },
+
+      // Format { x2, x, c } cleanly into standard polynomial string
+      format({ x2 = 0, x = 0, c = 0 }, useUnicode = true) {
+        const parts = [];
+        const sq = useUnicode ? 'x²' : 'x^2';
+
+        const pushTerm = (coeff, label) => {
+          if (coeff === 0) return;
+          const isFirst = parts.length === 0;
+          const abs = Math.abs(coeff);
+          const numStr = (abs === 1 && label !== '') ? '' : `${abs}`;
+          if (isFirst) {
+            parts.push(`${coeff < 0 ? '-' : ''}${numStr}${label}`);
+          } else {
+            parts.push(`${coeff < 0 ? ' - ' : ' + '}${numStr}${label}`);
+          }
+        };
+
+        pushTerm(x2, sq);
+        pushTerm(x, 'x');
+        pushTerm(c, '');
+
+        return parts.length === 0 ? '0' : parts.join('');
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 4. POLYNOMIAL PROBLEM GENERATOR (GRADE 8/9)
+     * ============================================================================
+     */
+    const ProblemGenerator = {
+      randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      },
+
+      randNonZero(min, max) {
+        let n = 0;
+        while (n === 0) n = this.randInt(min, max);
+        return n;
+      },
+
+      generate(mode, level) {
+        const op = mode === 'rush' ? (Math.random() < 0.5 ? 'add' : 'subtract') : mode;
+
+        let p1 = { x2: 0, x: 0, c: 0 };
+        let p2 = { x2: 0, x: 0, c: 0 };
+
+        if (level === 1) {
+          // Apprentice: Linear binomials (x and 1 tiles, capped at 5 per term so tiles stay tidy)
+          p1.x = this.randNonZero(-4, 5);
+          p1.c = this.randNonZero(-5, 5);
+          p2.x = this.randNonZero(-4, 5);
+          p2.c = this.randNonZero(-5, 5);
+        } else if (level === 2) {
+          // Journeyman: Quadratics (x², x, 1)
+          p1.x2 = this.randInt(1, 3);
+          p1.x = this.randNonZero(-4, 4);
+          p1.c = this.randNonZero(-4, 4);
+
+          p2.x2 = this.randInt(1, 3);
+          p2.x = this.randNonZero(-4, 4);
+          p2.c = this.randNonZero(-4, 4);
+        } else {
+          // Master: Negative leading terms, missing terms, or zero-sum pairs
+          p1.x2 = this.randNonZero(-3, 3);
+          p1.x = Math.random() < 0.25 ? 0 : this.randNonZero(-4, 4);
+          p1.c = this.randNonZero(-5, 5);
+
+          // 35% chance to intentionally create an x² zero-pair cancellation!
+          p2.x2 = Math.random() < 0.35 ? (op === 'add' ? -p1.x2 : p1.x2) : this.randNonZero(-3, 3);
+          p2.x = this.randNonZero(-4, 4);
+          p2.c = Math.random() < 0.25 ? 0 : this.randNonZero(-5, 5);
+        }
+
+        const answerObj = op === 'add'
+          ? { x2: p1.x2 + p2.x2, x: p1.x + p2.x, c: p1.c + p2.c }
+          : { x2: p1.x2 - p2.x2, x: p1.x - p2.x, c: p1.c - p2.c };
+
+        // Also compute the common mistake (adding instead of subtracting) for smart coaching!
+        const wrongSubObj = { x2: p1.x2 + p2.x2, x: p1.x + p2.x, c: p1.c + p2.c };
+
+        const p1Str = PolyEngine.format(p1, true);
+        const p2Str = PolyEngine.format(p2, true);
+        const symbol = op === 'add' ? '+' : '−';
+        const prompt = `(${p1Str}) ${symbol} (${p2Str})`;
+        const answerStr = PolyEngine.format(answerObj, true);
+
+        const flippedP2 = { x2: -p2.x2, x: -p2.x, c: -p2.c };
+        const steps = op === 'add'
+          ? [
+              `1. Group like terms from (${p1Str}) and (${p2Str}):`,
+              `   • x² terms: ${p1.x2}x² + (${p2.x2}x²) = ${answerObj.x2}x²`,
+              `   • x terms: ${p1.x}x + (${p2.x}x) = ${answerObj.x}x`,
+              `   • Constants: ${p1.c} + (${p2.c}) = ${answerObj.c}`,
+              `2. Simplified polynomial: ${answerStr}`
+            ]
+          : [
+              `1. Distribute the negative sign (flip every sign in the 2nd polynomial):`,
+              `   −(${p2Str}) becomes (${PolyEngine.format(flippedP2, true)})`,
+              `2. Combine like terms:`,
+              `   • x² terms: ${p1.x2}x² + (${flippedP2.x2}x²) = ${answerObj.x2}x²`,
+              `   • x terms: ${p1.x}x + (${flippedP2.x}x) = ${answerObj.x}x`,
+              `   • Constants: ${p1.c} + (${flippedP2.c}) = ${answerObj.c}`,
+              `3. Simplified polynomial: ${answerStr}`
+            ];
+
+        return {
+          op,
+          p1,
+          p2,
+          prompt,
+          answerObj,
+          answerStr,
+          wrongSubObj,
+          steps
+        };
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 5. MAIN APPLICATION & INTERACTIVE TILE WORKSPACE CONTROLLER
+     * ============================================================================
+     */
+    const app = {
+      state: {
+        mode: 'add',
+        difficulty: 1,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        attempts: 0,
+        correctCount: 0,
+        goalCount: 8,
+        hearts: 3,
+        timeLeft: 75,
+        timerInterval: null,
+        currentProblem: null,
+        awaitingNext: false,
+        // Tile workspace state: arrays of +1 / -1 for each column
+        matTiles: { x2: [], x: [], '1': [] },
+        subtractTrayTiles: [], // Array of { kind: 'x2'|'x'|'1', sign: 1|-1 }
+        tilesLoaded: false
+      },
+
+      sfx: new SoundFX(),
+      particles: null,
+
+      init() {
+        this.particles = new ParticleSystem('particle-canvas');
+        this.selectDifficulty(1);
+
+        const unlockAudio = () => {
+          if (this.sfx.musicEnabled && !this.sfx.isMusicPlaying) {
+            this.sfx.startMusic();
+          }
+          document.removeEventListener('pointerdown', unlockAudio);
+          document.removeEventListener('keydown', unlockAudio);
+        };
+        document.addEventListener('pointerdown', unlockAudio);
+        document.addEventListener('keydown', unlockAudio);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && this.state.awaitingNext) {
+            e.preventDefault();
+            this.nextProblem();
+          }
+        });
+      },
+
+      toggleMusic() {
+        this.sfx.musicEnabled = !this.sfx.musicEnabled;
+        const btn = document.getElementById('btn-music');
+        const iconOn = document.getElementById('icon-music-on');
+        const iconOff = document.getElementById('icon-music-off');
+
+        if (this.sfx.musicEnabled) {
+          this.sfx.startMusic();
+          if (btn) {
+            btn.classList.remove('border-slate-700', 'text-slate-400');
+            btn.classList.add('border-purple-500/40', 'text-purple-300');
+          }
+          if (iconOn) iconOn.classList.remove('hidden');
+          if (iconOff) iconOff.classList.add('hidden');
+        } else {
+          this.sfx.stopMusic();
+          if (btn) {
+            btn.classList.add('border-slate-700', 'text-slate-400');
+            btn.classList.remove('border-purple-500/40', 'text-purple-300');
+          }
+          if (iconOn) iconOn.classList.add('hidden');
+          if (iconOff) iconOff.classList.remove('hidden');
+        }
+        this.sfx.playClick();
+      },
+
+      toggleSound() {
+        this.sfx.enabled = !this.sfx.enabled;
+        const iconOn = document.getElementById('icon-sound-on');
+        const iconOff = document.getElementById('icon-sound-off');
+        if (iconOn) iconOn.classList.toggle('hidden', !this.sfx.enabled);
+        if (iconOff) iconOff.classList.toggle('hidden', this.sfx.enabled);
+        if (this.sfx.enabled) this.sfx.playClick();
+      },
+
+      selectDifficulty(lvl) {
+        try { this.sfx.playClick(); } catch (e) {}
+        this.state.difficulty = lvl;
+        const descriptions = {
+          1: 'Linear binomials (x and 1 tiles only)',
+          2: 'Quadratic trinomials (x², x, and 1 tiles)',
+          3: 'Negative leading terms, missing terms & zero sums'
+        };
+        const badge = document.getElementById('difficulty-desc-badge');
+        if (badge) badge.textContent = descriptions[lvl];
+
+        [1, 2, 3].forEach(i => {
+          const btn = document.getElementById(`diff-btn-${i}`);
+          if (!btn) return;
+          if (i === lvl) {
+            btn.classList.remove('border-slate-800', 'bg-slate-800/40');
+            btn.classList.add('border-cyan-400', 'bg-cyan-500/10');
+          } else {
+            btn.classList.add('border-slate-800', 'bg-slate-800/40');
+            btn.classList.remove('border-cyan-400', 'bg-cyan-500/10');
+          }
+        });
+      },
+
+      startGame(mode) {
+        try { this.sfx.playClick(); } catch (e) {}
+        this.clearTimer();
+
+        this.state.mode = mode;
+        this.state.score = 0;
+        this.state.streak = 0;
+        this.state.bestStreak = 0;
+        this.state.attempts = 0;
+        this.state.correctCount = 0;
+        this.state.hearts = 3;
+        this.state.timeLeft = 75;
+        this.state.awaitingNext = false;
+
+        document.getElementById('screen-menu')?.classList.add('hidden');
+        document.getElementById('screen-summary')?.classList.add('hidden');
+        document.getElementById('screen-game')?.classList.remove('hidden');
+        document.getElementById('hud-stats')?.classList.remove('hidden');
+        document.getElementById('btn-menu')?.classList.remove('hidden');
+
+        const modeLabels = {
+          add: { text: 'Adding Polynomials', classes: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+          subtract: { text: 'Subtracting Polynomials', classes: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
+          rush: { text: 'Arcade Tile Rush', classes: 'bg-amber-500/20 text-amber-300 border-amber-500/30' }
+        };
+        const badge = document.getElementById('badge-mode');
+        if (badge) {
+          badge.textContent = modeLabels[mode].text;
+          badge.className = `px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider border ${modeLabels[mode].classes}`;
+        }
+
+        const levelNames = { 1: 'Level 1: Apprentice', 2: 'Level 2: Journeyman', 3: 'Level 3: Master' };
+        const lvlEl = document.getElementById('badge-level');
+        if (lvlEl) lvlEl.textContent = levelNames[this.state.difficulty];
+
+        const rushHud = document.getElementById('hud-rush-container');
+        if (rushHud) {
+          if (mode === 'rush') {
+            rushHud.classList.remove('hidden');
+            rushHud.classList.add('flex');
+            this.updateHeartsUI();
+            this.startRushTimer();
+          } else {
+            rushHud.classList.add('hidden');
+            rushHud.classList.remove('flex');
+          }
+        }
+
+        this.updateHUD();
+        this.nextProblem();
+      },
+
+      startRushTimer() {
+        const timerEl = document.getElementById('hud-timer');
+        if (timerEl) timerEl.textContent = `${this.state.timeLeft}s`;
+        this.state.timerInterval = setInterval(() => {
+          this.state.timeLeft--;
+          const el = document.getElementById('hud-timer');
+          if (el) {
+            el.textContent = `${this.state.timeLeft}s`;
+            if (this.state.timeLeft <= 12) el.classList.add('text-rose-500', 'animate-pulse');
+          }
+          if (this.state.timeLeft <= 0) {
+            this.endSession("Time's Up!");
+          }
+        }, 1000);
+      },
+
+      clearTimer() {
+        if (this.state.timerInterval) {
+          clearInterval(this.state.timerInterval);
+          this.state.timerInterval = null;
+        }
+        document.getElementById('hud-timer')?.classList.remove('text-rose-500', 'animate-pulse');
+      },
+
+      updateHeartsUI() {
+        const heartsEl = document.getElementById('hud-hearts');
+        if (!heartsEl) return;
+        heartsEl.textContent = '❤️'.repeat(Math.max(0, this.state.hearts)) + '🖤'.repeat(Math.max(0, 3 - this.state.hearts));
+      },
+
+      returnToMenu() {
+        try { this.sfx.playClick(); } catch (e) {}
+        this.clearTimer();
+        document.getElementById('screen-game')?.classList.add('hidden');
+        document.getElementById('screen-summary')?.classList.add('hidden');
+        document.getElementById('hud-stats')?.classList.add('hidden');
+        document.getElementById('btn-menu')?.classList.add('hidden');
+        document.getElementById('screen-menu')?.classList.remove('hidden');
+      },
+
+      restartCurrentMode() {
+        this.startGame(this.state.mode);
+      },
+
+      nextProblem() {
+        if (this.state.mode !== 'rush' && this.state.correctCount >= this.state.goalCount) {
+          this.endSession('Polynomial Tile Master!');
+          return;
+        }
+
+        this.state.awaitingNext = false;
+        const prob = ProblemGenerator.generate(this.state.mode, this.state.difficulty);
+        this.state.currentProblem = prob;
+
+        const input = document.getElementById('answer-input');
+        if (input) {
+          input.value = '';
+          input.disabled = false;
+          input.classList.remove('border-emerald-400', 'border-rose-500', 'border-amber-400');
+          input.classList.add('border-slate-700');
+        }
+
+        const submitBtn = document.getElementById('btn-submit');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-50');
+        }
+        document.getElementById('feedback-box')?.classList.add('hidden');
+
+        const instructionEl = document.getElementById('task-instruction');
+        if (instructionEl) {
+          if (prob.op === 'add') {
+            instructionEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Add the polynomials &amp; combine like terms:`;
+            instructionEl.className = 'text-sm sm:text-base font-semibold text-emerald-300 flex items-center gap-2';
+          } else {
+            instructionEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span> Subtract the 2nd polynomial (Flip signs, then combine):`;
+            instructionEl.className = 'text-sm sm:text-base font-semibold text-purple-300 flex items-center gap-2';
+          }
+        }
+
+        const exprEl = document.getElementById('problem-expression');
+        if (exprEl) exprEl.textContent = prob.prompt;
+
+        // Auto-load the given tiles into the workspace so students immediately see the visual representation
+        this.autoPlaceTiles(true);
+
+        setTimeout(() => input?.focus(), 50);
+      },
+
+      // ==================== INTERACTIVE ALGEBRA TILE METHODS ====================
+      autoPlaceTiles(silent = false) {
+        if (!silent) this.sfx.playFlip();
+        const prob = this.state.currentProblem;
+        if (!prob) return;
+
+        this.state.matTiles = { x2: [], x: [], '1': [] };
+        this.state.subtractTrayTiles = [];
+
+        const pushPolyToMat = (poly) => {
+          for (let i = 0; i < Math.abs(poly.x2); i++) this.state.matTiles.x2.push(poly.x2 > 0 ? 1 : -1);
+          for (let i = 0; i < Math.abs(poly.x); i++) this.state.matTiles.x.push(poly.x > 0 ? 1 : -1);
+          for (let i = 0; i < Math.abs(poly.c); i++) this.state.matTiles['1'].push(poly.c > 0 ? 1 : -1);
+        };
+
+        // Always place Polynomial 1 directly on the Work Mat
+        pushPolyToMat(prob.p1);
+
+        if (prob.op === 'add') {
+          // In Addition, place Polynomial 2 directly onto the Work Mat as well
+          pushPolyToMat(prob.p2);
+        } else {
+          // In Subtraction, place Polynomial 2 into the Subtract Group tray so the student can click "Flip Signs"!
+          const pushToSubTray = (kind, count) => {
+            for (let i = 0; i < Math.abs(count); i++) {
+              this.state.subtractTrayTiles.push({ kind, sign: count > 0 ? 1 : -1 });
+            }
+          };
+          pushToSubTray('x2', prob.p2.x2);
+          pushToSubTray('x', prob.p2.x);
+          pushToSubTray('1', prob.p2.c);
+        }
+
+        this.renderWorkspace();
+      },
+
+      clearWorkspaceTiles() {
+        this.sfx.playClick();
+        this.state.matTiles = { x2: [], x: [], '1': [] };
+        this.state.subtractTrayTiles = [];
+        this.renderWorkspace();
+      },
+
+      addTileToMat(kind, sign) {
+        this.sfx.playTilePop(sign);
+        this.state.matTiles[kind].push(sign);
+        this.renderWorkspace();
+      },
+
+      removeTileFromMat(kind, index) {
+        this.sfx.playTilePop(-1);
+        this.state.matTiles[kind].splice(index, 1);
+        this.renderWorkspace();
+      },
+
+      flipSubtractTiles() {
+        if (this.state.subtractTrayTiles.length === 0) return;
+        this.sfx.playFlip();
+
+        // Flip sign of every tile in the subtract tray and merge onto the Work Mat
+        this.state.subtractTrayTiles.forEach(tile => {
+          const flippedSign = tile.sign * -1;
+          this.state.matTiles[tile.kind].push(flippedSign);
+        });
+        this.state.subtractTrayTiles = [];
+        this.renderWorkspace(true);
+      },
+
+      countZeroPairs() {
+        let totalPairs = 0;
+        ['x2', 'x', '1'].forEach(kind => {
+          const arr = this.state.matTiles[kind];
+          const pos = arr.filter(s => s === 1).length;
+          const neg = arr.filter(s => s === -1).length;
+          totalPairs += Math.min(pos, neg);
+        });
+        return totalPairs;
+      },
+
+      cancelZeroPairs() {
+        const pairs = this.countZeroPairs();
+        if (pairs === 0) return;
+
+        this.sfx.playZap();
+
+        ['x2', 'x', '1'].forEach(kind => {
+          const arr = this.state.matTiles[kind];
+          const posCount = arr.filter(s => s === 1).length;
+          const negCount = arr.filter(s => s === -1).length;
+          const net = posCount - negCount;
+          this.state.matTiles[kind] = [];
+          for (let i = 0; i < Math.abs(net); i++) {
+            this.state.matTiles[kind].push(net > 0 ? 1 : -1);
+          }
+        });
+
+        this.renderWorkspace();
+      },
+
+      getTileClassAndLabel(kind, sign) {
+        if (kind === 'x2') {
+          return sign > 0
+            ? { cls: 'tile-pos-x2', label: '+x²' }
+            : { cls: 'tile-neg-x2', label: '-x²' };
+        }
+        if (kind === 'x') {
+          return sign > 0
+            ? { cls: 'tile-pos-x', label: '+x' }
+            : { cls: 'tile-neg-x', label: '-x' };
+        }
+        return sign > 0
+          ? { cls: 'tile-pos-1', label: '+1' }
+          : { cls: 'tile-neg-1', label: '-1' };
+      },
+
+      renderWorkspace(animateFlip = false) {
+        // 1. Render Subtract Tray if tiles exist in it
+        const subTray = document.getElementById('subtract-tray');
+        const subContainer = document.getElementById('subtract-tiles-container');
+        if (subTray && subContainer) {
+          if (this.state.subtractTrayTiles.length > 0) {
+            subTray.classList.remove('hidden');
+            subContainer.innerHTML = this.state.subtractTrayTiles.map(t => {
+              const { cls, label } = this.getTileClassAndLabel(t.kind, t.sign);
+              return `<div class="algebra-tile ${cls} pointer-events-none">${label}</div>`;
+            }).join('');
+          } else {
+            subTray.classList.add('hidden');
+          }
+        }
+
+        // 2. Render each Work Mat column (x2, x, 1)
+        ['x2', 'x', '1'].forEach(kind => {
+          const colEl = document.getElementById(`mat-col-${kind}`);
+          const countEl = document.getElementById(`col-count-${kind}`);
+          if (!colEl) return;
+
+          const arr = this.state.matTiles[kind];
+          // Sort positives first, then negatives so zero pairs are visually obvious
+          arr.sort((a, b) => b - a);
+
+          const posCount = arr.filter(s => s === 1).length;
+          const negCount = arr.filter(s => s === -1).length;
+          const pairCount = Math.min(posCount, negCount);
+          const net = posCount - negCount;
+
+          if (countEl) {
+            const unitLabel = kind === 'x2' ? 'x²' : (kind === 'x' ? 'x' : '');
+            countEl.textContent = net === 0 ? '0' : `${net > 0 ? '+' : ''}${net}${unitLabel}`;
+          }
+
+          if (arr.length === 0) {
+            colEl.innerHTML = `<span class="text-xs text-slate-600 italic m-auto">Empty</span>`;
+            return;
+          }
+
+          let posHighlightLeft = pairCount;
+          let negHighlightLeft = pairCount;
+
+          colEl.innerHTML = arr.map((sign, idx) => {
+            const { cls, label } = this.getTileClassAndLabel(kind, sign);
+            let highlight = '';
+            if (sign === 1 && posHighlightLeft > 0) {
+              highlight = 'zero-pair-ready';
+              posHighlightLeft--;
+            } else if (sign === -1 && negHighlightLeft > 0) {
+              highlight = 'zero-pair-ready';
+              negHighlightLeft--;
+            }
+            const anim = animateFlip ? 'animate-flip' : 'animate-pop';
+            return `<button type="button" onclick="app.removeTileFromMat('${kind}', ${idx})" title="Click to remove tile" class="algebra-tile ${cls} ${highlight} ${anim}">${label}</button>`;
+          }).join('');
+        });
+
+        // 3. Update Zero-Pair Cancel Button & Live Readout
+        const totalZeroPairs = this.countZeroPairs();
+        const cancelBtn = document.getElementById('btn-cancel-zeros');
+        const zeroCountEl = document.getElementById('zero-pair-count');
+        if (cancelBtn && zeroCountEl) {
+          if (totalZeroPairs > 0) {
+            cancelBtn.classList.remove('hidden');
+            zeroCountEl.textContent = totalZeroPairs;
+          } else {
+            cancelBtn.classList.add('hidden');
+          }
+        }
+
+        const matPoly = this.getCurrentMatPoly();
+        const readoutEl = document.getElementById('mat-live-readout');
+        if (readoutEl) {
+          const suffix = this.state.subtractTrayTiles.length > 0 ? ' (Flip Poly 2 first!)' : '';
+          readoutEl.textContent = `Mat Total: ${PolyEngine.format(matPoly, true)}${suffix}`;
+        }
+      },
+
+      getCurrentMatPoly() {
+        const sum = (arr) => arr.reduce((acc, v) => acc + v, 0);
+        return {
+          x2: sum(this.state.matTiles.x2),
+          x: sum(this.state.matTiles.x),
+          c: sum(this.state.matTiles['1'])
+        };
+      },
+
+      copyMatToInput() {
+        this.sfx.playClick();
+        const input = document.getElementById('answer-input');
+        if (!input || input.disabled) return;
+        const matPoly = this.getCurrentMatPoly();
+        input.value = PolyEngine.format(matPoly, true);
+        input.focus();
+      },
+
+      // ==================== KEYPAD INPUT HELPERS ====================
+      insertSymbol(sym) {
+        this.sfx.playClick();
+        const input = document.getElementById('answer-input');
+        if (!input || input.disabled) return;
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        const val = input.value;
+        input.value = val.substring(0, start) + sym + val.substring(end);
+        input.focus();
+        const newPos = start + sym.length;
+        input.setSelectionRange(newPos, newPos);
+      },
+
+      backspaceSymbol() {
+        this.sfx.playClick();
+        const input = document.getElementById('answer-input');
+        if (!input || input.disabled) return;
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        const val = input.value;
+
+        if (start !== end) {
+          input.value = val.substring(0, start) + val.substring(end);
+          input.focus();
+          input.setSelectionRange(start, start);
+        } else if (start > 0) {
+          input.value = val.substring(0, start - 1) + val.substring(end);
+          input.focus();
+          input.setSelectionRange(start - 1, start - 1);
+        } else {
+          input.focus();
+        }
+      },
+
+      clearInput() {
+        this.sfx.playClick();
+        const input = document.getElementById('answer-input');
+        if (!input || input.disabled) return;
+        input.value = '';
+        input.focus();
+      },
+
+      // ==================== ANSWER VALIDATION & SUBMISSION ====================
+      handleSubmit(e) {
+        e.preventDefault();
+        if (this.state.awaitingNext) {
+          this.nextProblem();
+          return;
+        }
+
+        const input = document.getElementById('answer-input');
+        const prob = this.state.currentProblem;
+        if (!input || !prob) return;
+
+        const parsed = PolyEngine.parse(input.value);
+        if (!parsed) {
+          this.triggerShake();
+          this.showFeedback('partial', 'Check Formatting', 'Enter a simplified polynomial without brackets, such as 3x² + x - 4 or 0.', false);
+          return;
+        }
+
+        this.state.attempts++;
+
+        if (PolyEngine.isEqual(parsed, prob.answerObj)) {
+          this.state.correctCount++;
+          this.state.streak++;
+          if (this.state.streak > this.state.bestStreak) this.state.bestStreak = this.state.streak;
+
+          const multiplier = Math.min(4, 1 + Math.floor(this.state.streak / 3));
+          const pointsEarned = 100 * this.state.difficulty * multiplier;
+          this.state.score += pointsEarned;
+
+          this.sfx.playCorrect(this.state.streak);
+          const rect = input.getBoundingClientRect();
+          this.particles?.burst(rect.left + rect.width / 2, rect.top);
+
+          input.disabled = true;
+          input.classList.remove('border-slate-700', 'border-amber-400', 'border-rose-500');
+          input.classList.add('border-emerald-400');
+
+          const submitBtn = document.getElementById('btn-submit');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50');
+          }
+
+          this.state.awaitingNext = true;
+          this.updateHUD();
+          this.showFeedback(
+            'correct',
+            `Awesome! +${pointsEarned} pts`,
+            `You simplified ${prob.prompt} cleanly to ${prob.answerStr}!`,
+            true
+          );
+        } else {
+          // Wrong answer
+          this.state.streak = 0;
+          this.sfx.playWrong();
+          this.triggerShake();
+
+          input.disabled = true;
+          input.classList.remove('border-slate-700', 'border-amber-400');
+          input.classList.add('border-rose-500');
+
+          const submitBtn = document.getElementById('btn-submit');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50');
+          }
+
+          if (this.state.mode === 'rush') {
+            this.state.hearts--;
+            this.updateHeartsUI();
+            if (this.state.hearts <= 0) {
+              this.updateHUD();
+              setTimeout(() => this.endSession('Out of Hearts!'), 1400);
+              return;
+            }
+          }
+
+          this.state.awaitingNext = true;
+          this.updateHUD();
+
+          const forgotFlipHint = (prob.op === 'subtract' && PolyEngine.isEqual(parsed, prob.wrongSubObj))
+            ? 'Looks like you added the second polynomial instead of subtracting! Remember to flip every sign in the 2nd bracket.'
+            : 'Review the step-by-step Algebra Tile breakdown below before moving on:';
+
+          this.showFeedback(
+            'wrong',
+            `Not Quite — Correct Answer: ${prob.answerStr}`,
+            forgotFlipHint,
+            true,
+            prob.steps
+          );
+        }
+      },
+
+      triggerShake() {
+        const card = document.getElementById('problem-card');
+        if (!card) return;
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+      },
+
+      showFeedback(type, title, message, showNextBtn, steps = null) {
+        const box = document.getElementById('feedback-box');
+        const icon = document.getElementById('feedback-icon');
+        const titleEl = document.getElementById('feedback-title');
+        const msgEl = document.getElementById('feedback-message');
+        const stepsEl = document.getElementById('worked-solution');
+        const nextBtn = document.getElementById('btn-next');
+        if (!box) return;
+
+        box.classList.remove('hidden', 'bg-emerald-950/50', 'border-emerald-500/40', 'bg-rose-950/50', 'border-rose-500/40', 'bg-amber-950/50', 'border-amber-500/40');
+
+        if (type === 'correct') {
+          box.classList.add('bg-emerald-950/50', 'border-emerald-500/40');
+          if (icon) {
+            icon.className = 'w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0';
+            icon.textContent = '🎉';
+          }
+          if (titleEl) titleEl.className = 'font-display font-bold text-lg mb-1 text-emerald-300';
+        } else if (type === 'partial') {
+          box.classList.add('bg-amber-950/50', 'border-amber-500/40');
+          if (icon) {
+            icon.className = 'w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0';
+            icon.textContent = '⚡';
+          }
+          if (titleEl) titleEl.className = 'font-display font-bold text-lg mb-1 text-amber-300';
+        } else {
+          box.classList.add('bg-rose-950/50', 'border-rose-500/40');
+          if (icon) {
+            icon.className = 'w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl shrink-0';
+            icon.textContent = '🌊';
+          }
+          if (titleEl) titleEl.className = 'font-display font-bold text-lg mb-1 text-rose-300';
+        }
+
+        if (titleEl) titleEl.textContent = title;
+        if (msgEl) msgEl.textContent = message;
+
+        if (stepsEl) {
+          if (steps && steps.length > 0) {
+            stepsEl.innerHTML = steps.map(s => `<div>${s}</div>`).join('');
+            stepsEl.classList.remove('hidden');
+          } else {
+            stepsEl.classList.add('hidden');
+          }
+        }
+
+        if (nextBtn) {
+          if (showNextBtn) {
+            nextBtn.classList.remove('hidden');
+            setTimeout(() => nextBtn.focus(), 60);
+          } else {
+            nextBtn.classList.add('hidden');
+          }
+        }
+      },
+
+      updateHUD() {
+        const scoreEl = document.getElementById('hud-score');
+        const streakEl = document.getElementById('hud-streak');
+        const multEl = document.getElementById('hud-multiplier');
+        const accEl = document.getElementById('hud-accuracy');
+        const barEl = document.getElementById('mastery-bar');
+        const textEl = document.getElementById('mastery-text');
+
+        if (scoreEl) scoreEl.textContent = this.state.score;
+        if (streakEl) streakEl.textContent = this.state.streak;
+        const mult = Math.min(4, 1 + Math.floor(this.state.streak / 3));
+        if (multEl) multEl.textContent = `${mult}x`;
+
+        const acc = this.state.attempts === 0 ? 100 : Math.round((this.state.correctCount / this.state.attempts) * 100);
+        if (accEl) accEl.textContent = `${acc}%`;
+
+        if (this.state.mode === 'rush') {
+          if (barEl) barEl.style.width = `${Math.min(100, this.state.correctCount * 10)}%`;
+          if (textEl) textEl.textContent = `${this.state.correctCount} solved`;
+        } else {
+          const pct = Math.min(100, (this.state.correctCount / this.state.goalCount) * 100);
+          if (barEl) barEl.style.width = `${pct}%`;
+          if (textEl) textEl.textContent = `${this.state.correctCount}/${this.state.goalCount}`;
+        }
+      },
+
+      endSession(titleText) {
+        this.clearTimer();
+        this.sfx.playCorrect(5);
+
+        document.getElementById('screen-game')?.classList.add('hidden');
+        document.getElementById('screen-summary')?.classList.remove('hidden');
+
+        const titleEl = document.getElementById('summary-title');
+        const scoreEl = document.getElementById('sum-score');
+        const streakEl = document.getElementById('sum-streak');
+        const accEl = document.getElementById('sum-accuracy');
+
+        if (titleEl) titleEl.textContent = titleText;
+        if (scoreEl) scoreEl.textContent = this.state.score;
+        if (streakEl) streakEl.textContent = this.state.bestStreak;
+        const acc = this.state.attempts === 0 ? 100 : Math.round((this.state.correctCount / this.state.attempts) * 100);
+        if (accEl) accEl.textContent = `${acc}%`;
+
+        this.particles?.burst(window.innerWidth / 2, window.innerHeight / 3);
+      }
+    };
+
+    window.onload = () => app.init();
+  </script>
+</body>
+</html>
