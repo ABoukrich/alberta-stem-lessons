@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit C – 2.1 Transmission of Light | Alberta Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7e22ce;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+      color: white;
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    select.voice-select {
+      background: #ffffff;
+      color: #14532d;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-amber { background: var(--amber); color: white; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-purple:hover { background: #581c87; }
+    .btn-outline { background: white; color: var(--primary-dark); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-voice { background: #fef08a; color: #14532d; font-size: 0.85rem; padding: 6px 12px; }
+    .btn-voice:hover { background: #fde047; }
+    .btn-stop { background: #fee2e2; color: #991b1b; font-size: 0.85rem; padding: 6px 10px; }
+
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .step-pill.active, .step-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    section.lesson-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    section.lesson-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dcfce7;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: 1.35rem; color: var(--primary-dark); }
+
+    .narrative-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 295px;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-banner {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .concept-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .concept-pill h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .concept-pill p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      canvas { height: 245px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="breadcrumb">Alberta Grade 8 Science • Unit C: Light &amp; Optical Systems • Phase 2: Topic 2.1</div>
+      <h1>🪟 2.1 Transmission of Light</h1>
+    </div>
+
+    <div class="voice-bar" title="Uses Google UK English Male / Neural2 UK Male voice when available on your browser">
+      <span class="voice-badge" id="voiceStatus">Mr. Boukrich Edition</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Select Narrator Voice"></select>
+      <button class="btn btn-voice" onclick="readFullLesson()">🔊 Read Whole Lesson</button>
+      <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stepper">
+    <div class="step-pills">
+      <a href="#sec1" class="step-pill active">1. Light Meter Lab</a>
+      <a href="#sec2" class="step-pill">2. Speed of Light in Media</a>
+      <a href="#sec3" class="step-pill">3. Thickness &amp; Colour Filters</a>
+      <a href="#sec4" class="step-pill">4. Quick Check Quiz</a>
+    </div>
+    <span style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">POS Outcomes: 2.a, 2.b</span>
+  </div>
+
+  <!-- SECTION 1: TRANSMISSION PERCENTAGE & LIGHT METER LAB (CANVAS 1) -->
+  <section class="lesson-card" id="sec1">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Alberta POS Outcome 2.a • Investigating Transmission, Absorption &amp; Reflection</span>
+        <h2>1. Measuring Light Transmission Through Everyday Materials</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec1', 'text1')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text1">
+      Transmission happens when light energy passes right through a substance. However, no real material transmits 100 percent of incoming light—some light is always reflected off the surface or absorbed inside the material! Scientists classify materials by how much light they transmit: transparent materials (like clear glass and pure water) transmit almost all light cleanly; translucent materials (like frosted glass or wax paper) transmit part of the light while scattering it; and opaque materials (like wood or metal) transmit zero percent! Test each sample in the light-meter lab below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasMeter" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-accent" onclick="setSample('glass')">🪟 Clear Glass (~92%)</button>
+          <button class="btn btn-primary" onclick="setSample('water')">💧 Pure Water (~88%)</button>
+          <button class="btn btn-amber" onclick="setSample('waxpaper')">📜 Wax Paper (~45%)</button>
+          <button class="btn btn-purple" onclick="setSample('sunglasses')">🕶️ Tinted Lens (~20%)</button>
+          <button class="btn btn-outline" onclick="setSample('wood')">🪵 Oak Wood (0%)</button>
+        </div>
+        <div class="status-banner" id="meterStatus">
+          Clear Glass: 92% transmitted straight through, 6% reflected off the front face, 2% absorbed!
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-pill">
+        <h3>➡️ Transmitted Light</h3>
+        <p>Light waves that pass completely through a medium and emerge on the far side.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>🔥 Absorbed Light</h3>
+        <p>Light energy trapped inside the material and converted into thermal energy (heat).</p>
+      </div>
+      <div class="concept-pill">
+        <h3>↩️ Reflected Light</h3>
+        <p>Light rays that bounce backward off the boundary before entering the material.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: HOW DIFFERENT MEDIA CHANGE THE SPEED OF LIGHT (CANVAS 2) -->
+  <section class="lesson-card" id="sec2">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Alberta POS Outcome 2.b • Optical Density &amp; Wave Speed</span>
+        <h2>2. Why Light Slows Down When Transmitted Through Matter</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec2', 'text2')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text2">
+      In the vacuum of outer space, light travels at its ultimate cosmic speed limit: 300,000 kilometres per second! When light is transmitted through transparent matter—such as air, water, glass, or diamond—it interacts with billions of atoms along the way, causing the beam to slow down. The more optically dense a medium is, the slower light travels through it! Start the light race below to compare how fast four beams travel through Vacuum, Water, Glass, and Diamond!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasSpeedRace" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="restartRace()">🏁 Restart Speed Race</button>
+          <button class="btn btn-accent" onclick="toggleRacePause()">⏯ Pause / Resume</button>
+        </div>
+        <div class="status-banner" id="raceStatus">
+          Vacuum leads at 300,000 km/s, followed by Water (225,000 km/s), Glass (200,000 km/s), and Diamond (124,000 km/s)!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THICKNESS & SELECTIVE COLOUR TRANSMISSION (CANVAS 3) -->
+  <section class="lesson-card" id="sec3">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Real-World Optics • Depth &amp; Wavelength Filtering</span>
+        <h2>3. Depth &amp; Colour Filters: Selective Transmission</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec3', 'text3')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text3">
+      Even a transparent substance stops transmitting light if it becomes thick enough—that is why sunlight reaches shallow coral reefs, yet the deep ocean floor is pitch black! Furthermore, coloured glass or theatre gels perform selective transmission: a red filter transmits only red wavelengths while absorbing green and blue light! Experiment with both water depth and colour filters below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasFilter" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-accent" onclick="setFilterMode('whiteClear')">⬜ Clear Window (All Colours Pass)</button>
+          <button class="btn btn-amber" onclick="setFilterMode('redFilter')">🟥 Red Theatre Gel (Only Red Passes)</button>
+          <button class="btn btn-primary" onclick="setFilterMode('greenFilter')">🟩 Green Filter (Only Green Passes)</button>
+          <button class="btn btn-purple" onclick="setFilterMode('deepWater')">🌊 Deep Ocean Slab (Gradual Absorption)</button>
+        </div>
+        <div class="status-banner" id="filterStatus">
+          Clear Window: Red, Green, and Blue wavelengths all transmit cleanly through the glass!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: QUICK CHECK QUIZ -->
+  <section class="lesson-card" id="sec4">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Formative Check • Unit C Topic 2.1</span>
+        <h2>4. Interactive Knowledge Check</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec4', 'text4')">🔊 Read Questions</button>
+    </div>
+
+    <p class="narrative-text" id="text4">
+      Test your understanding of light transmission by selecting the best answer for each question.
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <div class="quiz-q">1. What happens to the 8% of sunlight that is NOT transmitted through a clear glass window?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, true)">It is either reflected off the glass surface or absorbed as heat inside the glass.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">It is destroyed completely so the energy disappears from the universe.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">It speeds up faster than 300,000 km/s inside the glass.</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <div class="quiz-q">2. Through which transparent medium does light travel the SLOWEST?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">Outer space (Vacuum)</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">Pure liquid water</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, true)">Solid diamond (highest optical density)</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <div class="quiz-q">3. When white light (red + green + blue) shines onto a green glass filter, why does green light emerge on the other side?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">The filter paints red and blue rays green as they pass through.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, true)">The green filter transmits green wavelengths while absorbing red and blue wavelengths.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">Green light is the only colour that travels in straight lines.</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="footer-nav">
+      <a href="sci8_uc_1_1_what_is_light.html" class="btn btn-outline" style="text-decoration:none;">← Phase 1: Light Foundations</a>
+      <a href="sci8_uc_2_2_reflection_mirrors.html" class="btn btn-primary" style="text-decoration:none;">Next Lesson: 2.2 Reflection &amp; Mirrors →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     1. NEURAL2 UK MALE / BRITISH VOICE TEXT-TO-SPEECH ENGINE
+     ========================================================= */
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voiceStatus = document.getElementById('voiceStatus');
+  let voices = [];
+  let selectedVoice = null;
+
+  function populateVoices() {
+    voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    voiceSelect.innerHTML = '';
+    let bestIndex = 0;
+    let bestScore = -1;
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+
+      let score = 0;
+      const combo = `${v.name} ${v.lang}`;
+      const lower = combo.toLowerCase();
+      if (combo.includes('en-GB') || combo.includes('en_GB') || combo.includes('UK')) score += 10;
+      if ((!lower.includes('female') && lower.includes('male')) || combo.includes('Daniel') || combo.includes('Arthur') || combo.includes('Neural2-B') || combo.includes('Neural2-D')) score += 18;
+      if (combo.includes('Neural2') || combo.includes('Google')) score += 8;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIndex;
+    selectedVoice = voices[bestIndex];
+    voiceStatus.textContent = 'Mr. Boukrich Edition';
+  }
+
+  populateVoices();
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  voiceSelect.addEventListener('change', () => {
+    selectedVoice = voices[voiceSelect.value];
+  });
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('speaking'));
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlights();
+  }
+
+  function speakText(text, cardId = null) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.96;
+    utterance.pitch = 0.98;
+
+    if (cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add('speaking');
+    }
+
+    utterance.onend = clearSpeakingHighlights;
+    utterance.onerror = clearSpeakingHighlights;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakSection(cardId, textId) {
+    const el = document.getElementById(textId);
+    if (el) speakText(el.innerText, cardId);
+  }
+
+  function readFullLesson() {
+    const allText = [
+      "Phase 2, Lesson 2.1: Transmission of Light.",
+      document.getElementById('text1').innerText,
+      document.getElementById('text2').innerText,
+      document.getElementById('text3').innerText
+    ].join(" ");
+    speakText(allText);
+  }
+
+  function drawRayArrow(ctx, x1, y1, x2, y2, color, width = 3) {
+    const headlen = 10;
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    ctx.beginPath();
+    ctx.moveTo(mx + 5 * Math.cos(angle), my + 5 * Math.sin(angle));
+    ctx.lineTo(mx - headlen * Math.cos(angle - Math.PI / 6), my - headlen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(mx - headlen * Math.cos(angle + Math.PI / 6), my - headlen * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  /* =========================================================
+     2. SIMULATION 1: LIGHT METER TRANSMISSION LAB (CANVAS 1)
+     ========================================================= */
+  const cMet = document.getElementById('canvasMeter');
+  const ctxM = cMet.getContext('2d');
+
+  const samples = {
+    glass: { name: 'Clear Glass', trans: 92, refl: 6, abs: 2, color: 'rgba(56, 189, 248, 0.25)', border: '#38bdf8', scatter: false, msg: 'Clear Glass: 92% transmitted straight through, 6% reflected off the front face, 2% absorbed!' },
+    water: { name: 'Pure Water', trans: 88, refl: 4, abs: 8, color: 'rgba(14, 165, 233, 0.35)', border: '#0ea5e9', scatter: false, msg: 'Pure Water: 88% transmitted cleanly, 4% reflected at surface, 8% absorbed!' },
+    waxpaper: { name: 'Wax Paper', trans: 45, refl: 35, abs: 20, color: 'rgba(254, 240, 138, 0.42)', border: '#fde047', scatter: true, msg: 'Wax Paper (Translucent): 45% transmitted in scattered directions, 35% reflected, 20% absorbed!' },
+    sunglasses: { name: 'Tinted Sunglasses', trans: 20, refl: 15, abs: 65, color: 'rgba(88, 28, 135, 0.55)', border: '#c084fc', scatter: false, msg: 'Tinted Sunglasses: Only 20% transmitted to protect eyes — 65% absorbed inside the dark tint, 15% reflected!' },
+    wood: { name: 'Oak Wood', trans: 0, refl: 25, abs: 75, color: '#92400e', border: '#f59e0b', scatter: false, msg: 'Oak Wood (Opaque): 0% transmitted! 75% absorbed as warmth and 25% reflected!' }
+  };
+
+  let curSample = samples.glass;
+
+  function setSample(key) {
+    curSample = samples[key];
+    document.getElementById('meterStatus').textContent = curSample.msg;
+    speakText(curSample.msg);
+  }
+
+  function renderMeter() {
+    ctxM.clearRect(0, 0, cMet.width, cMet.height);
+
+    // Light Source on Left
+    ctxM.fillStyle = '#334155';
+    ctxM.fillRect(45, 110, 65, 80);
+    ctxM.fillStyle = '#fde047';
+    ctxM.beginPath();
+    ctxM.arc(110, 150, 18, 0, Math.PI * 2);
+    ctxM.fill();
+    ctxM.fillStyle = '#fef08a';
+    ctxM.font = 'bold 12px sans-serif';
+    ctxM.textAlign = 'center';
+    ctxM.fillText('100% Source', 80, 212);
+
+    // Sample Slab in Center
+    const slabX = 340, slabW = 55;
+    ctxM.fillStyle = curSample.color;
+    ctxM.strokeStyle = curSample.border;
+    ctxM.lineWidth = 3;
+    ctxM.fillRect(slabX, 55, slabW, 190);
+    ctxM.strokeRect(slabX, 55, slabW, 190);
+    ctxM.fillStyle = '#ffffff';
+    ctxM.fillText(curSample.name, slabX + slabW / 2, 266);
+
+    // Incident 100% beam
+    drawRayArrow(ctxM, 128, 150, slabX, 150, '#fde047', 6);
+
+    // Reflected ray upward-left
+    if (curSample.refl > 0) {
+      drawRayArrow(ctxM, slabX, 135, 210, 55, '#fca5a5', Math.max(2, curSample.refl / 10));
+      ctxM.fillStyle = '#fca5a5';
+      ctxM.fillText(`Reflected: ${curSample.refl}%`, 215, 42);
+    }
+
+    // Transmitted rays on right
+    if (curSample.trans > 0) {
+      const w = Math.max(2, curSample.trans / 16);
+      if (curSample.scatter) {
+        [-0.32, -0.15, 0, 0.15, 0.32].forEach(ang => {
+          drawRayArrow(ctxM, slabX + slabW, 150, 640, 150 + Math.tan(ang) * 245, '#fde047', 2.4);
+        });
+      } else {
+        drawRayArrow(ctxM, slabX + slabW, 150, 640, 150, '#38bdf8', w);
+      }
+    }
+
+    // Digital Light Sensor / Bar Gauge on Right
+    ctxM.fillStyle = '#1e293b';
+    ctxM.strokeStyle = '#64748b';
+    ctxM.lineWidth = 2;
+    ctxM.fillRect(655, 55, 200, 190);
+    ctxM.strokeRect(655, 55, 200, 190);
+
+    ctxM.fillStyle = '#e2e8f0';
+    ctxM.font = 'bold 13px sans-serif';
+    ctxM.textAlign = 'left';
+    ctxM.fillText('DIGITAL SENSOR', 672, 82);
+
+    // Transmitted Bar
+    ctxM.fillStyle = '#38bdf8';
+    ctxM.fillRect(672, 98, curSample.trans * 1.65, 22);
+    ctxM.fillStyle = '#ffffff';
+    ctxM.fillText(`Transmitted: ${curSample.trans}%`, 672, 138);
+
+    // Absorbed Bar
+    ctxM.fillStyle = '#f97316';
+    ctxM.fillRect(672, 155, curSample.abs * 1.65, 22);
+    ctxM.fillStyle = '#fed7aa';
+    ctxM.fillText(`Absorbed: ${curSample.abs}%`, 672, 195);
+
+    // Reflected text
+    ctxM.fillStyle = '#fca5a5';
+    ctxM.fillText(`Reflected: ${curSample.refl}%`, 672, 226);
+
+    requestAnimationFrame(renderMeter);
+  }
+  renderMeter();
+
+  /* =========================================================
+     3. SIMULATION 2: SPEED OF LIGHT IN MEDIA RACE (CANVAS 2)
+     ========================================================= */
+  const cRace = document.getElementById('canvasSpeedRace');
+  const ctxR = cRace.getContext('2d');
+  let raceT = 0;
+  let racePaused = false;
+
+  const lanes = [
+    { label: 'Vacuum (Space)', speedKm: '300,000 km/s', ratio: 1.0, y: 65, color: '#fde047', bg: 'rgba(15, 23, 42, 0.4)' },
+    { label: 'Pure Water', speedKm: '225,000 km/s', ratio: 0.75, y: 125, color: '#38bdf8', bg: 'rgba(2, 132, 199, 0.22)' },
+    { label: 'Crown Glass', speedKm: '200,000 km/s', ratio: 0.67, y: 185, color: '#4ade80', bg: 'rgba(22, 163, 74, 0.22)' },
+    { label: 'Solid Diamond', speedKm: '124,000 km/s', ratio: 0.41, y: 245, color: '#c084fc', bg: 'rgba(126, 34, 206, 0.25)' }
+  ];
+
+  function restartRace() {
+    raceT = 0;
+    racePaused = false;
+    speakText('Restarting light speed race across Vacuum, Water, Glass, and Diamond.');
+  }
+
+  function toggleRacePause() {
+    racePaused = !racePaused;
+  }
+
+  function renderRace() {
+    ctxR.clearRect(0, 0, cRace.width, cRace.height);
+
+    if (!racePaused) {
+      raceT += 0.0045;
+      if (raceT > 1.15) raceT = 0;
+    }
+
+    const startX = 210;
+    const finishX = 760;
+    const trackLen = finishX - startX;
+
+    // Finish line
+    ctxR.setLineDash([6, 6]);
+    ctxR.strokeStyle = '#94a3b8';
+    ctxR.lineWidth = 2;
+    ctxR.beginPath();
+    ctxR.moveTo(finishX, 30);
+    ctxR.lineTo(finishX, 275);
+    ctxR.stroke();
+    ctxR.setLineDash([]);
+
+    lanes.forEach(lane => {
+      // Medium band
+      ctxR.fillStyle = lane.bg;
+      ctxR.fillRect(startX, lane.y - 20, trackLen, 40);
+
+      // Label on left
+      ctxR.fillStyle = lane.color;
+      ctxR.font = 'bold 13px sans-serif';
+      ctxR.textAlign = 'right';
+      ctxR.fillText(lane.label, startX - 14, lane.y - 2);
+      ctxR.fillStyle = '#cbd5e1';
+      ctxR.font = '11px sans-serif';
+      ctxR.fillText(lane.speedKm, startX - 14, lane.y + 14);
+
+      // Beam progress
+      const dist = Math.min(trackLen, trackLen * raceT * lane.ratio);
+      ctxR.strokeStyle = lane.color;
+      ctxR.lineWidth = 5;
+      ctxR.beginPath();
+      ctxR.moveTo(startX, lane.y);
+      ctxR.lineTo(startX + dist, lane.y);
+      ctxR.stroke();
+
+      // Photon head
+      ctxR.fillStyle = '#ffffff';
+      ctxR.beginPath();
+      ctxR.arc(startX + dist, lane.y, 6, 0, Math.PI * 2);
+      ctxR.fill();
+    });
+
+    requestAnimationFrame(renderRace);
+  }
+  renderRace();
+
+  /* =========================================================
+     4. SIMULATION 3: SELECTIVE COLOUR & DEPTH FILTER (CANVAS 3)
+     ========================================================= */
+  const cFil = document.getElementById('canvasFilter');
+  const ctxF = cFil.getContext('2d');
+  let filterMode = 'whiteClear';
+
+  function setFilterMode(mode) {
+    filterMode = mode;
+    const st = document.getElementById('filterStatus');
+    const msgs = {
+      whiteClear: 'Clear Window: Red, Green, and Blue wavelengths all transmit cleanly through the glass!',
+      redFilter: 'Red Theatre Gel: Red wavelengths transmit through while Green and Blue wavelengths are absorbed!',
+      greenFilter: 'Green Filter: Green wavelengths transmit through while Red and Blue wavelengths are absorbed!',
+      deepWater: 'Deep Ocean Slab: Even transparent water gradually absorbs light as thickness increases!'
+    };
+    st.textContent = msgs[mode];
+    speakText(msgs[mode]);
+  }
+
+  function renderFilter() {
+    ctxF.clearRect(0, 0, cFil.width, cFil.height);
+
+    const slabX = 410;
+    const slabW = filterMode === 'deepWater' ? 280 : 42;
+
+    // Filter / Water Slab
+    const slabColors = {
+      whiteClear: 'rgba(226, 232, 240, 0.25)',
+      redFilter: 'rgba(239, 68, 68, 0.45)',
+      greenFilter: 'rgba(34, 197, 94, 0.45)',
+      deepWater: 'rgba(2, 132, 199, 0.55)'
+    };
+    ctxF.fillStyle = slabColors[filterMode];
+    ctxF.strokeStyle = '#94a3b8';
+    ctxF.lineWidth = 2;
+    ctxF.fillRect(slabX, 45, slabW, 205);
+    ctxF.strokeRect(slabX, 45, slabW, 205);
+
+    const rgb = [
+      { name: 'Red', y: 95, hex: '#ef4444' },
+      { name: 'Green', y: 150, hex: '#22c55e' },
+      { name: 'Blue', y: 205, hex: '#3b82f6' }
+    ];
+
+    rgb.forEach(ray => {
+      // Incoming white-light RGB components
+      drawRayArrow(ctxF, 120, ray.y, slabX, ray.y, ray.hex, 4);
+
+      if (filterMode === 'whiteClear') {
+        drawRayArrow(ctxF, slabX + slabW, ray.y, 790, ray.y, ray.hex, 4);
+      } else if (filterMode === 'redFilter' && ray.name === 'Red') {
+        drawRayArrow(ctxF, slabX + slabW, ray.y, 790, ray.y, ray.hex, 4);
+      } else if (filterMode === 'greenFilter' && ray.name === 'Green') {
+        drawRayArrow(ctxF, slabX + slabW, ray.y, 790, ray.y, ray.hex, 4);
+      } else if (filterMode === 'deepWater') {
+        // Gradual attenuation inside thick water slab
+        const grad = ctxF.createLinearGradient(slabX, ray.y, slabX + slabW, ray.y);
+        grad.addColorStop(0, ray.hex);
+        grad.addColorStop(1, 'rgba(2, 6, 23, 0)');
+        ctxF.strokeStyle = grad;
+        ctxF.lineWidth = 4;
+        ctxF.beginPath();
+        ctxF.moveTo(slabX, ray.y);
+        ctxF.lineTo(slabX + slabW - 20, ray.y);
+        ctxF.stroke();
+      }
+    });
+
+    ctxF.fillStyle = '#e2e8f0';
+    ctxF.font = 'bold 13px sans-serif';
+    ctxF.textAlign = 'center';
+    ctxF.fillText('White Light (R + G + B)', 240, 272);
+    ctxF.fillText(filterMode === 'deepWater' ? 'Pitch-Black Deep Ocean Zone' : 'Transmitted Output', 745, 272);
+
+    requestAnimationFrame(renderFilter);
+  }
+  renderFilter();
+
+  /* =========================================================
+     5. QUIZ LOGIC
+     ========================================================= */
+  function checkAnswer(qId, btn, isCorrect) {
+    const parent = document.getElementById(qId);
+    const buttons = parent.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById(`${qId}-fb`);
+
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '✅ Correct! Well done.';
+      speakText('Correct! Well done.');
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Not quite — try another option!';
+      speakText('Not quite. Try another option.');
+    }
+  }
+</script>
+
+</body>
+</html>

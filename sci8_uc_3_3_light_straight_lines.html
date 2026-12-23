@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit C – 3.3 How Light Travels in Straight Lines | Alberta Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7e22ce;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+      color: white;
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    select.voice-select {
+      background: #ffffff;
+      color: #14532d;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-amber { background: var(--amber); color: white; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-purple:hover { background: #581c87; }
+    .btn-outline { background: white; color: var(--primary-dark); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-voice { background: #fef08a; color: #14532d; font-size: 0.85rem; padding: 6px 12px; }
+    .btn-voice:hover { background: #fde047; }
+    .btn-stop { background: #fee2e2; color: #991b1b; font-size: 0.85rem; padding: 6px 10px; }
+
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .step-pill.active, .step-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    section.lesson-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    section.lesson-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dcfce7;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: 1.35rem; color: var(--primary-dark); }
+
+    .narrative-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 295px;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-banner {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .concept-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .concept-pill h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .concept-pill p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      canvas { height: 245px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="breadcrumb">Alberta Grade 8 Science • Unit C: Light &amp; Optical Systems • Topic 3.3</div>
+      <h1>🔦 3.3 How Light Travels in Straight Lines</h1>
+    </div>
+
+    <div class="voice-bar" title="Uses Google UK English Male / Neural2 UK Male voice when available on your browser">
+      <span class="voice-badge" id="voiceStatus">Mr. Boukrich Edition</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Select Narrator Voice"></select>
+      <button class="btn btn-voice" onclick="readFullLesson()">🔊 Read Whole Lesson</button>
+      <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stepper">
+    <div class="step-pills">
+      <a href="#sec1" class="step-pill active">1. Pinhole Camera Inversion</a>
+      <a href="#sec2" class="step-pill">2. Sun Angle &amp; Shadow Length</a>
+      <a href="#sec3" class="step-pill">3. Solar &amp; Lunar Eclipses</a>
+      <a href="#sec4" class="step-pill">4. Quick Check Quiz</a>
+    </div>
+    <span style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">POS Outcomes: 1.c, 2.a</span>
+  </div>
+
+  <!-- SECTION 1: PINHOLE CAMERA IMAGE FORMATION (CANVAS 1) -->
+  <section class="lesson-card" id="sec1">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Alberta POS Outcome 1.c • Proof of Straight-Line Rays</span>
+        <h2>1. The Pinhole Camera: Why Straight Rays Flip Images Upside Down</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec1', 'text1')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text1">
+      A pinhole camera has no glass lens—just a dark box with a tiny opening on one side and a screen at the back. Because light travels strictly in straight lines, rays from the top of a tree travel downward through the tiny hole to hit the bottom of the screen, while rays from the bottom of the tree travel upward through the hole to hit the top of the screen! That is why a pinhole camera always forms an inverted (upside-down) image. Adjust the pinhole size below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasPinhole" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="setHoleMode('tiny')">🔹 Tiny Pinhole (Sharp &amp; Inverted)</button>
+          <button class="btn btn-amber" onclick="setHoleMode('wide')">⭕ Large Hole (Brighter, Blurry Overlap)</button>
+          <button class="btn btn-accent" onclick="togglePinholeDist()">↔️ Move Object Closer / Farther</button>
+        </div>
+        <div class="status-banner" id="pinholeStatus">
+          Tiny Pinhole: Straight rays cross at the pinhole, forming a crisp, upside-down image on the back screen!
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-pill">
+        <h3>🔄 Image Inversion</h3>
+        <p>Top rays go to the bottom and bottom rays go to the top because rays cannot bend inside the pinhole.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>🎯 Sharpness vs. Brightness</h3>
+        <p>A tiny hole blocks extra overlapping rays so the image is sharp, whereas a large hole lets overlapping rays blur the picture.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>📏 Distance &amp; Size</h3>
+        <p>Moving the object closer to the pinhole makes the crossing angle steeper, producing a larger image inside the box!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SUN ANGLE & SHADOW LENGTH (CANVAS 2) -->
+  <section class="lesson-card" id="sec2">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Geometric Optics • Straight Rays &amp; Shadows</span>
+        <h2>2. How Light Angle Changes Shadow Length</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec2', 'text2')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text2">
+      Have you ever noticed how your shadow stretches across the sidewalk in the early morning, shrinks to a tiny puddle at noon, and stretches out again at sunset? Because sunlight travels in straight lines, a low Sun angle strikes an opaque post at a shallow slant, casting a very long shadow. When the Sun is high overhead, the straight rays pass almost vertically past the post, leaving a short shadow!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasSunShadow" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setSunTime('morning')">🌅 Morning (Low Angle = Long Shadow)</button>
+          <button class="btn btn-primary" onclick="setSunTime('noon')">☀️ Solar Noon (High Angle = Short Shadow)</button>
+          <button class="btn btn-purple" onclick="setSunTime('evening')">🌇 Late Afternoon (Low Angle = Long Shadow)</button>
+        </div>
+        <div class="status-banner" id="sunStatus">
+          Morning Sun (Low Angle): Shallow straight-line rays are blocked over a long stretch of ground!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SOLAR & LUNAR ECLIPSES IN SPACE (CANVAS 3) -->
+  <section class="lesson-card" id="sec3">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Astronomy &amp; Optics • Cosmic Shadows</span>
+        <h2>3. Straight-Line Light in Space: Solar and Lunar Eclipses</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec3', 'text3')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text3">
+      Even across hundreds of thousands of kilometres of space, sunlight travels in straight lines and casts giant shadows! During a solar eclipse, the Moon moves directly between the Sun and Earth, casting its dark umbra shadow onto a small region of Earth. During a lunar eclipse, Earth moves directly between the Sun and the Moon, blocking straight sunlight from reaching the Moon! Switch between both eclipses below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasEclipse" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setEclipseMode('solar')">🌑 Solar Eclipse (Moon Blocks Sun)</button>
+          <button class="btn btn-accent" onclick="setEclipseMode('lunar')">🌕 Lunar Eclipse (Earth Blocks Sun)</button>
+        </div>
+        <div class="status-banner" id="eclipseStatus">
+          Solar Eclipse: The Moon blocks straight rays from the Sun, casting a sharp shadow onto Earth!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: QUICK CHECK QUIZ -->
+  <section class="lesson-card" id="sec4">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Formative Check • Unit C Topic 3.3</span>
+        <h2>4. Interactive Knowledge Check</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec4', 'text4')">🔊 Read Questions</button>
+    </div>
+
+    <p class="narrative-text" id="text4">
+      Check your mastery of straight-line light travel by choosing the best answer for each question.
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <div class="quiz-q">1. Why does the image inside a pinhole camera always appear upside down?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, true)">Straight light rays from the top and bottom of the object cross paths at the pinhole.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Gravity pulls the top half of the light beam downward inside the box.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">The cardboard back of the box acts like a curved mirror.</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <div class="quiz-q">2. When is your outdoor shadow the longest on a sunny day?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">At solar noon when the Sun is highest in the sky</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, true)">Early morning or late afternoon when the Sun is low in the sky</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">Shadow length never changes during the day</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <div class="quiz-q">3. What happens during a solar eclipse?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">Earth moves between the Sun and the Moon, blocking light from the Moon.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">Sunlight bends around the Moon in a circle.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, true)">The Moon moves directly between the Sun and Earth, blocking straight sunlight.</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="footer-nav">
+      <a href="sci8_uc_1_3_how_light_travels.html" class="btn btn-outline" style="text-decoration:none;">← Previous: 1.3 How Light Travels</a>
+      <a href="sci8_uc_1_1_what_is_light.html" class="btn btn-primary" style="text-decoration:none;">Back to Unit C Overview →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     1. NEURAL2 UK MALE / BRITISH VOICE TEXT-TO-SPEECH ENGINE
+     ========================================================= */
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voiceStatus = document.getElementById('voiceStatus');
+  let voices = [];
+  let selectedVoice = null;
+
+  function populateVoices() {
+    voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    voiceSelect.innerHTML = '';
+    let bestIndex = 0;
+    let bestScore = -1;
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+
+      let score = 0;
+      const combo = `${v.name} ${v.lang}`;
+      const lower = combo.toLowerCase();
+      if (combo.includes('en-GB') || combo.includes('en_GB') || combo.includes('UK')) score += 10;
+      if ((!lower.includes('female') && lower.includes('male')) || combo.includes('Daniel') || combo.includes('Arthur') || combo.includes('Neural2-B') || combo.includes('Neural2-D')) score += 18;
+      if (combo.includes('Neural2') || combo.includes('Google')) score += 8;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIndex;
+    selectedVoice = voices[bestIndex];
+    voiceStatus.textContent = 'Mr. Boukrich Edition';
+  }
+
+  populateVoices();
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  voiceSelect.addEventListener('change', () => {
+    selectedVoice = voices[voiceSelect.value];
+  });
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('speaking'));
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlights();
+  }
+
+  function speakText(text, cardId = null) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.96;
+    utterance.pitch = 0.98;
+
+    if (cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add('speaking');
+    }
+
+    utterance.onend = clearSpeakingHighlights;
+    utterance.onerror = clearSpeakingHighlights;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakSection(cardId, textId) {
+    const el = document.getElementById(textId);
+    if (el) speakText(el.innerText, cardId);
+  }
+
+  function readFullLesson() {
+    const allText = [
+      "Lesson 3.3: How Light Travels in Straight Lines.",
+      document.getElementById('text1').innerText,
+      document.getElementById('text2').innerText,
+      document.getElementById('text3').innerText
+    ].join(" ");
+    speakText(allText);
+  }
+
+  /* =========================================================
+     2. SIMULATION 1: PINHOLE CAMERA INVERSION (CANVAS 1)
+     ========================================================= */
+  const cPin = document.getElementById('canvasPinhole');
+  const ctxPin = cPin.getContext('2d');
+  let holeMode = 'tiny';
+  let objDistX = 160;
+  let pinTick = 0;
+
+  function setHoleMode(mode) {
+    holeMode = mode;
+    updatePinholeStatus();
+  }
+
+  function togglePinholeDist() {
+    objDistX = objDistX === 160 ? 280 : 160;
+    updatePinholeStatus();
+  }
+
+  function updatePinholeStatus() {
+    const st = document.getElementById('pinholeStatus');
+    st.textContent = holeMode === 'tiny'
+      ? 'Tiny Pinhole: Straight rays cross at the pinhole, forming a crisp, upside-down image on the back screen!'
+      : 'Large Hole: Multiple overlapping straight rays hit nearby spots on the screen — brighter, but blurry!';
+    speakText(st.textContent);
+  }
+
+  function renderPinhole() {
+    ctxPin.clearRect(0, 0, cPin.width, cPin.height);
+    pinTick += 0.03;
+
+    const holeX = 460;
+    const holeY = 150;
+    const screenX = 790;
+    const holeHalf = holeMode === 'tiny' ? 6 : 22;
+
+    // Draw Pinhole Camera Box
+    ctxPin.strokeStyle = '#94a3b8';
+    ctxPin.lineWidth = 4;
+    // Top & bottom box walls
+    ctxPin.beginPath();
+    ctxPin.moveTo(holeX, 45);
+    ctxPin.lineTo(screenX, 45);
+    ctxPin.lineTo(screenX, 255);
+    ctxPin.lineTo(holeX, 255);
+    ctxPin.stroke();
+
+    // Front wall with pinhole gap
+    ctxPin.beginPath();
+    ctxPin.moveTo(holeX, 45);
+    ctxPin.lineTo(holeX, holeY - holeHalf);
+    ctxPin.moveTo(holeX, holeY + holeHalf);
+    ctxPin.lineTo(holeX, 255);
+    ctxPin.stroke();
+
+    // Back translucent screen highlight
+    ctxPin.fillStyle = 'rgba(226, 232, 240, 0.16)';
+    ctxPin.fillRect(screenX - 8, 48, 8, 204);
+
+    // Draw Upright Object Arrow (Tree / Candle on Left)
+    const objTopY = 85;
+    const objBotY = 215;
+    ctxPin.strokeStyle = '#22c55e';
+    ctxPin.lineWidth = 7;
+    ctxPin.beginPath();
+    ctxPin.moveTo(objDistX, objBotY);
+    ctxPin.lineTo(objDistX, objTopY + 12);
+    ctxPin.stroke();
+
+    // Arrowhead at top (bright yellow tip)
+    ctxPin.fillStyle = '#fde047';
+    ctxPin.beginPath();
+    ctxPin.moveTo(objDistX, objTopY);
+    ctxPin.lineTo(objDistX - 13, objTopY + 22);
+    ctxPin.lineTo(objDistX + 13, objTopY + 22);
+    ctxPin.closePath();
+    ctxPin.fill();
+
+    // Calculate straight ray intersections on screenX
+    const ratio = (screenX - holeX) / (holeX - objDistX);
+    const imgBotY = holeY + (holeY - objTopY) * ratio; // Top of object lands at bottom!
+    const imgTopY = holeY - (objBotY - holeY) * ratio; // Bottom of object lands at top!
+
+    // Ray 1: Top of object -> Pinhole -> Bottom of screen
+    ctxPin.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+    ctxPin.lineWidth = 2.5;
+    ctxPin.beginPath();
+    ctxPin.moveTo(objDistX, objTopY);
+    ctxPin.lineTo(screenX - 8, imgBotY);
+    ctxPin.stroke();
+
+    // Ray 2: Bottom of object -> Pinhole -> Top of screen
+    ctxPin.strokeStyle = 'rgba(74, 222, 128, 0.85)';
+    ctxPin.beginPath();
+    ctxPin.moveTo(objDistX, objBotY);
+    ctxPin.lineTo(screenX - 8, imgTopY);
+    ctxPin.stroke();
+
+    // Extra spread rays when hole is wide
+    if (holeMode === 'wide') {
+      ctxPin.strokeStyle = 'rgba(253, 224, 71, 0.35)';
+      ctxPin.beginPath();
+      ctxPin.moveTo(objDistX, objTopY);
+      ctxPin.lineTo(screenX - 8, imgBotY - 26);
+      ctxPin.moveTo(objDistX, objTopY);
+      ctxPin.lineTo(screenX - 8, imgBotY + 26);
+      ctxPin.stroke();
+    }
+
+    // Moving photon dots along both straight rays
+    const p = (pinTick * 0.55) % 1;
+    const r1x = objDistX + (screenX - 8 - objDistX) * p;
+    const r1y = objTopY + (imgBotY - objTopY) * p;
+    ctxPin.fillStyle = '#fef08a';
+    ctxPin.beginPath();
+    ctxPin.arc(r1x, r1y, 5, 0, Math.PI * 2);
+    ctxPin.fill();
+
+    const r2x = objDistX + (screenX - 8 - objDistX) * p;
+    const r2y = objBotY + (imgTopY - objBotY) * p;
+    ctxPin.fillStyle = '#86efac';
+    ctxPin.beginPath();
+    ctxPin.arc(r2x, r2y, 5, 0, Math.PI * 2);
+    ctxPin.fill();
+
+    // Inverted Image on Back Screen
+    ctxPin.globalAlpha = holeMode === 'tiny' ? 0.95 : 0.45;
+    ctxPin.strokeStyle = '#22c55e';
+    ctxPin.lineWidth = holeMode === 'tiny' ? 6 : 14;
+    ctxPin.beginPath();
+    ctxPin.moveTo(screenX - 14, imgTopY);
+    ctxPin.lineTo(screenX - 14, imgBotY - 10);
+    ctxPin.stroke();
+
+    ctxPin.fillStyle = '#fde047';
+    ctxPin.beginPath();
+    ctxPin.moveTo(screenX - 14, imgBotY);
+    ctxPin.lineTo(screenX - 24, imgBotY - 18);
+    ctxPin.lineTo(screenX - 4, imgBotY - 18);
+    ctxPin.closePath();
+    ctxPin.fill();
+    ctxPin.globalAlpha = 1;
+
+    // Labels
+    ctxPin.fillStyle = '#e2e8f0';
+    ctxPin.font = 'bold 12px sans-serif';
+    ctxPin.textAlign = 'center';
+    ctxPin.fillText('Upright Object', objDistX, 245);
+    ctxPin.fillText('Pinhole', holeX, 275);
+    ctxPin.fillStyle = '#fef08a';
+    ctxPin.fillText(holeMode === 'tiny' ? 'Inverted Sharp Image' : 'Inverted Blurry Image', screenX - 45, 275);
+
+    requestAnimationFrame(renderPinhole);
+  }
+  renderPinhole();
+
+  /* =========================================================
+     3. SIMULATION 2: SUN ANGLE & SHADOW LENGTH (CANVAS 2)
+     ========================================================= */
+  const cSun = document.getElementById('canvasSunShadow');
+  const ctxSun = cSun.getContext('2d');
+  let sunTime = 'morning';
+  let sunTick = 0;
+
+  function setSunTime(t) {
+    sunTime = t;
+    const st = document.getElementById('sunStatus');
+    const msgs = {
+      morning: 'Morning Sun (Low Angle): Shallow straight-line rays are blocked over a long stretch of ground!',
+      noon: 'Solar Noon (High Angle): Steep straight rays pass almost directly overhead, creating a tiny shadow!',
+      evening: 'Late Afternoon (Low Angle): Straight rays slant across from the opposite side, casting another long shadow!'
+    };
+    st.textContent = msgs[t];
+    speakText(msgs[t]);
+  }
+
+  function renderSunShadow() {
+    ctxSun.clearRect(0, 0, cSun.width, cSun.height);
+    sunTick += 0.03;
+
+    const groundY = 240;
+    const postX = 450;
+    const postTopY = 145;
+
+    // Ground
+    ctxSun.fillStyle = '#064e3b';
+    ctxSun.fillRect(0, groundY, 900, 55);
+
+    // Sun position based on time of day
+    let sx = 120, sy = 105;
+    if (sunTime === 'noon') { sx = 415; sy = 42; }
+    if (sunTime === 'evening') { sx = 780; sy = 105; }
+
+    // Draw Sun
+    ctxSun.fillStyle = '#fde047';
+    ctxSun.beginPath();
+    ctxSun.arc(sx, sy, 26, 0, Math.PI * 2);
+    ctxSun.fill();
+
+    // Calculate where straight ray from Sun grazing postTopY hits groundY
+    const slope = (postTopY - sy) / (postX - sx);
+    const shadowTipX = postX + (groundY - postTopY) / slope;
+
+    // Draw Dark Shadow on Ground
+    ctxSun.fillStyle = '#020617';
+    const leftEdge = Math.min(postX, shadowTipX);
+    const rightEdge = Math.max(postX, shadowTipX);
+    ctxSun.fillRect(leftEdge, groundY, rightEdge - leftEdge, 14);
+
+    // Draw Opaque Post
+    ctxSun.fillStyle = '#f97316';
+    ctxSun.fillRect(postX - 7, postTopY, 14, groundY - postTopY);
+
+    // Grazing Straight Ray from Sun -> Post Top -> Ground Shadow Tip
+    ctxSun.strokeStyle = '#fde047';
+    ctxSun.lineWidth = 3;
+    ctxSun.beginPath();
+    ctxSun.moveTo(sx, sy);
+    ctxSun.lineTo(shadowTipX, groundY);
+    ctxSun.stroke();
+
+    // Parallel higher unobstructed ray
+    ctxSun.strokeStyle = 'rgba(253, 224, 71, 0.35)';
+    ctxSun.lineWidth = 2;
+    ctxSun.beginPath();
+    ctxSun.moveTo(sx, sy - 16);
+    ctxSun.lineTo(shadowTipX + (sunTime === 'evening' ? -60 : 60), groundY);
+    ctxSun.stroke();
+
+    // Moving photon dot along grazing ray
+    const p = (sunTick * 0.6) % 1;
+    const dx = sx + (shadowTipX - sx) * p;
+    const dy = sy + (groundY - sy) * p;
+    ctxSun.fillStyle = '#ffffff';
+    ctxSun.beginPath();
+    ctxSun.arc(dx, dy, 5, 0, Math.PI * 2);
+    ctxSun.fill();
+
+    // Shadow length label
+    const shadowLen = Math.round(Math.abs(shadowTipX - postX));
+    ctxSun.fillStyle = '#fef08a';
+    ctxSun.font = 'bold 14px sans-serif';
+    ctxSun.textAlign = 'center';
+    ctxSun.fillText(`Shadow Length: ${shadowLen} units`, (leftEdge + rightEdge) / 2, groundY + 34);
+
+    requestAnimationFrame(renderSunShadow);
+  }
+  renderSunShadow();
+
+  /* =========================================================
+     4. SIMULATION 3: SOLAR & LUNAR ECLIPSES (CANVAS 3)
+     ========================================================= */
+  const cEcl = document.getElementById('canvasEclipse');
+  const ctxEcl = cEcl.getContext('2d');
+  let eclipseMode = 'solar';
+
+  function setEclipseMode(mode) {
+    eclipseMode = mode;
+    const st = document.getElementById('eclipseStatus');
+    st.textContent = mode === 'solar'
+      ? 'Solar Eclipse: The Moon blocks straight rays from the Sun, casting a sharp shadow onto Earth!'
+      : 'Lunar Eclipse: Earth sits directly between the Sun and Moon, blocking straight sunlight from reaching the Moon!';
+    speakText(st.textContent);
+  }
+
+  function renderEclipse() {
+    ctxEcl.clearRect(0, 0, cEcl.width, cEcl.height);
+
+    const sunX = 110, sunY = 150, sunR = 54;
+
+    // Sun on Left
+    ctxEcl.fillStyle = '#fde047';
+    ctxEcl.beginPath();
+    ctxEcl.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+    ctxEcl.fill();
+    ctxEcl.fillStyle = '#fef08a';
+    ctxEcl.font = 'bold 13px sans-serif';
+    ctxEcl.textAlign = 'center';
+    ctxEcl.fillText('SUN', sunX, sunY + 74);
+
+    if (eclipseMode === 'solar') {
+      const moonX = 480, moonR = 18;
+      const earthX = 760, earthR = 46;
+
+      // Shadow cone behind Moon hitting Earth
+      ctxEcl.fillStyle = 'rgba(2, 6, 23, 0.85)';
+      ctxEcl.beginPath();
+      ctxEcl.moveTo(moonX, sunY - moonR);
+      ctxEcl.lineTo(earthX, sunY - 12);
+      ctxEcl.lineTo(earthX, sunY + 12);
+      ctxEcl.lineTo(moonX, sunY + moonR);
+      ctxEcl.closePath();
+      ctxEcl.fill();
+
+      // Tangent straight rays from Sun past Moon
+      ctxEcl.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+      ctxEcl.lineWidth = 2;
+      ctxEcl.beginPath();
+      ctxEcl.moveTo(sunX, sunY - sunR);
+      ctxEcl.lineTo(earthX, sunY - 12);
+      ctxEcl.moveTo(sunX, sunY + sunR);
+      ctxEcl.lineTo(earthX, sunY + 12);
+      ctxEcl.stroke();
+
+      // Moon
+      ctxEcl.fillStyle = '#94a3b8';
+      ctxEcl.beginPath();
+      ctxEcl.arc(moonX, sunY, moonR, 0, Math.PI * 2);
+      ctxEcl.fill();
+      ctxEcl.fillStyle = '#cbd5e1';
+      ctxEcl.fillText('MOON', moonX, sunY + 38);
+
+      // Earth with dark eclipse spot
+      ctxEcl.fillStyle = '#0284c7';
+      ctxEcl.beginPath();
+      ctxEcl.arc(earthX, sunY, earthR, 0, Math.PI * 2);
+      ctxEcl.fill();
+
+      ctxEcl.fillStyle = '#090d16';
+      ctxEcl.beginPath();
+      ctxEcl.arc(earthX - earthR + 4, sunY, 12, 0, Math.PI * 2);
+      ctxEcl.fill();
+
+      ctxEcl.fillStyle = '#bae6fd';
+      ctxEcl.fillText('EARTH (Shadow Spot)', earthX, sunY + 68);
+
+    } else {
+      const earthX = 460, earthR = 44;
+      const moonX = 760, moonR = 18;
+
+      // Earth's giant shadow cone engulfing the Moon
+      ctxEcl.fillStyle = 'rgba(2, 6, 23, 0.88)';
+      ctxEcl.beginPath();
+      ctxEcl.moveTo(earthX, sunY - earthR);
+      ctxEcl.lineTo(840, sunY - 24);
+      ctxEcl.lineTo(840, sunY + 24);
+      ctxEcl.lineTo(earthX, sunY + earthR);
+      ctxEcl.closePath();
+      ctxEcl.fill();
+
+      // Straight tangent rays
+      ctxEcl.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+      ctxEcl.lineWidth = 2;
+      ctxEcl.beginPath();
+      ctxEcl.moveTo(sunX, sunY - sunR);
+      ctxEcl.lineTo(840, sunY - 24);
+      ctxEcl.moveTo(sunX, sunY + sunR);
+      ctxEcl.lineTo(840, sunY + 24);
+      ctxEcl.stroke();
+
+      // Earth
+      ctxEcl.fillStyle = '#0284c7';
+      ctxEcl.beginPath();
+      ctxEcl.arc(earthX, sunY, earthR, 0, Math.PI * 2);
+      ctxEcl.fill();
+      ctxEcl.fillStyle = '#bae6fd';
+      ctxEcl.fillText('EARTH', earthX, sunY + 66);
+
+      // Moon inside Earth's shadow (dim reddish-grey)
+      ctxEcl.fillStyle = '#7f1d1d';
+      ctxEcl.strokeStyle = '#fca5a5';
+      ctxEcl.lineWidth = 2;
+      ctxEcl.beginPath();
+      ctxEcl.arc(moonX, sunY, moonR, 0, Math.PI * 2);
+      ctxEcl.fill();
+      ctxEcl.stroke();
+      ctxEcl.fillStyle = '#fca5a5';
+      ctxEcl.fillText('MOON (In Earth’s Umbra)', moonX, sunY + 42);
+    }
+
+    requestAnimationFrame(renderEclipse);
+  }
+  renderEclipse();
+
+  /* =========================================================
+     5. QUIZ LOGIC
+     ========================================================= */
+  function checkAnswer(qId, btn, isCorrect) {
+    const parent = document.getElementById(qId);
+    const buttons = parent.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById(`${qId}-fb`);
+
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '✅ Correct! Well done.';
+      speakText('Correct! Well done.');
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Not quite — try another option!';
+      speakText('Not quite. Try another option.');
+    }
+  }
+</script>
+
+</body>
+</html>

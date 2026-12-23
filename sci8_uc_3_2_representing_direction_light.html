@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit C – 3.2 Representing the Direction of Light | Alberta Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7e22ce;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+      color: white;
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    select.voice-select {
+      background: #ffffff;
+      color: #14532d;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-amber { background: var(--amber); color: white; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-purple:hover { background: #581c87; }
+    .btn-outline { background: white; color: var(--primary-dark); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-voice { background: #fef08a; color: #14532d; font-size: 0.85rem; padding: 6px 12px; }
+    .btn-voice:hover { background: #fde047; }
+    .btn-stop { background: #fee2e2; color: #991b1b; font-size: 0.85rem; padding: 6px 10px; }
+
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .step-pill.active, .step-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    section.lesson-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    section.lesson-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dcfce7;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: 1.35rem; color: var(--primary-dark); }
+
+    .narrative-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 295px;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-banner {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .concept-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .concept-pill h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .concept-pill p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      canvas { height: 245px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="breadcrumb">Alberta Grade 8 Science • Unit C: Light &amp; Optical Systems • Topic 3.2</div>
+      <h1>🧭 3.2 Representing the Direction of Light</h1>
+    </div>
+
+    <div class="voice-bar" title="Uses Google UK English Male / Neural2 UK Male voice when available on your browser">
+      <span class="voice-badge" id="voiceStatus">Mr. Boukrich Edition</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Select Narrator Voice"></select>
+      <button class="btn btn-voice" onclick="readFullLesson()">🔊 Read Whole Lesson</button>
+      <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stepper">
+    <div class="step-pills">
+      <a href="#sec1" class="step-pill active">1. Ray Arrow Conventions</a>
+      <a href="#sec2" class="step-pill">2. Point Source vs. Extended Source</a>
+      <a href="#sec3" class="step-pill">3. Tracing Multiple Rays</a>
+      <a href="#sec4" class="step-pill">4. Quick Check Quiz</a>
+    </div>
+    <span style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">POS Outcomes: 1.c, 2.a</span>
+  </div>
+
+  <!-- SECTION 1: RAY ARROW CONVENTIONS & DIAGRAM SYMBOLS (CANVAS 1) -->
+  <section class="lesson-card" id="sec1">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Alberta POS Outcome 1.c • Scientific Diagram Standards</span>
+        <h2>1. Rules for Representing the Direction of Light</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec1', 'text1')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text1">
+      To communicate clearly in science, everyone follows the same rules when representing light's direction. First, every light ray must be drawn with a straight ruler line—never freehand or curved. Second, an arrowhead is placed along the line pointing away from the light source and toward the destination. Third, whenever a ray changes direction—such as bouncing off a mirror or bending into glass—each straight segment gets its own arrowhead so you can trace the journey step by step!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasRules" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="setRuleMode('correct')">✅ Proper Ray Diagram (Ruler + Segment Arrows)</button>
+          <button class="btn btn-amber" onclick="setRuleMode('wrongArrow')">❌ Common Error: Reversed Arrows</button>
+          <button class="btn btn-purple" onclick="setRuleMode('wavy')">❌ Common Error: Curved / Freehand Line</button>
+        </div>
+        <div class="status-banner" id="ruleStatus">
+          Proper Ray Diagram: Straight ruler segments with arrows pointing from source → surface → eye!
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-pill">
+        <h3>📏 Rule 1: Straight Ruler Lines</h3>
+        <p>Light travels in straight lines through uniform air, so every ray segment must be perfectly straight.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>➡️ Rule 2: Directional Arrowheads</h3>
+        <p>Arrowheads always point in the direction energy flows—away from the source and into the detector or eye.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>🔀 Rule 3: Label Every Segment</h3>
+        <p>When a ray reflects or refracts at a boundary, draw an arrowhead on both the incoming and outgoing segments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: POINT SOURCE VS EXTENDED LIGHT SOURCE (CANVAS 2) -->
+  <section class="lesson-card" id="sec2">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Representing Sources • Radiating Directions</span>
+        <h2>2. Point Sources vs. Extended Light Sources</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec2', 'text2')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text2">
+      How many rays does a real light bulb emit? Millions—in every direction all at once! On a diagram, we only draw a few representative rays to keep the drawing neat. A tiny point source (like a distant star or miniature LED) radiates straight rays outward in all directions from one single dot. An extended light source (like a long fluorescent tube or glowing candle flame) radiates rays outward from every single point along its surface! Compare both sources below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasSources" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setSourceMode('point')">✨ Point Source (Single Dot Radiating 360°)</button>
+          <button class="btn btn-primary" onclick="setSourceMode('extended')">🕯️ Extended Source (Rays From Top, Middle &amp; Bottom)</button>
+          <button class="btn btn-accent" onclick="setSourceMode('slit')">🚪 Aperture Slit (Selecting One Beam Direction)</button>
+        </div>
+        <div class="status-banner" id="sourceStatus">
+          Point Source: Representative straight rays radiate outward evenly in all 360° directions from one tiny point!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TRACING DIRECTION THROUGH OBSTACLES & MIRRORS (CANVAS 3) -->
+  <section class="lesson-card" id="sec3">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Interactive Ray Tracer • Predicting Direction</span>
+        <h2>3. Interactive Direction Tracer: Periscope &amp; Corner Redirect</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec3', 'text3')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text3">
+      Even though light travels in straight lines, engineers can redirect its direction around corners using angled mirrors inside a periscope! Toggle between a direct blocked path and a two-mirror periscope below to trace how each ray segment changes direction while staying straight between mirrors!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasPeriscope" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setPeriMode('blocked')">🧱 Without Mirrors (Blocked by Wall)</button>
+          <button class="btn btn-primary" onclick="setPeriMode('periscope')">🔭 With 45° Periscope Mirrors (Redirected)</button>
+        </div>
+        <div class="status-banner" id="periStatus">
+          45° Periscope: Light travels straight to Mirror 1 → straight down to Mirror 2 → straight into the Eye!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: QUICK CHECK QUIZ -->
+  <section class="lesson-card" id="sec4">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Formative Check • Unit C Topic 3.2</span>
+        <h2>4. Interactive Knowledge Check</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec4', 'text4')">🔊 Read Questions</button>
+    </div>
+
+    <p class="narrative-text" id="text4">
+      Check your understanding of how scientists represent the direction of light by choosing the best answer for each question.
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <div class="quiz-q">1. Why do scientists draw only a few straight lines with arrowheads instead of millions of lines on a ray diagram?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, true)">A few representative rays clearly show the direction of light without cluttering the diagram.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">A flashlight only produces three rays of light at a time.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Light only travels sideways and never upward or downward.</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <div class="quiz-q">2. When a light ray bounces off a flat mirror, how should you draw its direction?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">One curved U-shaped line with no arrowheads.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, true)">Two straight segments meeting at the mirror, each with its own forward-pointing arrowhead.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">Two arrows pointing toward each other at the mirror surface.</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <div class="quiz-q">3. How does an extended light source (like a candle flame) differ from a point source on a ray diagram?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">An extended source emits curved rays, while a point source emits straight rays.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">An extended source only emits light from its very bottom tip.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, true)">Rays radiate outward from many different points along the entire surface of an extended source.</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="footer-nav">
+      <a href="sci8_uc_3_1_light_rays_diagrams.html" class="btn btn-outline" style="text-decoration:none;">← Previous: 3.1 Light Rays &amp; Diagrams</a>
+      <a href="sci8_uc_3_3_light_straight_lines.html" class="btn btn-primary" style="text-decoration:none;">Next Lesson: 3.3 Light in Straight Lines →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     1. NEURAL2 UK MALE / BRITISH VOICE TEXT-TO-SPEECH ENGINE
+     ========================================================= */
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voiceStatus = document.getElementById('voiceStatus');
+  let voices = [];
+  let selectedVoice = null;
+
+  function populateVoices() {
+    voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    voiceSelect.innerHTML = '';
+    let bestIndex = 0;
+    let bestScore = -1;
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+
+      let score = 0;
+      const combo = `${v.name} ${v.lang}`;
+      const lower = combo.toLowerCase();
+      if (combo.includes('en-GB') || combo.includes('en_GB') || combo.includes('UK')) score += 10;
+      if ((!lower.includes('female') && lower.includes('male')) || combo.includes('Daniel') || combo.includes('Arthur') || combo.includes('Neural2-B') || combo.includes('Neural2-D')) score += 18;
+      if (combo.includes('Neural2') || combo.includes('Google')) score += 8;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIndex;
+    selectedVoice = voices[bestIndex];
+    voiceStatus.textContent = 'Mr. Boukrich Edition';
+  }
+
+  populateVoices();
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  voiceSelect.addEventListener('change', () => {
+    selectedVoice = voices[voiceSelect.value];
+  });
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('speaking'));
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlights();
+  }
+
+  function speakText(text, cardId = null) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.96;
+    utterance.pitch = 0.98;
+
+    if (cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add('speaking');
+    }
+
+    utterance.onend = clearSpeakingHighlights;
+    utterance.onerror = clearSpeakingHighlights;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakSection(cardId, textId) {
+    const el = document.getElementById(textId);
+    if (el) speakText(el.innerText, cardId);
+  }
+
+  function readFullLesson() {
+    const allText = [
+      "Lesson 3.2: Representing the Direction of Light.",
+      document.getElementById('text1').innerText,
+      document.getElementById('text2').innerText,
+      document.getElementById('text3').innerText
+    ].join(" ");
+    speakText(allText);
+  }
+
+  function drawRayArrow(ctx, x1, y1, x2, y2, color, width = 3) {
+    const headlen = 11;
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    ctx.beginPath();
+    ctx.moveTo(mx + 6 * Math.cos(angle), my + 6 * Math.sin(angle));
+    ctx.lineTo(mx - headlen * Math.cos(angle - Math.PI / 6), my - headlen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(mx - headlen * Math.cos(angle + Math.PI / 6), my - headlen * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  /* =========================================================
+     2. SIMULATION 1: RAY DIAGRAM RULES & COMMON ERRORS (CANVAS 1)
+     ========================================================= */
+  const cRules = document.getElementById('canvasRules');
+  const ctxR = cRules.getContext('2d');
+  let ruleMode = 'correct';
+  let ruleTick = 0;
+
+  function setRuleMode(mode) {
+    ruleMode = mode;
+    const st = document.getElementById('ruleStatus');
+    const msgs = {
+      correct: 'Proper Ray Diagram: Straight ruler segments with arrows pointing from source → mirror → eye!',
+      wrongArrow: 'Error! Reversed arrows falsely suggest the eye shoots light beams out toward the lamp!',
+      wavy: 'Error! Light does not wiggle or curve in uniform air — always use a straight ruler!'
+    };
+    st.textContent = msgs[mode];
+    speakText(msgs[mode]);
+  }
+
+  function renderRules() {
+    ctxR.clearRect(0, 0, cRules.width, cRules.height);
+    ruleTick += 0.03;
+
+    const lampX = 160, lampY = 215;
+    const mirX = 450, mirY = 65;
+    const eyeX = 740, eyeY = 215;
+
+    // Mirror at top
+    ctxR.fillStyle = '#38bdf8';
+    ctxR.fillRect(350, mirY - 8, 200, 8);
+    ctxR.fillStyle = '#bae6fd';
+    ctxR.font = 'bold 12px sans-serif';
+    ctxR.textAlign = 'center';
+    ctxR.fillText('Flat Mirror', mirX, 42);
+
+    // Lamp on left
+    ctxR.fillStyle = '#fde047';
+    ctxR.beginPath();
+    ctxR.arc(lampX, lampY, 22, 0, Math.PI * 2);
+    ctxR.fill();
+    ctxR.fillStyle = '#fef08a';
+    ctxR.fillText('Light Source', lampX, lampY + 38);
+
+    // Eye on right
+    ctxR.fillStyle = '#ffffff';
+    ctxR.beginPath();
+    ctxR.ellipse(eyeX, eyeY, 24, 14, 0, 0, Math.PI * 2);
+    ctxR.fill();
+    ctxR.fillStyle = '#0284c7';
+    ctxR.beginPath();
+    ctxR.arc(eyeX - 6, eyeY, 9, 0, Math.PI * 2);
+    ctxR.fill();
+    ctxR.fillStyle = '#bae6fd';
+    ctxR.fillText('Observer Eye', eyeX, eyeY + 38);
+
+    if (ruleMode === 'correct') {
+      drawRayArrow(ctxR, lampX + 14, lampY - 14, mirX, mirY, '#4ade80', 3.5);
+      drawRayArrow(ctxR, mirX, mirY, eyeX - 16, eyeY - 12, '#4ade80', 3.5);
+
+      const p = (ruleTick * 0.65) % 1;
+      ctxR.fillStyle = '#ffffff';
+      if (p < 0.5) {
+        const s = p * 2;
+        ctxR.beginPath();
+        ctxR.arc((lampX + 14) + (mirX - (lampX + 14)) * s, (lampY - 14) + (mirY - (lampY - 14)) * s, 5, 0, Math.PI * 2);
+        ctxR.fill();
+      } else {
+        const s = (p - 0.5) * 2;
+        ctxR.beginPath();
+        ctxR.arc(mirX + (eyeX - 16 - mirX) * s, mirY + (eyeY - 12 - mirY) * s, 5, 0, Math.PI * 2);
+        ctxR.fill();
+      }
+
+      ctxR.fillStyle = '#86efac';
+      ctxR.font = 'bold 15px sans-serif';
+      ctxR.fillText('✅ VALID: Straight Segments + Arrows Follow Energy Flow', 450, 272);
+
+    } else if (ruleMode === 'wrongArrow') {
+      // Arrows pointing backwards (Eye -> Mirror -> Lamp)
+      drawRayArrow(ctxR, mirX, mirY, lampX + 14, lampY - 14, '#ef4444', 3.5);
+      drawRayArrow(ctxR, eyeX - 16, eyeY - 12, mirX, mirY, '#ef4444', 3.5);
+
+      ctxR.fillStyle = '#fca5a5';
+      ctxR.font = 'bold 15px sans-serif';
+      ctxR.fillText('❌ INVALID: Arrows Point Out of the Eye (Backwards!)', 450, 272);
+
+    } else {
+      // Wavy freehand curves
+      ctxR.strokeStyle = '#f59e0b';
+      ctxR.lineWidth = 3.5;
+      ctxR.beginPath();
+      for (let t = 0; t <= 1; t += 0.02) {
+        const x = (lampX + 14) + (mirX - (lampX + 14)) * t;
+        const y = (lampY - 14) + (mirY - (lampY - 14)) * t + Math.sin(t * Math.PI * 6) * 14;
+        if (t === 0) ctxR.moveTo(x, y); else ctxR.lineTo(x, y);
+      }
+      ctxR.stroke();
+
+      ctxR.beginPath();
+      for (let t = 0; t <= 1; t += 0.02) {
+        const x = mirX + (eyeX - 16 - mirX) * t;
+        const y = mirY + (eyeY - 12 - mirY) * t + Math.sin(t * Math.PI * 6) * 14;
+        if (t === 0) ctxR.moveTo(x, y); else ctxR.lineTo(x, y);
+      }
+      ctxR.stroke();
+
+      ctxR.fillStyle = '#fcd34d';
+      ctxR.font = 'bold 15px sans-serif';
+      ctxR.fillText('❌ INVALID: Curved / Freehand Lines (Use a Straight Ruler!)', 450, 272);
+    }
+
+    requestAnimationFrame(renderRules);
+  }
+  renderRules();
+
+  /* =========================================================
+     3. SIMULATION 2: POINT SOURCE VS EXTENDED SOURCE (CANVAS 2)
+     ========================================================= */
+  const cSrc = document.getElementById('canvasSources');
+  const ctxS = cSrc.getContext('2d');
+  let sourceMode = 'point';
+  let srcTick = 0;
+
+  function setSourceMode(mode) {
+    sourceMode = mode;
+    const st = document.getElementById('sourceStatus');
+    const msgs = {
+      point: 'Point Source: Representative straight rays radiate outward evenly in all 360° directions from one tiny point!',
+      extended: 'Extended Source: Every point along the glowing tube emits its own fan of straight light rays!',
+      slit: 'Aperture Slit: Blocking most rays leaves a single narrow beam travelling in one chosen direction!'
+    };
+    st.textContent = msgs[mode];
+    speakText(msgs[mode]);
+  }
+
+  function renderSources() {
+    ctxS.clearRect(0, 0, cSrc.width, cSrc.height);
+    srcTick += 0.03;
+
+    if (sourceMode === 'point') {
+      const cx = 450, cy = 150;
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2;
+        const x2 = cx + Math.cos(ang) * 125;
+        const y2 = cy + Math.sin(ang) * 125;
+        drawRayArrow(ctxS, cx, cy, x2, y2, '#fde047', 2.8);
+
+        const p = (srcTick * 0.7) % 1;
+        ctxS.fillStyle = '#ffffff';
+        ctxS.beginPath();
+        ctxS.arc(cx + Math.cos(ang) * 125 * p, cy + Math.sin(ang) * 125 * p, 4, 0, Math.PI * 2);
+        ctxS.fill();
+      }
+      ctxS.fillStyle = '#ffffff';
+      ctxS.beginPath();
+      ctxS.arc(cx, cy, 9, 0, Math.PI * 2);
+      ctxS.fill();
+      ctxS.fillStyle = '#bae6fd';
+      ctxS.font = 'bold 13px sans-serif';
+      ctxS.textAlign = 'center';
+      ctxS.fillText('Tiny Point Source (Radiates 360°)', cx, 290);
+
+    } else if (sourceMode === 'extended') {
+      const sx = 240;
+      const emitYs = [80, 150, 220];
+      const colors = ['#fde047', '#4ade80', '#38bdf8'];
+
+      // Extended glowing tube
+      ctxS.fillStyle = '#fef08a';
+      ctxS.fillRect(sx - 10, 65, 20, 170);
+
+      emitYs.forEach((ey, idx) => {
+        [-0.38, 0, 0.38].forEach(ang => {
+          const x2 = sx + 10 + Math.cos(ang) * 340;
+          const y2 = ey + Math.sin(ang) * 340;
+          drawRayArrow(ctxS, sx + 10, ey, x2, y2, colors[idx], 2.5);
+        });
+      });
+
+      ctxS.fillStyle = '#bae6fd';
+      ctxS.font = 'bold 13px sans-serif';
+      ctxS.textAlign = 'center';
+      ctxS.fillText('Extended Source: Top, Middle & Bottom Each Emit Rays', 520, 282);
+
+    } else {
+      const cx = 190, cy = 150;
+      const wallX = 430;
+
+      // Barrier with small slit at cy
+      ctxS.fillStyle = '#475569';
+      ctxS.fillRect(wallX - 8, 30, 16, 102);
+      ctxS.fillRect(wallX - 8, 168, 16, 102);
+
+      // Blocked rays
+      [-0.55, -0.32, 0.32, 0.55].forEach(ang => {
+        const dx = wallX - 8 - cx;
+        const y2 = cy + Math.tan(ang) * dx;
+        drawRayArrow(ctxS, cx, cy, wallX - 8, y2, 'rgba(253, 224, 71, 0.38)', 2.2);
+      });
+
+      // Passing beam through slit
+      [-0.06, 0, 0.06].forEach(ang => {
+        const x2 = 810;
+        const y2 = cy + Math.tan(ang) * (x2 - cx);
+        drawRayArrow(ctxS, cx, cy, x2, y2, '#4ade80', 3.2);
+      });
+
+      ctxS.fillStyle = '#fde047';
+      ctxS.beginPath();
+      ctxS.arc(cx, cy, 11, 0, Math.PI * 2);
+      ctxS.fill();
+
+      ctxS.fillStyle = '#86efac';
+      ctxS.font = 'bold 13px sans-serif';
+      ctxS.textAlign = 'center';
+      ctxS.fillText('Narrow Slit Isolates a Single Beam Direction', 620, 115);
+    }
+
+    requestAnimationFrame(renderSources);
+  }
+  renderSources();
+
+  /* =========================================================
+     4. SIMULATION 3: PERISCOPE DIRECTION REDIRECT (CANVAS 3)
+     ========================================================= */
+  const cPeri = document.getElementById('canvasPeriscope');
+  const ctxP = cPeri.getContext('2d');
+  let periMode = 'periscope';
+  let periTick = 0;
+
+  function setPeriMode(mode) {
+    periMode = mode;
+    const st = document.getElementById('periStatus');
+    st.textContent = mode === 'periscope'
+      ? '45° Periscope: Light travels straight to Mirror 1 → straight down to Mirror 2 → straight into the Eye!'
+      : 'Blocked Path: Because light travels in straight lines, it cannot bend over the brick wall without mirrors!';
+    speakText(st.textContent);
+  }
+
+  function renderPeriscope() {
+    ctxP.clearRect(0, 0, cPeri.width, cPeri.height);
+    periTick += 0.03;
+
+    // Brick obstacle wall in middle
+    ctxP.fillStyle = '#991b1b';
+    ctxP.fillRect(360, 115, 160, 165);
+    ctxP.fillStyle = '#fecaca';
+    ctxP.font = 'bold 12px sans-serif';
+    ctxP.textAlign = 'center';
+    ctxP.fillText('OPAQUE WALL', 440, 200);
+
+    // Tree / Flag target on Left (above wall)
+    ctxP.fillStyle = '#22c55e';
+    ctxP.beginPath();
+    ctxP.arc(130, 75, 22, 0, Math.PI * 2);
+    ctxP.fill();
+    ctxP.fillStyle = '#86efac';
+    ctxP.fillText('Object Above Wall', 130, 114);
+
+    // Observer Eye behind wall on Right (lower down)
+    const eyeX = 760, eyeY = 230;
+    ctxP.fillStyle = '#ffffff';
+    ctxP.beginPath();
+    ctxP.ellipse(eyeX, eyeY, 24, 14, 0, 0, Math.PI * 2);
+    ctxP.fill();
+    ctxP.fillStyle = '#0284c7';
+    ctxP.beginPath();
+    ctxP.arc(eyeX - 6, eyeY, 9, 0, Math.PI * 2);
+    ctxP.fill();
+    ctxP.fillStyle = '#bae6fd';
+    ctxP.fillText('Observer Behind Wall', eyeX, eyeY + 34);
+
+    if (periMode === 'blocked') {
+      // Straight ray aimed toward eye gets stopped by wall
+      drawRayArrow(ctxP, 152, 82, 360, 132, '#ef4444', 3.5);
+      ctxP.fillStyle = '#fca5a5';
+      ctxP.font = 'bold 14px sans-serif';
+      ctxP.fillText('🛑 Light Cannot Curve Around Corners!', 450, 42);
+    } else {
+      const m1X = 590, m1Y = 75;
+      const m2X = 590, m2Y = 230;
+
+      // Mirror 1 (top-right, angled 45 deg)
+      ctxP.strokeStyle = '#38bdf8';
+      ctxP.lineWidth = 6;
+      ctxP.beginPath();
+      ctxP.moveTo(m1X - 24, m1Y - 24);
+      ctxP.lineTo(m1X + 24, m1Y + 24);
+      ctxP.stroke();
+
+      // Mirror 2 (bottom-right, angled 45 deg)
+      ctxP.beginPath();
+      ctxP.moveTo(m2X - 24, m2Y - 24);
+      ctxP.lineTo(m2X + 24, m2Y + 24);
+      ctxP.stroke();
+
+      // 3 straight segments with individual directional arrowheads
+      drawRayArrow(ctxP, 152, 75, m1X, m1Y, '#fde047', 3.5);
+      drawRayArrow(ctxP, m1X, m1Y, m2X, m2Y, '#4ade80', 3.5);
+      drawRayArrow(ctxP, m2X, m2Y, eyeX - 26, eyeY, '#38bdf8', 3.5);
+
+      ctxP.fillStyle = '#bae6fd';
+      ctxP.font = 'bold 12px sans-serif';
+      ctxP.fillText('Mirror 1 (45°)', m1X + 68, m1Y);
+      ctxP.fillText('Mirror 2 (45°)', m2X - 72, m2Y + 6);
+    }
+
+    requestAnimationFrame(renderPeriscope);
+  }
+  renderPeriscope();
+
+  /* =========================================================
+     5. QUIZ LOGIC
+     ========================================================= */
+  function checkAnswer(qId, btn, isCorrect) {
+    const parent = document.getElementById(qId);
+    const buttons = parent.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById(`${qId}-fb`);
+
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '✅ Correct! Well done.';
+      speakText('Correct! Well done.');
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Not quite — try another option!';
+      speakText('Not quite. Try another option.');
+    }
+  }
+</script>
+
+</body>
+</html>

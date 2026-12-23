@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit C – 1.3 How Light Travels | Alberta Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7e22ce;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+      color: white;
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    select.voice-select {
+      background: #ffffff;
+      color: #14532d;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-amber { background: var(--amber); color: white; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-purple:hover { background: #581c87; }
+    .btn-outline { background: white; color: var(--primary-dark); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-voice { background: #fef08a; color: #14532d; font-size: 0.85rem; padding: 6px 12px; }
+    .btn-voice:hover { background: #fde047; }
+    .btn-stop { background: #fee2e2; color: #991b1b; font-size: 0.85rem; padding: 6px 10px; }
+
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .step-pill.active, .step-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    section.lesson-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    section.lesson-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dcfce7;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: 1.35rem; color: var(--primary-dark); }
+
+    .narrative-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 295px;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-banner {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .concept-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .concept-pill h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .concept-pill p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      canvas { height: 245px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="breadcrumb">Alberta Grade 8 Science • Unit C: Light &amp; Optical Systems • Topic 1.3</div>
+      <h1>📏 1.3 How Light Travels</h1>
+    </div>
+
+    <div class="voice-bar" title="Uses Google UK English Male / Neural2 UK Male voice when available on your browser">
+      <span class="voice-badge" id="voiceStatus">Mr. Boukrich Edition</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Select Narrator Voice"></select>
+      <button class="btn btn-voice" onclick="readFullLesson()">🔊 Read Whole Lesson</button>
+      <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stepper">
+    <div class="step-pills">
+      <a href="#sec1" class="step-pill active">1. Straight-Line Travel</a>
+      <a href="#sec2" class="step-pill">2. Transparent, Translucent &amp; Opaque</a>
+      <a href="#sec3" class="step-pill">3. Shadows (Umbra &amp; Penumbra)</a>
+      <a href="#sec4" class="step-pill">4. Quick Check Quiz</a>
+    </div>
+    <span style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">POS Outcomes: 1.b, 1.c</span>
+  </div>
+
+  <!-- SECTION 1: STRAIGHT-LINE PROPAGATION & RAY MODEL (CANVAS 1) -->
+  <section class="lesson-card" id="sec1">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Alberta POS Outcome 1.c • Rectilinear Propagation</span>
+        <h2>1. Light Travels in Straight Lines (The Ray Model)</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec1', 'text1')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text1">
+      One of the most important rules of optics is that light travels in perfectly straight lines until it strikes a new object or material. Scientists draw straight arrows called light rays to show the exact path light takes from a source to our eyes. Look at the three cards with pinholes below: you can only see the candle flame when all three holes line up in a straight path! Shift the middle card to test this rule!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasStraight" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="setCardOffset(0)">✅ Align All Pinholes (Straight Line)</button>
+          <button class="btn btn-amber" onclick="setCardOffset(45)">⬆️ Shift Middle Card Up</button>
+          <button class="btn btn-accent" onclick="setCardOffset(-45)">⬇️ Shift Middle Card Down</button>
+        </div>
+        <div class="status-banner" id="straightStatus">
+          Aligned: Because light travels in straight lines, the ray passes cleanly through all three holes to the eye!
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-pill">
+        <h3>➡️ Light Ray</h3>
+        <p>A straight line with an arrowhead showing the direction in which light energy is travelling.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>🔦 Beam of Light</h3>
+        <p>A bundle of many individual light rays travelling together in the same general direction.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>📸 Pinhole Camera</h3>
+        <p>Because light rays cross in straight lines through a tiny pinhole, they form an upside-down image inside a camera box!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TRANSPARENT, TRANSLUCENT & OPAQUE (CANVAS 2) -->
+  <section class="lesson-card" id="sec2">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Interactions With Matter • Material Types</span>
+        <h2>2. Transparent, Translucent, and Opaque Materials</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec2', 'text2')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text2">
+      When straight light rays hit an object, what happens next depends on the material! Transparent materials (like clear glass and clean water) let almost all light rays pass straight through so you see a sharp image. Translucent materials (like frosted glass or wax paper) scatter light rays in many directions, creating a blurry glow. Opaque materials (like wood, metal, or brick) block light completely by absorbing or reflecting every ray!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasMaterials" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-accent" onclick="setMatMode('transparent')">🪟 Transparent (Clear Glass)</button>
+          <button class="btn btn-purple" onclick="setMatMode('translucent')">🌫️ Translucent (Frosted Glass)</button>
+          <button class="btn btn-amber" onclick="setMatMode('opaque')">🧱 Opaque (Solid Brick Wall)</button>
+        </div>
+        <div class="status-banner" id="matStatus">
+          Transparent Material: Light rays pass straight through with almost zero scattering — sharp view!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SHADOWS, UMBRA & PENUMBRA (CANVAS 3) -->
+  <section class="lesson-card" id="sec3">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Proof of Straight-Line Travel • Shadows</span>
+        <h2>3. How Shadows Form: Umbra and Penumbra</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec3', 'text3')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text3">
+      Shadows exist only because light travels in straight lines and cannot bend around opaque objects! A small point light source casts a crisp, dark shadow called the umbra. A wide light source (like a large lamp or the Sun) creates both a dark inner shadow (the umbra) where all light is blocked, and a lighter outer shadow (the penumbra) where only part of the light is blocked. Compare both sources below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasShadow" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setShadowMode('point')">📍 Small Point Source (Sharp Umbra Only)</button>
+          <button class="btn btn-primary" onclick="setShadowMode('wide')">☀️ Wide Light Source (Umbra + Penumbra)</button>
+          <button class="btn btn-accent" onclick="toggleObjCloser()">↔️ Move Object Closer / Farther</button>
+        </div>
+        <div class="status-banner" id="shadowStatus">
+          Wide Light Source: Notice the dark inner Umbra (100% blocked) and lighter outer Penumbra (partially blocked)!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: QUICK CHECK QUIZ -->
+  <section class="lesson-card" id="sec4">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Formative Check • Unit C Topic 1.3</span>
+        <h2>4. Interactive Knowledge Check</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec4', 'text4')">🔊 Read Questions</button>
+    </div>
+
+    <p class="narrative-text" id="text4">
+      Test what you learned about how light travels by choosing the best answer for each question.
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <div class="quiz-q">1. How do shadows prove that light travels in straight lines?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, true)">Light rays cannot curve around an opaque object, leaving a dark region behind it.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Opaque objects pull light rays sideways into the air.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Shadows are made of cold air bouncing off walls.</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <div class="quiz-q">2. Which material allows some light through, but scatters the rays so objects look blurry?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">Transparent (clear window glass)</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, true)">Translucent (frosted bathroom glass or wax paper)</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">Opaque (thick cardboard)</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <div class="quiz-q">3. What is the difference between the umbra and the penumbra of a shadow?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">The umbra is bright yellow and the penumbra is dark black.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">Only transparent objects create an umbra.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, true)">The umbra is the darkest inner shadow where all light is blocked; the penumbra is the lighter outer edge.</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="footer-nav">
+      <a href="sci8_uc_1_2_properties_of_light.html" class="btn btn-outline" style="text-decoration:none;">← Previous: 1.2 Properties of Light</a>
+      <a href="sci8_uc_1_1_what_is_light.html" class="btn btn-primary" style="text-decoration:none;">Review Unit C Start: 1.1 What Is Light? →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     1. NEURAL2 UK MALE / BRITISH VOICE TEXT-TO-SPEECH ENGINE
+     ========================================================= */
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voiceStatus = document.getElementById('voiceStatus');
+  let voices = [];
+  let selectedVoice = null;
+
+  function populateVoices() {
+    voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    voiceSelect.innerHTML = '';
+    let bestIndex = 0;
+    let bestScore = -1;
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+
+      let score = 0;
+      const combo = `${v.name} ${v.lang}`;
+      const lower = combo.toLowerCase();
+      if (combo.includes('en-GB') || combo.includes('en_GB') || combo.includes('UK')) score += 10;
+      if ((!lower.includes('female') && lower.includes('male')) || combo.includes('Daniel') || combo.includes('Arthur') || combo.includes('Neural2-B') || combo.includes('Neural2-D')) score += 18;
+      if (combo.includes('Neural2') || combo.includes('Google')) score += 8;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIndex;
+    selectedVoice = voices[bestIndex];
+    voiceStatus.textContent = 'Mr. Boukrich Edition';
+  }
+
+  populateVoices();
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  voiceSelect.addEventListener('change', () => {
+    selectedVoice = voices[voiceSelect.value];
+  });
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('speaking'));
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlights();
+  }
+
+  function speakText(text, cardId = null) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.96;
+    utterance.pitch = 0.98;
+
+    if (cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add('speaking');
+    }
+
+    utterance.onend = clearSpeakingHighlights;
+    utterance.onerror = clearSpeakingHighlights;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakSection(cardId, textId) {
+    const el = document.getElementById(textId);
+    if (el) speakText(el.innerText, cardId);
+  }
+
+  function readFullLesson() {
+    const allText = [
+      "Lesson 1.3: How Light Travels.",
+      document.getElementById('text1').innerText,
+      document.getElementById('text2').innerText,
+      document.getElementById('text3').innerText
+    ].join(" ");
+    speakText(allText);
+  }
+
+  /* =========================================================
+     2. SIMULATION 1: THREE PINHOLE CARDS (CANVAS 1)
+     ========================================================= */
+  const cStraight = document.getElementById('canvasStraight');
+  const ctxSt = cStraight.getContext('2d');
+  let cardOffset = 0;
+  let stTick = 0;
+
+  function setCardOffset(offset) {
+    cardOffset = offset;
+    const st = document.getElementById('straightStatus');
+    st.textContent = offset === 0
+      ? 'Aligned: Because light travels in straight lines, the ray passes cleanly through all three holes to the eye!'
+      : 'Blocked! The middle card shifted out of line — light cannot bend around the card, so the eye sees nothing!';
+    speakText(st.textContent);
+  }
+
+  function drawCardWithHole(ctx, x, centerY, holeY) {
+    ctx.fillStyle = '#334155';
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 2;
+    // Top piece above hole
+    ctx.fillRect(x - 6, centerY - 85, 12, (holeY - 12) - (centerY - 85));
+    ctx.strokeRect(x - 6, centerY - 85, 12, (holeY - 12) - (centerY - 85));
+    // Bottom piece below hole
+    ctx.fillRect(x - 6, holeY + 12, 12, (centerY + 85) - (holeY + 12));
+    ctx.strokeRect(x - 6, holeY + 12, 12, (centerY + 85) - (holeY + 12));
+  }
+
+  function renderStraight() {
+    ctxSt.clearRect(0, 0, cStraight.width, cStraight.height);
+    stTick += 0.03;
+
+    const baseY = 150;
+    const candleX = 110;
+    const cardXs = [290, 460, 630];
+    const eyeX = 805;
+
+    // Candle & Flame
+    ctxSt.fillStyle = '#e2e8f0';
+    ctxSt.fillRect(candleX - 12, baseY + 12, 24, 65);
+    ctxSt.fillStyle = '#f59e0b';
+    ctxSt.beginPath();
+    ctxSt.ellipse(candleX, baseY, 10, 18, 0, 0, Math.PI * 2);
+    ctxSt.fill();
+    ctxSt.fillStyle = '#fef08a';
+    ctxSt.beginPath();
+    ctxSt.ellipse(candleX, baseY + 3, 5, 10, 0, 0, Math.PI * 2);
+    ctxSt.fill();
+
+    // Draw 3 pinhole cards
+    drawCardWithHole(ctxSt, cardXs[0], baseY, baseY);
+    drawCardWithHole(ctxSt, cardXs[1], baseY + cardOffset, baseY + cardOffset);
+    drawCardWithHole(ctxSt, cardXs[2], baseY, baseY);
+
+    // Observer Eye on Right
+    ctxSt.fillStyle = '#ffffff';
+    ctxSt.beginPath();
+    ctxSt.ellipse(eyeX, baseY, 24, 15, 0, 0, Math.PI * 2);
+    ctxSt.fill();
+    ctxSt.fillStyle = cardOffset === 0 ? '#16a34a' : '#64748b';
+    ctxSt.beginPath();
+    ctxSt.arc(eyeX - 6, baseY, 9, 0, Math.PI * 2);
+    ctxSt.fill();
+
+    // Straight Light Ray Path
+    const endRayX = cardOffset === 0 ? eyeX - 24 : cardXs[1] - 6;
+
+    ctxSt.strokeStyle = '#fde047';
+    ctxSt.lineWidth = 4;
+    ctxSt.beginPath();
+    ctxSt.moveTo(candleX + 12, baseY);
+    ctxSt.lineTo(endRayX, baseY);
+    ctxSt.stroke();
+
+    // Moving photon dots along the straight ray
+    const dotSpan = endRayX - (candleX + 16);
+    const numDots = cardOffset === 0 ? 6 : 3;
+    for (let i = 0; i < numDots; i++) {
+      const dx = (candleX + 16) + ((stTick * 140 + i * (dotSpan / numDots)) % dotSpan);
+      ctxSt.fillStyle = '#fef08a';
+      ctxSt.beginPath();
+      ctxSt.arc(dx, baseY, 5, 0, Math.PI * 2);
+      ctxSt.fill();
+    }
+
+    // Status text inside canvas
+    ctxSt.font = 'bold 15px sans-serif';
+    ctxSt.textAlign = 'center';
+    if (cardOffset === 0) {
+      ctxSt.fillStyle = '#4ade80';
+      ctxSt.fillText('✨ Straight Path Unobstructed — Eye Sees Candle Flame!', 450, 34);
+    } else {
+      ctxSt.fillStyle = '#f87171';
+      ctxSt.fillText('🛑 Blocked at Card 2 — Light Cannot Curve Around Obstacles!', 450, 34);
+    }
+
+    requestAnimationFrame(renderStraight);
+  }
+  renderStraight();
+
+  /* =========================================================
+     3. SIMULATION 2: TRANSPARENT, TRANSLUCENT, OPAQUE (CANVAS 2)
+     ========================================================= */
+  const cMat = document.getElementById('canvasMaterials');
+  const ctxM = cMat.getContext('2d');
+  let matMode = 'transparent';
+  let matTick = 0;
+
+  function setMatMode(mode) {
+    matMode = mode;
+    const st = document.getElementById('matStatus');
+    const msgs = {
+      transparent: 'Transparent (Clear Glass): Almost all light rays pass straight through — objects look sharp!',
+      translucent: 'Translucent (Frosted Glass): Light passes through, but rays scatter in many directions — blurry image!',
+      opaque: 'Opaque (Brick Wall): Zero light passes through! Rays are reflected or absorbed by the wall.'
+    };
+    st.textContent = msgs[mode];
+    speakText(msgs[mode]);
+  }
+
+  function renderMaterials() {
+    ctxM.clearRect(0, 0, cMat.width, cMat.height);
+    matTick += 0.03;
+
+    const wallX = 430;
+    const ys = [95, 150, 205];
+
+    // Flashlight on left
+    ctxM.fillStyle = '#475569';
+    ctxM.fillRect(60, 120, 80, 60);
+    ctxM.fillStyle = '#fde047';
+    ctxM.fillRect(140, 115, 14, 70);
+
+    // Incoming parallel rays from flashlight to barrier
+    ys.forEach((y, idx) => {
+      ctxM.strokeStyle = '#fde047';
+      ctxM.lineWidth = 4;
+      ctxM.beginPath();
+      ctxM.moveTo(154, y);
+      ctxM.lineTo(wallX, y);
+      ctxM.stroke();
+
+      const dx = 160 + ((matTick * 120 + idx * 45) % (wallX - 165));
+      ctxM.fillStyle = '#ffffff';
+      ctxM.beginPath();
+      ctxM.arc(dx, y, 4.5, 0, Math.PI * 2);
+      ctxM.fill();
+    });
+
+    // Draw Material Slab at x = 430
+    if (matMode === 'transparent') {
+      ctxM.fillStyle = 'rgba(186, 230, 253, 0.25)';
+      ctxM.strokeStyle = '#38bdf8';
+      ctxM.lineWidth = 3;
+      ctxM.fillRect(wallX, 55, 24, 190);
+      ctxM.strokeRect(wallX, 55, 24, 190);
+
+      // Straight transmitted rays
+      ys.forEach((y, idx) => {
+        ctxM.strokeStyle = '#fde047';
+        ctxM.lineWidth = 4;
+        ctxM.beginPath();
+        ctxM.moveTo(wallX + 24, y);
+        ctxM.lineTo(810, y);
+        ctxM.stroke();
+
+        const dx = (wallX + 28) + ((matTick * 120 + idx * 45) % (805 - (wallX + 28)));
+        ctxM.fillStyle = '#fef08a';
+        ctxM.beginPath();
+        ctxM.arc(dx, y, 4.5, 0, Math.PI * 2);
+        ctxM.fill();
+      });
+
+      ctxM.fillStyle = '#bae6fd';
+      ctxM.font = 'bold 15px sans-serif';
+      ctxM.textAlign = 'center';
+      ctxM.fillText('TRANSPARENT: 100% Straight Transmission', 630, 38);
+
+    } else if (matMode === 'translucent') {
+      ctxM.fillStyle = 'rgba(216, 180, 254, 0.55)';
+      ctxM.strokeStyle = '#c084fc';
+      ctxM.lineWidth = 3;
+      ctxM.fillRect(wallX, 55, 28, 190);
+      ctxM.strokeRect(wallX, 55, 28, 190);
+
+      // Scattered rays exiting at multiple angles
+      const scatterAngles = [-0.38, -0.18, 0.05, 0.24, 0.42, -0.25, 0.16];
+      scatterAngles.forEach((ang, idx) => {
+        const sy = ys[idx % 3];
+        const ex = 800;
+        const ey = sy + Math.tan(ang) * (ex - (wallX + 28));
+        ctxM.strokeStyle = 'rgba(253, 224, 71, 0.55)';
+        ctxM.lineWidth = 2.5;
+        ctxM.beginPath();
+        ctxM.moveTo(wallX + 28, sy);
+        ctxM.lineTo(ex, ey);
+        ctxM.stroke();
+
+        const p = (matTick * 0.6 + idx * 0.14) % 1;
+        ctxM.fillStyle = '#fef08a';
+        ctxM.beginPath();
+        ctxM.arc((wallX + 28) + (ex - (wallX + 28)) * p, sy + (ey - sy) * p, 3.8, 0, Math.PI * 2);
+        ctxM.fill();
+      });
+
+      ctxM.fillStyle = '#e9d5ff';
+      ctxM.font = 'bold 15px sans-serif';
+      ctxM.textAlign = 'center';
+      ctxM.fillText('TRANSLUCENT: Scattered Light Rays (Blurry View)', 630, 38);
+
+    } else {
+      // Opaque brick wall
+      ctxM.fillStyle = '#9a3412';
+      ctxM.strokeStyle = '#fb923c';
+      ctxM.lineWidth = 3;
+      ctxM.fillRect(wallX, 55, 36, 190);
+      ctxM.strokeRect(wallX, 55, 36, 190);
+
+      // Reflected bounce rays back left
+      ys.forEach((y, idx) => {
+        ctxM.strokeStyle = 'rgba(251, 146, 60, 0.7)';
+        ctxM.lineWidth = 2.5;
+        ctxM.beginPath();
+        ctxM.moveTo(wallX, y);
+        ctxM.lineTo(250, y - 35 + idx * 10);
+        ctxM.stroke();
+      });
+
+      // Dark shadow zone behind opaque wall
+      ctxM.fillStyle = 'rgba(0, 0, 0, 0.55)';
+      ctxM.fillRect(wallX + 36, 55, 390, 190);
+
+      ctxM.fillStyle = '#fca5a5';
+      ctxM.font = 'bold 15px sans-serif';
+      ctxM.textAlign = 'center';
+      ctxM.fillText('OPAQUE: Zero Light Passes Through (Dark Shadow Behind)', 640, 155);
+    }
+
+    requestAnimationFrame(renderMaterials);
+  }
+  renderMaterials();
+
+  /* =========================================================
+     4. SIMULATION 3: UMBRA & PENUMBRA SHADOWS (CANVAS 3)
+     ========================================================= */
+  const cShad = document.getElementById('canvasShadow');
+  const ctxSh = cShad.getContext('2d');
+  let shadowMode = 'wide';
+  let objX = 430;
+
+  function setShadowMode(mode) {
+    shadowMode = mode;
+    updateShadowStatus();
+  }
+
+  function toggleObjCloser() {
+    objX = objX === 430 ? 310 : 430;
+    updateShadowStatus();
+  }
+
+  function updateShadowStatus() {
+    const st = document.getElementById('shadowStatus');
+    st.textContent = shadowMode === 'point'
+      ? 'Small Point Source: Every light ray comes from one single point, creating only a sharp dark Umbra!'
+      : 'Wide Light Source: Overlapping rays create a dark inner Umbra (all light blocked) + lighter outer Penumbra!';
+    speakText(st.textContent);
+  }
+
+  function renderShadow() {
+    ctxSh.clearRect(0, 0, cShad.width, cShad.height);
+
+    const srcX = 110;
+    const srcY = 150;
+    const screenX = 790;
+    const objR = 42;
+
+    // Screen on right
+    ctxSh.fillStyle = '#e2e8f0';
+    ctxSh.fillRect(screenX, 25, 18, 245);
+
+    if (shadowMode === 'point') {
+      // Single point lamp
+      ctxSh.fillStyle = '#fde047';
+      ctxSh.beginPath();
+      ctxSh.arc(srcX, srcY, 10, 0, Math.PI * 2);
+      ctxSh.fill();
+
+      const slopeTop = (srcY - objR - srcY) / (objX - srcX);
+      const slopeBot = (srcY + objR - srcY) / (objX - srcX);
+      const hitTopY = srcY + slopeTop * (screenX - srcX);
+      const hitBotY = srcY + slopeBot * (screenX - srcX);
+
+      // Umbra shadow cone behind ball
+      ctxSh.fillStyle = 'rgba(2, 6, 23, 0.88)';
+      ctxSh.beginPath();
+      ctxSh.moveTo(objX, srcY - objR);
+      ctxSh.lineTo(screenX, hitTopY);
+      ctxSh.lineTo(screenX, hitBotY);
+      ctxSh.lineTo(objX, srcY + objR);
+      ctxSh.closePath();
+      ctxSh.fill();
+
+      // Tangent rays
+      ctxSh.strokeStyle = '#fde047';
+      ctxSh.lineWidth = 2;
+      ctxSh.beginPath();
+      ctxSh.moveTo(srcX, srcY);
+      ctxSh.lineTo(screenX, hitTopY);
+      ctxSh.moveTo(srcX, srcY);
+      ctxSh.lineTo(screenX, hitBotY);
+      ctxSh.stroke();
+
+      // Dark Umbra band on screen
+      ctxSh.fillStyle = '#090d16';
+      ctxSh.fillRect(screenX, hitTopY, 18, hitBotY - hitTopY);
+
+      ctxSh.fillStyle = '#fef08a';
+      ctxSh.font = 'bold 13px sans-serif';
+      ctxSh.textAlign = 'right';
+      ctxSh.fillText('UMBRA ONLY (Sharp Dark Shadow)', screenX - 12, srcY + 5);
+
+    } else {
+      // Wide extended lamp (top bulb & bottom bulb limits)
+      const topSrcY = srcY - 34;
+      const botSrcY = srcY + 34;
+
+      ctxSh.fillStyle = '#f59e0b';
+      ctxSh.fillRect(srcX - 10, topSrcY, 20, 68);
+      ctxSh.fillStyle = '#fef08a';
+      ctxSh.fillRect(srcX - 6, topSrcY + 4, 12, 60);
+
+      // Outer Penumbra limits (crossing tangent rays)
+      const penTopY = topSrcY + ((srcY - objR - topSrcY) / (objX - srcX)) * (screenX - srcX);
+      const penBotY = botSrcY + ((srcY + objR - botSrcY) / (objX - srcX)) * (screenX - srcX);
+
+      // Inner Umbra limits (same-side tangent rays)
+      const umbTopY = botSrcY + ((srcY - objR - botSrcY) / (objX - srcX)) * (screenX - srcX);
+      const umbBotY = topSrcY + ((srcY + objR - topSrcY) / (objX - srcX)) * (screenX - srcX);
+
+      // Penumbra cone
+      ctxSh.fillStyle = 'rgba(15, 23, 42, 0.55)';
+      ctxSh.beginPath();
+      ctxSh.moveTo(objX, srcY - objR);
+      ctxSh.lineTo(screenX, penTopY);
+      ctxSh.lineTo(screenX, penBotY);
+      ctxSh.lineTo(objX, srcY + objR);
+      ctxSh.closePath();
+      ctxSh.fill();
+
+      // Inner Umbra cone
+      ctxSh.fillStyle = 'rgba(2, 6, 23, 0.92)';
+      ctxSh.beginPath();
+      ctxSh.moveTo(objX, srcY - objR);
+      ctxSh.lineTo(screenX, umbTopY);
+      ctxSh.lineTo(screenX, umbBotY);
+      ctxSh.lineTo(objX, srcY + objR);
+      ctxSh.closePath();
+      ctxSh.fill();
+
+      // Draw 4 boundary rays
+      ctxSh.strokeStyle = 'rgba(253, 224, 71, 0.65)';
+      ctxSh.lineWidth = 1.8;
+      ctxSh.beginPath();
+      ctxSh.moveTo(srcX, topSrcY); ctxSh.lineTo(screenX, penTopY);
+      ctxSh.moveTo(srcX, botSrcY); ctxSh.lineTo(screenX, penBotY);
+      ctxSh.moveTo(srcX, botSrcY); ctxSh.lineTo(screenX, umbTopY);
+      ctxSh.moveTo(srcX, topSrcY); ctxSh.lineTo(screenX, umbBotY);
+      ctxSh.stroke();
+
+      // Screen shadow bands
+      ctxSh.fillStyle = '#64748b';
+      ctxSh.fillRect(screenX, penTopY, 18, penBotY - penTopY);
+      ctxSh.fillStyle = '#090d16';
+      ctxSh.fillRect(screenX, umbTopY, 18, umbBotY - umbTopY);
+
+      ctxSh.fillStyle = '#cbd5e1';
+      ctxSh.font = 'bold 12px sans-serif';
+      ctxSh.textAlign = 'right';
+      ctxSh.fillText('Penumbra (Partial)', screenX - 10, penTopY + 18);
+      ctxSh.fillStyle = '#fef08a';
+      ctxSh.fillText('UMBRA (Total Dark)', screenX - 10, srcY + 4);
+      ctxSh.fillStyle = '#cbd5e1';
+      ctxSh.fillText('Penumbra (Partial)', screenX - 10, penBotY - 10);
+    }
+
+    // Opaque Sphere Object
+    ctxSh.fillStyle = '#0284c7';
+    ctxSh.strokeStyle = '#bae6fd';
+    ctxSh.lineWidth = 3;
+    ctxSh.beginPath();
+    ctxSh.arc(objX, srcY, objR, 0, Math.PI * 2);
+    ctxSh.fill();
+    ctxSh.stroke();
+
+    ctxSh.fillStyle = '#ffffff';
+    ctxSh.font = 'bold 12px sans-serif';
+    ctxSh.textAlign = 'center';
+    ctxSh.fillText('OPAQUE', objX, srcY + 4);
+
+    requestAnimationFrame(renderShadow);
+  }
+  renderShadow();
+
+  /* =========================================================
+     5. QUIZ LOGIC
+     ========================================================= */
+  function checkAnswer(qId, btn, isCorrect) {
+    const parent = document.getElementById(qId);
+    const buttons = parent.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById(`${qId}-fb`);
+
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '✅ Correct! Well done.';
+      speakText('Correct! Well done.');
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Not quite — try another option!';
+      speakText('Not quite. Try another option.');
+    }
+  }
+</script>
+
+</body>
+</html>

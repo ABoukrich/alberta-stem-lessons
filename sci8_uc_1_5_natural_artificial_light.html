@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit C – 1.5 Natural and Artificial Light Sources | Alberta Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7e22ce;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+      color: white;
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    select.voice-select {
+      background: #ffffff;
+      color: #14532d;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-amber { background: var(--amber); color: white; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-purple:hover { background: #581c87; }
+    .btn-outline { background: white; color: var(--primary-dark); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-voice { background: #fef08a; color: #14532d; font-size: 0.85rem; padding: 6px 12px; }
+    .btn-voice:hover { background: #fde047; }
+    .btn-stop { background: #fee2e2; color: #991b1b; font-size: 0.85rem; padding: 6px 10px; }
+
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .step-pill.active, .step-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    section.lesson-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    section.lesson-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dcfce7;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: 1.35rem; color: var(--primary-dark); }
+
+    .narrative-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 295px;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-banner {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .concept-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .concept-pill h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .concept-pill p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Interactive Sorter Game */
+    .sorter-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sort-chip {
+      background: white;
+      border: 2px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sort-chip.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .sort-chip.done {
+      opacity: 0.45;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+
+    .bins-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .sort-bin {
+      border: 2px dashed #64748b;
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 120px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .sort-bin:hover { background: #f1f5f9; border-color: var(--primary); }
+    .sort-bin h4 { margin-bottom: 8px; color: var(--primary-dark); }
+    .bin-items { display: flex; flex-wrap: wrap; gap: 6px; }
+    .placed-tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      canvas { height: 245px; }
+      h1 { font-size: 1.25rem; }
+      .bins-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="breadcrumb">Alberta Grade 8 Science • Unit C: Light &amp; Optical Systems • Topic 1.5</div>
+      <h1>🌞 1.5 Natural and Artificial Light Sources</h1>
+    </div>
+
+    <div class="voice-bar" title="Uses Google UK English Male / Neural2 UK Male voice when available on your browser">
+      <span class="voice-badge" id="voiceStatus">Mr. Boukrich Edition</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Select Narrator Voice"></select>
+      <button class="btn btn-voice" onclick="readFullLesson()">🔊 Read Whole Lesson</button>
+      <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stepper">
+    <div class="step-pills">
+      <a href="#sec1" class="step-pill active">1. Natural vs. Artificial</a>
+      <a href="#sec2" class="step-pill">2. Energy Efficiency &amp; Heat</a>
+      <a href="#sec3" class="step-pill">3. Interactive Sorter</a>
+      <a href="#sec4" class="step-pill">4. Quick Check Quiz</a>
+    </div>
+    <span style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">POS General Outcome 1</span>
+  </div>
+
+  <!-- SECTION 1: NATURAL VS ARTIFICIAL SCENE (CANVAS 1) -->
+  <section class="lesson-card" id="sec1">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Foundational Concept • Nature vs. Human Technology</span>
+        <h2>1. Comparing Natural and Artificial Light Sources</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec1', 'text1')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text1">
+      We can group all luminous objects into two main categories. Natural light sources occur in nature without human invention—such as the Sun, distant stars, lightning bolts, lava, and bioluminescent organisms like fireflies and deep-sea anglerfish. Artificial light sources are created by humans to light up homes, streets, and screens—such as LED bulbs, flashlights, neon signs, and lasers. Click the buttons below to explore each light source in action!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasNatArt" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setSceneMode('sun')">☀️ Sun (Natural)</button>
+          <button class="btn btn-purple" onclick="setSceneMode('aurora')">🌌 Northern Lights (Natural)</button>
+          <button class="btn btn-accent" onclick="setSceneMode('streetlight')">🏙️ LED Streetlight (Artificial)</button>
+          <button class="btn btn-primary" onclick="setSceneMode('laser')">🔦 Laser Pointer (Artificial)</button>
+        </div>
+        <div class="status-banner" id="sceneStatus">
+          Natural Source: The Sun produces light naturally through nuclear fusion reactions in space!
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-pill">
+        <h3>🌿 Natural Light Sources</h3>
+        <p>Exist in nature without human control (e.g., Sun, stars, lightning, northern lights, fireflies, wildfires).</p>
+      </div>
+      <div class="concept-pill">
+        <h3>🛠️ Artificial Light Sources</h3>
+        <p>Engineered by humans so we can switch light on, off, and aim it on demand (e.g., LEDs, CFLs, headlamps, TV screens).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ARTIFICIAL LIGHT EFFICIENCY SIMULATION (CANVAS 2) -->
+  <section class="lesson-card" id="sec2">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Science &amp; Technology • Comparing Artificial Bulbs</span>
+        <h2>2. Artificial Light Efficiency: Light Dots vs. Wasted Heat</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec2', 'text2')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text2">
+      Not all artificial lights are equally efficient! Older incandescent bulbs waste up to 90 percent of their electrical energy as unwanted heat, leaving only 10 percent as useful light. Compact fluorescent lamps (CFLs) and modern LED bulbs convert most of their electrical energy directly into bright light dots with very little wasted heat. Compare the three artificial bulbs below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasEfficiency" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setBulbMode('incandescent')">💡 Incandescent (10% Light / 90% Heat)</button>
+          <button class="btn btn-accent" onclick="setBulbMode('cfl')">🌀 Fluorescent CFL (40% Light / 60% Heat)</button>
+          <button class="btn btn-primary" onclick="setBulbMode('led')">⚡ Modern LED (85% Light / 15% Heat)</button>
+        </div>
+        <div class="status-banner" id="effStatus">
+          Incandescent Bulb: Watch how almost all input energy escapes as red heat waves instead of yellow light dots!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE CLASSIFIER -->
+  <section class="lesson-card" id="sec3">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Interactive Practice • Classify Light Sources</span>
+        <h2>3. Sort It Out: Natural vs. Artificial Light</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec3', 'text3')">🔊 Read Instructions</button>
+    </div>
+
+    <p class="narrative-text" id="text3">
+      Click a light source chip below to select it, then click either the Natural Light bin or the Artificial Light bin to classify all eight examples!
+    </p>
+
+    <div class="sorter-cards" id="chipPool">
+      <button class="sort-chip" data-type="natural" onclick="selectChip(this)">⚡ Lightning Bolt</button>
+      <button class="sort-chip" data-type="artificial" onclick="selectChip(this)">🔦 LED Flashlight</button>
+      <button class="sort-chip" data-type="natural" onclick="selectChip(this)">🌌 Aurora Borealis</button>
+      <button class="sort-chip" data-type="artificial" onclick="selectChip(this)">📺 Television Screen</button>
+      <button class="sort-chip" data-type="natural" onclick="selectChip(this)">🌋 Glowing Lava</button>
+      <button class="sort-chip" data-type="artificial" onclick="selectChip(this)">🎆 Fireworks</button>
+      <button class="sort-chip" data-type="natural" onclick="selectChip(this)">🐟 Deep-Sea Anglerfish</button>
+      <button class="sort-chip" data-type="artificial" onclick="selectChip(this)">🚦 Traffic Signal</button>
+    </div>
+
+    <div class="bins-row">
+      <div class="sort-bin" onclick="dropIntoBin('natural')">
+        <h4>🌿 Natural Light Sources</h4>
+        <div class="bin-items" id="bin-natural"></div>
+      </div>
+      <div class="sort-bin" onclick="dropIntoBin('artificial')">
+        <h4>🛠️ Artificial (Human-Made) Light Sources</h4>
+        <div class="bin-items" id="bin-artificial"></div>
+      </div>
+    </div>
+    <div class="quiz-feedback" id="sortFeedback" style="margin-top:10px;"></div>
+  </section>
+
+  <!-- SECTION 4: QUICK CHECK QUIZ -->
+  <section class="lesson-card" id="sec4">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Formative Check • Unit C Topic 1.5</span>
+        <h2>4. Interactive Knowledge Check</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec4', 'text4')">🔊 Read Questions</button>
+    </div>
+
+    <p class="narrative-text" id="text4">
+      Test what you learned about natural and artificial light sources by selecting the best answer for each question.
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <div class="quiz-q">1. Which of the following is an example of a NATURAL light source?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">A neon storefront sign</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, true)">The Aurora Borealis (Northern Lights)</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">A car headlight</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <div class="quiz-q">2. Why are LED bulbs much more energy-efficient than incandescent bulbs?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, true)">LEDs turn most electrical energy into light instead of wasting it as heat.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">LEDs do not use any electricity at all.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">LEDs reflect sunlight from outside the house.</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <div class="quiz-q">3. What makes an artificial light source different from a natural light source?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">Artificial light does not travel in straight lines.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, true)">Artificial light sources are designed and built by humans.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">Natural light sources cannot be seen by the human eye.</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="footer-nav">
+      <a href="sci8_uc_1_4_sources_of_light.html" class="btn btn-outline" style="text-decoration:none;">← Previous: 1.4 Sources of Light</a>
+      <a href="sci8_uc_1_2_properties_of_light.html" class="btn btn-primary" style="text-decoration:none;">Next Lesson: 1.2 Properties of Light →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     1. NEURAL2 UK MALE / BRITISH VOICE TEXT-TO-SPEECH ENGINE
+     ========================================================= */
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voiceStatus = document.getElementById('voiceStatus');
+  let voices = [];
+  let selectedVoice = null;
+
+  function populateVoices() {
+    voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    voiceSelect.innerHTML = '';
+    let bestIndex = 0;
+    let bestScore = -1;
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+
+      let score = 0;
+      const combo = `${v.name} ${v.lang}`;
+      if (combo.includes('en-GB') || combo.includes('en_GB') || combo.includes('UK')) score += 10;
+      if (combo.toLowerCase().includes('male') || combo.includes('Daniel') || combo.includes('Arthur') || combo.includes('Neural2-B') || combo.includes('Neural2-D')) score += 15;
+      if (combo.includes('Neural2') || combo.includes('Google')) score += 8;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIndex;
+    selectedVoice = voices[bestIndex];
+    voiceStatus.textContent = 'Mr. Boukrich Edition';
+  }
+
+  populateVoices();
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  voiceSelect.addEventListener('change', () => {
+    selectedVoice = voices[voiceSelect.value];
+  });
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('speaking'));
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlights();
+  }
+
+  function speakText(text, cardId = null) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.96;
+    utterance.pitch = 0.98;
+
+    if (cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add('speaking');
+    }
+
+    utterance.onend = clearSpeakingHighlights;
+    utterance.onerror = clearSpeakingHighlights;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakSection(cardId, textId) {
+    const el = document.getElementById(textId);
+    if (el) speakText(el.innerText, cardId);
+  }
+
+  function readFullLesson() {
+    const allText = [
+      "Lesson 1.5: Natural and Artificial Light Sources.",
+      document.getElementById('text1').innerText,
+      document.getElementById('text2').innerText,
+      document.getElementById('text3').innerText
+    ].join(" ");
+    speakText(allText);
+  }
+
+  /* =========================================================
+     2. SIMULATION 1: NATURAL VS ARTIFICIAL SCENES (CANVAS 1)
+     ========================================================= */
+  const cScene = document.getElementById('canvasNatArt');
+  const ctxS = cScene.getContext('2d');
+  let sceneMode = 'sun';
+  let sceneTick = 0;
+
+  function setSceneMode(mode) {
+    sceneMode = mode;
+    const st = document.getElementById('sceneStatus');
+    const info = {
+      sun: 'Natural Source: The Sun produces light naturally through nuclear fusion reactions in space!',
+      aurora: 'Natural Source: Charged particles from the Sun hit Earth’s upper atmosphere, creating glowing curtains of light!',
+      streetlight: 'Artificial Source: Humans engineered LED streetlights to safely illuminate roads at night!',
+      laser: 'Artificial Source: A laser pointer focuses artificial light into a narrow, intense straight beam!'
+    };
+    st.textContent = info[mode];
+    speakText(info[mode]);
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, width = 3) {
+    const headlen = 10;
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - headlen * Math.cos(angle - Math.PI / 6), y2 - headlen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(x2 - headlen * Math.cos(angle + Math.PI / 6), y2 - headlen * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function renderScene() {
+    ctxS.clearRect(0, 0, cScene.width, cScene.height);
+    sceneTick += 0.025;
+
+    // Ground horizon
+    ctxS.fillStyle = '#064e3b';
+    ctxS.fillRect(0, 240, 900, 55);
+
+    if (sceneMode === 'sun') {
+      const sx = 170, sy = 85;
+      const pulse = Math.sin(sceneTick * 2) * 6;
+      const g = ctxS.createRadialGradient(sx, sy, 15, sx, sy, 95 + pulse);
+      g.addColorStop(0, '#fef08a');
+      g.addColorStop(0.5, 'rgba(245, 158, 11, 0.65)');
+      g.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctxS.fillStyle = g;
+      ctxS.beginPath();
+      ctxS.arc(sx, sy, 95 + pulse, 0, Math.PI * 2);
+      ctxS.fill();
+
+      ctxS.fillStyle = '#fde047';
+      ctxS.beginPath();
+      ctxS.arc(sx, sy, 42, 0, Math.PI * 2);
+      ctxS.fill();
+
+      // Radiating rays + moving dots toward landscape
+      const targets = [[380, 240], [540, 240], [700, 240], [830, 240]];
+      targets.forEach(([tx, ty], idx) => {
+        drawArrow(ctxS, sx + 45, sy + 20, tx, ty, 'rgba(253, 224, 71, 0.35)', 2);
+        const p = (sceneTick * 0.6 + idx * 0.22) % 1;
+        const dx = sx + 45 + (tx - (sx + 45)) * p;
+        const dy = sy + 20 + (ty - (sy + 20)) * p;
+        ctxS.fillStyle = '#fef08a';
+        ctxS.beginPath();
+        ctxS.arc(dx, dy, 5.5, 0, Math.PI * 2);
+        ctxS.fill();
+      });
+
+      ctxS.fillStyle = '#fef08a';
+      ctxS.font = 'bold 16px sans-serif';
+      ctxS.textAlign = 'right';
+      ctxS.fillText('🌿 NATURAL SOURCE: Solar Radiation (No Human Invention)', 865, 38);
+
+    } else if (sceneMode === 'aurora') {
+      // Stars
+      for (let i = 0; i < 28; i++) {
+        ctxS.fillStyle = 'rgba(255,255,255,0.65)';
+        ctxS.beginPath();
+        ctxS.arc((i * 97) % 880 + 10, (i * 43) % 150 + 15, 1.8, 0, Math.PI * 2);
+        ctxS.fill();
+      }
+
+      // Waving green & purple aurora curtains
+      for (let band = 0; band < 2; band++) {
+        ctxS.beginPath();
+        for (let x = 60; x <= 840; x += 12) {
+          const y = 115 + band * 26 + Math.sin(x * 0.015 + sceneTick * 2 + band) * 28;
+          if (x === 60) ctxS.moveTo(x, y);
+          else ctxS.lineTo(x, y);
+        }
+        ctxS.strokeStyle = band === 0 ? 'rgba(74, 222, 128, 0.7)' : 'rgba(192, 132, 252, 0.65)';
+        ctxS.lineWidth = 18;
+        ctxS.stroke();
+      }
+
+      // Falling solar wind dots colliding with upper air
+      for (let i = 0; i < 10; i++) {
+        const px = 120 + i * 75;
+        const py = 20 + ((sceneTick * 70 + i * 31) % 110);
+        ctxS.fillStyle = '#38bdf8';
+        ctxS.beginPath();
+        ctxS.arc(px, py, 4.5, 0, Math.PI * 2);
+        ctxS.fill();
+      }
+
+      ctxS.fillStyle = '#86efac';
+      ctxS.font = 'bold 16px sans-serif';
+      ctxS.textAlign = 'center';
+      ctxS.fillText('🌿 NATURAL SOURCE: Aurora Borealis (Solar Particles + Atmosphere)', 450, 34);
+
+    } else if (sceneMode === 'streetlight') {
+      // Pole & arm
+      ctxS.fillStyle = '#94a3b8';
+      ctxS.fillRect(210, 75, 12, 165);
+      ctxS.fillRect(210, 75, 95, 10);
+      ctxS.fillStyle = '#38bdf8';
+      ctxS.fillRect(280, 83, 34, 10);
+
+      // Cone of light
+      const grad = ctxS.createLinearGradient(297, 93, 297, 240);
+      grad.addColorStop(0, 'rgba(224, 242, 254, 0.65)');
+      grad.addColorStop(1, 'rgba(224, 242, 254, 0.08)');
+      ctxS.fillStyle = grad;
+      ctxS.beginPath();
+      ctxS.moveTo(282, 93);
+      ctxS.lineTo(312, 93);
+      ctxS.lineTo(460, 240);
+      ctxS.lineTo(145, 240);
+      ctxS.closePath();
+      ctxS.fill();
+
+      // Moving light dots downward
+      for (let i = 0; i < 6; i++) {
+        const p = (sceneTick * 0.8 + i * 0.16) % 1;
+        const spread = (i % 3 - 1) * 90 * p;
+        const dx = 297 + spread;
+        const dy = 95 + p * 142;
+        ctxS.fillStyle = '#ffffff';
+        ctxS.beginPath();
+        ctxS.arc(dx, dy, 4.5, 0, Math.PI * 2);
+        ctxS.fill();
+      }
+
+      ctxS.fillStyle = '#bae6fd';
+      ctxS.font = 'bold 16px sans-serif';
+      ctxS.textAlign = 'right';
+      ctxS.fillText('🛠️ ARTIFICIAL SOURCE: Engineered LED Streetlamp', 865, 38);
+
+    } else {
+      // Laser pointer & straight red beam with dots
+      ctxS.fillStyle = '#64748b';
+      ctxS.fillRect(90, 142, 110, 28);
+      ctxS.fillStyle = '#ef4444';
+      ctxS.fillRect(200, 148, 12, 16);
+
+      drawArrow(ctxS, 214, 156, 810, 156, 'rgba(239, 68, 68, 0.6)', 6);
+
+      for (let i = 0; i < 8; i++) {
+        const dx = 225 + ((sceneTick * 180 + i * 72) % 575);
+        ctxS.fillStyle = '#fecaca';
+        ctxS.beginPath();
+        ctxS.arc(dx, 156, 4.5, 0, Math.PI * 2);
+        ctxS.fill();
+      }
+
+      ctxS.fillStyle = '#ef4444';
+      ctxS.beginPath();
+      ctxS.arc(815, 156, 12, 0, Math.PI * 2);
+      ctxS.fill();
+
+      ctxS.fillStyle = '#fca5a5';
+      ctxS.font = 'bold 16px sans-serif';
+      ctxS.textAlign = 'center';
+      ctxS.fillText('🛠️ ARTIFICIAL SOURCE: Focused Straight-Line Laser Beam', 450, 38);
+    }
+
+    requestAnimationFrame(renderScene);
+  }
+  renderScene();
+
+  /* =========================================================
+     3. SIMULATION 2: ARTIFICIAL BULB EFFICIENCY (CANVAS 2)
+     ========================================================= */
+  const cEff = document.getElementById('canvasEfficiency');
+  const ctxE = cEff.getContext('2d');
+  let bulbMode = 'incandescent';
+  let effTick = 0;
+
+  function setBulbMode(mode) {
+    bulbMode = mode;
+    const st = document.getElementById('effStatus');
+    const msgs = {
+      incandescent: 'Incandescent Bulb (10% Light / 90% Heat): Mostly red wasted heat dots, very few yellow light dots!',
+      cfl: 'Fluorescent CFL (40% Light / 60% Heat): Better efficiency—more light dots and less wasted heat!',
+      led: 'Modern LED (85% Light / 15% Heat): High efficiency—almost all electrical input becomes bright light dots!'
+    };
+    st.textContent = msgs[mode];
+    speakText(msgs[mode]);
+  }
+
+  function renderEfficiency() {
+    ctxE.clearRect(0, 0, cEff.width, cEff.height);
+    effTick += 0.03;
+
+    // Input electricity pipe on left
+    ctxE.fillStyle = '#1e293b';
+    ctxE.strokeStyle = '#38bdf8';
+    ctxE.lineWidth = 3;
+    ctxE.fillRect(50, 125, 220, 44);
+    ctxE.strokeRect(50, 125, 220, 44);
+
+    ctxE.fillStyle = '#bae6fd';
+    ctxE.font = 'bold 13px sans-serif';
+    ctxE.textAlign = 'center';
+    ctxE.fillText('100% Electrical Energy Input', 160, 112);
+
+    // Moving blue electricity dots entering bulb
+    for (let i = 0; i < 4; i++) {
+      const ex = 65 + ((effTick * 85 + i * 52) % 195);
+      ctxE.fillStyle = '#38bdf8';
+      ctxE.beginPath();
+      ctxE.arc(ex, 147, 6, 0, Math.PI * 2);
+      ctxE.fill();
+    }
+
+    // Center Bulb Box
+    const bx = 360, by = 147;
+    ctxE.fillStyle = bulbMode === 'led' ? '#14532d' : bulbMode === 'cfl' ? '#0c4a6e' : '#78350f';
+    ctxE.strokeStyle = '#fde047';
+    ctxE.lineWidth = 4;
+    ctxE.beginPath();
+    ctxE.arc(bx, by, 54, 0, Math.PI * 2);
+    ctxE.fill();
+    ctxE.stroke();
+
+    ctxE.fillStyle = '#ffffff';
+    ctxE.font = 'bold 15px sans-serif';
+    ctxE.fillText(bulbMode.toUpperCase(), bx, by + 5);
+
+    // Split arrows: Upper = Useful Light, Lower = Wasted Heat
+    const lightPct = bulbMode === 'led' ? '85% Useful Light' : bulbMode === 'cfl' ? '40% Useful Light' : '10% Useful Light';
+    const heatPct = bulbMode === 'led' ? '15% Wasted Heat' : bulbMode === 'cfl' ? '60% Wasted Heat' : '90% Wasted Heat';
+
+    drawArrow(ctxE, bx + 52, by - 22, 790, 72, '#fde047', bulbMode === 'led' ? 6 : 3);
+    drawArrow(ctxE, bx + 52, by + 22, 790, 228, '#ef4444', bulbMode === 'incandescent' ? 6 : 3);
+
+    ctxE.fillStyle = '#fef08a';
+    ctxE.textAlign = 'left';
+    ctxE.fillText(`✨ ${lightPct}`, 540, 56);
+
+    ctxE.fillStyle = '#fca5a5';
+    ctxE.fillText(`🔥 ${heatPct}`, 540, 256);
+
+    // Proportionate moving dots for Light (yellow) vs Heat (red)
+    const lightCount = bulbMode === 'led' ? 9 : bulbMode === 'cfl' ? 4 : 1;
+    const heatCount = bulbMode === 'led' ? 1 : bulbMode === 'cfl' ? 6 : 9;
+
+    for (let i = 0; i < lightCount; i++) {
+      const p = (effTick * 0.7 + i / lightCount) % 1;
+      const lx = (bx + 52) + (785 - (bx + 52)) * p;
+      const ly = (by - 22) + (72 - (by - 22)) * p;
+      ctxE.fillStyle = '#fde047';
+      ctxE.beginPath();
+      ctxE.arc(lx, ly, 6.5, 0, Math.PI * 2);
+      ctxE.fill();
+    }
+
+    for (let i = 0; i < heatCount; i++) {
+      const p = (effTick * 0.7 + i / heatCount) % 1;
+      const hx = (bx + 52) + (785 - (bx + 52)) * p;
+      const hy = (by + 22) + (228 - (by + 22)) * p;
+      ctxE.fillStyle = '#ef4444';
+      ctxE.beginPath();
+      ctxE.arc(hx, hy, 6.5, 0, Math.PI * 2);
+      ctxE.fill();
+    }
+
+    requestAnimationFrame(renderEfficiency);
+  }
+  renderEfficiency();
+
+  /* =========================================================
+     4. INTERACTIVE SORTER LOGIC
+     ========================================================= */
+  let activeChip = null;
+  let sortedCount = 0;
+
+  function selectChip(el) {
+    document.querySelectorAll('.sort-chip').forEach(c => c.classList.remove('selected'));
+    activeChip = el;
+    el.classList.add('selected');
+  }
+
+  function dropIntoBin(binType) {
+    const fb = document.getElementById('sortFeedback');
+    if (!activeChip) {
+      fb.style.color = '#d97706';
+      fb.textContent = '👆 First click one of the light source chips above, then click a bin!';
+      return;
+    }
+
+    const expected = activeChip.getAttribute('data-type');
+    if (expected === binType) {
+      const tag = document.createElement('span');
+      tag.className = 'placed-tag';
+      tag.textContent = activeChip.textContent;
+      document.getElementById(`bin-${binType}`).appendChild(tag);
+
+      activeChip.classList.remove('selected');
+      activeChip.classList.add('done');
+      activeChip = null;
+      sortedCount++;
+
+      fb.style.color = '#15803d';
+      fb.textContent = sortedCount === 8
+        ? '🎉 Fantastic! You sorted all 8 natural and artificial light sources!'
+        : `✅ Correct! (${sortedCount} of 8 sorted)`;
+      speakText(sortedCount === 8 ? 'Fantastic! You sorted all eight natural and artificial light sources.' : 'Correct!');
+    } else {
+      fb.style.color = '#dc2626';
+      fb.textContent = `❌ Not quite: was "${activeChip.textContent}" made by nature or engineered by humans?`;
+      speakText('Not quite. Was it made by nature or engineered by humans?');
+    }
+  }
+
+  /* =========================================================
+     5. QUIZ LOGIC
+     ========================================================= */
+  function checkAnswer(qId, btn, isCorrect) {
+    const parent = document.getElementById(qId);
+    const buttons = parent.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById(`${qId}-fb`);
+
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '✅ Correct! Great job.';
+      speakText('Correct! Great job.');
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Not quite — try another option!';
+      speakText('Not quite. Try another option.');
+    }
+  }
+</script>
+
+</body>
+</html>

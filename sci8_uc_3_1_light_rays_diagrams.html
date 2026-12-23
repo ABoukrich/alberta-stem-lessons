@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit C – 3.1 Light Rays and Ray Diagrams | Alberta Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7e22ce;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+      color: white;
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    select.voice-select {
+      background: #ffffff;
+      color: #14532d;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-amber { background: var(--amber); color: white; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-purple:hover { background: #581c87; }
+    .btn-outline { background: white; color: var(--primary-dark); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-voice { background: #fef08a; color: #14532d; font-size: 0.85rem; padding: 6px 12px; }
+    .btn-voice:hover { background: #fde047; }
+    .btn-stop { background: #fee2e2; color: #991b1b; font-size: 0.85rem; padding: 6px 10px; }
+
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .step-pill.active, .step-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    section.lesson-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    section.lesson-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dcfce7;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: 1.35rem; color: var(--primary-dark); }
+
+    .narrative-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 295px;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-banner {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .concept-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .concept-pill h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .concept-pill p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      canvas { height: 245px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="breadcrumb">Alberta Grade 8 Science • Unit C: Light &amp; Optical Systems • Topic 3.1</div>
+      <h1>📐 3.1 Light Rays and Ray Diagrams</h1>
+    </div>
+
+    <div class="voice-bar" title="Uses Google UK English Male / Neural2 UK Male voice when available on your browser">
+      <span class="voice-badge" id="voiceStatus">Mr. Boukrich Edition</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Select Narrator Voice"></select>
+      <button class="btn btn-voice" onclick="readFullLesson()">🔊 Read Whole Lesson</button>
+      <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stepper">
+    <div class="step-pills">
+      <a href="#sec1" class="step-pill active">1. Types of Light Beams</a>
+      <a href="#sec2" class="step-pill">2. How We See Objects</a>
+      <a href="#sec3" class="step-pill">3. Interactive Ray Diagram Builder</a>
+      <a href="#sec4" class="step-pill">4. Quick Check Quiz</a>
+    </div>
+    <span style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">POS Outcomes: 1.c, 2.a</span>
+  </div>
+
+  <!-- SECTION 1: RAYS & THREE TYPES OF BEAMS (CANVAS 1) -->
+  <section class="lesson-card" id="sec1">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Alberta POS Outcome 1.c • The Ray Model of Light</span>
+        <h2>1. From Single Light Rays to Three Types of Beams</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec1', 'text1')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text1">
+      Because light is invisible while travelling through clean air, scientists represent its path using a ray diagram. A single light ray is drawn as a straight line with an arrowhead showing which way the energy moves. When many rays travel together, they form a beam. Depending on the source or lens, light rays can form a parallel beam (rays stay equal distance apart, like a laser), a diverging beam (rays spread outward, like a flashlight), or a converging beam (rays meet at a single focal point, like a magnifying glass)!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasBeams" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="setBeamType('parallel')">➡️ Parallel Beam (Laser / Sun)</button>
+          <button class="btn btn-amber" onclick="setBeamType('diverging')">🔦 Diverging Beam (Spreading Out)</button>
+          <button class="btn btn-accent" onclick="setBeamType('converging')">🔍 Converging Beam (Focusing In)</button>
+        </div>
+        <div class="status-banner" id="beamStatus">
+          Parallel Beam: Straight rays stay the exact same distance apart and never cross!
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-pill">
+        <h3>➡️ Parallel Rays</h3>
+        <p>Travel side-by-side in the exact same direction without spreading apart or crossing.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>📣 Diverging Rays</h3>
+        <p>Spread outward from a small point source—becoming wider and dimmer with distance.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>🎯 Converging Rays</h3>
+        <p>Slant inward toward each other to meet at a bright focal point.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: RAY DIAGRAMS OF VISION — LUMINOUS VS NON-LUMINOUS (CANVAS 2) -->
+  <section class="lesson-card" id="sec2">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Ray Diagrams in Action • Direction of Arrows</span>
+        <h2>2. Drawing Sight: Arrows Always Go INTO the Eye!</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec2', 'text2')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text2">
+      A classic mistake when drawing ray diagrams is pointing arrows out of a person’s eyes! Your eyes do not shoot sight rays out—instead, light rays always travel from a light source into your eyes. For a luminous object like a lamp, straight rays travel directly from the bulb to the eye. For a non-luminous object like a book or an apple, rays first travel from the lamp to the object, bounce off it, and then travel into the eye! Compare both ray diagrams below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasVision" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setVisionMode('luminous')">💡 Seeing a Luminous Lamp (Direct Ray)</button>
+          <button class="btn btn-primary" onclick="setVisionMode('nonluminous')">🍎 Seeing a Non-Luminous Apple (Reflected Ray)</button>
+          <button class="btn btn-outline" onclick="setVisionMode('dark')">🌑 Lights Off (No Rays = Invisible)</button>
+        </div>
+        <div class="status-banner" id="visionStatus">
+          Non-Luminous Object: Rays travel from the Lamp → bounce off the Apple → enter the Eye!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE RAY DIAGRAM BUILDER (CANVAS 3) -->
+  <section class="lesson-card" id="sec3">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Hands-On Lab • Build &amp; Predict Ray Paths</span>
+        <h2>3. Interactive Ray Diagram Lab: Aim the Laser</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec3', 'text3')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text3">
+      Practice reading and predicting straight-line ray diagrams! Use the angle buttons below to aim the laser ray toward the flat mirror at the top of the lab and watch where the reflected ray travels across the grid!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasBuilder" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setLaserTarget(320)">🎯 Aim at Mirror Left (x = 320)</button>
+          <button class="btn btn-primary" onclick="setLaserTarget(450)">🎯 Aim at Mirror Center (x = 450)</button>
+          <button class="btn btn-accent" onclick="setLaserTarget(580)">🎯 Aim at Mirror Right (x = 580)</button>
+        </div>
+        <div class="status-banner" id="builderStatus">
+          Ray Diagram Complete: Incident ray hits mirror at x = 450, then reflects symmetrically to target x = 750!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: QUICK CHECK QUIZ -->
+  <section class="lesson-card" id="sec4">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Formative Check • Unit C Topic 3.1</span>
+        <h2>4. Interactive Knowledge Check</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec4', 'text4')">🔊 Read Questions</button>
+    </div>
+
+    <p class="narrative-text" id="text4">
+      Check your understanding of light rays and ray diagrams by selecting the best answer for each question.
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <div class="quiz-q">1. What does the arrowhead on a light ray represent in a ray diagram?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, true)">The straight-line direction in which light energy is travelling.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">The temperature of the light bulb in degrees Celsius.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Where the light wave curves around corners.</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <div class="quiz-q">2. Which type of light beam spreads outward from a flashlight, getting wider as it travels?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">Parallel beam</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, true)">Diverging beam</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">Converging beam</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <div class="quiz-q">3. How should arrows be drawn on a ray diagram showing a student reading a book?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">From the student’s eyes to the book, and then to the lamp.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">Pointing outward from both the book and the student’s eyes.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, true)">From the lamp to the book, and from the book into the student’s eyes.</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="footer-nav">
+      <a href="sci8_uc_1_3_how_light_travels.html" class="btn btn-outline" style="text-decoration:none;">← Previous: 1.3 How Light Travels</a>
+      <a href="sci8_uc_3_2_reflection.html" class="btn btn-primary" style="text-decoration:none;">Next Lesson: 3.2 Reflection →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     1. NEURAL2 UK MALE / BRITISH VOICE TEXT-TO-SPEECH ENGINE
+     ========================================================= */
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voiceStatus = document.getElementById('voiceStatus');
+  let voices = [];
+  let selectedVoice = null;
+
+  function populateVoices() {
+    voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    voiceSelect.innerHTML = '';
+    let bestIndex = 0;
+    let bestScore = -1;
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+
+      let score = 0;
+      const combo = `${v.name} ${v.lang}`;
+      const lower = combo.toLowerCase();
+      if (combo.includes('en-GB') || combo.includes('en_GB') || combo.includes('UK')) score += 10;
+      if ((!lower.includes('female') && lower.includes('male')) || combo.includes('Daniel') || combo.includes('Arthur') || combo.includes('Neural2-B') || combo.includes('Neural2-D')) score += 18;
+      if (combo.includes('Neural2') || combo.includes('Google')) score += 8;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIndex;
+    selectedVoice = voices[bestIndex];
+    voiceStatus.textContent = 'Mr. Boukrich Edition';
+  }
+
+  populateVoices();
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  voiceSelect.addEventListener('change', () => {
+    selectedVoice = voices[voiceSelect.value];
+  });
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('speaking'));
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlights();
+  }
+
+  function speakText(text, cardId = null) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.96;
+    utterance.pitch = 0.98;
+
+    if (cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add('speaking');
+    }
+
+    utterance.onend = clearSpeakingHighlights;
+    utterance.onerror = clearSpeakingHighlights;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakSection(cardId, textId) {
+    const el = document.getElementById(textId);
+    if (el) speakText(el.innerText, cardId);
+  }
+
+  function readFullLesson() {
+    const allText = [
+      "Lesson 3.1: Light Rays and Ray Diagrams.",
+      document.getElementById('text1').innerText,
+      document.getElementById('text2').innerText,
+      document.getElementById('text3').innerText
+    ].join(" ");
+    speakText(allText);
+  }
+
+  function drawRayArrow(ctx, x1, y1, x2, y2, color, width = 3) {
+    const headlen = 11;
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    // Midpoint arrowhead (standard ray diagram convention)
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    ctx.beginPath();
+    ctx.moveTo(mx + 6 * Math.cos(angle), my + 6 * Math.sin(angle));
+    ctx.lineTo(mx - headlen * Math.cos(angle - Math.PI / 6), my - headlen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(mx - headlen * Math.cos(angle + Math.PI / 6), my - headlen * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  /* =========================================================
+     2. SIMULATION 1: THREE TYPES OF LIGHT BEAMS (CANVAS 1)
+     ========================================================= */
+  const cBeams = document.getElementById('canvasBeams');
+  const ctxB = cBeams.getContext('2d');
+  let beamType = 'parallel';
+  let beamTick = 0;
+
+  function setBeamType(type) {
+    beamType = type;
+    const st = document.getElementById('beamStatus');
+    const msgs = {
+      parallel: 'Parallel Beam: Straight rays stay the exact same distance apart and never cross!',
+      diverging: 'Diverging Beam: Straight rays spread outward from a point source, covering a wider area!',
+      converging: 'Converging Beam: Straight rays slant inward to meet at a single bright focal point!'
+    };
+    st.textContent = msgs[type];
+    speakText(msgs[type]);
+  }
+
+  function renderBeams() {
+    ctxB.clearRect(0, 0, cBeams.width, cBeams.height);
+    beamTick += 0.03;
+
+    // Source housing on left
+    ctxB.fillStyle = '#334155';
+    ctxB.fillRect(60, 75, 65, 150);
+    ctxB.fillStyle = '#38bdf8';
+    ctxB.fillRect(125, 75, 12, 150);
+
+    const startXs = [137, 137, 137, 137, 137];
+    let startYs = [90, 120, 150, 180, 210];
+    let endXs = [780, 780, 780, 780, 780];
+    let endYs = [90, 120, 150, 180, 210];
+
+    if (beamType === 'diverging') {
+      startYs = [142, 146, 150, 154, 158];
+      endYs = [35, 92, 150, 208, 265];
+    } else if (beamType === 'converging') {
+      startYs = [65, 107, 150, 193, 235];
+      endXs = [760, 760, 760, 760, 760];
+      endYs = [175, 162, 150, 138, 125];
+    }
+
+    for (let i = 0; i < 5; i++) {
+      drawRayArrow(ctxB, startXs[i], startYs[i], endXs[i], endYs[i], '#fde047', 3);
+
+      const p = (beamTick * 0.65 + i * 0.12) % 1;
+      const dx = startXs[i] + (endXs[i] - startXs[i]) * p;
+      const dy = startYs[i] + (endYs[i] - startYs[i]) * p;
+      ctxB.fillStyle = '#ffffff';
+      ctxB.beginPath();
+      ctxB.arc(dx, dy, 4.5, 0, Math.PI * 2);
+      ctxB.fill();
+    }
+
+    if (beamType === 'converging') {
+      ctxB.fillStyle = '#fef08a';
+      ctxB.beginPath();
+      ctxB.arc(630, 150, 11, 0, Math.PI * 2);
+      ctxB.fill();
+      ctxB.font = 'bold 13px sans-serif';
+      ctxB.textAlign = 'center';
+      ctxB.fillText('Focal Point (Rays Meet)', 630, 125);
+    }
+
+    ctxB.fillStyle = '#bae6fd';
+    ctxB.font = 'bold 15px sans-serif';
+    ctxB.textAlign = 'right';
+    ctxB.fillText(`RAY DIAGRAM: ${beamType.toUpperCase()} BEAM`, 865, 34);
+
+    requestAnimationFrame(renderBeams);
+  }
+  renderBeams();
+
+  /* =========================================================
+     3. SIMULATION 2: HOW WE SEE OBJECTS (CANVAS 2)
+     ========================================================= */
+  const cVis = document.getElementById('canvasVision');
+  const ctxV = cVis.getContext('2d');
+  let visionMode = 'nonluminous';
+  let visTick = 0;
+
+  function setVisionMode(mode) {
+    visionMode = mode;
+    const st = document.getElementById('visionStatus');
+    const msgs = {
+      luminous: 'Luminous Object: Straight rays travel directly from the glowing lamp into the observer’s eye!',
+      nonluminous: 'Non-Luminous Object: Rays travel from the Lamp → bounce off the Apple → enter the Eye!',
+      dark: 'Lights Off: No light rays enter the eye, so the non-luminous apple cannot be seen in complete darkness!'
+    };
+    st.textContent = msgs[mode];
+    speakText(msgs[mode]);
+  }
+
+  function renderVision() {
+    ctxV.clearRect(0, 0, cVis.width, cVis.height);
+    visTick += 0.03;
+
+    const lampX = 160, lampY = 75;
+    const appleX = 430, appleY = 215;
+    const eyeX = 760, eyeY = 125;
+
+    // Draw Lamp
+    ctxV.fillStyle = visionMode === 'dark' ? '#334155' : '#fde047';
+    ctxV.beginPath();
+    ctxV.arc(lampX, lampY, 26, 0, Math.PI * 2);
+    ctxV.fill();
+    ctxV.fillStyle = '#e2e8f0';
+    ctxV.font = 'bold 12px sans-serif';
+    ctxV.textAlign = 'center';
+    ctxV.fillText(visionMode === 'dark' ? 'Lamp (OFF)' : 'Luminous Lamp', lampX, lampY - 36);
+
+    // Draw Non-luminous Apple
+    ctxV.fillStyle = visionMode === 'dark' ? '#1e293b' : '#ef4444';
+    ctxV.beginPath();
+    ctxV.arc(appleX, appleY, 26, 0, Math.PI * 2);
+    ctxV.fill();
+    ctxV.fillStyle = visionMode === 'dark' ? '#64748b' : '#fca5a5';
+    ctxV.fillText('Non-Luminous Apple', appleX, appleY + 44);
+
+    // Draw Observer Eye
+    ctxV.fillStyle = '#ffffff';
+    ctxV.beginPath();
+    ctxV.ellipse(eyeX, eyeY, 26, 16, 0, 0, Math.PI * 2);
+    ctxV.fill();
+    ctxV.fillStyle = visionMode === 'dark' ? '#334155' : '#0284c7';
+    ctxV.beginPath();
+    ctxV.arc(eyeX - 7, eyeY, 10, 0, Math.PI * 2);
+    ctxV.fill();
+    ctxV.fillStyle = '#bae6fd';
+    ctxV.fillText('Observer Eye', eyeX, eyeY - 26);
+
+    if (visionMode === 'luminous') {
+      // Direct ray from Lamp -> Eye
+      drawRayArrow(ctxV, lampX + 26, lampY + 3, eyeX - 26, eyeY - 2, '#fde047', 4);
+      const p = (visTick * 0.7) % 1;
+      ctxV.fillStyle = '#ffffff';
+      ctxV.beginPath();
+      ctxV.arc((lampX + 26) + (eyeX - 26 - (lampX + 26)) * p, (lampY + 3) + (eyeY - 2 - (lampY + 3)) * p, 5.5, 0, Math.PI * 2);
+      ctxV.fill();
+
+    } else if (visionMode === 'nonluminous') {
+      // Incident ray: Lamp -> Apple
+      drawRayArrow(ctxV, lampX + 20, lampY + 20, appleX - 18, appleY - 18, '#fde047', 3.5);
+      // Reflected ray: Apple -> Eye
+      drawRayArrow(ctxV, appleX + 20, appleY - 14, eyeX - 25, eyeY + 6, '#fca5a5', 3.5);
+
+      const p = (visTick * 0.65) % 1;
+      if (p < 0.5) {
+        const sub = p * 2;
+        ctxV.fillStyle = '#fef08a';
+        ctxV.beginPath();
+        ctxV.arc((lampX + 20) + (appleX - 18 - (lampX + 20)) * sub, (lampY + 20) + (appleY - 18 - (lampY + 20)) * sub, 5, 0, Math.PI * 2);
+        ctxV.fill();
+      } else {
+        const sub = (p - 0.5) * 2;
+        ctxV.fillStyle = '#fecaca';
+        ctxV.beginPath();
+        ctxV.arc((appleX + 20) + (eyeX - 25 - (appleX + 20)) * sub, (appleY - 14) + (eyeY + 6 - (appleY - 14)) * sub, 5, 0, Math.PI * 2);
+        ctxV.fill();
+      }
+    } else {
+      ctxV.fillStyle = '#94a3b8';
+      ctxV.font = 'bold 15px sans-serif';
+      ctxV.fillText('🌑 Total Darkness: Zero Light Rays Reaching the Eye', 450, 150);
+    }
+
+    requestAnimationFrame(renderVision);
+  }
+  renderVision();
+
+  /* =========================================================
+     4. SIMULATION 3: INTERACTIVE RAY DIAGRAM BUILDER (CANVAS 3)
+     ========================================================= */
+  const cBuild = document.getElementById('canvasBuilder');
+  const ctxBd = cBuild.getContext('2d');
+  let mirrorHitX = 450;
+  let bdTick = 0;
+
+  function setLaserTarget(x) {
+    mirrorHitX = x;
+    const targetX = x + (x - 150);
+    const st = document.getElementById('builderStatus');
+    st.textContent = `Ray Diagram Complete: Incident ray hits mirror at x = ${x}, then reflects symmetrically to x = ${targetX}!`;
+    speakText(st.textContent);
+  }
+
+  function renderBuilder() {
+    ctxBd.clearRect(0, 0, cBuild.width, cBuild.height);
+    bdTick += 0.03;
+
+    // Subtle coordinate grid
+    ctxBd.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+    ctxBd.lineWidth = 1;
+    for (let gx = 50; gx < 900; gx += 50) {
+      ctxBd.beginPath(); ctxBd.moveTo(gx, 0); ctxBd.lineTo(gx, 295); ctxBd.stroke();
+    }
+    for (let gy = 50; gy < 295; gy += 50) {
+      ctxBd.beginPath(); ctxBd.moveTo(0, gy); ctxBd.lineTo(900, gy); ctxBd.stroke();
+    }
+
+    const mirrorY = 55;
+    const floorY = 245;
+    const laserX = 150;
+    const targetX = mirrorHitX + (mirrorHitX - laserX);
+
+    // Top Flat Mirror
+    ctxBd.fillStyle = '#38bdf8';
+    ctxBd.fillRect(180, mirrorY - 8, 540, 8);
+    ctxBd.fillStyle = '#bae6fd';
+    ctxBd.font = 'bold 12px sans-serif';
+    ctxBd.textAlign = 'center';
+    ctxBd.fillText('FLAT MIRROR SURFACE', 450, 34);
+
+    // Normal dashed line at hit point
+    ctxBd.setLineDash([5, 5]);
+    ctxBd.strokeStyle = '#94a3b8';
+    ctxBd.lineWidth = 2;
+    ctxBd.beginPath();
+    ctxBd.moveTo(mirrorHitX, mirrorY);
+    ctxBd.lineTo(mirrorHitX, floorY);
+    ctxBd.stroke();
+    ctxBd.setLineDash([]);
+
+    // Laser source at bottom-left
+    ctxBd.fillStyle = '#ef4444';
+    ctxBd.beginPath();
+    ctxBd.arc(laserX, floorY, 14, 0, Math.PI * 2);
+    ctxBd.fill();
+    ctxBd.fillStyle = '#fca5a5';
+    ctxBd.fillText('Laser (x=150)', laserX, floorY + 28);
+
+    // Predicted target sensor at bottom-right
+    ctxBd.fillStyle = '#22c55e';
+    ctxBd.beginPath();
+    ctxBd.arc(targetX, floorY, 14, 0, Math.PI * 2);
+    ctxBd.fill();
+    ctxBd.fillStyle = '#86efac';
+    ctxBd.fillText(`Detector (x=${targetX})`, targetX, floorY + 28);
+
+    // Incident Ray & Reflected Ray with midpoint arrowheads
+    drawRayArrow(ctxBd, laserX, floorY, mirrorHitX, mirrorY, '#ef4444', 3.5);
+    drawRayArrow(ctxBd, mirrorHitX, mirrorY, targetX, floorY, '#4ade80', 3.5);
+
+    // Moving photon pulse
+    const p = (bdTick * 0.65) % 1;
+    if (p < 0.5) {
+      const sub = p * 2;
+      ctxBd.fillStyle = '#ffffff';
+      ctxBd.beginPath();
+      ctxBd.arc(laserX + (mirrorHitX - laserX) * sub, floorY + (mirrorY - floorY) * sub, 5, 0, Math.PI * 2);
+      ctxBd.fill();
+    } else {
+      const sub = (p - 0.5) * 2;
+      ctxBd.fillStyle = '#ffffff';
+      ctxBd.beginPath();
+      ctxBd.arc(mirrorHitX + (targetX - mirrorHitX) * sub, mirrorY + (floorY - mirrorY) * sub, 5, 0, Math.PI * 2);
+      ctxBd.fill();
+    }
+
+    requestAnimationFrame(renderBuilder);
+  }
+  renderBuilder();
+
+  /* =========================================================
+     5. QUIZ LOGIC
+     ========================================================= */
+  function checkAnswer(qId, btn, isCorrect) {
+    const parent = document.getElementById(qId);
+    const buttons = parent.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById(`${qId}-fb`);
+
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '✅ Correct! Well done.';
+      speakText('Correct! Well done.');
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Not quite — try another option!';
+      speakText('Not quite. Try another option.');
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit C – 1.2 Properties of Light | Alberta Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7e22ce;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+      color: white;
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    select.voice-select {
+      background: #ffffff;
+      color: #14532d;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-amber { background: var(--amber); color: white; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-purple:hover { background: #581c87; }
+    .btn-outline { background: white; color: var(--primary-dark); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-voice { background: #fef08a; color: #14532d; font-size: 0.85rem; padding: 6px 12px; }
+    .btn-voice:hover { background: #fde047; }
+    .btn-stop { background: #fee2e2; color: #991b1b; font-size: 0.85rem; padding: 6px 10px; }
+
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .step-pill.active, .step-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    section.lesson-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    section.lesson-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dcfce7;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: 1.35rem; color: var(--primary-dark); }
+
+    .narrative-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 295px;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-banner {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .concept-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .concept-pill h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .concept-pill p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Interactive Colour Mixer / Prism Lab */
+    .mixer-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      canvas { height: 245px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="breadcrumb">Alberta Grade 8 Science • Unit C: Light &amp; Optical Systems • Topic 1.2</div>
+      <h1>✨ 1.2 Properties of Light</h1>
+    </div>
+
+    <div class="voice-bar" title="Uses Google UK English Male / Neural2 UK Male voice when available on your browser">
+      <span class="voice-badge" id="voiceStatus">Mr. Boukrich Edition</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Select Narrator Voice"></select>
+      <button class="btn btn-voice" onclick="readFullLesson()">🔊 Read Whole Lesson</button>
+      <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stepper">
+    <div class="step-pills">
+      <a href="#sec1" class="step-pill active">1. Speed &amp; Vacuum Travel</a>
+      <a href="#sec2" class="step-pill">2. White Light &amp; Spectrum</a>
+      <a href="#sec3" class="step-pill">3. Brightness &amp; Distance</a>
+      <a href="#sec4" class="step-pill">4. Quick Check Quiz</a>
+    </div>
+    <span style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">POS Outcome: 1.c</span>
+  </div>
+
+  <!-- SECTION 1: SPEED OF LIGHT & VACUUM TRAVEL (CANVAS 1) -->
+  <section class="lesson-card" id="sec1">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Alberta POS Outcome 1.c • Core Properties of Light</span>
+        <h2>1. Light Travels Extremely Fast — Even Through Empty Space!</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec1', 'text1')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text1">
+      Light has several remarkable properties that make it different from other forms of energy. First, light is a form of electromagnetic energy that does not need air, water, or any particles to travel—it moves effortlessly through the empty vacuum of outer space! Second, light travels faster than anything else in the universe: about 300,000 kilometres per second. That is why you see a lightning flash instantly, while the slower sound of thunder arrives seconds later! Race light against sound below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasSpeed" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="triggerLightningRace()">⚡ Trigger Lightning &amp; Thunder Race!</button>
+          <button class="btn btn-accent" onclick="toggleMediumMode()" id="btnMedium">🌌 Space Vacuum vs. Air</button>
+        </div>
+        <div class="status-banner" id="speedStatus">
+          Click "Trigger Lightning &amp; Thunder Race" to compare light speed (300,000 km/s) vs. sound speed (0.34 km/s)!
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-pill">
+        <h3>⚡ Speed of Light</h3>
+        <p>Travels at 300,000 km/s in a vacuum—fast enough to circle Earth 7.5 times in just one single second!</p>
+      </div>
+      <div class="concept-pill">
+        <h3>🌌 Travels Without a Medium</h3>
+        <p>Unlike sound waves, light waves can cross empty space from the Sun and distant stars to reach Earth.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>📏 Straight-Line Rays</h3>
+        <p>Light radiates outward in straight lines in all directions from its source until it hits a new material.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: WHITE LIGHT & THE VISIBLE SPECTRUM (CANVAS 2) -->
+  <section class="lesson-card" id="sec2">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Dispersion &amp; Colour • ROYGBIV</span>
+        <h2>2. White Light Is Made of Many Colours (Visible Spectrum)</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec2', 'text2')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text2">
+      Another key property of light is that ordinary white light is actually a mixture of seven different colours: red, orange, yellow, green, blue, indigo, and violet! When a beam of white light passes through a glass prism or water droplets in the sky, each colour bends slightly differently, spreading out into a rainbow called the visible spectrum. Test the prism and colour filters below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasPrism" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="setPrismMode('prism')">🔺 Shine Through Glass Prism</button>
+          <button class="btn btn-amber" onclick="setPrismMode('redFilter')">🟥 Apply Red Colour Filter</button>
+          <button class="btn btn-accent" onclick="setPrismMode('blueFilter')">🟦 Apply Blue Colour Filter</button>
+          <button class="btn btn-outline" onclick="setPrismMode('beamOnly')">🔦 Pure White Beam</button>
+        </div>
+        <div class="status-banner" id="prismStatus">
+          Glass Prism Active: White light separates into ROYGBIV (Red, Orange, Yellow, Green, Blue, Indigo, Violet)!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LIGHT INTENSITY & SPREADING OUT (CANVAS 3) -->
+  <section class="lesson-card" id="sec3">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Intensity &amp; Radiation • Spreading Rays</span>
+        <h2>3. Light Radiates Outward and Dims With Distance</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec3', 'text3')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text3">
+      Because light rays travel in straight lines that spread outward from a source, the same amount of light energy covers a larger and larger area as you move farther away. That is why a flashlight looks blinding up close, but much dimmer across a dark field! Move the target screen closer and farther below to watch how the light dots spread out!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasIntensity" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setScreenDist(260)">📍 Move Screen Close (Bright)</button>
+          <button class="btn btn-accent" onclick="setScreenDist(500)">📍 Medium Distance</button>
+          <button class="btn btn-primary" onclick="setScreenDist(760)">📍 Move Screen Far (Dimmer)</button>
+        </div>
+        <div class="status-banner" id="intensityStatus">
+          Medium Distance: Light rays spread out over a wider circle, lowering the brightness per square centimetre!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: QUICK CHECK QUIZ -->
+  <section class="lesson-card" id="sec4">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Formative Check • Unit C Topic 1.2</span>
+        <h2>4. Interactive Knowledge Check</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec4', 'text4')">🔊 Read Questions</button>
+    </div>
+
+    <p class="narrative-text" id="text4">
+      Check your understanding of the properties of light by clicking the best answer for each question.
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <div class="quiz-q">1. Why can sunlight reach Earth from 150 million kilometres away through empty outer space?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, true)">Light is electromagnetic energy that does not need air or matter to travel.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Outer space is completely filled with invisible air molecules.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Sound waves push sunlight toward Earth.</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <div class="quiz-q">2. What happens when white light passes through a triangular glass prism?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">It turns completely black.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, true)">It separates into the seven colours of the visible spectrum (ROYGBIV).</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">It stops moving and stays trapped inside the glass.</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <div class="quiz-q">3. Why does a flashlight beam look dimmer when you shine it on a wall that is far away?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">Light rays slow down to a crawl after 5 metres.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">The light rays curve downward into the floor.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, true)">The straight light rays spread out over a larger area, reducing brightness.</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="footer-nav">
+      <a href="sci8_uc_1_5_natural_artificial_light.html" class="btn btn-outline" style="text-decoration:none;">← Previous: 1.5 Natural &amp; Artificial Light</a>
+      <a href="sci8_uc_1_3_how_light_travels.html" class="btn btn-primary" style="text-decoration:none;">Next Lesson: 1.3 How Light Travels →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     1. NEURAL2 UK MALE / BRITISH VOICE TEXT-TO-SPEECH ENGINE
+     ========================================================= */
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voiceStatus = document.getElementById('voiceStatus');
+  let voices = [];
+  let selectedVoice = null;
+
+  function populateVoices() {
+    voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    voiceSelect.innerHTML = '';
+    let bestIndex = 0;
+    let bestScore = -1;
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+
+      let score = 0;
+      const combo = `${v.name} ${v.lang}`;
+      const lower = combo.toLowerCase();
+      if (combo.includes('en-GB') || combo.includes('en_GB') || combo.includes('UK')) score += 10;
+      if ((!lower.includes('female') && lower.includes('male')) || combo.includes('Daniel') || combo.includes('Arthur') || combo.includes('Neural2-B') || combo.includes('Neural2-D')) score += 18;
+      if (combo.includes('Neural2') || combo.includes('Google')) score += 8;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIndex;
+    selectedVoice = voices[bestIndex];
+    voiceStatus.textContent = 'Mr. Boukrich Edition';
+  }
+
+  populateVoices();
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  voiceSelect.addEventListener('change', () => {
+    selectedVoice = voices[voiceSelect.value];
+  });
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('speaking'));
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlights();
+  }
+
+  function speakText(text, cardId = null) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.96;
+    utterance.pitch = 0.98;
+
+    if (cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add('speaking');
+    }
+
+    utterance.onend = clearSpeakingHighlights;
+    utterance.onerror = clearSpeakingHighlights;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakSection(cardId, textId) {
+    const el = document.getElementById(textId);
+    if (el) speakText(el.innerText, cardId);
+  }
+
+  function readFullLesson() {
+    const allText = [
+      "Lesson 1.2: Properties of Light.",
+      document.getElementById('text1').innerText,
+      document.getElementById('text2').innerText,
+      document.getElementById('text3').innerText
+    ].join(" ");
+    speakText(allText);
+  }
+
+  /* =========================================================
+     2. SIMULATION 1: SPEED OF LIGHT VS SOUND & VACUUM (CANVAS 1)
+     ========================================================= */
+  const cSpeed = document.getElementById('canvasSpeed');
+  const ctxSp = cSpeed.getContext('2d');
+  let raceActive = false;
+  let raceTime = 0;
+  let vacuumMode = false;
+
+  function triggerLightningRace() {
+    raceActive = true;
+    raceTime = 0;
+    const st = document.getElementById('speedStatus');
+    st.textContent = vacuumMode
+      ? 'In a Space Vacuum: Light races across at 300,000 km/s, while Sound cannot move at all without air!'
+      : 'Race Started! Watch the yellow Light dot reach the observer almost instantly while the blue Sound wave creeps behind!';
+    speakText(st.textContent);
+  }
+
+  function toggleMediumMode() {
+    vacuumMode = !vacuumMode;
+    document.getElementById('btnMedium').textContent = vacuumMode ? '🌍 Switch to Earth Air' : '🌌 Space Vacuum vs. Air';
+    triggerLightningRace();
+  }
+
+  function renderSpeed() {
+    ctxSp.clearRect(0, 0, cSpeed.width, cSpeed.height);
+    if (raceActive) raceTime += 0.016;
+
+    const startX = 130;
+    const finishX = 780;
+    const trackLen = finishX - startX;
+
+    // Background label
+    ctxSp.fillStyle = vacuumMode ? '#c084fc' : '#bae6fd';
+    ctxSp.font = 'bold 15px sans-serif';
+    ctxSp.textAlign = 'center';
+    ctxSp.fillText(
+      vacuumMode ? 'ENVIRONMENT: Empty Outer Space (Vacuum — No Air Particles)' : 'ENVIRONMENT: Earth Atmosphere (Air Molecules Present)',
+      450,
+      30
+    );
+
+    // Track 1: Light Lane
+    ctxSp.strokeStyle = 'rgba(253, 224, 71, 0.35)';
+    ctxSp.lineWidth = 3;
+    ctxSp.beginPath();
+    ctxSp.moveTo(startX, 105);
+    ctxSp.lineTo(finishX, 105);
+    ctxSp.stroke();
+
+    ctxSp.fillStyle = '#fef08a';
+    ctxSp.textAlign = 'left';
+    ctxSp.fillText('⚡ LIGHT WAVE (300,000 km/s)', startX, 82);
+
+    // Track 2: Sound Lane
+    ctxSp.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    ctxSp.beginPath();
+    ctxSp.moveTo(startX, 210);
+    ctxSp.lineTo(finishX, 210);
+    ctxSp.stroke();
+
+    ctxSp.fillStyle = '#38bdf8';
+    ctxSp.fillText(vacuumMode ? '🔇 SOUND WAVE (0 km/s — Blocked in Vacuum!)' : '🔊 SOUND WAVE (0.34 km/s)', startX, 187);
+
+    // Start Storm Cloud / Star & Finish Observer
+    ctxSp.fillStyle = '#f59e0b';
+    ctxSp.beginPath();
+    ctxSp.arc(85, 155, 28, 0, Math.PI * 2);
+    ctxSp.fill();
+    ctxSp.fillStyle = '#ffffff';
+    ctxSp.textAlign = 'center';
+    ctxSp.font = 'bold 12px sans-serif';
+    ctxSp.fillText('SOURCE', 85, 160);
+
+    ctxSp.fillStyle = '#22c55e';
+    ctxSp.beginPath();
+    ctxSp.arc(825, 155, 28, 0, Math.PI * 2);
+    ctxSp.fill();
+    ctxSp.fillStyle = '#ffffff';
+    ctxSp.fillText('OBSERVER', 825, 160);
+
+    if (raceActive) {
+      // Light reaches finish in ~0.35s
+      const lightProg = Math.min(1, raceTime / 0.35);
+      const lx = startX + trackLen * lightProg;
+
+      ctxSp.fillStyle = 'rgba(253, 224, 71, 0.35)';
+      ctxSp.fillRect(startX, 99, lx - startX, 12);
+
+      ctxSp.fillStyle = '#fde047';
+      ctxSp.beginPath();
+      ctxSp.arc(lx, 105, 10, 0, Math.PI * 2);
+      ctxSp.fill();
+
+      if (lightProg >= 1) {
+        ctxSp.fillStyle = '#4ade80';
+        ctxSp.font = 'bold 13px sans-serif';
+        ctxSp.textAlign = 'right';
+        ctxSp.fillText('✅ Light Arrived Instantly!', finishX, 82);
+      }
+
+      // Sound moves slowly only if not in vacuum
+      if (!vacuumMode) {
+        const soundProg = Math.min(1, raceTime / 6.5);
+        const sx = startX + trackLen * soundProg;
+
+        // Expanding sound arcs
+        ctxSp.strokeStyle = '#38bdf8';
+        ctxSp.lineWidth = 3;
+        for (let r = 0; r < 3; r++) {
+          ctxSp.beginPath();
+          ctxSp.arc(sx - r * 12, 210, 14, -0.6, 0.6);
+          ctxSp.stroke();
+        }
+        ctxSp.fillStyle = '#38bdf8';
+        ctxSp.beginPath();
+        ctxSp.arc(sx, 210, 8, 0, Math.PI * 2);
+        ctxSp.fill();
+      } else {
+        ctxSp.fillStyle = '#f87171';
+        ctxSp.font = 'bold 13px sans-serif';
+        ctxSp.textAlign = 'left';
+        ctxSp.fillText('❌ No air particles = No sound can travel!', startX + 10, 234);
+      }
+    }
+
+    requestAnimationFrame(renderSpeed);
+  }
+  renderSpeed();
+
+  /* =========================================================
+     3. SIMULATION 2: PRISM & COLOUR FILTERS (CANVAS 2)
+     ========================================================= */
+  const cPrism = document.getElementById('canvasPrism');
+  const ctxP = cPrism.getContext('2d');
+  let prismMode = 'prism';
+  let prismTick = 0;
+
+  function setPrismMode(mode) {
+    prismMode = mode;
+    const st = document.getElementById('prismStatus');
+    const texts = {
+      prism: 'Glass Prism Active: White light bends and splits into all 7 colours of the visible spectrum (ROYGBIV)!',
+      redFilter: 'Red Filter Active: The filter absorbs all other colours and lets only Red light pass through!',
+      blueFilter: 'Blue Filter Active: The filter absorbs all other colours and lets only Blue light pass through!',
+      beamOnly: 'Pure White Beam: All 7 colours travel together in a single straight beam, appearing white to our eyes!'
+    };
+    st.textContent = texts[mode];
+    speakText(texts[mode]);
+  }
+
+  function renderPrism() {
+    ctxP.clearRect(0, 0, cPrism.width, cPrism.height);
+    prismTick += 0.04;
+
+    const beamY = 155;
+
+    // Flashlight on left
+    ctxP.fillStyle = '#475569';
+    ctxP.fillRect(50, beamY - 20, 80, 40);
+    ctxP.fillStyle = '#e2e8f0';
+    ctxP.fillRect(130, beamY - 25, 18, 50);
+
+    // Incoming white beam to center (x = 380)
+    const midX = 380;
+    ctxP.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctxP.fillRect(148, beamY - 8, midX - 148, 16);
+
+    // Moving white photon dots
+    for (let i = 0; i < 4; i++) {
+      const wx = 160 + ((prismTick * 95 + i * 55) % (midX - 165));
+      ctxP.fillStyle = '#fef08a';
+      ctxP.beginPath();
+      ctxP.arc(wx, beamY, 4.5, 0, Math.PI * 2);
+      ctxP.fill();
+    }
+
+    if (prismMode === 'prism') {
+      // Draw Glass Triangle Prism
+      ctxP.fillStyle = 'rgba(186, 230, 253, 0.22)';
+      ctxP.strokeStyle = '#38bdf8';
+      ctxP.lineWidth = 3;
+      ctxP.beginPath();
+      ctxP.moveTo(midX + 35, 65);
+      ctxP.lineTo(midX - 45, 235);
+      ctxP.lineTo(midX + 115, 235);
+      ctxP.closePath();
+      ctxP.fill();
+      ctxP.stroke();
+
+      // ROYGBIV dispersed rays
+      const rainbow = [
+        { name: 'Red', color: '#ef4444', endY: 75 },
+        { name: 'Orange', color: '#f97316', endY: 102 },
+        { name: 'Yellow', color: '#eab308', endY: 129 },
+        { name: 'Green', color: '#22c55e', endY: 156 },
+        { name: 'Blue', color: '#3b82f6', endY: 183 },
+        { name: 'Indigo', color: '#6366f1', endY: 210 },
+        { name: 'Violet', color: '#a855f7', endY: 237 }
+      ];
+
+      rainbow.forEach((band, idx) => {
+        ctxP.strokeStyle = band.color;
+        ctxP.lineWidth = 6;
+        ctxP.beginPath();
+        ctxP.moveTo(midX + 55, beamY);
+        ctxP.lineTo(790, band.endY);
+        ctxP.stroke();
+
+        // Moving coloured dot along each spectrum ray
+        const p = (prismTick * 0.4 + idx * 0.1) % 1;
+        const dx = (midX + 55) + (790 - (midX + 55)) * p;
+        const dy = beamY + (band.endY - beamY) * p;
+        ctxP.fillStyle = '#ffffff';
+        ctxP.beginPath();
+        ctxP.arc(dx, dy, 3.5, 0, Math.PI * 2);
+        ctxP.fill();
+
+        ctxP.fillStyle = band.color;
+        ctxP.font = 'bold 12px sans-serif';
+        ctxP.textAlign = 'left';
+        ctxP.fillText(band.name, 800, band.endY + 4);
+      });
+
+    } else if (prismMode === 'redFilter' || prismMode === 'blueFilter') {
+      const isRed = prismMode === 'redFilter';
+      const fColor = isRed ? '#ef4444' : '#3b82f6';
+      const label = isRed ? 'RED FILTER' : 'BLUE FILTER';
+
+      // Filter plate
+      ctxP.fillStyle = isRed ? 'rgba(239, 68, 68, 0.55)' : 'rgba(59, 130, 246, 0.55)';
+      ctxP.strokeStyle = fColor;
+      ctxP.lineWidth = 3;
+      ctxP.fillRect(midX, 75, 22, 160);
+      ctxP.strokeRect(midX, 75, 22, 160);
+
+      ctxP.fillStyle = '#ffffff';
+      ctxP.font = 'bold 13px sans-serif';
+      ctxP.textAlign = 'center';
+      ctxP.fillText(label, midX + 11, 62);
+
+      // Transmitted single-colour beam
+      ctxP.fillStyle = fColor;
+      ctxP.fillRect(midX + 22, beamY - 8, 410, 16);
+
+      for (let i = 0; i < 5; i++) {
+        const cx = midX + 35 + ((prismTick * 95 + i * 80) % 390);
+        ctxP.fillStyle = '#ffffff';
+        ctxP.beginPath();
+        ctxP.arc(cx, beamY, 4, 0, Math.PI * 2);
+        ctxP.fill();
+      }
+    } else {
+      // Straight white beam all the way across
+      ctxP.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctxP.fillRect(midX, beamY - 8, 440, 16);
+      ctxP.fillStyle = '#e2e8f0';
+      ctxP.font = 'bold 15px sans-serif';
+      ctxP.textAlign = 'center';
+      ctxP.fillText('All 7 Colours Combined = White Light Beam', 560, 120);
+    }
+
+    requestAnimationFrame(renderPrism);
+  }
+  renderPrism();
+
+  /* =========================================================
+     4. SIMULATION 3: INTENSITY & DISTANCE (CANVAS 3)
+     ========================================================= */
+  const cInt = document.getElementById('canvasIntensity');
+  const ctxI = cInt.getContext('2d');
+  let screenX = 500;
+  let intTick = 0;
+
+  function setScreenDist(x) {
+    screenX = x;
+    const st = document.getElementById('intensityStatus');
+    if (x <= 300) {
+      st.textContent = 'Close Distance: Light rays are tightly packed into a small circle — very bright!';
+    } else if (x <= 550) {
+      st.textContent = 'Medium Distance: Light rays spread over a wider circle — moderate brightness.';
+    } else {
+      st.textContent = 'Far Distance: The same number of light dots spread over a huge area — much dimmer!';
+    }
+    speakText(st.textContent);
+  }
+
+  function renderIntensity() {
+    ctxI.clearRect(0, 0, cInt.width, cInt.height);
+    intTick += 0.025;
+
+    const srcX = 95, srcY = 150;
+
+    // Bulb / Torch source
+    ctxI.fillStyle = '#f59e0b';
+    ctxI.beginPath();
+    ctxI.arc(srcX, srcY, 24, 0, Math.PI * 2);
+    ctxI.fill();
+    ctxI.fillStyle = '#fef08a';
+    ctxI.font = 'bold 12px sans-serif';
+    ctxI.textAlign = 'center';
+    ctxI.fillText('Light Source', srcX, srcY + 42);
+
+    // Spreading cone from srcX to screenX
+    const spreadRatio = (screenX - srcX) / 700;
+    const halfHeight = 25 + spreadRatio * 105;
+
+    const grad = ctxI.createLinearGradient(srcX, srcY, screenX, srcY);
+    grad.addColorStop(0, 'rgba(253, 224, 71, 0.65)');
+    grad.addColorStop(1, `rgba(253, 224, 71, ${Math.max(0.14, 0.55 - spreadRatio * 0.4)})`);
+
+    ctxI.fillStyle = grad;
+    ctxI.beginPath();
+    ctxI.moveTo(srcX + 20, srcY - 12);
+    ctxI.lineTo(screenX, srcY - halfHeight);
+    ctxI.lineTo(screenX, srcY + halfHeight);
+    ctxI.lineTo(srcX + 20, srcY + 12);
+    ctxI.closePath();
+    ctxI.fill();
+
+    // Diverging rays & moving dots
+    const angles = [-0.15, -0.075, 0, 0.075, 0.15];
+    angles.forEach((ang, idx) => {
+      const endY = srcY + Math.tan(ang) * (screenX - srcX);
+      ctxI.strokeStyle = 'rgba(254, 240, 138, 0.55)';
+      ctxI.lineWidth = 2;
+      ctxI.beginPath();
+      ctxI.moveTo(srcX + 20, srcY);
+      ctxI.lineTo(screenX, endY);
+      ctxI.stroke();
+
+      const p = (intTick + idx * 0.18) % 1;
+      const dx = (srcX + 20) + (screenX - (srcX + 20)) * p;
+      const dy = srcY + (endY - srcY) * p;
+      ctxI.fillStyle = '#ffffff';
+      ctxI.beginPath();
+      ctxI.arc(dx, dy, 4.5, 0, Math.PI * 2);
+      ctxI.fill();
+    });
+
+    // Target Screen
+    ctxI.fillStyle = '#334155';
+    ctxI.strokeStyle = '#94a3b8';
+    ctxI.lineWidth = 3;
+    ctxI.fillRect(screenX, 25, 16, 245);
+    ctxI.strokeRect(screenX, 25, 16, 245);
+
+    // Lit patch on screen
+    ctxI.fillStyle = screenX <= 300 ? '#fef08a' : screenX <= 550 ? '#fde047' : 'rgba(253, 224, 71, 0.45)';
+    ctxI.fillRect(screenX, srcY - halfHeight, 16, halfHeight * 2);
+
+    ctxI.fillStyle = '#e2e8f0';
+    ctxI.fillText('Screen', screenX + 8, 286);
+
+    requestAnimationFrame(renderIntensity);
+  }
+  renderIntensity();
+
+  /* =========================================================
+     5. QUIZ LOGIC
+     ========================================================= */
+  function checkAnswer(qId, btn, isCorrect) {
+    const parent = document.getElementById(qId);
+    const buttons = parent.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById(`${qId}-fb`);
+
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '✅ Correct! Well done.';
+      speakText('Correct! Well done.');
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Not quite — try another option!';
+      speakText('Not quite. Try another option.');
+    }
+  }
+</script>
+
+</body>
+</html>

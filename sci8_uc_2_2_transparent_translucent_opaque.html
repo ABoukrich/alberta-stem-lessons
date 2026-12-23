@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit C – 2.2 Transparent, Translucent and Opaque Materials | Alberta Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7e22ce;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+      color: white;
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    select.voice-select {
+      background: #ffffff;
+      color: #14532d;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-amber { background: var(--amber); color: white; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-purple:hover { background: #581c87; }
+    .btn-outline { background: white; color: var(--primary-dark); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-voice { background: #fef08a; color: #14532d; font-size: 0.85rem; padding: 6px 12px; }
+    .btn-voice:hover { background: #fde047; }
+    .btn-stop { background: #fee2e2; color: #991b1b; font-size: 0.85rem; padding: 6px 10px; }
+
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .step-pill.active, .step-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    section.lesson-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    section.lesson-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dcfce7;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: 1.35rem; color: var(--primary-dark); }
+
+    .narrative-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 295px;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-banner {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .concept-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .concept-pill h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .concept-pill p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Interactive Sorter Cards */
+    .sorter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .sort-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sort-title { font-weight: 800; color: var(--text); font-size: 1rem; }
+    .sort-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sort-btn {
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      background: white;
+      cursor: pointer;
+    }
+    .sort-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .sort-res { font-size: 0.84rem; font-weight: 700; min-height: 20px; }
+
+    /* Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      canvas { height: 245px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="breadcrumb">Alberta Grade 8 Science • Unit C: Light &amp; Optical Systems • Phase 2: Topic 2.2</div>
+      <h1>🔍 2.2 Transparent, Translucent and Opaque Materials</h1>
+    </div>
+
+    <div class="voice-bar" title="Uses Google UK English Male / Neural2 UK Male voice when available on your browser">
+      <span class="voice-badge" id="voiceStatus">Mr. Boukrich Edition</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Select Narrator Voice"></select>
+      <button class="btn btn-voice" onclick="readFullLesson()">🔊 Read Whole Lesson</button>
+      <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stepper">
+    <div class="step-pills">
+      <a href="#sec1" class="step-pill active">1. Window Privacy &amp; Image Clarity</a>
+      <a href="#sec2" class="step-pill">2. Smart Switchable Glass</a>
+      <a href="#sec3" class="step-pill">3. Real-World Material Classifier</a>
+      <a href="#sec4" class="step-pill">4. Quick Check Quiz</a>
+    </div>
+    <span style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">POS Outcomes: 2.a, 2.b</span>
+  </div>
+
+  <!-- SECTION 1: VIEWING OBJECTS THROUGH DIFFERENT MATERIALS (CANVAS 1) -->
+  <section class="lesson-card" id="sec1">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Alberta POS Outcome 2.a • Comparing Optical Categories</span>
+        <h2>1. How Each Material Affects What You See Behind It</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec1', 'text1')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text1">
+      Why do architects choose clear glass for living-room windows, frosted glass for bathroom windows, and solid brick for exterior walls? It all comes down to how each material handles image-forming light rays! Transparent materials let rays pass straight through without scattering so objects behind appear razor-sharp. Translucent materials let light energy through for natural brightness, but scatter the rays so shapes blur into soft silhouettes. Opaque materials block every single ray, giving total privacy and casting dark shadows! Test all three screens in front of the glowing star below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasViewer" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-accent" onclick="setScreenType('transparent')">🪟 Transparent Panel (Sharp Star)</button>
+          <button class="btn btn-amber" onclick="setScreenType('translucent')">🌫️ Translucent Panel (Blurred Glow)</button>
+          <button class="btn btn-primary" onclick="setScreenType('opaque')">🧱 Opaque Panel (100% Blocked)</button>
+        </div>
+        <div class="status-banner" id="viewerStatus">
+          Transparent Panel: Un-scattered straight rays reach the eye — you see the star in crisp detail!
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-pill">
+        <h3>🪟 Transparent</h3>
+        <p>Examples: Clear window glass, clean air, pure shallow water, clear acrylic plastic.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>🌫️ Translucent</h3>
+        <p>Examples: Frosted bathroom glass, wax paper, thin white tissue paper, foggy mist.</p>
+      </div>
+      <div class="concept-pill">
+        <h3>🧱 Opaque</h3>
+        <p>Examples: Brick walls, wooden doors, aluminum foil, thick cardboard, stone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MICROSCOPIC STRUCTURE & SMART SWITCHABLE GLASS (CANVAS 2) -->
+  <section class="lesson-card" id="sec2">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Modern Optical Engineering • Microscopic Particle Alignment</span>
+        <h2>2. Inside Smart Privacy Glass: Switching Transparent ↔ Translucent</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec2', 'text2')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text2">
+      Modern office conference rooms and hospital suites often use electrochromic "smart glass" that switches from clear to frosted at the flip of a switch! Inside the glass is a thin layer of liquid crystal droplets. With the power OFF, the crystals point in random directions, scattering incoming light rays just like frosted translucent glass. When electricity turns ON, the electric field lines up every crystal neatly in straight rows, allowing rays to pass straight through transparently! Flip the switch below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasSmartGlass" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setSmartPower(false)">🔌 Power OFF (Random Crystals = Translucent)</button>
+          <button class="btn btn-accent" onclick="setSmartPower(true)">⚡ Power ON (Aligned Crystals = Transparent)</button>
+        </div>
+        <div class="status-banner" id="smartStatus">
+          Power OFF: Randomly oriented liquid crystals scatter incoming light rays — creating frosted privacy!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE REAL-WORLD MATERIAL CLASSIFIER -->
+  <section class="lesson-card" id="sec3">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Hands-On Classification • Everyday Objects</span>
+        <h2>3. Interactive Material Classifier Lab</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec3', 'text3')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text3">
+      Classify each everyday item below as Transparent, Translucent, or Opaque and get instant feedback!
+    </p>
+
+    <div class="sorter-grid" id="sorterContainer"></div>
+  </section>
+
+  <!-- SECTION 4: QUICK CHECK QUIZ -->
+  <section class="lesson-card" id="sec4">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Formative Check • Unit C Topic 2.2</span>
+        <h2>4. Interactive Knowledge Check</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec4', 'text4')">🔊 Read Questions</button>
+    </div>
+
+    <p class="narrative-text" id="text4">
+      Check your mastery of transparent, translucent, and opaque materials by selecting the best answer for each question.
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <div class="quiz-q">1. Which material allows light to pass through so you can brighten a room, while scattering the rays so people outside cannot see clear shapes?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Transparent clear glass</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, true)">Translucent frosted glass</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Opaque painted plywood</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <div class="quiz-q">2. Why does an opaque steel door cast a dark shadow on the floor behind it?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, true)">It transmits 0% of incoming light rays, absorbing or reflecting all of them.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">It bends all light rays upward toward the ceiling.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">It turns visible light into invisible sound waves.</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <div class="quiz-q">3. How does turning ON the electric current make smart privacy glass become transparent?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">The electricity melts the glass into liquid water.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">The electricity turns the glass into an opaque metal mirror.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, true)">It aligns the microscopic liquid crystals so light rays pass straight through without scattering.</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="footer-nav">
+      <a href="sci8_uc_2_1_transmission_of_light.html" class="btn btn-outline" style="text-decoration:none;">← Previous: 2.1 Transmission of Light</a>
+      <a href="sci8_uc_2_3_reflection_laws.html" class="btn btn-primary" style="text-decoration:none;">Next Lesson: 2.3 Laws of Reflection →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     1. NEURAL2 UK MALE / BRITISH VOICE TEXT-TO-SPEECH ENGINE
+     ========================================================= */
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voiceStatus = document.getElementById('voiceStatus');
+  let voices = [];
+  let selectedVoice = null;
+
+  function populateVoices() {
+    voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    voiceSelect.innerHTML = '';
+    let bestIndex = 0;
+    let bestScore = -1;
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+
+      let score = 0;
+      const combo = `${v.name} ${v.lang}`;
+      const lower = combo.toLowerCase();
+      if (combo.includes('en-GB') || combo.includes('en_GB') || combo.includes('UK')) score += 10;
+      if ((!lower.includes('female') && lower.includes('male')) || combo.includes('Daniel') || combo.includes('Arthur') || combo.includes('Neural2-B') || combo.includes('Neural2-D')) score += 18;
+      if (combo.includes('Neural2') || combo.includes('Google')) score += 8;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIndex;
+    selectedVoice = voices[bestIndex];
+    voiceStatus.textContent = 'Mr. Boukrich Edition';
+  }
+
+  populateVoices();
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  voiceSelect.addEventListener('change', () => {
+    selectedVoice = voices[voiceSelect.value];
+  });
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('speaking'));
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlights();
+  }
+
+  function speakText(text, cardId = null) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.96;
+    utterance.pitch = 0.98;
+
+    if (cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add('speaking');
+    }
+
+    utterance.onend = clearSpeakingHighlights;
+    utterance.onerror = clearSpeakingHighlights;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakSection(cardId, textId) {
+    const el = document.getElementById(textId);
+    if (el) speakText(el.innerText, cardId);
+  }
+
+  function readFullLesson() {
+    const allText = [
+      "Phase 2, Lesson 2.2: Transparent, Translucent and Opaque Materials.",
+      document.getElementById('text1').innerText,
+      document.getElementById('text2').innerText
+    ].join(" ");
+    speakText(allText);
+  }
+
+  function drawStar(ctx, cx, cy, spikes, outerR, innerR, color) {
+    let rot = Math.PI / 2 * 3;
+    let x = cx, y = cy;
+    const step = Math.PI / spikes;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - outerR);
+    for (let i = 0; i < spikes; i++) {
+      x = cx + Math.cos(rot) * outerR;
+      y = cy + Math.sin(rot) * outerR;
+      ctx.lineTo(x, y);
+      rot += step;
+
+      x = cx + Math.cos(rot) * innerR;
+      y = cy + Math.sin(rot) * innerR;
+      ctx.lineTo(x, y);
+      rot += step;
+    }
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  /* =========================================================
+     2. SIMULATION 1: OBJECT VIEWER THROUGH 3 SCREENS (CANVAS 1)
+     ========================================================= */
+  const cView = document.getElementById('canvasViewer');
+  const ctxV = cView.getContext('2d');
+  let screenType = 'transparent';
+
+  function setScreenType(type) {
+    screenType = type;
+    const st = document.getElementById('viewerStatus');
+    const msgs = {
+      transparent: 'Transparent Panel: Un-scattered straight rays reach the eye — you see the star in crisp detail!',
+      translucent: 'Translucent Panel: Light passes through, but scattered rays turn the star into a soft, blurry glow!',
+      opaque: 'Opaque Panel: Zero rays pass through — the star is completely hidden and a dark shadow is cast!'
+    };
+    st.textContent = msgs[type];
+    speakText(msgs[type]);
+  }
+
+  function renderViewer() {
+    ctxV.clearRect(0, 0, cView.width, cView.height);
+
+    // Glowing Star Object on Left
+    const objX = 165, objY = 150;
+    drawStar(ctxV, objX, objY, 5, 42, 18, '#fde047');
+    ctxV.fillStyle = '#fef08a';
+    ctxV.font = 'bold 12px sans-serif';
+    ctxV.textAlign = 'center';
+    ctxV.fillText('Glowing Star Object', objX, 218);
+
+    // Barrier Panel in Center
+    const panX = 430, panW = 30;
+    if (screenType === 'transparent') {
+      ctxV.fillStyle = 'rgba(56, 189, 248, 0.25)';
+      ctxV.strokeStyle = '#38bdf8';
+    } else if (screenType === 'translucent') {
+      ctxV.fillStyle = 'rgba(254, 240, 138, 0.45)';
+      ctxV.strokeStyle = '#fde047';
+    } else {
+      ctxV.fillStyle = '#78350f';
+      ctxV.strokeStyle = '#f59e0b';
+    }
+    ctxV.lineWidth = 3;
+    ctxV.fillRect(panX, 45, panW, 210);
+    ctxV.strokeRect(panX, 45, panW, 210);
+    ctxV.fillStyle = '#ffffff';
+    ctxV.fillText(screenType.toUpperCase(), panX + panW / 2, 275);
+
+    // Rays from Star to Panel
+    [115, 150, 185].forEach(ry => {
+      ctxV.strokeStyle = '#fde047';
+      ctxV.lineWidth = 3;
+      ctxV.beginPath();
+      ctxV.moveTo(objX + 35, ry);
+      ctxV.lineTo(panX, ry);
+      ctxV.stroke();
+    });
+
+    // Observer View Window on Right
+    const viewX = 735, viewY = 150;
+    ctxV.strokeStyle = '#64748b';
+    ctxV.lineWidth = 2;
+    ctxV.strokeRect(viewX - 75, viewY - 75, 150, 150);
+    ctxV.fillStyle = '#bae6fd';
+    ctxV.fillText('What the Eye Sees', viewX, viewY + 95);
+
+    if (screenType === 'transparent') {
+      [115, 150, 185].forEach(ry => {
+        ctxV.strokeStyle = '#38bdf8';
+        ctxV.lineWidth = 3;
+        ctxV.beginPath();
+        ctxV.moveTo(panX + panW, ry);
+        ctxV.lineTo(viewX - 75, ry);
+        ctxV.stroke();
+      });
+      drawStar(ctxV, viewX, viewY, 5, 38, 16, '#fde047');
+
+    } else if (screenType === 'translucent') {
+      // Scattered rays
+      [-0.35, -0.15, 0.15, 0.35].forEach(ang => {
+        ctxV.strokeStyle = 'rgba(253, 224, 71, 0.65)';
+        ctxV.lineWidth = 2.5;
+        ctxV.beginPath();
+        ctxV.moveTo(panX + panW, 150);
+        ctxV.lineTo(viewX - 75, 150 + Math.tan(ang) * 190);
+        ctxV.stroke();
+      });
+      // Soft fuzzy glow inside eye preview
+      const rad = ctxV.createRadialGradient(viewX, viewY, 4, viewX, viewY, 52);
+      rad.addColorStop(0, 'rgba(253, 224, 71, 0.85)');
+      rad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+      ctxV.fillStyle = rad;
+      ctxV.beginPath();
+      ctxV.arc(viewX, viewY, 52, 0, Math.PI * 2);
+      ctxV.fill();
+
+    } else {
+      // Reflected back on left
+      ctxV.strokeStyle = '#fca5a5';
+      ctxV.lineWidth = 2.5;
+      ctxV.beginPath();
+      ctxV.moveTo(panX, 115);
+      ctxV.lineTo(290, 65);
+      ctxV.moveTo(panX, 185);
+      ctxV.lineTo(290, 235);
+      ctxV.stroke();
+
+      ctxV.fillStyle = '#020617';
+      ctxV.fillRect(viewX - 73, viewY - 73, 146, 146);
+      ctxV.fillStyle = '#94a3b8';
+      ctxV.fillText('Total Darkness', viewX, viewY + 5);
+    }
+
+    requestAnimationFrame(renderViewer);
+  }
+  renderViewer();
+
+  /* =========================================================
+     3. SIMULATION 2: SMART SWITCHABLE GLASS (CANVAS 2)
+     ========================================================= */
+  const cSmart = document.getElementById('canvasSmartGlass');
+  const ctxS = cSmart.getContext('2d');
+  let smartPowerOn = false;
+
+  const crystalAngles = [0.6, -0.9, 1.1, -0.4, 0.8, -1.2, 0.5, -0.7, 0.9, -0.5, 1.0, -0.8];
+
+  function setSmartPower(isOn) {
+    smartPowerOn = isOn;
+    const st = document.getElementById('smartStatus');
+    st.textContent = isOn
+      ? 'Power ON: Electric field aligns all liquid crystals horizontally — rays pass straight through transparently!'
+      : 'Power OFF: Randomly oriented liquid crystals scatter incoming light rays — creating frosted privacy!';
+    speakText(st.textContent);
+  }
+
+  function renderSmartGlass() {
+    ctxS.clearRect(0, 0, cSmart.width, cSmart.height);
+
+    const glassX = 415, glassW = 70;
+    ctxS.fillStyle = smartPowerOn ? 'rgba(56, 189, 248, 0.22)' : 'rgba(254, 240, 138, 0.32)';
+    ctxS.strokeStyle = smartPowerOn ? '#38bdf8' : '#fde047';
+    ctxS.lineWidth = 3;
+    ctxS.fillRect(glassX, 40, glassW, 215);
+    ctxS.strokeRect(glassX, 40, glassW, 215);
+
+    // Draw Microscopic Liquid Crystals inside the glass slab
+    let idx = 0;
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 3; col++) {
+        const cx = glassX + 16 + col * 19;
+        const cy = 72 + row * 48;
+        const ang = smartPowerOn ? 0 : crystalAngles[idx % crystalAngles.length];
+        idx++;
+
+        ctxS.save();
+        ctxS.translate(cx, cy);
+        ctxS.rotate(ang);
+        ctxS.fillStyle = smartPowerOn ? '#38bdf8' : '#f59e0b';
+        ctxS.fillRect(-7, -2.5, 14, 5);
+        ctxS.restore();
+      }
+    }
+
+    // Light rays passing through
+    [85, 150, 215].forEach((ry, i) => {
+      ctxS.strokeStyle = '#fde047';
+      ctxS.lineWidth = 3;
+      ctxS.beginPath();
+      ctxS.moveTo(120, ry);
+      ctxS.lineTo(glassX, ry);
+      ctxS.stroke();
+
+      if (smartPowerOn) {
+        ctxS.strokeStyle = '#4ade80';
+        ctxS.beginPath();
+        ctxS.moveTo(glassX + glassW, ry);
+        ctxS.lineTo(790, ry);
+        ctxS.stroke();
+      } else {
+        const scatter = [-0.35, 0.38, -0.32][i];
+        ctxS.strokeStyle = '#fcd34d';
+        ctxS.beginPath();
+        ctxS.moveTo(glassX + glassW, ry);
+        ctxS.lineTo(790, ry + Math.tan(scatter) * 305);
+        ctxS.stroke();
+      }
+    });
+
+    ctxS.fillStyle = '#e2e8f0';
+    ctxS.font = 'bold 13px sans-serif';
+    ctxS.textAlign = 'center';
+    ctxS.fillText(smartPowerOn ? '⚡ POWER ON: Aligned Crystals' : '🔌 POWER OFF: Random Crystals', glassX + glassW / 2, 278);
+
+    requestAnimationFrame(renderSmartGlass);
+  }
+  renderSmartGlass();
+
+  /* =========================================================
+     4. INTERACTIVE MATERIAL CLASSIFIER
+     ========================================================= */
+  const itemsToSort = [
+    { name: '🔍 Magnifying Glass Lens', answer: 'Transparent' },
+    { name: '🧻 Wax Baking Paper', answer: 'Translucent' },
+    { name: '🧱 Red Clay Brick', answer: 'Opaque' },
+    { name: '🥛 Frosted Shower Door', answer: 'Translucent' },
+    { name: '💧 Clear Drinking Water', answer: 'Transparent' },
+    { name: '🍳 Cast-Iron Frying Pan', answer: 'Opaque' }
+  ];
+
+  const sorterContainer = document.getElementById('sorterContainer');
+  itemsToSort.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'sort-card';
+    card.innerHTML = `
+      <div class="sort-title">${item.name}</div>
+      <div class="sort-btns">
+        <button class="sort-btn" onclick="gradeSort(${idx}, 'Transparent')">Transparent</button>
+        <button class="sort-btn" onclick="gradeSort(${idx}, 'Translucent')">Translucent</button>
+        <button class="sort-btn" onclick="gradeSort(${idx}, 'Opaque')">Opaque</button>
+      </div>
+      <div class="sort-res" id="sort-res-${idx}"></div>
+    `;
+    sorterContainer.appendChild(card);
+  });
+
+  function gradeSort(idx, choice) {
+    const item = itemsToSort[idx];
+    const res = document.getElementById(`sort-res-${idx}`);
+    if (choice === item.answer) {
+      res.style.color = '#15803d';
+      res.textContent = `✅ Correct! ${item.answer}.`;
+      speakText(`Correct! ${item.name.replace(/^[^\w]+/, '')} is ${item.answer}.`);
+    } else {
+      res.style.color = '#dc2626';
+      res.textContent = `❌ Not ${choice} — try again!`;
+      speakText(`Not ${choice}. Try again.`);
+    }
+  }
+
+  /* =========================================================
+     5. QUIZ LOGIC
+     ========================================================= */
+  function checkAnswer(qId, btn, isCorrect) {
+    const parent = document.getElementById(qId);
+    const buttons = parent.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById(`${qId}-fb`);
+
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '✅ Correct! Well done.';
+      speakText('Correct! Well done.');
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Not quite — try another option!';
+      speakText('Not quite. Try another option.');
+    }
+  }
+</script>
+
+</body>
+</html>

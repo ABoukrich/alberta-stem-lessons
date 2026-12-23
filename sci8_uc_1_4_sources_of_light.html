@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit C – 1.4 Sources of Light | Alberta Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7e22ce;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+      color: white;
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    select.voice-select {
+      background: #ffffff;
+      color: #14532d;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-amber { background: var(--amber); color: white; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-purple:hover { background: #581c87; }
+    .btn-outline { background: white; color: var(--primary-dark); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-voice { background: #fef08a; color: #14532d; font-size: 0.85rem; padding: 6px 12px; }
+    .btn-voice:hover { background: #fde047; }
+    .btn-stop { background: #fee2e2; color: #991b1b; font-size: 0.85rem; padding: 6px 10px; }
+
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .step-pill.active, .step-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    section.lesson-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    section.lesson-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dcfce7;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: 1.35rem; color: var(--primary-dark); }
+
+    .narrative-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 295px;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-banner {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .concept-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .concept-pill h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .concept-pill p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Interactive Sorter Game */
+    .sorter-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sort-chip {
+      background: white;
+      border: 2px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sort-chip.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .sort-chip.done {
+      opacity: 0.45;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+
+    .bins-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .sort-bin {
+      border: 2px dashed #64748b;
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 120px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .sort-bin:hover { background: #f1f5f9; border-color: var(--primary); }
+    .sort-bin h4 { margin-bottom: 8px; color: var(--primary-dark); }
+    .bin-items { display: flex; flex-wrap: wrap; gap: 6px; }
+    .placed-tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .quiz-feedback { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      canvas { height: 245px; }
+      h1 { font-size: 1.25rem; }
+      .bins-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="breadcrumb">Alberta Grade 8 Science • Unit C: Light &amp; Optical Systems • Topic 1.4</div>
+      <h1>💡 1.4 Sources of Light</h1>
+    </div>
+
+    <div class="voice-bar" title="Uses Google UK English Male / Neural2 UK Male voice when available on your browser">
+      <span class="voice-badge" id="voiceStatus">Mr. Boukrich Edition</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Select Narrator Voice"></select>
+      <button class="btn btn-voice" onclick="readFullLesson()">🔊 Read Whole Lesson</button>
+      <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stepper">
+    <div class="step-pills">
+      <a href="#sec1" class="step-pill active">1. Luminous vs. Non-Luminous</a>
+      <a href="#sec2" class="step-pill">2. How Light Is Produced</a>
+      <a href="#sec3" class="step-pill">3. Interactive Classifier</a>
+      <a href="#sec4" class="step-pill">4. Quick Check Quiz</a>
+    </div>
+    <span style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">POS General Outcome 1</span>
+  </div>
+
+  <!-- SECTION 1: LUMINOUS VS NON-LUMINOUS (CANVAS 1) -->
+  <section class="lesson-card" id="sec1">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Foundational Concept • Producing vs. Reflecting Light</span>
+        <h2>1. Luminous vs. Non-Luminous Objects</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec1', 'text1')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text1">
+      Not everything that looks bright actually makes its own light! A luminous object produces and emits its own light energy, such as the Sun, a burning candle, or a glowing smartphone screen. A non-luminous object does not produce light—we only see it because light from a luminous source bounces off it into our eyes. Even the Moon is non-luminous! Toggle the Sun and Earth's shadow below to test this!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasLuminous" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="toggleSunLight()" id="btnSunToggle">☀️ Sun Light: ON</button>
+          <button class="btn btn-accent" onclick="toggleLunarEclipse()" id="btnEclipse">🌑 Block Moon (Lunar Eclipse)</button>
+          <button class="btn btn-outline" onclick="toggleLumPause()" id="btnLumPause">⏸ Pause</button>
+        </div>
+        <div class="status-banner" id="lumStatus">
+          Sun ON: The Sun (luminous) sends rays that bounce off the Moon (non-luminous) to Earth!
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-pill">
+        <h3>🌟 Luminous Sources</h3>
+        <p>Convert electrical, chemical, thermal, or nuclear energy directly into light (e.g., stars, campfires, LEDs).</p>
+      </div>
+      <div class="concept-pill">
+        <h3>🪞 Non-Luminous Objects</h3>
+        <p>Have no light of their own; they become visible only when reflecting light from a luminous source (e.g., the Moon, books, mirrors).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 4 WAYS LIGHT IS PRODUCED (CANVAS 2) -->
+  <section class="lesson-card" id="sec2">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Energy Transformations • Light Emission</span>
+        <h2>2. How Do Light Sources Create Light?</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec2', 'text2')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text2">
+      To emit light, a source must transform another type of energy into light energy. Click each of the four light-production buttons below to watch the energy particles, atoms, and light rays inside an incandescent bulb, a fluorescent tube, a chemiluminescent glow stick, and a bioluminescent firefly!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasTypes" width="900" height="295"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setSourceType('incandescent')">🔥 Incandescent (Heat)</button>
+          <button class="btn btn-accent" onclick="setSourceType('fluorescent')">⚡ Fluorescent (UV + Coating)</button>
+          <button class="btn btn-primary" onclick="setSourceType('chemiluminescence')">🧪 Chemiluminescence (Glow Stick)</button>
+          <button class="btn btn-purple" onclick="setSourceType('bioluminescence')">🪲 Bioluminescence (Firefly)</button>
+        </div>
+        <div class="status-banner" id="typeStatus">
+          Incandescent: Electrical energy heats a metal wire until it glows white-hot!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE CLASSIFIER -->
+  <section class="lesson-card" id="sec3">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Interactive Practice • Classify Objects</span>
+        <h2>3. Sort It Out: Luminous vs. Non-Luminous</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec3', 'text3')">🔊 Read Instructions</button>
+    </div>
+
+    <p class="narrative-text" id="text3">
+      Click an object chip below to select it, then click either the Luminous bin or the Non-Luminous bin to sort all eight items!
+    </p>
+
+    <div class="sorter-cards" id="chipPool">
+      <button class="sort-chip" data-type="luminous" onclick="selectChip(this)">☀️ The Sun</button>
+      <button class="sort-chip" data-type="non" onclick="selectChip(this)">🌕 Full Moon</button>
+      <button class="sort-chip" data-type="luminous" onclick="selectChip(this)">🕯️ Lit Candle</button>
+      <button class="sort-chip" data-type="non" onclick="selectChip(this)">🪞 Bathroom Mirror</button>
+      <button class="sort-chip" data-type="luminous" onclick="selectChip(this)">🪲 Firefly</button>
+      <button class="sort-chip" data-type="non" onclick="selectChip(this)">🛑 Reflective Road Sign</button>
+      <button class="sort-chip" data-type="luminous" onclick="selectChip(this)">📱 Lit Phone Screen</button>
+      <button class="sort-chip" data-type="non" onclick="selectChip(this)">🪐 Planet Mars</button>
+    </div>
+
+    <div class="bins-row">
+      <div class="sort-bin" onclick="dropIntoBin('luminous')">
+        <h4>🌟 Luminous (Makes Its Own Light)</h4>
+        <div class="bin-items" id="bin-luminous"></div>
+      </div>
+      <div class="sort-bin" onclick="dropIntoBin('non')">
+        <h4>🪞 Non-Luminous (Reflects Light Only)</h4>
+        <div class="bin-items" id="bin-non"></div>
+      </div>
+    </div>
+    <div class="quiz-feedback" id="sortFeedback" style="margin-top:10px;"></div>
+  </section>
+
+  <!-- SECTION 4: QUICK CHECK QUIZ -->
+  <section class="lesson-card" id="sec4">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Formative Check • Unit C Topic 1.4</span>
+        <h2>4. Interactive Knowledge Check</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec4', 'text4')">🔊 Read Questions</button>
+    </div>
+
+    <p class="narrative-text" id="text4">
+      Check your understanding of light sources by selecting the best answer for each question.
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <div class="quiz-q">1. Why does the Moon shine brightly in the night sky even though it is non-luminous?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Moon rocks burn like hot coal at night.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, true)">Its surface reflects light coming from the Sun.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Earth shoots laser beams onto the Moon.</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <div class="quiz-q">2. Which light source produces light without getting hot, using a chemical reaction inside a plastic tube?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">An incandescent light bulb</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, true)">A chemiluminescent glow stick</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">A campfire</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <div class="quiz-q">3. What kind of energy transformation happens inside a traditional incandescent bulb?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, true)">Electrical energy → Thermal (heat) energy → Light energy</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">Sound energy → Magnetic energy → Light energy</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">Nuclear energy → Wind energy → Light energy</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="footer-nav">
+      <a href="sci8_uc_1_1_nature_of_light.html" class="btn btn-outline" style="text-decoration:none;">← Previous: 1.1 Nature of Light</a>
+      <a href="sci8_uc_1_5_natural_artificial_light.html" class="btn btn-primary" style="text-decoration:none;">Next Lesson: 1.5 Natural &amp; Artificial Light →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     1. NEURAL2 UK MALE / BRITISH VOICE TEXT-TO-SPEECH ENGINE
+     ========================================================= */
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voiceStatus = document.getElementById('voiceStatus');
+  let voices = [];
+  let selectedVoice = null;
+
+  function populateVoices() {
+    voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    voiceSelect.innerHTML = '';
+    let bestIndex = 0;
+    let bestScore = -1;
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+
+      let score = 0;
+      const combo = `${v.name} ${v.lang}`;
+      if (combo.includes('en-GB') || combo.includes('en_GB') || combo.includes('UK')) score += 10;
+      if (combo.toLowerCase().includes('male') || combo.includes('Daniel') || combo.includes('Arthur') || combo.includes('Neural2-B') || combo.includes('Neural2-D')) score += 15;
+      if (combo.includes('Neural2') || combo.includes('Google')) score += 8;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIndex;
+    selectedVoice = voices[bestIndex];
+    voiceStatus.textContent = 'Mr. Boukrich Edition';
+  }
+
+  populateVoices();
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  voiceSelect.addEventListener('change', () => {
+    selectedVoice = voices[voiceSelect.value];
+  });
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('speaking'));
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlights();
+  }
+
+  function speakText(text, cardId = null) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.96;
+    utterance.pitch = 0.98;
+
+    if (cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add('speaking');
+    }
+
+    utterance.onend = clearSpeakingHighlights;
+    utterance.onerror = clearSpeakingHighlights;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakSection(cardId, textId) {
+    const el = document.getElementById(textId);
+    if (el) speakText(el.innerText, cardId);
+  }
+
+  function readFullLesson() {
+    const allText = [
+      "Lesson 1.4: Sources of Light.",
+      document.getElementById('text1').innerText,
+      document.getElementById('text2').innerText,
+      document.getElementById('text3').innerText
+    ].join(" ");
+    speakText(allText);
+  }
+
+  /* =========================================================
+     2. SIMULATION 1: LUMINOUS SUN VS NON-LUMINOUS MOON (CANVAS 1)
+     ========================================================= */
+  const cLum = document.getElementById('canvasLuminous');
+  const ctxL = cLum.getContext('2d');
+  let sunOn = true;
+  let eclipseMode = false;
+  let lumPaused = false;
+  let lumTick = 0;
+
+  function toggleSunLight() {
+    sunOn = !sunOn;
+    document.getElementById('btnSunToggle').textContent = sunOn ? '☀️ Sun Light: ON' : '🌑 Sun Light: OFF';
+    updateLumBanner();
+  }
+
+  function toggleLunarEclipse() {
+    eclipseMode = !eclipseMode;
+    document.getElementById('btnEclipse').textContent = eclipseMode ? '🌕 Unblock Moon' : '🌑 Block Moon (Lunar Eclipse)';
+    updateLumBanner();
+  }
+
+  function toggleLumPause() {
+    lumPaused = !lumPaused;
+    document.getElementById('btnLumPause').textContent = lumPaused ? '▶ Play' : '⏸ Pause';
+  }
+
+  function updateLumBanner() {
+    const b = document.getElementById('lumStatus');
+    if (!sunOn) {
+      b.textContent = 'Sun OFF: Without a luminous source, the Moon cannot reflect light and disappears in darkness!';
+    } else if (eclipseMode) {
+      b.textContent = 'Shadow Blocking Rays: Earth blocks sunlight from reaching the Moon—proving the Moon makes no light of its own!';
+    } else {
+      b.textContent = 'Sun ON: The Sun (luminous) sends rays that bounce off the Moon (non-luminous) to Earth!';
+    }
+  }
+
+  function renderLuminous() {
+    ctxL.clearRect(0, 0, cLum.width, cLum.height);
+    if (!lumPaused) lumTick += 0.016;
+
+    const sunX = 135, sunY = 148;
+    const moonX = 740, moonY = 95;
+    const earthX = 460, earthY = eclipseMode ? 120 : 215;
+
+    // Draw Sun
+    if (sunOn) {
+      const pulse = Math.sin(lumTick * 3) * 5;
+      const g = ctxL.createRadialGradient(sunX, sunY, 15, sunX, sunY, 85 + pulse);
+      g.addColorStop(0, '#fef08a');
+      g.addColorStop(0.5, 'rgba(245, 158, 11, 0.7)');
+      g.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctxL.fillStyle = g;
+      ctxL.beginPath();
+      ctxL.arc(sunX, sunY, 85 + pulse, 0, Math.PI * 2);
+      ctxL.fill();
+
+      ctxL.fillStyle = '#fde047';
+      ctxL.beginPath();
+      ctxL.arc(sunX, sunY, 42, 0, Math.PI * 2);
+      ctxL.fill();
+    } else {
+      ctxL.fillStyle = '#334155';
+      ctxL.beginPath();
+      ctxL.arc(sunX, sunY, 42, 0, Math.PI * 2);
+      ctxL.fill();
+    }
+    ctxL.fillStyle = '#fef9c3';
+    ctxL.font = 'bold 13px sans-serif';
+    ctxL.textAlign = 'center';
+    ctxL.fillText('SUN (Luminous)', sunX, sunY + 62);
+
+    // Draw Earth
+    ctxL.fillStyle = '#0284c7';
+    ctxL.beginPath();
+    ctxL.arc(earthX, earthY, 34, 0, Math.PI * 2);
+    ctxL.fill();
+    ctxL.fillStyle = '#22c55e';
+    ctxL.beginPath();
+    ctxL.arc(earthX - 8, earthY - 6, 14, 0, Math.PI * 2);
+    ctxL.arc(earthX + 12, earthY + 8, 10, 0, Math.PI * 2);
+    ctxL.fill();
+    ctxL.fillStyle = '#bae6fd';
+    ctxL.fillText('EARTH (Observer)', earthX, earthY + 52);
+
+    // Draw Moon
+    const moonLit = sunOn && !eclipseMode;
+    ctxL.fillStyle = moonLit ? '#e2e8f0' : '#1e293b';
+    ctxL.strokeStyle = '#64748b';
+    ctxL.lineWidth = 2;
+    ctxL.beginPath();
+    ctxL.arc(moonX, moonY, 26, 0, Math.PI * 2);
+    ctxL.fill();
+    ctxL.stroke();
+    ctxL.fillStyle = '#cbd5e1';
+    ctxL.fillText('MOON (Non-Luminous)', moonX, moonY + 46);
+
+    // Rays & Moving Photon Dots
+    if (sunOn) {
+      const stopX = eclipseMode ? earthX - 34 : moonX - 26;
+      const stopY = eclipseMode ? earthY - 2 : moonY;
+
+      ctxL.strokeStyle = 'rgba(253, 224, 71, 0.45)';
+      ctxL.setLineDash([6, 6]);
+      ctxL.lineWidth = 2.5;
+      ctxL.beginPath();
+      ctxL.moveTo(sunX + 44, sunY - 6);
+      ctxL.lineTo(stopX, stopY);
+      ctxL.stroke();
+      ctxL.setLineDash([]);
+
+      // Moving yellow dots from Sun
+      for (let i = 0; i < 4; i++) {
+        const p = (lumTick + i * 0.25) % 1;
+        const dx = sunX + 44 + (stopX - (sunX + 44)) * p;
+        const dy = sunY - 6 + (stopY - (sunY - 6)) * p;
+        ctxL.fillStyle = '#fde047';
+        ctxL.beginPath();
+        ctxL.arc(dx, dy, 5.5, 0, Math.PI * 2);
+        ctxL.fill();
+      }
+
+      if (moonLit) {
+        // Reflected rays from Moon to Earth
+        ctxL.strokeStyle = 'rgba(186, 230, 253, 0.55)';
+        ctxL.setLineDash([5, 5]);
+        ctxL.beginPath();
+        ctxL.moveTo(moonX - 22, moonY + 14);
+        ctxL.lineTo(earthX + 28, earthY - 18);
+        ctxL.stroke();
+        ctxL.setLineDash([]);
+
+        for (let i = 0; i < 3; i++) {
+          const p = (lumTick * 1.2 + i * 0.33) % 1;
+          const rx = moonX - 22 + (earthX + 28 - (moonX - 22)) * p;
+          const ry = moonY + 14 + (earthY - 18 - (moonY + 14)) * p;
+          ctxL.fillStyle = '#ffffff';
+          ctxL.beginPath();
+          ctxL.arc(rx, ry, 5, 0, Math.PI * 2);
+          ctxL.fill();
+        }
+      }
+    }
+
+    requestAnimationFrame(renderLuminous);
+  }
+  renderLuminous();
+
+  /* =========================================================
+     3. SIMULATION 2: 4 LIGHT PRODUCTION MECHANISMS (CANVAS 2)
+     ========================================================= */
+  const cTypes = document.getElementById('canvasTypes');
+  const ctxT = cTypes.getContext('2d');
+  let sourceType = 'incandescent';
+  let typeTick = 0;
+
+  function setSourceType(t) {
+    sourceType = t;
+    const st = document.getElementById('typeStatus');
+    const descriptions = {
+      incandescent: 'Incandescent: Electrical energy heats a tungsten wire until it glows white-hot!',
+      fluorescent: 'Fluorescent: Electricity excites mercury gas to make UV light, which makes the white coating glow!',
+      chemiluminescence: 'Chemiluminescence: Mixing two liquid chemicals releases cool light without heat!',
+      bioluminescence: 'Bioluminescence: Living organisms like fireflies use special enzymes to produce cool light!'
+    };
+    st.textContent = descriptions[t];
+    speakText(descriptions[t]);
+  }
+
+  function renderTypes() {
+    ctxT.clearRect(0, 0, cTypes.width, cTypes.height);
+    typeTick += 0.035;
+
+    const cx = 450, cy = 152;
+
+    if (sourceType === 'incandescent') {
+      // Glowing bulb outline
+      const glow = ctxT.createRadialGradient(cx, cy - 10, 10, cx, cy - 10, 120);
+      glow.addColorStop(0, 'rgba(253, 224, 71, 0.85)');
+      glow.addColorStop(0.5, 'rgba(245, 158, 11, 0.35)');
+      glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctxT.fillStyle = glow;
+      ctxT.beginPath();
+      ctxT.arc(cx, cy - 10, 120, 0, Math.PI * 2);
+      ctxT.fill();
+
+      ctxT.strokeStyle = '#fde047';
+      ctxT.lineWidth = 3;
+      ctxT.beginPath();
+      ctxT.arc(cx, cy - 15, 58, Math.PI * 0.78, Math.PI * 2.22);
+      ctxT.lineTo(cx + 24, cy + 52);
+      ctxT.lineTo(cx - 24, cy + 52);
+      ctxT.closePath();
+      ctxT.stroke();
+
+      // Base
+      ctxT.fillStyle = '#94a3b8';
+      ctxT.fillRect(cx - 22, cy + 52, 44, 26);
+
+      // Zig-zag hot filament
+      ctxT.strokeStyle = '#ffffff';
+      ctxT.lineWidth = 4;
+      ctxT.beginPath();
+      ctxT.moveTo(cx - 12, cy + 50);
+      ctxT.lineTo(cx - 12, cy - 10);
+      for (let i = -12; i <= 12; i += 6) {
+        ctxT.lineTo(cx + i, i % 12 === 0 ? cy - 22 : cy - 6);
+      }
+      ctxT.lineTo(cx + 12, cy + 50);
+      ctxT.stroke();
+
+      // Radiating arrows + dots
+      for (let a = 0; a < 8; a++) {
+        const ang = (a / 8) * Math.PI * 2;
+        const dist = 70 + ((typeTick * 30) % 45);
+        const px = cx + Math.cos(ang) * dist;
+        const py = (cy - 12) + Math.sin(ang) * dist;
+        ctxT.fillStyle = '#fef08a';
+        ctxT.beginPath();
+        ctxT.arc(px, py, 5, 0, Math.PI * 2);
+        ctxT.fill();
+      }
+
+      ctxT.fillStyle = '#fef08a';
+      ctxT.font = 'bold 16px sans-serif';
+      ctxT.textAlign = 'center';
+      ctxT.fillText('Electrical Energy  →  Extreme Heat (2,500 °C)  →  Visible Light', cx, 32);
+
+    } else if (sourceType === 'fluorescent') {
+      // Tube
+      ctxT.fillStyle = 'rgba(224, 242, 254, 0.22)';
+      ctxT.strokeStyle = '#38bdf8';
+      ctxT.lineWidth = 4;
+      ctxT.beginPath();
+      ctxT.roundRect(190, 118, 520, 64, 32);
+      ctxT.fill();
+      ctxT.stroke();
+
+      // UV particles bouncing inside tube to phosphor wall
+      for (let i = 0; i < 10; i++) {
+        const px = 220 + ((i * 52 + typeTick * 55) % 460);
+        const py = 150 + Math.sin(typeTick * 3 + i) * 24;
+        ctxT.fillStyle = '#c084fc';
+        ctxT.beginPath();
+        ctxT.arc(px, py, 6, 0, Math.PI * 2);
+        ctxT.fill();
+
+        // When near wall, emit white light dot outward
+        if (Math.abs(py - 150) > 19) {
+          ctxT.fillStyle = '#ffffff';
+          ctxT.beginPath();
+          ctxT.arc(px, py > 150 ? 196 : 104, 5, 0, Math.PI * 2);
+          ctxT.fill();
+        }
+      }
+
+      ctxT.fillStyle = '#bae6fd';
+      ctxT.font = 'bold 16px sans-serif';
+      ctxT.textAlign = 'center';
+      ctxT.fillText('UV Dots (Purple) Hit White Phosphor Coating  →  Cool White Light Dots!', cx, 36);
+
+    } else if (sourceType === 'chemiluminescence') {
+      // Glow stick cylinder
+      ctxT.strokeStyle = '#4ade80';
+      ctxT.fillStyle = 'rgba(34, 197, 94, 0.25)';
+      ctxT.lineWidth = 4;
+      ctxT.beginPath();
+      ctxT.roundRect(240, 122, 420, 56, 28);
+      ctxT.fill();
+      ctxT.stroke();
+
+      // Swirling red + blue chemical dots reacting into green glow
+      for (let i = 0; i < 14; i++) {
+        const x = 275 + i * 26;
+        const y1 = 150 + Math.sin(typeTick * 2 + i) * 14;
+        const y2 = 150 - Math.sin(typeTick * 2 + i) * 14;
+        ctxT.fillStyle = '#38bdf8';
+        ctxT.beginPath(); ctxT.arc(x, y1, 5, 0, Math.PI * 2); ctxT.fill();
+        ctxT.fillStyle = '#f43f5e';
+        ctxT.beginPath(); ctxT.arc(x, y2, 5, 0, Math.PI * 2); ctxT.fill();
+      }
+
+      ctxT.fillStyle = '#86efac';
+      ctxT.font = 'bold 16px sans-serif';
+      ctxT.textAlign = 'center';
+      ctxT.fillText('Chemical A + Chemical B Mix  →  Cool Green Light (No Heat!)', cx, 36);
+
+    } else {
+      // Firefly body & glowing abdomen
+      ctxT.fillStyle = '#475569';
+      ctxT.beginPath();
+      ctxT.ellipse(cx - 25, cy, 42, 22, 0, 0, Math.PI * 2);
+      ctxT.fill();
+
+      // Wings
+      ctxT.fillStyle = 'rgba(226, 232, 240, 0.45)';
+      ctxT.beginPath();
+      ctxT.ellipse(cx - 10, cy - 26, 36, 12, -0.35 + Math.sin(typeTick * 6) * 0.15, 0, Math.PI * 2);
+      ctxT.fill();
+
+      // Glowing tail
+      const pulse = 0.65 + Math.sin(typeTick * 3) * 0.35;
+      const g = ctxT.createRadialGradient(cx + 38, cy, 5, cx + 38, cy, 75);
+      g.addColorStop(0, `rgba(190, 242, 100, ${pulse})`);
+      g.addColorStop(1, 'rgba(190, 242, 100, 0)');
+      ctxT.fillStyle = g;
+      ctxT.beginPath();
+      ctxT.arc(cx + 38, cy, 75, 0, Math.PI * 2);
+      ctxT.fill();
+
+      ctxT.fillStyle = '#bef264';
+      ctxT.beginPath();
+      ctxT.ellipse(cx + 28, cy, 26, 18, 0, 0, Math.PI * 2);
+      ctxT.fill();
+
+      ctxT.fillStyle = '#d9f99d';
+      ctxT.font = 'bold 16px sans-serif';
+      ctxT.textAlign = 'center';
+      ctxT.fillText('Living Organism Chemical Reaction  →  Cool Bioluminescent Glow!', cx, 36);
+    }
+
+    requestAnimationFrame(renderTypes);
+  }
+  renderTypes();
+
+  /* =========================================================
+     4. INTERACTIVE SORTER LOGIC
+     ========================================================= */
+  let activeChip = null;
+  let sortedCount = 0;
+
+  function selectChip(el) {
+    document.querySelectorAll('.sort-chip').forEach(c => c.classList.remove('selected'));
+    activeChip = el;
+    el.classList.add('selected');
+  }
+
+  function dropIntoBin(binType) {
+    const fb = document.getElementById('sortFeedback');
+    if (!activeChip) {
+      fb.style.color = '#d97706';
+      fb.textContent = '👆 First click one of the object buttons above, then click a bin!';
+      return;
+    }
+
+    const expected = activeChip.getAttribute('data-type');
+    if (expected === binType) {
+      const tag = document.createElement('span');
+      tag.className = 'placed-tag';
+      tag.textContent = activeChip.textContent;
+      document.getElementById(`bin-${binType}`).appendChild(tag);
+
+      activeChip.classList.remove('selected');
+      activeChip.classList.add('done');
+      activeChip = null;
+      sortedCount++;
+
+      fb.style.color = '#15803d';
+      fb.textContent = sortedCount === 8
+        ? '🎉 Brilliant! You classified all 8 objects accurately!'
+        : `✅ Spot on! (${sortedCount} of 8 sorted)`;
+      speakText(sortedCount === 8 ? 'Brilliant! You classified all eight objects accurately.' : 'Spot on!');
+    } else {
+      fb.style.color = '#dc2626';
+      fb.textContent = `❌ Think again: does "${activeChip.textContent}" make its own light, or just reflect light?`;
+      speakText('Think again. Does it make its own light, or just reflect light?');
+    }
+  }
+
+  /* =========================================================
+     5. QUIZ LOGIC
+     ========================================================= */
+  function checkAnswer(qId, btn, isCorrect) {
+    const parent = document.getElementById(qId);
+    const buttons = parent.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById(`${qId}-fb`);
+
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '✅ Correct! Well done.';
+      speakText('Correct! Well done.');
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Not quite — give another option a try!';
+      speakText('Not quite. Give another option a try.');
+    }
+  }
+</script>
+
+</body>
+</html>
