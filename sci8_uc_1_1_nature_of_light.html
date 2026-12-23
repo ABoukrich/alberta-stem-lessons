@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit C – 1.1 Nature of Light | Alberta Grade 8 Science</title>
+  <style>
+    :root {
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bbf7d0;
+      --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Top Navigation & Voice Control Bar */
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+      color: white;
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .voice-badge {
+      font-size: 0.78rem;
+      background: #dcfce7;
+      color: #14532d;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    select.voice-select {
+      background: #ffffff;
+      color: #14532d;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-accent:hover { background: #0369a1; }
+
+    .btn-amber {
+      background: var(--amber);
+      color: white;
+    }
+    .btn-amber:hover { background: #b45309; }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary-dark);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--primary-soft); }
+
+    .btn-voice {
+      background: #fef08a;
+      color: #14532d;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+    }
+    .btn-voice:hover { background: #fde047; }
+
+    .btn-stop {
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Progress Stepper */
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .step-pill.active, .step-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    /* Lesson Cards */
+    section.lesson-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    section.lesson-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dcfce7;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+    }
+
+    .narrative-text {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .highlight-word {
+      background: #fef08a;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Interactive Canvas Stage */
+    .stage-box {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px;
+      color: white;
+      margin-top: 10px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 290px;
+      display: block;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #090d16 100%);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-banner {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    /* Slider styling */
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    /* Key Concept Grid */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .concept-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .concept-pill h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .concept-pill p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .quiz-opt.correct { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .quiz-opt.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+
+    .quiz-feedback {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      canvas { height: 240px; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="breadcrumb">Alberta Grade 8 Science • Unit C: Light &amp; Optical Systems • Topic 1.1</div>
+      <h1>🔦 1.1 Nature of Light</h1>
+    </div>
+
+    <div class="voice-bar" title="Uses Google UK English Male / Neural2 UK Male voice when available on your browser">
+      <span class="voice-badge" id="voiceStatus">Mr. Boukrich Edition</span>
+      <select id="voiceSelect" class="voice-select" aria-label="Select Narrator Voice"></select>
+      <button class="btn btn-voice" onclick="readFullLesson()">🔊 Read Whole Lesson</button>
+      <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stop</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Top Navigation Pills -->
+  <div class="stepper">
+    <div class="step-pills">
+      <a href="#sec1" class="step-pill active">1. History of Vision</a>
+      <a href="#sec2" class="step-pill">2. Light as Energy &amp; Waves</a>
+      <a href="#sec3" class="step-pill">3. Straight-Line Rays</a>
+      <a href="#sec4" class="step-pill">4. Quick Check Quiz</a>
+    </div>
+    <span style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">POS Outcomes: 1.a &amp; 1.c</span>
+  </div>
+
+  <!-- SECTION 1: HISTORICAL MODELS OF VISION (POS 1.a) -->
+  <section class="lesson-card" id="sec1">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Alberta POS Outcome 1.a • Historical Explanations</span>
+        <h2>1. How Do We See? Ancient Ideas vs. Modern Science</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec1', 'text1')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text1">
+      For thousands of years, scientists debated the nature of light and vision. Ancient Greek thinkers like Pythagoras believed that invisible beams shot out from our eyes to touch objects like feelers! Later, around the year 1000, the scientist Ibn al-Haytham proved the opposite: light comes from a source, bounces off objects, and enters our eyes. Click the buttons below to compare both models!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasHistory" width="900" height="290"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-amber" onclick="setHistoryMode('pythagoras')">👁️ Ancient Model (Eye Beams)</button>
+          <button class="btn btn-primary" onclick="setHistoryMode('alhaytham')">☀️ Modern Model (Ibn al-Haytham)</button>
+          <button class="btn btn-outline" onclick="toggleHistoryPause()" id="btnHistPause">⏸ Pause</button>
+        </div>
+        <div class="status-banner" id="historyStatus">
+          Mode: Modern Model — Light leaves the sun, bounces off the apple, and enters the eye!
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <div class="concept-pill">
+        <h3>❌ Why Eye-Beams Failed</h3>
+        <p>If our eyes shot out light beams, we would be able to see in a completely dark room—which we cannot!</p>
+      </div>
+      <div class="concept-pill">
+        <h3>✅ Ibn al-Haytham’s Breakthrough</h3>
+        <p>Light travels from a luminous source, reflects off non-luminous objects, and enters the eye to form an image.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LIGHT AS ENERGY & ELECTROMAGNETIC WAVES -->
+  <section class="lesson-card" id="sec2">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Nature of Light • Energy &amp; Photons</span>
+        <h2>2. What Is Light? Moving Energy Waves &amp; Photons</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec2', 'text2')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text2">
+      Light is a form of energy that you can see. Unlike sound, light does not need air or water to travel—it can race through the empty vacuum of space at an incredible speed of 300,000 kilometres per second! Light travels as tiny packets of energy called photons that move in vibrating waves. Use the controls below to change the wave energy and speed!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasWave" width="900" height="290"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-accent" onclick="setWaveColor('red')">🔴 Red Light (Long Wave)</button>
+          <button class="btn btn-primary" onclick="setWaveColor('green')">🟢 Green Light (Medium)</button>
+          <button class="btn btn-amber" onclick="setWaveColor('violet')">🟣 Violet Light (High Energy)</button>
+          <button class="btn btn-outline" onclick="togglePhotons()" id="btnPhotons">✨ Show Photon Dots: ON</button>
+        </div>
+        <div class="slider-wrap">
+          <label for="speedSlider">Speed:</label>
+          <input type="range" id="speedSlider" min="1" max="10" value="5" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EVIDENCE THAT LIGHT TRAVELS IN STRAIGHT LINES (POS 1.c) -->
+  <section class="lesson-card" id="sec3">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Alberta POS Outcome 1.c • Evidence of Light's Nature</span>
+        <h2>3. Evidence That Light Travels in Straight Lines</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec3', 'text3')">🔊 Read Section</button>
+    </div>
+
+    <p class="narrative-text" id="text3">
+      Normally, a beam of light is invisible from the side until it hits something. However, if light passes through dusty air or cloudy water, tiny particles scatter the light into our eyes, revealing straight beams! Shadows and pinhole cameras also prove that light cannot bend around corners on its own. Test the pinhole cards and dust particles below!
+    </p>
+
+    <div class="stage-box">
+      <canvas id="canvasStraight" width="900" height="290"></canvas>
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="toggleLaser()">🔦 Toggle Flashlight Beam</button>
+          <button class="btn btn-accent" onclick="toggleDust()">🌫️ Add Dusty Air Particles</button>
+          <button class="btn btn-amber" onclick="toggleCardAlignment()" id="btnAlign">🎯 Shift Middle Card (Block Ray)</button>
+        </div>
+        <div class="status-banner" id="straightStatus">
+          Cards Aligned: Straight light rays pass right through all 3 holes to hit the screen!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INTERACTIVE CHECK YOUR UNDERSTANDING -->
+  <section class="lesson-card" id="sec4">
+    <div class="card-header">
+      <div>
+        <span class="outcome-tag">Formative Check • Unit C Topic 1.1</span>
+        <h2>4. Interactive Knowledge Check</h2>
+      </div>
+      <button class="btn btn-voice" onclick="speakSection('sec4', 'text4')">🔊 Read Questions</button>
+    </div>
+
+    <p class="narrative-text" id="text4">
+      Test what you just discovered! Click the best answer for each question below to check your understanding of the nature of light.
+    </p>
+
+    <div class="quiz-item" id="q1">
+      <div class="quiz-q">1. How did Ibn al-Haytham correctly explain how human vision works?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Eyes shoot invisible rays that feel objects.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, true)">Light bounces off objects and enters the eye.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q1', this, false)">Objects pull light out of the human pupil.</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q2">
+      <div class="quiz-q">2. Why can you see a laser or flashlight beam when chalk dust is in the air?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">Dust slows light down to a complete stop.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, false)">Dust turns light into sound waves.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q2', this, true)">Dust particles scatter straight light rays toward your eyes.</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb"></div>
+    </div>
+
+    <div class="quiz-item" id="q3">
+      <div class="quiz-q">3. If you move the middle card in a three-card pinhole experiment sideways, what happens?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, true)">The light stops at the middle card because light travels in straight lines.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">The light curves around the card to reach the final hole.</button>
+        <button class="quiz-opt" onclick="checkAnswer('q3', this, false)">The light speeds up and burns through the card.</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb"></div>
+    </div>
+
+    <div class="footer-nav">
+      <span style="font-size:0.9rem; color:var(--muted); font-weight:600;">Completed Lesson 1.1: Nature of Light</span>
+      <a href="sci8_uc_1_2_properties_of_light.html" class="btn btn-primary" style="text-decoration:none;">Next Lesson: 1.2 Properties of Light →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* =========================================================
+     1. NEURAL2 UK MALE / BRITISH VOICE TEXT-TO-SPEECH ENGINE
+     ========================================================= */
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voiceStatus = document.getElementById('voiceStatus');
+  let voices = [];
+  let selectedVoice = null;
+
+  function populateVoices() {
+    voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return;
+
+    voiceSelect.innerHTML = '';
+
+    // Priority ranking for Neural2 UK Male / Google UK English Male / British Male voices
+    const preferredKeywords = [
+      'Neural2-B',
+      'Neural2-D',
+      'Google UK English Male',
+      'en-GB-Neural2-B',
+      'en-GB-Neural2-D',
+      'Daniel',
+      'Arthur',
+      'Oliver',
+      'Ryan',
+      'UK English Male',
+      'en-GB',
+      'en_GB'
+    ];
+
+    let bestIndex = 0;
+    let bestScore = -1;
+
+    voices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+
+      let score = 0;
+      const combo = `${v.name} ${v.lang}`;
+      if (combo.includes('en-GB') || combo.includes('en_GB') || combo.includes('UK')) score += 10;
+      if (combo.toLowerCase().includes('male') || combo.includes('Daniel') || combo.includes('Arthur') || combo.includes('Neural2-B') || combo.includes('Neural2-D')) score += 15;
+      if (combo.includes('Neural2') || combo.includes('Google')) score += 8;
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = idx;
+      }
+    });
+
+    voiceSelect.selectedIndex = bestIndex;
+    selectedVoice = voices[bestIndex];
+    voiceStatus.textContent = 'Mr. Boukrich Edition';
+  }
+
+  populateVoices();
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+
+  voiceSelect.addEventListener('change', () => {
+    selectedVoice = voices[voiceSelect.value];
+  });
+
+  function clearSpeakingHighlights() {
+    document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('speaking'));
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis.cancel();
+    clearSpeakingHighlights();
+  }
+
+  function speakText(text, cardId = null) {
+    stopSpeech();
+    if (!('speechSynthesis' in window)) {
+      alert('Text-to-speech is not supported in this browser.');
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = 'en-GB';
+    utterance.rate = 0.96;
+    utterance.pitch = 0.98;
+
+    if (cardId) {
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add('speaking');
+    }
+
+    utterance.onend = clearSpeakingHighlights;
+    utterance.onerror = clearSpeakingHighlights;
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakSection(cardId, textId) {
+    const el = document.getElementById(textId);
+    if (el) speakText(el.innerText, cardId);
+  }
+
+  function readFullLesson() {
+    const allText = [
+      "Lesson 1.1: Nature of Light.",
+      document.getElementById('text1').innerText,
+      document.getElementById('text2').innerText,
+      document.getElementById('text3').innerText
+    ].join(" ");
+    speakText(allText);
+  }
+
+  /* =========================================================
+     2. SIMULATION 1: HISTORICAL MODELS OF VISION (CANVAS 1)
+     ========================================================= */
+  const cHist = document.getElementById('canvasHistory');
+  const ctxH = cHist.getContext('2d');
+  let historyMode = 'alhaytham'; // 'pythagoras' or 'alhaytham'
+  let historyPaused = false;
+  let histTick = 0;
+
+  function setHistoryMode(mode) {
+    historyMode = mode;
+    histTick = 0;
+    const status = document.getElementById('historyStatus');
+    if (mode === 'pythagoras') {
+      status.textContent = "Mode: Ancient Model — Pythagoras thought invisible feeler beams shot out of the eye!";
+      speakText("Ancient Model: Pythagoras believed invisible beams shot out from our eyes to touch objects.");
+    } else {
+      status.textContent = "Mode: Modern Model — Light leaves the sun, bounces off the apple, and enters the eye!";
+      speakText("Modern Model: Light travels from the sun, reflects off the apple, and enters our eyes.");
+    }
+  }
+
+  function toggleHistoryPause() {
+    historyPaused = !historyPaused;
+    document.getElementById('btnHistPause').textContent = historyPaused ? "▶ Play" : "⏸ Pause";
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, width = 3) {
+    const headlen = 11;
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - headlen * Math.cos(angle - Math.PI / 6), y2 - headlen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(x2 - headlen * Math.cos(angle + Math.PI / 6), y2 - headlen * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawSun(ctx, x, y, r, pulse) {
+    const grad = ctx.createRadialGradient(x, y, r * 0.2, x, y, r * 1.8 + pulse);
+    grad.addColorStop(0, '#fef08a');
+    grad.addColorStop(0.5, '#f59e0b');
+    grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 1.8 + pulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#fef9c3';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Light Source (Sun)', x, y + r + 24);
+  }
+
+  function drawApple(ctx, x, y) {
+    // Apple body
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.arc(x - 10, y, 22, 0, Math.PI * 2);
+    ctx.arc(x + 10, y, 22, 0, Math.PI * 2);
+    ctx.fill();
+    // Stem & leaf
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 18);
+    ctx.lineTo(x + 4, y - 34);
+    ctx.stroke();
+
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath();
+    ctx.ellipse(x + 12, y - 28, 10, 5, -0.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#fca5a5';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Object (Apple)', x, y + 44);
+  }
+
+  function drawEye(ctx, x, y) {
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(x, y, 36, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#0284c7';
+    ctx.beginPath();
+    ctx.arc(x - 12, y, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(x - 14, y, 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#bae6fd';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Human Eye', x, y + 42);
+  }
+
+  function renderHistory() {
+    ctxH.clearRect(0, 0, cHist.width, cHist.height);
+    if (!historyPaused) histTick += 0.015;
+
+    const sunX = 140, sunY = 75;
+    const appleX = 450, appleY = 195;
+    const eyeX = 760, eyeY = 115;
+
+    drawSun(ctxH, sunX, sunY, 30, Math.sin(histTick * 3) * 4);
+    drawApple(ctxH, appleX, appleY);
+    drawEye(ctxH, eyeX, eyeY);
+
+    const t = histTick % 1;
+
+    if (historyMode === 'alhaytham') {
+      // Static guide rays
+      ctxH.setLineDash([6, 6]);
+      drawArrow(ctxH, sunX + 32, sunY + 18, appleX - 24, appleY - 16, 'rgba(253, 224, 71, 0.45)', 2);
+      drawArrow(ctxH, appleX + 26, appleY - 14, eyeX - 38, eyeY + 6, 'rgba(56, 189, 248, 0.45)', 2);
+      ctxH.setLineDash([]);
+
+      // Moving Photon Dots along path
+      for (let i = 0; i < 4; i++) {
+        const phase = (t + i * 0.25) % 1;
+        let px, py, color;
+        if (phase < 0.5) {
+          const p = phase * 2;
+          px = sunX + 32 + (appleX - 24 - (sunX + 32)) * p;
+          py = sunY + 18 + (appleY - 16 - (sunY + 18)) * p;
+          color = '#fde047';
+        } else {
+          const p = (phase - 0.5) * 2;
+          px = appleX + 26 + (eyeX - 38 - (appleX + 26)) * p;
+          py = appleY - 14 + (eyeY + 6 - (appleY - 14)) * p;
+          color = '#38bdf8';
+        }
+        ctxH.fillStyle = color;
+        ctxH.beginPath();
+        ctxH.arc(px, py, 6, 0, Math.PI * 2);
+        ctxH.fill();
+      }
+
+      ctxH.fillStyle = '#4ade80';
+      ctxH.font = 'bold 16px sans-serif';
+      ctxH.textAlign = 'center';
+      ctxH.fillText('1. Light leaves source  →  2. Reflects off object  →  3. Enters eye!', 450, 32);
+    } else {
+      // Pythagoras Eye-Beams going backwards from eye to apple
+      ctxH.setLineDash([6, 6]);
+      drawArrow(ctxH, eyeX - 38, eyeY + 6, appleX + 26, appleY - 14, 'rgba(251, 146, 60, 0.5)', 2);
+      ctxH.setLineDash([]);
+
+      for (let i = 0; i < 4; i++) {
+        const phase = (t + i * 0.25) % 1;
+        const px = eyeX - 38 + (appleX + 26 - (eyeX - 38)) * phase;
+        const py = eyeY + 6 + (appleY - 14 - (eyeY + 6)) * phase;
+        ctxH.fillStyle = '#fb923c';
+        ctxH.beginPath();
+        ctxH.arc(px, py, 6, 0, Math.PI * 2);
+        ctxH.fill();
+      }
+
+      ctxH.fillStyle = '#fdba74';
+      ctxH.font = 'bold 16px sans-serif';
+      ctxH.textAlign = 'center';
+      ctxH.fillText('❌ Disproven Ancient Idea: Eye shoots out invisible "feeler" beams', 450, 32);
+    }
+
+    requestAnimationFrame(renderHistory);
+  }
+  renderHistory();
+
+  /* =========================================================
+     3. SIMULATION 2: LIGHT WAVES & PHOTON DOTS (CANVAS 2)
+     ========================================================= */
+  const cWave = document.getElementById('canvasWave');
+  const ctxW = cWave.getContext('2d');
+  let waveConfig = { color: '#ef4444', glow: 'rgba(239, 68, 68, 0.35)', freq: 0.025, amp: 55, label: 'Red Light: Longer Wavelength, Lower Energy' };
+  let showPhotons = true;
+  let wavePhase = 0;
+
+  function setWaveColor(type) {
+    if (type === 'red') {
+      waveConfig = { color: '#ef4444', glow: 'rgba(239, 68, 68, 0.35)', freq: 0.022, amp: 58, label: 'Red Light: Longer Wavelength, Lower Energy' };
+    } else if (type === 'green') {
+      waveConfig = { color: '#22c55e', glow: 'rgba(34, 197, 94, 0.35)', freq: 0.038, amp: 52, label: 'Green Light: Medium Wavelength & Energy' };
+    } else {
+      waveConfig = { color: '#a855f7', glow: 'rgba(168, 85, 247, 0.4)', freq: 0.06, amp: 48, label: 'Violet Light: Short Wavelength, High Energy' };
+    }
+  }
+
+  function togglePhotons() {
+    showPhotons = !showPhotons;
+    document.getElementById('btnPhotons').textContent = showPhotons ? '✨ Show Photon Dots: ON' : '✨ Show Photon Dots: OFF';
+  }
+
+  function renderWave() {
+    ctxW.clearRect(0, 0, cWave.width, cWave.height);
+    const speed = Number(document.getElementById('speedSlider').value) * 0.025;
+    wavePhase += speed;
+
+    const midY = cWave.height / 2 + 10;
+
+    // Center axis line
+    ctxW.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctxW.lineWidth = 1.5;
+    ctxW.beginPath();
+    ctxW.moveTo(40, midY);
+    ctxW.lineTo(860, midY);
+    ctxW.stroke();
+
+    // Direction arrow
+    drawArrow(ctxW, 680, 42, 840, 42, '#38bdf8', 3);
+    ctxW.fillStyle = '#bae6fd';
+    ctxW.font = 'bold 13px sans-serif';
+    ctxW.textAlign = 'right';
+    ctxW.fillText('Direction of Energy Travel (300,000 km/s)', 840, 30);
+
+    // Label
+    ctxW.fillStyle = waveConfig.color;
+    ctxW.font = 'bold 16px sans-serif';
+    ctxW.textAlign = 'left';
+    ctxW.fillText(waveConfig.label, 40, 36);
+
+    // Draw Sine Wave
+    ctxW.strokeStyle = waveConfig.color;
+    ctxW.lineWidth = 5;
+    ctxW.beginPath();
+    for (let x = 40; x <= 860; x += 3) {
+      const y = midY + Math.sin(x * waveConfig.freq - wavePhase) * waveConfig.amp;
+      if (x === 40) ctxW.moveTo(x, y);
+      else ctxW.lineTo(x, y);
+    }
+    ctxW.stroke();
+
+    // Moving Photon Dots riding the wave
+    if (showPhotons) {
+      for (let x = 70; x <= 840; x += 55) {
+        const y = midY + Math.sin(x * waveConfig.freq - wavePhase) * waveConfig.amp;
+        ctxW.fillStyle = waveConfig.glow;
+        ctxW.beginPath();
+        ctxW.arc(x, y, 13, 0, Math.PI * 2);
+        ctxW.fill();
+
+        ctxW.fillStyle = '#ffffff';
+        ctxW.beginPath();
+        ctxW.arc(x, y, 5, 0, Math.PI * 2);
+        ctxW.fill();
+      }
+    }
+
+    requestAnimationFrame(renderWave);
+  }
+  renderWave();
+
+  /* =========================================================
+     4. SIMULATION 3: STRAIGHT-LINE RAYS & PINHOLE CARDS (CANVAS 3)
+     ========================================================= */
+  const cStr = document.getElementById('canvasStraight');
+  const ctxS = cStr.getContext('2d');
+  let laserOn = true;
+  let dustOn = true;
+  let cardMisaligned = false;
+  let strTick = 0;
+
+  // Generate dust particles
+  const dustParticles = Array.from({ length: 65 }, () => ({
+    x: 150 + Math.random() * 620,
+    y: 45 + Math.random() * 200,
+    r: 1.5 + Math.random() * 2.5,
+    dx: (Math.random() - 0.5) * 0.4,
+    dy: (Math.random() - 0.5) * 0.4
+  }));
+
+  function toggleLaser() {
+    laserOn = !laserOn;
+    updateStraightBanner();
+  }
+
+  function toggleDust() {
+    dustOn = !dustOn;
+    updateStraightBanner();
+  }
+
+  function toggleCardAlignment() {
+    cardMisaligned = !cardMisaligned;
+    document.getElementById('btnAlign').textContent = cardMisaligned
+      ? '🎯 Re-Align Middle Card'
+      : '🎯 Shift Middle Card (Block Ray)';
+    updateStraightBanner();
+  }
+
+  function updateStraightBanner() {
+    const banner = document.getElementById('straightStatus');
+    if (!laserOn) {
+      banner.textContent = 'Flashlight OFF — No light rays are being emitted.';
+    } else if (cardMisaligned) {
+      banner.textContent = 'Middle Card Shifted — Light stops at Card 2 because light cannot bend around it!';
+    } else {
+      banner.textContent = dustOn
+        ? 'Cards Aligned + Dusty Air — Particles scatter light so you can see the straight beam!'
+        : 'Cards Aligned (Clean Air) — Beam hits the target screen, though the beam path is faint without dust!';
+    }
+  }
+
+  function drawCardWithHole(ctx, x, holeY, label) {
+    // Top part of card
+    ctx.fillStyle = '#334155';
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 2;
+    ctx.fillRect(x - 6, 40, 12, holeY - 14 - 40);
+    ctx.strokeRect(x - 6, 40, 12, holeY - 14 - 40);
+
+    // Bottom part of card
+    ctx.fillRect(x - 6, holeY + 14, 12, 245 - (holeY + 14));
+    ctx.strokeRect(x - 6, holeY + 14, 12, 245 - (holeY + 14));
+
+    // Pinhole ring
+    ctx.strokeStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.arc(x, holeY, 13, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, x, 268);
+  }
+
+  function renderStraight() {
+    ctxS.clearRect(0, 0, cStr.width, cStr.height);
+    strTick += 0.03;
+
+    const beamY = 145;
+    const card1X = 300;
+    const card2X = 480;
+    const card3X = 660;
+    const screenX = 820;
+    const card2HoleY = cardMisaligned ? 88 : beamY;
+
+    // Draw Flashlight
+    ctxS.fillStyle = '#475569';
+    ctxS.fillRect(45, beamY - 18, 75, 36);
+    ctxS.fillStyle = '#f59e0b';
+    ctxS.fillRect(120, beamY - 24, 22, 48);
+    ctxS.fillStyle = '#e2e8f0';
+    ctxS.font = 'bold 12px sans-serif';
+    ctxS.textAlign = 'center';
+    ctxS.fillText('Light Source', 92, beamY + 42);
+
+    // Draw 3 Cards
+    drawCardWithHole(ctxS, card1X, beamY, 'Card 1');
+    drawCardWithHole(ctxS, card2X, card2HoleY, 'Card 2');
+    drawCardWithHole(ctxS, card3X, beamY, 'Card 3');
+
+    // Draw Target Screen
+    ctxS.fillStyle = '#1e293b';
+    ctxS.strokeStyle = '#64748b';
+    ctxS.lineWidth = 3;
+    ctxS.fillRect(screenX, 40, 18, 205);
+    ctxS.strokeRect(screenX, 40, 18, 205);
+    ctxS.fillStyle = '#cbd5e1';
+    ctxS.fillText('Screen', screenX + 9, 268);
+
+    // Draw Dust Particles
+    if (dustOn) {
+      dustParticles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 150 || p.x > 800) p.dx *= -1;
+        if (p.y < 45 || p.y > 240) p.dy *= -1;
+
+        const endX = cardMisaligned ? card2X - 6 : screenX;
+        const inBeam = laserOn && p.x >= 142 && p.x <= endX && Math.abs(p.y - beamY) < 12;
+
+        ctxS.fillStyle = inBeam ? '#fef08a' : 'rgba(148, 163, 184, 0.35)';
+        ctxS.beginPath();
+        ctxS.arc(p.x, p.y, inBeam ? p.r + 1.5 : p.r, 0, Math.PI * 2);
+        ctxS.fill();
+      });
+    }
+
+    // Draw Light Beam
+    if (laserOn) {
+      const endX = cardMisaligned ? card2X - 6 : screenX;
+      const alpha = dustOn ? 0.55 : 0.16;
+
+      ctxS.fillStyle = `rgba(253, 224, 71, ${alpha})`;
+      ctxS.fillRect(142, beamY - 9, endX - 142, 18);
+
+      // Moving arrow dots inside the beam
+      for (let i = 0; i < 6; i++) {
+        const dotX = 155 + ((strTick * 90 + i * 115) % (endX - 160));
+        ctxS.fillStyle = '#fef08a';
+        ctxS.beginPath();
+        ctxS.arc(dotX, beamY, 4, 0, Math.PI * 2);
+        ctxS.fill();
+      }
+
+      // Bright impact spot
+      ctxS.fillStyle = '#fde047';
+      ctxS.beginPath();
+      ctxS.arc(endX, beamY, 11, 0, Math.PI * 2);
+      ctxS.fill();
+    }
+
+    requestAnimationFrame(renderStraight);
+  }
+  renderStraight();
+
+  /* =========================================================
+     5. INTERACTIVE QUIZ LOGIC
+     ========================================================= */
+  function checkAnswer(qId, btn, isCorrect) {
+    const parent = document.getElementById(qId);
+    const buttons = parent.querySelectorAll('.quiz-opt');
+    const fb = document.getElementById(`${qId}-fb`);
+
+    buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803d';
+      fb.textContent = '✅ Correct! Great job.';
+      speakText('Correct! Great job.');
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Not quite — try another option!';
+      speakText('Not quite. Try another option.');
+    }
+  }
+</script>
+
+</body>
+</html>
