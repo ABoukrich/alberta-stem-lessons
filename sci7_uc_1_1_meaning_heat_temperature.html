@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heat and Temperature — Grade 7 Science</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- jsPDF for Student Booklet & Teacher Answer Key PDFs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            forest: {
+              50: '#eaf7ef',
+              100: '#d4efe0',
+              200: '#a9dfc1',
+              300: '#7ccca0',
+              600: '#1c7c49',
+              700: '#156138',
+              800: '#0f4a2a',
+              900: '#0a351e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background-color: #f4f7f5; color: #1e293b; }
+
+    /* Highlighted key terms rendered from [[term]] */
+    .key-term {
+      font-weight: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: text;
+    }
+
+    /* Smooth transitions */
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Textbook navigation button */
+    .lesson-card-btn {
+      background-color: #eaf7ef;
+      border: 1.5px solid #a9dfc1;
+      color: #156138;
+      transition: all 0.18s ease;
+    }
+    .lesson-card-btn:hover {
+      background-color: #d4efe0;
+      border-color: #156138;
+      transform: translateX(3px);
+    }
+
+    /* Custom range sliders */
+    input[type="range"].temp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6 0%, #22c55e 45%, #f59e0b 75%, #ef4444 100%);
+      outline: none;
+    }
+    input[type="range"].temp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #156138;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    input[type="range"].mass-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #bae6fd 0%, #0284c7 100%);
+      outline: none;
+    }
+    input[type="range"].mass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #0284c7;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    /* Matching buttons */
+    .match-chip { transition: all 0.15s ease; }
+    .match-chip.selected { box-shadow: 0 0 0 2px #156138; background-color: #eaf7ef; border-color: #156138; }
+    .match-chip.matched { background-color: #dcfce7; border-color: #16a34a; color: #166534; cursor: default; }
+
+    /* SVG Hotspots */
+    .svg-hotspot { cursor: pointer; transition: filter 0.15s ease; }
+    .svg-hotspot:hover { filter: drop-shadow(0 0 6px rgba(21, 97, 56, 0.55)); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================== PERSISTENT TOP HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Home -->
+      <button onclick="showHome()" class="flex items-center gap-2.5 text-left group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-forest-50 border border-forest-200 flex items-center justify-center text-forest-700 group-hover:bg-forest-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v10.5a3.5 3.5 0 103.5 3.5A3.5 3.5 0 0012 13.5M12 3a2 2 0 00-2 2v8.5" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-bold text-slate-900">Heat and Temperature — Grade 7 Science</div>
+          <div class="text-[11px] font-medium text-forest-700 hidden sm:block">Alberta Program of Studies • Unit C Digital Textbook</div>
+        </div>
+      </button>
+
+      <!-- Overall Progress Bar -->
+      <div class="hidden md:flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-full px-3.5 py-1.5">
+        <span class="text-xs font-semibold text-slate-600">Overall Progress:</span>
+        <div class="w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-forest-700 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="global-progress-text" class="text-xs font-bold text-forest-700">0%</span>
+      </div>
+
+      <!-- Dual PDF Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="generatePDF('student')" class="px-3 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <span class="hidden sm:inline">Download Student Booklet (PDF)</span>
+          <span class="sm:hidden">Student PDF</span>
+        </button>
+        <button onclick="generatePDF('teacher')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="hidden lg:inline">Download Teacher Answer Key (PDF)</span>
+          <span class="lg:hidden">Teacher Key</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN WORKSPACE ===================== -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8"></main>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-4 bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl transition-all duration-200"></div>
+
+  <!-- ===================== PASSWORD MODAL ===================== -->
+  <div id="pdf-pw-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm px-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="pdf-pw-title" class="text-lg font-extrabold text-slate-900">Enter Password</h3>
+        <button type="button" onclick="closePasswordModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">&times;</button>
+      </div>
+      <p class="text-sm text-slate-600">Please enter the password to download this PDF.</p>
+      <input id="pdf-pw-input" type="password" placeholder="Password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-forest-600" onkeydown="if(event.key==='Enter') confirmPasswordDownload()" />
+      <p id="pdf-pw-error" class="hidden text-xs font-semibold text-red-600">Incorrect password. Please try again.</p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Cancel</button>
+        <button type="button" onclick="confirmPasswordDownload()" class="px-5 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-sm font-bold">Unlock &amp; Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SINGLE SOURCE OF TRUTH DATA ===================== -->
+  <script>
+    /**
+     * SINGLE SOURCE OF TRUTH: window.TEXTBOOK_DATA
+     * Every fill-in-the-blank term uses [[term]] syntax:
+     *   - Website renders: <strong class="key-term">term</strong>
+     *   - Student PDF renders: __________
+     *   - Teacher PDF renders: underlined bold term
+     */
+    window.TEXTBOOK_DATA = {
+      title: "Heat and Temperature",
+      subtitle: "Alberta Grade 7 Science Program of Studies — Unit C",
+      stages: [
+        { id: 0, label: "Introduction", short: "1. Intro" },
+        { id: 1, label: "Key Vocabulary", short: "2. Vocab" },
+        { id: 2, label: "Detailed Explanations", short: "3. Concepts" },
+        { id: 3, label: "Scientific Diagrams", short: "4. Diagrams" },
+        { id: 4, label: "Everyday Examples", short: "5. Examples" },
+        { id: 5, label: "Worked Examples", short: "6. Worked" },
+        { id: 6, label: "Interactive Lab", short: "7. Lab" },
+        { id: 7, label: "Guided Practice", short: "8. Guided" },
+        { id: 8, label: "Independent Practice", short: "9. Practice" },
+        { id: 9, label: "Knowledge Check", short: "10. Quiz" }
+      ],
+      sections: [
+        // ==================== SECTION 1 ====================
+        {
+          id: "sec1",
+          number: 1,
+          title: "Meaning of Heat and Temperature",
+          icon: "🌡️",
+          hook: "Have you ever stepped outside on a crisp January morning in Alberta and felt the warm air rush out of your doorway? Did the 'cold' rush in, or did something else happen?",
+          outcomes: [
+            "Explain heat and temperature using the Particle Model of Matter.",
+            "Describe temperature as the average kinetic energy of particles.",
+            "Explain heat as the transfer of thermal energy from warmer to cooler objects.",
+            "Identify common misconceptions about 'cold' moving into objects."
+          ],
+          bigIdeas: [
+            "All matter is made of tiny, invisible particles that are always moving.",
+            "Temperature measures how fast particles are moving on average.",
+            "Heat is energy in motion, always flowing from warmer objects to cooler objects."
+          ],
+          vocab: [
+            { term: "Particle Model of Matter", def: "A scientific model stating that all matter is made of tiny [[particles]] that are constantly in [[motion]].", example: "Water, ice, and steam are all made of moving water particles." },
+            { term: "Kinetic Energy", def: "The energy an object has because of its [[motion]]. Faster movement means more kinetic energy.", example: "A bouncing hockey puck or rapidly vibrating particles in hot soup." },
+            { term: "Temperature", def: "A measure of the [[average]] kinetic energy of the particles in a substance.", example: "A classroom thermometer reading 21°C." },
+            { term: "Heat", def: "The [[transfer]] of thermal energy from a warmer object to a cooler object.", example: "Energy moving from a hot stove burner into a metal frying pan." },
+            { term: "Thermal Equilibrium", def: "The state reached when two objects in contact reach the [[same]] temperature and net heat flow stops.", example: "A mug of hot cocoa cooling down until it matches room temperature." },
+            { term: "Absolute Zero", def: "The coldest possible temperature ([[−273°C]]), where particle motion theoretically stops.", example: "Scientists use liquid helium to cool materials close to absolute zero." }
+          ],
+          explanations: [
+            {
+              heading: "1.1 Everything Is Made of Moving Particles",
+              body: "According to the [[Particle Model of Matter]], every solid, liquid, and gas is made of tiny, invisible particles. Even when an object looks completely still—like a wooden desk or a steel skate blade—its particles are constantly [[vibrating]] or moving. There are spaces between these particles, and when you add energy, the particles move [[faster]] and spread slightly farther apart."
+            },
+            {
+              heading: "1.2 Temperature Measures Average Kinetic Energy",
+              body: "Because particles are moving, they have [[kinetic energy]]. However, not every particle moves at the exact same speed at the exact same moment—some bounce faster and some bounce slower. [[Temperature]] is a measure of the [[average]] kinetic energy of all the particles in a substance. When particles speed up, the temperature rises; when they slow down, the temperature falls."
+            },
+            {
+              heading: "1.3 Heat Is Thermal Energy in Transit",
+              body: "In everyday speech, people say an object 'has heat.' In science, [[heat]] specifically means the [[transfer]] of thermal energy between two objects that are at different temperatures. Energy always flows naturally from the [[warmer]] object (faster particles) to the [[cooler]] object (slower particles)."
+            },
+            {
+              heading: "1.4 How Collisions Transfer Energy",
+              body: "When fast-moving particles in a warm object bump into slow-moving particles in a cool object, they transfer some of their [[kinetic energy]] during the collision—just like a fast billiard ball hitting a still one. The warm object's particles slow down slightly, and the cool object's particles speed up slightly."
+            },
+            {
+              heading: "1.5 Reaching Thermal Equilibrium",
+              body: "Heat transfer continues until both objects reach the exact same temperature. This balanced state is called [[thermal equilibrium]]. At thermal equilibrium, particles still bump into each other, but energy transfers equally in both directions so the temperatures stop changing."
+            },
+            {
+              heading: "1.6 Common Misconception: Does 'Cold' Move?",
+              body: "Many people think 'cold' is a substance that flows into your house when you open the door in winter. This is incorrect! [[Cold]] is simply the absence or lower amount of thermal energy. When the door opens, thermal energy transfers [[out]] of your warm house into the cooler air outside."
+            }
+          ],
+          diagramLabels: ["Cold Solid (−10°C): slow vibrating particles", "Warm Liquid (20°C): medium moving particles", "Hot Gas (100°C): fast, widely spaced particles", "Arrow showing Heat Flow: Warm → Cool"],
+          everydayExamples: [
+            { title: "Winter Doorway in Alberta", text: "When you leave the front door open at −20°C, warm indoor air particles rush out and transfer thermal energy to the freezing air outside." },
+            { title: "Holding a Hot Chocolate Mug", text: "Your hands feel warm because heat transfers from the hot mug into your cooler skin until they get closer in temperature." },
+            { title: "Ice Cube Melting in Your Hand", text: "Your warm palm transfers thermal energy to the ice cube. The ice particles gain kinetic energy, break free from their fixed positions, and melt into liquid water." },
+            { title: "Metal Spoon in Hot Soup", text: "Fast-moving soup particles collide with the bottom of the spoon, making the metal particles vibrate faster all the way up to the handle." }
+          ],
+          workedExamples: [
+            {
+              q: "You pour cold milk (4°C) into a cup of hot coffee (80°C) and leave it on the table (20°C). Predict what happens to the particle speed of the milk, coffee, and the final mixture.",
+              predict: "The milk particles will speed up and the coffee particles will slow down until they match.",
+              observe: "After stirring, the mixture settles around 65°C, and after an hour on the table, it reaches 20°C.",
+              explain: "Heat transfers from the [[warmer]] coffee to the [[cooler]] milk until they reach [[thermal equilibrium]]. Then, heat transfers from the cup into the 20°C room air until everything matches 20°C."
+            },
+            {
+              q: "An ice cube sits on a metal baking sheet at room temperature (22°C). Which way does thermal energy move?",
+              predict: "Thermal energy moves from the metal baking sheet into the ice cube.",
+              observe: "The ice cube melts quickly and the baking sheet feels noticeably cold underneath it.",
+              explain: "The baking sheet is warmer than the 0°C ice, so [[heat]] transfers out of the sheet into the ice, lowering the sheet's [[temperature]] and melting the ice."
+            },
+            {
+              q: "Compare the particle motion of a 5°C glass of water and a 50°C glass of water.",
+              predict: "The 50°C water particles move faster.",
+              observe: "If you drop food colouring into both, it spreads much faster in the 50°C glass.",
+              explain: "Higher [[temperature]] means higher [[average]] kinetic energy, so the warm water particles collide harder and spread the dye rapidly."
+            },
+            {
+              q: "If you touch a wooden chair and a metal chair leg in the same 21°C room, the metal feels colder. Are they at different temperatures?",
+              predict: "No, they are in the same room so they are at the same temperature.",
+              observe: "A thermometer confirms both are 21°C.",
+              explain: "Both are at [[thermal equilibrium]] with the room. Metal feels colder only because it transfers [[heat]] away from your warm hand faster than wood does."
+            }
+          ],
+          categorizeTask: {
+            title: "Sort Each Statement: Temperature vs. Heat",
+            cats: ["Temperature", "Heat"],
+            items: [
+              { text: "Measured in degrees Celsius (°C)", cat: "Temperature" },
+              { text: "Transfer of thermal energy from hot to cold", cat: "Heat" },
+              { text: "Average kinetic energy of particles", cat: "Temperature" },
+              { text: "Stops transferring at thermal equilibrium", cat: "Heat" },
+              { text: "Rises when particles speed up", cat: "Temperature" },
+              { text: "Flows out of a house on a winter day", cat: "Heat" }
+            ]
+          },
+          independentPrompts: [
+            { q: "Explain in your own words why 'cold' cannot move into an open freezer.", rubric: "Mention that cold is not a substance; instead, thermal energy (heat) flows from the warmer room air into the cooler freezer." },
+            { q: "Describe what happens to the speed of water particles when a pot of water is placed on a hot stove.", rubric: "State that the particles absorb energy, move faster, and increase in average kinetic energy (temperature)." }
+          ],
+          quiz: [
+            { type: "mcq", q: "According to the Particle Model of Matter, particles in a solid desk are...", opts: ["Completely frozen and still", "Constantly vibrating in place", "Moving faster than gas particles", "Only moving when heated"], ans: 1, exp: "All particles in matter are always in motion—even in solids, they vibrate in fixed positions." },
+            { type: "mcq", q: "What does temperature measure?", opts: ["Total number of particles", "Average kinetic energy of particles", "How much cold an object has", "The mass of an object"], ans: 1, exp: "Temperature measures the average kinetic energy (movement speed) of the particles." },
+            { type: "mcq", q: "In which direction does heat always transfer naturally?", opts: ["Cooler to warmer", "Warmer to cooler", "Bottom to top only", "Left to right"], ans: 1, exp: "Heat always flows from a warmer object to a cooler object." },
+            { type: "tf", q: "Thermal equilibrium means both objects have stopped all particle motion.", ans: false, exp: "False! Particles keep moving at thermal equilibrium; both objects just have the same temperature so net heat transfer stops." },
+            { type: "tf", q: "Opening a door in winter lets 'cold' enter the room.", ans: false, exp: "False! Heat (thermal energy) escapes OUT of the warm room into the cooler air outside." },
+            { type: "fib", q: "The energy of motion is called __________ energy.", ans: ["kinetic"], exp: "Kinetic energy is the energy of movement." },
+            { type: "fib", q: "The coldest possible temperature (−273°C) is called __________ zero.", ans: ["absolute"], exp: "At absolute zero (−273°C), particle motion theoretically stops." },
+            { type: "mcq", q: "You put a warm egg in cold water. After 10 minutes, both are 15°C. What state have they reached?", opts: ["Absolute zero", "Thermal equilibrium", "Evaporation", "Freezing"], ans: 1, exp: "When both objects reach the same temperature, they are in thermal equilibrium." },
+            { type: "mcq", q: "Which statement best explains why food colouring spreads faster in hot water?", opts: ["Hot water is heavier", "Hot water particles move faster and collide more often", "Cold water absorbs the dye", "Hot water has fewer particles"], ans: 1, exp: "Higher temperature means faster-moving particles that mix the dye more rapidly." },
+            { type: "sa", q: "Define heat in one clear sentence using the word 'transfer'.", sample: "Heat is the transfer of thermal energy from a warmer object to a cooler object." }
+          ]
+        },
+
+        // ==================== SECTION 2 ====================
+        {
+          id: "sec2",
+          number: 2,
+          title: "Differences Between Heat and Temperature",
+          icon: "⚖️",
+          hook: "Which would melt a bigger block of ice: a tiny cup of boiling water (100°C) or a giant bathtub full of warm water (40°C)?",
+          outcomes: [
+            "Distinguish clearly between heat (energy transfer) and temperature (average particle speed).",
+            "Explain how mass affects total thermal energy and heat transfer.",
+            "Identify the correct scientific units: degrees Celsius (°C) and Joules (J)."
+          ],
+          bigIdeas: [
+            "Temperature does NOT depend on the size or mass of an object.",
+            "Total thermal energy and heat transfer DO depend on mass (how many particles there are).",
+            "A large warm object can hold much more energy than a tiny hot object."
+          ],
+          vocab: [
+            { term: "Mass", def: "The amount of [[matter]] (number of particles) inside an object, measured in grams (g) or kilograms (kg).", example: "A swimming pool has far more mass than a cup of tea." },
+            { term: "Joule (J)", def: "The standard scientific unit used to measure [[energy]] and heat transfer.", example: "Heating a cup of water requires thousands of Joules of energy." },
+            { term: "Degrees Celsius (°C)", def: "The metric unit used in Canada to measure [[temperature]].", example: "Water freezes at 0°C and boils at 100°C." },
+            { term: "Average Kinetic Energy", def: "The typical movement energy per particle; this determines [[temperature]].", example: "A drop and a pot of boiling water both have the same average kinetic energy." },
+            { term: "Total Kinetic Energy", def: "All the movement energy of every particle added together; this determines [[thermal energy]].", example: "A warm lake has huge total kinetic energy because of its massive number of particles." },
+            { term: "Specific Heat Capacity", def: "The amount of energy needed to raise the temperature of 1 g of a substance by [[1°C]].", example: "Water warms up slowly because it has a high specific heat capacity." }
+          ],
+          explanations: [
+            {
+              heading: "2.1 Why People Confuse Heat and Temperature",
+              body: "In everyday life, people say 'turn up the heat' when they really mean 'raise the [[temperature]].' In science, temperature is a measurement of how fast particles move on [[average]], while heat is the [[transfer]] of thermal energy measured in [[Joules]]."
+            },
+            {
+              heading: "2.2 Temperature Does NOT Depend on Mass",
+              body: "Imagine scooping one tiny spoonful of water out of a large pot of boiling water. Both the spoonful and the pot are at [[100°C]]. Even though the pot has much more [[mass]], the particles in both are moving at the same average speed."
+            },
+            {
+              heading: "2.3 Heat Transfer DOES Depend on Mass",
+              body: "If you pour that spoonful of 100°C water onto a snowman, it melts only a tiny spot. If you pour the entire pot of 100°C water onto the snowman, it melts a huge hole! Why? Because more particles transfer more total [[energy]] (more [[Joules]])."
+            },
+            {
+              heading: "2.4 The Sparkler vs. the Bathwater",
+              body: "A glowing spark from a campfire can be over 1,000°C, yet it barely stings if it touches your arm because it has almost no [[mass]] (very few particles). A bathtub of 45°C water has a lower temperature, but billions more particles, so it transfers far more [[heat]]."
+            },
+            {
+              heading: "2.5 Comparing Units: °C vs. J",
+              body: "Think of temperature (°C) like the speed of one runner, and thermal energy (J) like the total effort of the entire team. You measure temperature in [[degrees Celsius]] using a thermometer, and you measure heat transfer in [[Joules]]."
+            }
+          ],
+          diagramLabels: ["Cup of Boiling Cocoa (100°C): High speed, LOW mass", "Warm Swimming Pool (40°C): Medium speed, HUGE mass", "Units: Temperature = °C", "Units: Heat Energy = Joules (J)"],
+          everydayExamples: [
+            { title: "One Cup vs. a Full Kettle", text: "It takes much less time and energy to boil 1 cup of water than a full kettle because there are fewer particles to speed up." },
+            { title: "Firework Sparkler", text: "A sparkler burns at over 1,000°C, yet the tiny sparks cool instantly on skin because their mass is microscopic." },
+            { title: "Swimming Pool in Summer", text: "Even after days of sunshine, a swimming pool warms up slowly because it takes millions of Joules to raise the temperature of so much water." },
+            { title: "Pizza Crust vs. Cheese", text: "Both come out of the oven at the same temperature, but the moist sauce and cheese transfer heat more quickly to your mouth." }
+          ],
+          workedExamples: [
+            {
+              q: "Two beakers contain water at 70°C. Beaker A has 100 mL and Beaker B has 500 mL. Which has the higher temperature, and which can transfer more heat?",
+              predict: "Same temperature, but Beaker B can transfer more heat.",
+              observe: "Beaker B takes 5 times longer to cool down and can melt 5 times more ice.",
+              explain: "Temperature depends only on [[average]] particle speed, so both are 70°C. Beaker B has 5 times the [[mass]], so it holds and transfers 5 times more [[thermal energy]]."
+            },
+            {
+              q: "Why does it take longer to heat a pot of soup for 8 people than a single mug of soup to 80°C?",
+              predict: "The pot has more soup particles to heat up.",
+              observe: "The mug reaches 80°C in 1 minute, while the pot takes 10 minutes.",
+              explain: "More [[mass]] requires more [[Joules]] of thermal energy to reach the same [[temperature]]."
+            },
+            {
+              q: "Identify the error in this sentence: 'My thermometer measured 30 Joules of temperature outside today.'",
+              predict: "The units are wrong!",
+              observe: "Thermometers read °C, not Joules.",
+              explain: "Temperature is measured in [[degrees Celsius]], while [[Joules]] measure energy or heat transfer."
+            },
+            {
+              q: "Which melts more ice: 50 g of water at 90°C or 500 g of water at 30°C?",
+              predict: "The 500 g of 30°C water melts more ice.",
+              observe: "Calculate rough energy above 0°C: 50 × 90 = 4,500 units vs. 500 × 30 = 15,000 units!",
+              explain: "Even though its [[temperature]] is lower, the huge [[mass]] of the 500 g sample gives it over three times more energy to transfer."
+            }
+          ],
+          categorizeTask: {
+            title: "Sort Each Clue: Temperature (°C) vs. Heat (J)",
+            cats: ["Temperature (°C)", "Heat (J)"],
+            items: [
+              { text: "Does NOT change if you cut an object in half", cat: "Temperature (°C)" },
+              { text: "Doubles if you double the mass at the same temp", cat: "Heat (J)" },
+              { text: "Measured with a thermometer", cat: "Temperature (°C)" },
+              { text: "Measured in Joules (J)", cat: "Heat (J)" },
+              { text: "Same for a spoonful and a pot of boiling water", cat: "Temperature (°C)" },
+              { text: "Greater for a bathtub than a teacup", cat: "Heat (J)" }
+            ]
+          },
+          independentPrompts: [
+            { q: "Explain why a tiny spark at 1,000°C rarely burns you, while a pot of boiling water at 100°C causes a serious burn.", rubric: "Mention that the spark has very little mass (few particles) and transfers very few Joules of energy, whereas boiling water has far more mass and transfers much more heat." },
+            { q: "Create your own analogy to explain the difference between average kinetic energy and total kinetic energy.", rubric: "Must compare one item's speed/value (average) to the sum of a whole group (total)." }
+          ],
+          quiz: [
+            { type: "mcq", q: "Which unit is used to measure heat (energy transfer)?", opts: ["Degrees Celsius (°C)", "Grams (g)", "Joules (J)", "Metres (m)"], ans: 2, exp: "Heat is a transfer of energy, so it is measured in Joules (J)." },
+            { type: "mcq", q: "A drop of boiling water and a pot of boiling water have the same...", opts: ["Mass", "Total thermal energy", "Temperature", "Number of particles"], ans: 2, exp: "Both are at 100°C, meaning they have the same average kinetic energy (temperature)." },
+            { type: "mcq", q: "Why does a warm swimming pool contain more thermal energy than a boiling cup of tea?", opts: ["Its particles move faster", "It has vastly more particles (mass)", "It is made of metal", "It has a higher temperature"], ans: 1, exp: "Its huge mass means trillions more moving particles adding up to more total energy." },
+            { type: "tf", q: "If you pour half of a cup of 80°C tea down the sink, the remaining tea drops to 40°C.", ans: false, exp: "False! Temperature does not depend on mass, so the remaining tea is still 80°C." },
+            { type: "tf", q: "Doubling the mass of water at the same temperature doubles its total thermal energy.", ans: true, exp: "True! Twice as many particles moving at the same speed means twice the total kinetic energy." },
+            { type: "fib", q: "The amount of matter in an object is called its __________.", ans: ["mass"], exp: "Mass measures the amount of matter (particles) in an object." },
+            { type: "fib", q: "In Canada, temperature is measured in degrees __________.", ans: ["celsius"], exp: "Canada uses the metric Celsius scale (°C)." },
+            { type: "mcq", q: "Which takes more Joules to heat from 20°C to 80°C?", opts: ["100 g of water", "1,000 g of water", "Both take the exact same", "Neither requires energy"], ans: 1, exp: "1,000 g has 10× more particles, so it requires 10× more energy." },
+            { type: "sa", q: "In one sentence, explain the difference between heat and temperature.", sample: "Temperature is the average kinetic energy of particles (°C), while heat is the transfer of thermal energy from hot to cold (J)." }
+          ]
+        },
+
+        // ==================== SECTION 3 ====================
+        {
+          id: "sec3",
+          number: 3,
+          title: "Thermal Energy",
+          icon: "🔥",
+          hook: "Why does a large radiator at 50°C warm up a whole classroom much better than a tiny candle flame at 1,000°C?",
+          outcomes: [
+            "Define thermal energy as the total kinetic energy of all particles in a substance.",
+            "Explain the two factors that determine thermal energy: temperature and mass.",
+            "Describe how thermal energy changes during heating, cooling, and phase changes."
+          ],
+          bigIdeas: [
+            "Thermal energy = TOTAL kinetic energy of ALL particles.",
+            "More mass OR higher temperature = more thermal energy.",
+            "Thermal energy transfers by conduction, convection, and radiation."
+          ],
+          vocab: [
+            { term: "Thermal Energy", def: "The [[total]] kinetic energy of all the moving particles in a substance.", example: "A bathtub of warm water has a large amount of thermal energy." },
+            { term: "State of Matter", def: "The physical form of matter: [[solid]], [[liquid]], or [[gas]].", example: "Water exists as ice, liquid water, or steam." },
+            { term: "Thermal Expansion", def: "The increase in [[volume]] of a substance when its particles gain thermal energy and spread apart.", example: "Sidewalk cracks and bridge expansion joints allow concrete to expand in summer." },
+            { term: "Thermal Contraction", def: "The decrease in [[volume]] of a substance when its particles lose thermal energy and move closer together.", example: "Car tires often look slightly flatter on a freezing morning." },
+            { term: "Conduction", def: "Thermal energy transfer through direct [[contact]] between colliding particles.", example: "A frying pan heating up on an electric stove element." },
+            { term: "Convection", def: "Thermal energy transfer by the movement of a [[fluid]] (liquid or gas) creating currents.", example: "Warm air rising from a floor vent to warm a bedroom." },
+            { term: "Radiation", def: "Thermal energy transfer as invisible electromagnetic [[waves]] that can travel through empty space.", example: "Sunlight warming your face on a sunny Alberta afternoon." }
+          ],
+          explanations: [
+            {
+              heading: "3.1 What Is Thermal Energy?",
+              body: "[[Thermal energy]] is the sum of the kinetic energy of EVERY single particle in an object. Even an object that feels cold—like an iceberg—still has huge thermal energy because it contains billions of moving water particles!"
+            },
+            {
+              heading: "3.2 The Two Factors: Temperature and Mass",
+              body: "Two factors determine how much thermal energy an object has: (1) its [[temperature]] (how fast the particles move) and (2) its [[mass]] (how many particles there are). Increasing either one increases the total thermal energy."
+            },
+            {
+              heading: "3.3 Thermal Expansion and Contraction",
+              body: "When you add thermal energy, particles vibrate faster and push farther apart, causing [[thermal expansion]]. When thermal energy is removed, particles slow down and pull closer together, causing [[thermal contraction]]."
+            },
+            {
+              heading: "3.4 Three Ways Thermal Energy Transfers",
+              body: "Thermal energy can move from place to place in three ways: [[conduction]] (direct touch, best in solids/metals), [[convection]] (currents in liquids and gases), and [[radiation]] (invisible waves, no particles required!)."
+            },
+            {
+              heading: "3.5 Common Misconception: Do Ice Cubes Have Thermal Energy?",
+              body: "Many students think an ice cube at 0°C has zero thermal energy. That is incorrect! Only at [[absolute zero]] (−273°C) would particles stop moving. An ice cube still has vibrating particles and plenty of thermal energy."
+            }
+          ],
+          diagramLabels: ["Factor 1: Temperature (Particle Speed)", "Factor 2: Mass (Number of Particles)", "Conduction (touch) / Convection (currents) / Radiation (waves)", "Total = Thermal Energy (J)"],
+          everydayExamples: [
+            { title: "Bridge Expansion Joints", text: "Engineers build metal tooth-like gaps in bridges so the concrete can expand in summer and contract in winter without cracking." },
+            { title: "Campfire Warmth", text: "You feel heat from a campfire through radiation even when the cool night air around you isn't touching the flames." },
+            { title: "Basement vs. Upstairs", text: "Upstairs bedrooms are often warmer than basements because warm air rises through convection." },
+            { title: "Balloon in a Freezer", text: "Put an inflated balloon in the freezer and it shrinks because the air particles slow down and undergo thermal contraction." }
+          ],
+          workedExamples: [
+            {
+              q: "A 200 g beaker of water is heated from 20°C to 80°C. Did its mass change? Did its thermal energy change?",
+              predict: "Mass stays the same; thermal energy increases.",
+              observe: "The water volume expands slightly and the thermometer rises to 80°C.",
+              explain: "The number of particles ([[mass]]) stayed constant, but their speed ([[temperature]]) increased, so total [[thermal energy]] increased."
+            },
+            {
+              q: "Why do power lines sag lower in July than in January?",
+              predict: "Summer heat makes the metal wires expand.",
+              observe: "In −30°C winter weather, the lines are pulled much tighter.",
+              explain: "Higher summer temperatures cause [[thermal expansion]], increasing the length of the metal cables."
+            },
+            {
+              q: "Identify the heat transfer method: (a) Sun warming your face, (b) Soup circulating in a pot, (c) Hand warming up on a hot mug.",
+              predict: "(a) Radiation, (b) Convection, (c) Conduction.",
+              observe: "Each happens in a different medium: space, liquid, and solid.",
+              explain: "Sunlight travels by [[radiation]]; moving fluid currents are [[convection]]; direct contact is [[conduction]]."
+            },
+            {
+              q: "Can a huge iceberg have more thermal energy than a small cup of boiling coffee?",
+              predict: "Yes!",
+              observe: "The iceberg has trillions of times more water particles.",
+              explain: "Even though its [[temperature]] is lower, the iceberg's enormous [[mass]] gives it far more [[total]] kinetic energy."
+            }
+          ],
+          categorizeTask: {
+            title: "Sort by Heat Transfer Method",
+            cats: ["Conduction", "Convection", "Radiation"],
+            items: [
+              { text: "Metal spoon getting hot inside soup", cat: "Conduction" },
+              { text: "Warm air rising from a furnace vent", cat: "Convection" },
+              { text: "Sunbeams travelling through space to Earth", cat: "Radiation" },
+              { text: "Frying an egg on a hot skillet", cat: "Conduction" },
+              { text: "Sea breeze blowing from water to land", cat: "Convection" },
+              { text: "Feeling warmth across the room from a fireplace", cat: "Radiation" }
+            ]
+          },
+          independentPrompts: [
+            { q: "Why do engineers leave small gaps between sections of a sidewalk or bridge?", rubric: "Explain that materials undergo thermal expansion in summer heat; without gaps, expanding concrete would buckle or crack." },
+            { q: "Explain how convection keeps a pot of water boiling evenly from the bottom up.", rubric: "Mention that warm water at the bottom expands, becomes less dense, and rises while cooler denser water sinks to take its place." }
+          ],
+          quiz: [
+            { type: "mcq", q: "Thermal energy is defined as the...", opts: ["Average kinetic energy of particles", "Total kinetic energy of all particles", "Height of a thermometer", "Weight of a liquid"], ans: 1, exp: "Thermal energy is the total kinetic energy of every particle added together." },
+            { type: "mcq", q: "Which two factors determine an object's thermal energy?", opts: ["Colour and shape", "Temperature and mass", "Length and texture", "Sound and smell"], ans: 1, exp: "Both particle speed (temperature) and number of particles (mass) determine thermal energy." },
+            { type: "mcq", q: "Which heat transfer method can travel through empty outer space?", opts: ["Conduction", "Convection", "Radiation", "Friction"], ans: 2, exp: "Radiation travels as electromagnetic waves and does not require particles." },
+            { type: "tf", q: "An ice cube at 0°C has zero thermal energy.", ans: false, exp: "False! Its particles are still vibrating, so it still has thermal energy." },
+            { type: "tf", q: "Most materials expand when heated and contract when cooled.", ans: true, exp: "True! This is called thermal expansion and thermal contraction." },
+            { type: "fib", q: "Heat transfer through direct particle-to-particle contact is called __________.", ans: ["conduction"], exp: "Conduction happens when vibrating particles bump directly into neighbours." },
+            { type: "fib", q: "The shrinking of a balloon in a cold freezer is an example of thermal __________.", ans: ["contraction"], exp: "Cooling slows particles so they move closer together, shrinking the volume." },
+            { type: "mcq", q: "Warm air rising above a heater is an example of...", opts: ["Conduction", "Convection", "Radiation", "Contraction"], ans: 1, exp: "Rising and sinking currents in fluids (liquids/gases) are convection." },
+            { type: "sa", q: "Name one everyday example of thermal expansion.", sample: "Sidewalk gaps, bridge joints, liquid rising in a thermometer, or sagging power lines in summer." }
+          ]
+        },
+
+        // ==================== SECTION 4 ====================
+        {
+          id: "sec4",
+          number: 4,
+          title: "Measuring Temperature",
+          icon: "📏",
+          hook: "If you put one hand in cold water and the other in warm water, then both in lukewarm water, they feel different temperatures! Why can't we trust our hands as thermometers?",
+          outcomes: [
+            "Explain why scientific instruments are needed instead of human touch.",
+            "Describe how liquid thermometers work using thermal expansion and contraction.",
+            "Compare the Celsius (°C), Fahrenheit (°F), and Kelvin (K) temperature scales."
+          ],
+          bigIdeas: [
+            "Liquid thermometers rely on thermal expansion (up) and contraction (down).",
+            "A narrow capillary tube makes small temperature changes easy to see.",
+            "Scientists use °C for everyday weather/labs and Kelvin (K) for absolute temperature."
+          ],
+          vocab: [
+            { term: "Thermometer", def: "A scientific instrument used to measure [[temperature]] accurately.", example: "A laboratory alcohol thermometer or digital probe." },
+            { term: "Bulb", def: "The rounded reservoir at the bottom of a thermometer that holds the [[liquid]].", example: "When you place the bulb in hot water, the liquid inside expands." },
+            { term: "Capillary Tube", def: "The very [[narrow]] glass tube inside a thermometer where the liquid rises and falls.", example: "Because it is narrow, even small expansion moves the column noticeably." },
+            { term: "Celsius Scale (°C)", def: "The metric scale where water freezes at [[0°C]] and boils at [[100°C]].", example: "Room temperature is about 20°C; human body temperature is 37°C." },
+            { term: "Kelvin Scale (K)", def: "The scientific absolute scale starting at [[0 K]] (−273°C), with no negative numbers.", example: "Water freezes at 273 K and boils at 373 K." },
+            { term: "Bimetallic Strip", def: "Two different metals bonded together that [[bend]] when heated because one expands more than the other.", example: "Used inside traditional home wall thermostats." }
+          ],
+          explanations: [
+            {
+              heading: "4.1 Why Human Touch Is Unreliable",
+              body: "Our skin senses how fast [[heat]] leaves or enters our body—not the actual temperature. That is why a metal doorknob feels colder than a wooden door in the same room even though both are 21°C!"
+            },
+            {
+              heading: "4.2 How a Liquid Thermometer Works",
+              body: "A liquid thermometer contains coloured alcohol or mercury inside a glass [[bulb]]. When heated, the liquid undergoes [[thermal expansion]] and is forced up the narrow [[capillary tube]]. When cooled, it undergoes [[thermal contraction]] and drops back down."
+            },
+            {
+              heading: "4.3 Reference Points on the Celsius Scale",
+              body: "Anders Celsius built his scale around pure water at sea level: [[0°C]] is the freezing point and [[100°C]] is the boiling point. Normal human body temperature is [[37°C]], and comfortable room temperature is about [[20°C]]."
+            },
+            {
+              heading: "4.4 Comparing °C, °F, and Kelvin",
+              body: "In Canada and most of the world we use [[Celsius]]. The United States commonly uses [[Fahrenheit]] (water freezes at 32°F). Scientists often use [[Kelvin]] (K = °C + 273) because it starts at [[absolute zero]] and has no negative values."
+            },
+            {
+              heading: "4.5 Modern Thermometers & Sensors",
+              body: "Besides liquid thermometers, we use [[bimetallic strips]] in thermostats, digital [[thermocouples]] in ovens and industrial probes, and [[infrared]] thermometers that detect invisible radiation without touching the object."
+            }
+          ],
+          diagramLabels: ["Bulb (liquid reservoir)", "Capillary Tube (narrow glass)", "Liquid Column (expands UP when heated)", "Scale Markings (0°C, 20°C, 37°C, 100°C)"],
+          everydayExamples: [
+            { title: "Outdoor Wall Thermometer", text: "Uses coloured alcohol instead of water because water would freeze at 0°C and shatter the glass during an Alberta winter!" },
+            { title: "Home Thermostat", text: "Uses a coiled bimetallic strip (or digital sensor) to turn your furnace on when the room cools down." },
+            { title: "No-Touch Forehead Thermometer", text: "Measures the infrared radiation coming off your forehead to check for a fever in one second." },
+            { title: "Baking Oven Probe", text: "A metal thermocouple checks the inside temperature of a turkey without opening the oven door." }
+          ],
+          workedExamples: [
+            {
+              q: "Convert room temperature (20°C) into Kelvin (K) and Fahrenheit (°F).",
+              predict: "Kelvin will be around 293 K; Fahrenheit will be around 68°F.",
+              observe: "Formulas: K = °C + 273; °F = (°C × 1.8) + 32.",
+              explain: "K = 20 + 273 = [[293]] K. °F = (20 × 1.8) + 32 = 36 + 32 = [[68]]°F."
+            },
+            {
+              q: "Why does a thermometer use a very narrow capillary tube instead of a wide pipe?",
+              predict: "A narrow tube makes small volume changes look much taller.",
+              observe: "The same 1 mL expansion rises 10 cm in a narrow tube vs. 1 mm in a wide tube.",
+              explain: "The narrow [[capillary tube]] amplifies small [[thermal expansion]] so we can read exact degrees easily."
+            },
+            {
+              q: "Why is coloured alcohol used instead of water in Canadian outdoor thermometers?",
+              predict: "Water freezes in winter and breaks the glass!",
+              observe: "Alcohol stays liquid down to −114°C.",
+              explain: "Alberta winters routinely drop below [[0°C]], so thermometers use a liquid with a much lower freezing point."
+            },
+            {
+              q: "You place a thermometer in ice water and wait until the red line stops moving. Why must you wait?",
+              predict: "The thermometer needs time to reach thermal equilibrium.",
+              observe: "After 30 seconds, the line stops at 0°C.",
+              explain: "The bulb must reach [[thermal equilibrium]] with the ice water before you read the [[temperature]]."
+            }
+          ],
+          categorizeTask: {
+            title: "Match the Instrument to Its Best Use",
+            cats: ["Alcohol Thermometer", "Infrared Thermometer", "Bimetallic Strip"],
+            items: [
+              { text: "Checking outdoor winter temperature at −35°C", cat: "Alcohol Thermometer" },
+              { text: "Measuring a hot volcano lava flow safely from far away", cat: "Infrared Thermometer" },
+              { text: "Automatically switching a home furnace on and off", cat: "Bimetallic Strip" },
+              { text: "Basic Grade 7 classroom water beaker lab", cat: "Alcohol Thermometer" },
+              { text: "No-touch fever check at a clinic", cat: "Infrared Thermometer" }
+            ]
+          },
+          independentPrompts: [
+            { q: "Explain step by step what happens inside a liquid thermometer when you move it from a cup of ice water to a cup of hot tea.", rubric: "Liquid in bulb absorbs heat → particles move faster → thermal expansion → liquid rises up the narrow capillary tube until thermal equilibrium is reached." },
+            { q: "Why do scientists prefer the Kelvin scale in space and physics research?", rubric: "It starts at absolute zero (0 K) and has no negative numbers." }
+          ],
+          quiz: [
+            { type: "mcq", q: "Why does the red liquid rise inside a thermometer when heated?", opts: ["Gravity turns off", "Thermal expansion pushes it up", "Thermal contraction pulls it up", "Air pushes it from above"], ans: 1, exp: "When heated, particles move faster and spread apart (thermal expansion)." },
+            { type: "mcq", q: "At what temperature does pure water boil at sea level?", opts: ["0°C", "37°C", "100°C", "273°C"], ans: 2, exp: "Water boils at 100°C (373 K) and freezes at 0°C (273 K)." },
+            { type: "mcq", q: "What is 0°C in Kelvin?", opts: ["0 K", "100 K", "273 K", "−273 K"], ans: 2, exp: "K = °C + 273, so 0 + 273 = 273 K." },
+            { type: "tf", q: "Human hands are accurate enough to measure temperature in a science lab.", ans: false, exp: "False! Skin senses heat flow rate, not exact temperature." },
+            { type: "tf", q: "A bimetallic strip bends when heated because the two metals expand by different amounts.", ans: true, exp: "True! That bending motion acts like a switch inside thermostats." },
+            { type: "fib", q: "The very narrow glass tube inside a thermometer is called the __________ tube.", ans: ["capillary"], exp: "The narrow capillary tube magnifies small changes in liquid volume." },
+            { type: "fib", q: "Normal healthy human body temperature is approximately __________ °C.", ans: ["37"], exp: "Healthy human body temperature is around 37°C." },
+            { type: "mcq", q: "Which thermometer measures invisible radiation without touching the object?", opts: ["Mercury thermometer", "Infrared thermometer", "Bimetallic strip", "Water barometer"], ans: 1, exp: "Infrared thermometers detect heat radiation from a distance." },
+            { type: "sa", q: "Why shouldn't outdoor thermometers in Fort McMurray be filled with water?", sample: "Water freezes at 0°C, expands as ice, and would break the glass tube in cold Alberta winters." }
+          ]
+        },
+
+        // ==================== SECTION 5 ====================
+        {
+          id: "sec5",
+          number: 5,
+          title: "Sources of Thermal Energy",
+          icon: "☀️",
+          hook: "From the furnace warming your house in Fort McMurray to the Sun warming a lake in July, where does ALL our thermal energy come from?",
+          outcomes: [
+            "Identify the six major sources of thermal energy.",
+            "Distinguish between renewable and non-renewable energy sources.",
+            "Explain energy transformations that produce thermal energy in Alberta."
+          ],
+          bigIdeas: [
+            "Thermal energy can be transformed from chemical, solar, electrical, geothermal, mechanical, and nuclear sources.",
+            "Renewable sources regenerate naturally; non-renewable sources are limited.",
+            "Choosing energy sources involves balancing cost, reliability, and environmental impact."
+          ],
+          vocab: [
+            { term: "Solar Energy", def: "Thermal and light energy that comes from the [[Sun]].", example: "Passive solar heating through south-facing windows." },
+            { term: "Chemical Energy", def: "Energy stored in the bonds of [[fuels]] like natural gas, wood, and food.", example: "A natural gas furnace burning fuel to heat a home." },
+            { term: "Geothermal Energy", def: "Thermal energy that comes from deep inside the [[Earth]].", example: "Banff Upper Hot Springs heated naturally underground." },
+            { term: "Renewable Source", def: "An energy source that can be [[replaced]] naturally in a short time.", example: "Solar energy, wind energy, and geothermal heat." },
+            { term: "Non-Renewable Source", def: "An energy source that exists in [[limited]] amounts and takes millions of years to form.", example: "Coal, oil, and natural gas." },
+            { term: "Friction", def: "A force that opposes motion and transforms mechanical energy into [[thermal]] energy.", example: "Rubbing your cold hands together to warm them up." }
+          ],
+          explanations: [
+            {
+              heading: "5.1 Energy Transformations",
+              body: "Thermal energy is rarely created out of nothing—it is produced when another form of energy transforms into [[thermal energy]]. For example, a toaster transforms [[electrical]] energy into thermal energy, and rubbing your hands transforms [[motion]] energy via friction."
+            },
+            {
+              heading: "5.2 Chemical and Solar Sources",
+              body: "Many Alberta homes burn [[natural gas]], which releases stored [[chemical energy]] as heat. The [[Sun]] is Earth's most important external source of thermal energy, travelling through space as [[radiation]]."
+            },
+            {
+              heading: "5.3 Renewable vs. Non-Renewable",
+              body: "[[Renewable]] sources like solar and geothermal energy are constantly replenished by nature. [[Non-renewable]] sources like fossil fuels (coal, oil, natural gas) are limited and release [[carbon dioxide]] when burned."
+            }
+          ],
+          diagramLabels: ["Source (Sun, Fuel, Earth, Electricity)", "Energy Transformation Process", "Thermal Energy Output (Heat)", "Renewable vs. Non-Renewable Impact"],
+          everydayExamples: [
+            { title: "Alberta Home Furnaces", text: "Most homes in Fort McMurray burn natural gas to convert chemical energy into thermal energy for winter heating." },
+            { title: "Banff Hot Springs", text: "Groundwater heated by geothermal energy deep inside the Rocky Mountains rises naturally to the surface." },
+            { title: "Car Brakes", text: "Pressing the brakes uses friction to transform the car's kinetic energy into thermal energy." },
+            { title: "Passive Solar Homes", text: "Large south-facing windows let winter sunlight warm up tile floors during the day." }
+          ],
+          workedExamples: [
+            {
+              q: "Trace the energy transformation in a toaster plugged into a wall outlet.",
+              predict: "Electrical energy turns into thermal energy (and a little light).",
+              observe: "The metal coils glow orange-red and toast the bread.",
+              explain: "[[Electrical]] energy flows through high-resistance wires and transforms into [[thermal energy]] and radiant light."
+            },
+            {
+              q: "Why is geothermal energy considered renewable while natural gas is non-renewable?",
+              predict: "Earth's interior heat is continuous; natural gas takes millions of years to form.",
+              observe: "Hot springs keep flowing for thousands of years.",
+              explain: "[[Geothermal]] energy is continuously replenished by the [[Earth]], whereas [[natural gas]] is limited and cannot be replaced quickly."
+            }
+          ],
+          categorizeTask: {
+            title: "Sort Each Source: Renewable vs. Non-Renewable",
+            cats: ["Renewable", "Non-Renewable"],
+            items: [
+              { text: "Solar energy from the Sun", cat: "Renewable" },
+              { text: "Natural gas for furnaces", cat: "Non-Renewable" },
+              { text: "Geothermal heat from Earth", cat: "Renewable" },
+              { text: "Coal burned in power plants", cat: "Non-Renewable" }
+            ]
+          },
+          independentPrompts: [
+            { q: "Give one advantage and one disadvantage of burning natural gas to heat homes in Alberta.", rubric: "Advantage: reliable, abundant in Alberta, heats quickly in −30°C weather. Disadvantage: non-renewable and releases greenhouse gases (CO₂)." }
+          ],
+          quiz: [
+            { type: "mcq", q: "Which energy source comes from deep inside the Earth?", opts: ["Solar", "Geothermal", "Chemical", "Friction"], ans: 1, exp: "Geothermal energy comes from Earth's internal heat." },
+            { type: "mcq", q: "Which of the following is a non-renewable energy source?", opts: ["Solar", "Geothermal", "Natural gas", "Wind"], ans: 2, exp: "Natural gas is a fossil fuel that takes millions of years to form." },
+            { type: "tf", q: "Rubbing your hands together transforms kinetic energy into thermal energy through friction.", ans: true, exp: "True! Friction converts motion energy into thermal energy." },
+            { type: "fib", q: "The most important external source of thermal energy for Earth is the __________.", ans: ["sun"], exp: "Solar radiation from the Sun warms Earth's surface and atmosphere." },
+            { type: "sa", q: "Explain the difference between a renewable and a non-renewable energy source.", sample: "Renewable sources are naturally replenished quickly (like solar), while non-renewable sources are limited and take millions of years to form (like coal and natural gas)." }
+          ]
+        }
+      ],
+      unitReview: [
+        { q: "What does temperature measure?", opts: ["Total kinetic energy of all particles", "Average kinetic energy of particles", "Mass of an object", "Amount of cold in an object"], ans: 1, exp: "Temperature measures the average kinetic energy of particles in a substance." },
+        { q: "Which unit is used to measure heat (energy transfer)?", opts: ["Degrees Celsius (°C)", "Joules (J)", "Grams (g)", "Litres (L)"], ans: 1, exp: "Heat is energy in transit, measured in Joules (J)." },
+        { q: "Why does a warm swimming pool have more thermal energy than a cup of boiling water?", opts: ["Higher temperature", "Far greater mass (more particles)", "Faster particles", "Metal walls"], ans: 1, exp: "Its huge mass means trillions more particles contributing to total kinetic energy." },
+        { q: "What happens inside a liquid thermometer when it is placed in hot water?", opts: ["Liquid contracts and drops", "Liquid undergoes thermal expansion and rises", "Air freezes inside the bulb", "Gravity pushes it up"], ans: 1, exp: "Heating increases particle motion, causing thermal expansion up the narrow capillary tube." },
+        { q: "Which heat transfer method can travel through empty outer space?", opts: ["Conduction", "Convection", "Radiation", "Thermal contraction"], ans: 2, exp: "Radiation transfers energy via electromagnetic waves without needing particles." },
+        { q: "Which energy source is considered renewable?", opts: ["Coal", "Natural gas", "Oil", "Geothermal"], ans: 3, exp: "Geothermal heat from inside the Earth is continuously replenished." }
+      ]
+    };
+
+    // ---------- STATE & HELPERS ----------
+    const STATE = {
+      view: 'home',
+      sectionId: 'sec1',
+      stageIdx: 0,
+      sim1Temp: 25,
+      sim1Raf: null,
+      selectedVoice: null,
+      progress: JSON.parse(localStorage.getItem('g7_ht_progress') || '{}')
+    };
+
+    function getSec(id) {
+      return window.TEXTBOOK_DATA.sections.find(s => s.id === id) || window.TEXTBOOK_DATA.sections[0];
+    }
+    function stripMarkup(text) {
+      return String(text || '').replace(/\[\[(.*?)\]\]/g, '$1');
+    }
+    function renderTextWeb(text) {
+      return String(text || '').replace(/\[\[(.*?)\]\]/g, '$1');
+    }
+    function renderTextStudentPDF(text) {
+      return String(text || '').replace(/\[\[(.*?)\]\]/g, '__________');
+    }
+    function renderTextTeacherPDF(text) {
+      return String(text || '').replace(/\[\[(.*?)\]\]/g, '[$1]');
+    }
+    function markStageDone(secId, stageIdx) {
+      if (!STATE.progress[secId]) STATE.progress[secId] = Array(10).fill(false);
+      STATE.progress[secId][stageIdx] = true;
+      localStorage.setItem('g7_ht_progress', JSON.stringify(STATE.progress));
+      updateGlobalProgress();
+    }
+    function getSecCompletion(secId) {
+      const arr = STATE.progress[secId] || [];
+      const done = arr.filter(Boolean).length;
+      return Math.round((done / 10) * 100);
+    }
+    function updateGlobalProgress() {
+      const total = window.TEXTBOOK_DATA.sections.length * 10;
+      let done = 0;
+      window.TEXTBOOK_DATA.sections.forEach(s => {
+        done += (STATE.progress[s.id] || []).filter(Boolean).length;
+      });
+      const pct = Math.round((done / total) * 100);
+      const bar = document.getElementById('global-progress-bar');
+      const txt = document.getElementById('global-progress-text');
+      if (bar) bar.style.width = pct + '%';
+      if (txt) txt.textContent = pct + '%';
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    // ---------- TEXT-TO-SPEECH (UK ENGLISH MALE, SYNCHRONOUS USER GESTURE) ----------
+    window._ttsQueue = [];
+    window._ttsIndex = 0;
+    window._ttsPaused = false;
+    window._activeUtterance = null;
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const v = window.speechSynthesis.getVoices();
+      STATE.selectedVoice =
+        v.find(x => /google uk english male/i.test(x.name)) ||
+        v.find(x => x.lang === 'en-GB' && /male|daniel|george|oliver|arthur/i.test(x.name)) ||
+        v.find(x => x.lang === 'en-GB') ||
+        v.find(x => x.lang && x.lang.startsWith('en')) ||
+        v[0] || null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+      loadVoices();
+    }
+
+    function setTTSStatus(msg) {
+      document.querySelectorAll('.tts-status').forEach(el => {
+        if (msg) {
+          el.textContent = msg;
+          el.classList.remove('hidden');
+        } else {
+          el.textContent = '';
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    function updateTTSButtons(paused) {
+      document.querySelectorAll('.tts-pause-btn').forEach(btn => {
+        btn.textContent = paused ? 'Resume' : 'Pause';
+      });
+    }
+
+    function stopAudio() {
+      window._ttsQueue = [];
+      window._ttsIndex = 0;
+      window._ttsPaused = false;
+      window._activeUtterance = null;
+      updateTTSButtons(false);
+      setTTSStatus('');
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function splitIntoChunks(text, maxLen = 200) {
+      const clean = text.replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const sentences = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+      const chunks = [];
+      let current = '';
+      sentences.forEach(s => {
+        const trimmed = s.trim();
+        if (!trimmed) return;
+        if ((current + ' ' + trimmed).trim().length <= maxLen) {
+          current = (current + ' ' + trimmed).trim();
+        } else {
+          if (current) chunks.push(current);
+          current = trimmed;
+        }
+      });
+      if (current) chunks.push(current);
+      return chunks;
+    }
+
+    function getVisibleStageText() {
+      const container = document.getElementById('stage-content');
+      if (!container) return '';
+      const clone = container.cloneNode(true);
+      clone.querySelectorAll('.no-read, button, script, style, svg, input, textarea, select').forEach(el => el.remove());
+
+      // Insert a period AND trailing space after every block element (headings, paragraphs, list items, etc.)
+      // that doesn't already end with punctuation so TTS pauses naturally between blocks.
+      const blocks = clone.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, div');
+      blocks.forEach(el => {
+        const hasChildBlocks = el.querySelector('h1, h2, h3, h4, h5, h6, p, li, div');
+        if (!hasChildBlocks) {
+          const txt = (el.textContent || '').trim();
+          if (txt) {
+            el.textContent = /[.!?:\u2026]$/.test(txt) ? txt + ' ' : txt + '. ';
+          }
+        }
+      });
+
+      return (clone.innerText || clone.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function speakNextChunk() {
+      if (window._ttsIndex >= window._ttsQueue.length) {
+        window._ttsQueue = [];
+        window._ttsIndex = 0;
+        window._ttsPaused = false;
+        window._activeUtterance = null;
+        updateTTSButtons(false);
+        setTTSStatus('');
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(window._ttsQueue[window._ttsIndex]);
+      window._activeUtterance = u;
+      if (!STATE.selectedVoice) loadVoices();
+      if (STATE.selectedVoice) u.voice = STATE.selectedVoice;
+      u.rate = 0.95;
+      u.pitch = 1.0;
+      u.onend = () => {
+        window._ttsIndex++;
+        if (window._ttsIndex < window._ttsQueue.length) {
+          speakNextChunk();
+        } else {
+          window._ttsQueue = [];
+          window._ttsIndex = 0;
+          window._ttsPaused = false;
+          window._activeUtterance = null;
+          updateTTSButtons(false);
+          setTTSStatus('');
+        }
+      };
+      u.onerror = () => {
+        window._ttsQueue = [];
+        window._ttsIndex = 0;
+        window._ttsPaused = false;
+        window._activeUtterance = null;
+        updateTTSButtons(false);
+        setTTSStatus('');
+      };
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        setTTSStatus('Speech synthesis is not supported in this browser.');
+        return showToast('Text-to-speech is not supported in this browser.');
+      }
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        window._ttsPaused = false;
+        updateTTSButtons(false);
+        setTTSStatus('Reading...');
+        return;
+      }
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      const plain = stripMarkup(text || getVisibleStageText());
+      if (!plain.trim()) return;
+      window._ttsQueue = splitIntoChunks(plain, 200);
+      window._ttsIndex = 0;
+      window._ttsPaused = false;
+      updateTTSButtons(false);
+      setTTSStatus('Reading...');
+      speakNextChunk();
+    }
+
+    function pauseResumeAudio() {
+      if (!('speechSynthesis' in window)) {
+        setTTSStatus('Speech synthesis is not supported in this browser.');
+        return showToast('Text-to-speech is not supported in this browser.');
+      }
+      if (window.speechSynthesis.paused || window._ttsPaused) {
+        window.speechSynthesis.resume();
+        window._ttsPaused = false;
+        updateTTSButtons(false);
+        setTTSStatus('Reading...');
+      } else if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        window._ttsPaused = true;
+        updateTTSButtons(true);
+        setTTSStatus('Paused');
+      }
+    }
+
+    function audioControlsHTML(plainTextEncoded) {
+      const attr = plainTextEncoded ? `data-tts-text="${plainTextEncoded}"` : '';
+      return `
+        <div class="no-read flex flex-col items-end gap-1 shrink-0">
+          <div class="flex items-center gap-1.5 bg-forest-50 border border-forest-200 rounded-2xl p-1">
+            <button type="button" ${attr} class="tts-listen-btn px-3 py-1.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07" />
+              </svg>
+              <span>Listen</span>
+            </button>
+            <button type="button" class="tts-pause-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium">Pause</button>
+            <button type="button" class="tts-stop-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-red-50 border border-slate-200 text-red-600 text-xs font-medium">Stop</button>
+          </div>
+          <span class="tts-status hidden text-[11px] font-medium text-forest-700 px-1"></span>
+        </div>`;
+    }
+
+    function bindAudioControls() {
+      document.querySelectorAll('.tts-listen-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const enc = btn.getAttribute('data-tts-text');
+          speakText(enc ? decodeURIComponent(enc) : getVisibleStageText());
+        });
+      });
+      document.querySelectorAll('.tts-pause-btn').forEach(btn => {
+        btn.addEventListener('click', () => pauseResumeAudio());
+      });
+      document.querySelectorAll('.tts-stop-btn').forEach(btn => {
+        btn.addEventListener('click', () => stopAudio());
+      });
+      document.querySelectorAll('.tts-vocab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const enc = btn.getAttribute('data-tts-text');
+          if (enc) speakText(decodeURIComponent(enc));
+        });
+      });
+    }
+
+    // ---------- NAVIGATION ----------
+    function showHome() {
+      stopAudio();
+      if (STATE.sim1Raf) cancelAnimationFrame(STATE.sim1Raf);
+      STATE.view = 'home';
+      renderHome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openSection(secId, stageIdx = 0) {
+      stopAudio();
+      if (STATE.sim1Raf) cancelAnimationFrame(STATE.sim1Raf);
+      STATE.view = 'section';
+      STATE.sectionId = secId;
+      STATE.stageIdx = stageIdx;
+      markStageDone(secId, stageIdx);
+      renderSection();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openUnitReview() {
+      stopAudio();
+      STATE.view = 'unitReview';
+      renderUnitReview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- RENDER HOME ----------
+    function renderHome() {
+      const root = document.getElementById('app-root');
+      const secCards = window.TEXTBOOK_DATA.sections.map(s => {
+        const pct = getSecCompletion(s.id);
+        return `
+          <button onclick="openSection('${s.id}', 0)" class="lesson-card-btn w-full rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">${s.icon}</span>
+              <div>
+                <div class="font-bold text-sm sm:text-base">${s.number}. ${s.title}</div>
+                <div class="text-xs text-forest-800/80">${pct}% complete • 10 learning stages</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold bg-white/80 px-2 py-0.5 rounded-full border border-forest-200">${pct}%</span>
+              <span class="text-lg font-bold">→</span>
+            </div>
+          </button>`;
+      }).join('');
+
+      root.innerHTML = `
+        <div class="fade-in space-y-8">
+          <!-- Hero -->
+          <div class="bg-white rounded-3xl border border-forest-200 shadow-sm p-6 sm:p-10 relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-72 h-72 bg-forest-50 rounded-full pointer-events-none"></div>
+            <div class="relative z-10 max-w-3xl">
+              <span class="inline-block px-3 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-700 text-xs font-bold uppercase tracking-wide mb-3">
+                Alberta Grade 7 Science • Unit C
+              </span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                Heat and Temperature
+                <span class="block text-forest-700 text-2xl sm:text-3xl font-bold mt-1">Interactive Digital Textbook</span>
+              </h1>
+              <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+                A complete 10-stage classroom learning resource built from a single source of truth. Follow every explanation online while completing your matching printable fill-in-the-blank Student Booklet!
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="openSection('sec1', 0)" class="px-6 py-3 rounded-2xl bg-forest-700 hover:bg-forest-800 text-white font-bold shadow-md transition">
+                  Start Lesson 1 →
+                </button>
+                <button onclick="generatePDF('student')" class="px-5 py-3 rounded-2xl bg-forest-50 hover:bg-forest-100 border border-forest-300 text-forest-800 font-semibold transition">
+                  Download Student Booklet (PDF)
+                </button>
+                <button onclick="generatePDF('teacher')" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold transition">
+                  Download Teacher Answer Key (PDF)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lesson 1 Card + Guide -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-forest-200 shadow-sm p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-forest-700">Lesson 1: Introduction to Heat and Temperature</h2>
+                <span class="text-xs font-bold text-forest-700 bg-forest-50 px-2.5 py-1 rounded-full">5 Sections</span>
+              </div>
+              <div class="space-y-3">
+                ${secCards}
+                <button onclick="openUnitReview()" class="w-full rounded-2xl px-4 py-3.5 flex items-center justify-between text-left bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-amber-900 font-bold transition">
+                  <span class="flex items-center gap-3"><span class="text-xl">★</span><span>Final Comprehensive Unit Review</span></span>
+                  <span class="text-lg">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-5">
+              <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-900 mb-3">How to Use This Digital Textbook</h3>
+                <ol class="space-y-2.5 text-sm text-slate-600 list-decimal pl-5">
+                  <li><strong>Download Your Booklet:</strong> Print the <em>Student Booklet (PDF)</em> before starting class.</li>
+                  <li><strong>Work Through All 10 Stages:</strong> Every section progresses from Intro → Vocabulary → Concepts → Diagrams → Examples → Worked → Lab → Guided → Independent → Quiz.</li>
+                  <li><strong>Fill in the Blanks:</strong> Every <span class="key-term">green highlighted word</span> matches a blank line in your printed booklet word-for-word!</li>
+                  <li><strong>Listen Along:</strong> Tap <strong>Listen</strong> at the top of explanations to hear them read aloud.</li>
+                </ol>
+              </div>
+              <div class="bg-forest-50 rounded-3xl border border-forest-200 p-6">
+                <h3 class="text-base font-bold text-forest-800 mb-2">Single Source of Truth</h3>
+                <p class="text-xs text-forest-900/80 leading-relaxed">
+                  Teachers can edit <code>window.TEXTBOOK_DATA</code> once in this HTML file, and the website, the 20-page Student Fill-in-the-Blank Booklet PDF, and the complete Teacher Answer Key PDF will all update automatically.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // ---------- RENDER 10-STAGE SECTION ----------
+    function renderSection() {
+      const sec = getSec(STATE.sectionId);
+      const st = STATE.stageIdx;
+      const doneArr = STATE.progress[sec.id] || Array(10).fill(false);
+
+      const stepperHTML = window.TEXTBOOK_DATA.stages.map(item => {
+        const active = item.id === st;
+        const done = doneArr[item.id];
+        return `
+          <button onclick="openSection('${sec.id}', ${item.id})"
+            class="px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border transition flex items-center gap-1.5
+            ${active ? 'bg-forest-700 text-white border-forest-700 shadow-sm' : done ? 'bg-forest-50 text-forest-800 border-forest-200 hover:bg-forest-100' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+            <span>${done && !active ? '✓' : ''}</span>
+            <span>${item.short}</span>
+          </button>`;
+      }).join('');
+
+      let stageBody = '';
+      if (st === 0) stageBody = renderStageIntro(sec);
+      else if (st === 1) stageBody = renderStageVocab(sec);
+      else if (st === 2) stageBody = renderStageConcepts(sec);
+      else if (st === 3) stageBody = renderStageDiagrams(sec);
+      else if (st === 4) stageBody = renderStageExamples(sec);
+      else if (st === 5) stageBody = renderStageWorked(sec);
+      else if (st === 6) stageBody = renderStageLab(sec);
+      else if (st === 7) stageBody = renderStageGuided(sec);
+      else if (st === 8) stageBody = renderStageIndependent(sec);
+      else if (st === 9) stageBody = renderStageQuiz(sec);
+
+      const secIndex = window.TEXTBOOK_DATA.sections.findIndex(s => s.id === sec.id);
+      const prevBtn = st > 0
+        ? `<button onclick="openSection('${sec.id}', ${st - 1})" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm">← Previous Stage</button>`
+        : `<button onclick="showHome()" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm">← Home</button>`;
+
+      const nextBtn = st < 9
+        ? `<button onclick="openSection('${sec.id}', ${st + 1})" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm shadow-sm">Next Stage →</button>`
+        : secIndex < window.TEXTBOOK_DATA.sections.length - 1
+          ? `<button onclick="openSection('${window.TEXTBOOK_DATA.sections[secIndex + 1].id}', 0)" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm shadow-sm">Next Section →</button>`
+          : `<button onclick="openUnitReview()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm">Final Unit Review ★</button>`;
+
+      document.getElementById('app-root').innerHTML = `
+        <div class="fade-in space-y-5">
+          <!-- Section Header -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-forest-700">Lesson 1 • Section ${sec.number} of 5 • Stage ${st + 1} of 10</div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${sec.icon} ${sec.title}</h1>
+              </div>
+              <button onclick="showHome()" class="self-start px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Home</button>
+            </div>
+            <!-- Horizontal Stage Stepper -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">${stepperHTML}</div>
+          </div>
+
+          <!-- Stage Content Card -->
+          <div id="stage-content" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            ${stageBody}
+          </div>
+
+          <!-- Stage Navigation Footer -->
+          <div class="flex items-center justify-between gap-3">
+            ${prevBtn}
+            <span class="text-xs font-semibold text-slate-500 hidden sm:inline">${window.TEXTBOOK_DATA.stages[st].label}</span>
+            ${nextBtn}
+          </div>
+        </div>`;
+
+      // Post-render hooks for audio controls, interactive labs & guided practice
+      bindAudioControls();
+      if (st === 6) initSectionLab(sec.id);
+      if (st === 7) initGuidedPractice(sec);
+    }
+
+    // ---------- INDIVIDUAL STAGE RENDERERS ----------
+    function renderStageIntro(sec) {
+      const audioText = encodeURIComponent(`${sec.title}. Think about this question: ${sec.hook} Learning objectives: ${sec.outcomes.join('. ')}`);
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <h2 class="text-xl font-extrabold text-slate-900">1. Introduction &amp; Learning Objectives</h2>
+            ${audioControlsHTML(audioText)}
+          </div>
+          <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-bold uppercase text-amber-700 mb-1">🤔 Think About It</div>
+            <p class="text-base sm:text-lg font-medium text-amber-950">${sec.hook}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-forest-50 border border-forest-200">
+              <h3 class="font-bold text-forest-800 mb-3">🎯 Learning Objectives (Alberta POS)</h3>
+              <ul class="space-y-2 text-sm text-forest-950">
+                ${sec.outcomes.map(o => `<li class="flex gap-2"><span class="font-bold text-forest-700">✓</span><span>${o}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
+              <h3 class="font-bold text-blue-900 mb-3">💡 Big Ideas to Remember</h3>
+              <ul class="space-y-2 text-sm text-blue-950">
+                ${sec.bigIdeas.map(b => `<li class="flex gap-2"><span class="font-bold text-blue-600">•</span><span>${b}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderStageVocab(sec) {
+      const audioAll = encodeURIComponent(sec.vocab.map(v => `${v.term}: ${stripMarkup(v.def)}`).join('. '));
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">2. Key Vocabulary</h2>
+              <p class="text-xs text-slate-500">Highlighted words match the blank spaces in your Student Booklet Vocabulary Table.</p>
+            </div>
+            ${audioControlsHTML(audioAll)}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${sec.vocab.map(v => `
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-forest-300 transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <h3 class="text-base font-extrabold text-forest-800">${v.term}</h3>
+                  <button type="button" data-tts-text="${encodeURIComponent(v.term + '. ' + stripMarkup(v.def))}" class="tts-vocab-btn text-xs font-semibold text-forest-700 hover:underline">🔊 Listen</button>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed mb-2">${renderTextWeb(v.def)}</p>
+                <div class="text-xs text-slate-600 bg-white rounded-xl p-2.5 border border-slate-100">
+                  <strong>Example:</strong> ${v.example}
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderStageConcepts(sec) {
+      const audioAll = encodeURIComponent(sec.explanations.map(e => `${e.heading}. ${stripMarkup(e.body)}`).join(' '));
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">3. Detailed Concept Explanations</h2>
+              <p class="text-xs text-slate-500">Read carefully — key terms in this lesson match your Student Booklet Guided Notes.</p>
+            </div>
+            ${audioControlsHTML(audioAll)}
+          </div>
+          <div class="space-y-4">
+            ${sec.explanations.map(e => `
+              <div class="p-5 rounded-2xl ${e.heading.includes('Misconception') ? 'bg-red-50 border border-red-200' : 'bg-slate-50 border border-slate-200'}">
+                <h3 class="text-base sm:text-lg font-bold ${e.heading.includes('Misconception') ? 'text-red-900' : 'text-forest-800'} mb-2">${e.heading}</h3>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${renderTextWeb(e.body)}</p>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderStageDiagrams(sec) {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">4. Scientific Diagrams &amp; Illustrations</h2>
+              <p class="text-sm text-slate-600">Study these labelled diagrams — you will label the matching black-and-white version in your Student Booklet.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 flex justify-center">
+              ${getSectionSVG(sec.id)}
+            </div>
+            <div class="lg:col-span-5 space-y-2.5">
+              <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wide">Key Labels</h3>
+              ${sec.diagramLabels.map((lbl, i) => `
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-forest-50 border border-forest-200 text-sm text-forest-950">
+                  <span class="w-6 h-6 rounded-full bg-forest-700 text-white text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+                  <span>${lbl}</span>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function getSectionSVG(id) {
+      if (id === 'sec1') return `
+        <svg viewBox="0 0 420 180" class="w-full max-w-md">
+          <rect x="10" y="20" width="120" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="50" cy="65" r="7" fill="#2563eb"/><circle cx="70" cy="65" r="7" fill="#2563eb"/><circle cx="90" cy="65" r="7" fill="#2563eb"/>
+          <circle cx="50" cy="88" r="7" fill="#2563eb"/><circle cx="70" cy="88" r="7" fill="#2563eb"/><circle cx="90" cy="88" r="7" fill="#2563eb"/>
+          <text x="70" y="160" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Cold (−10°C)</text>
+          <rect x="150" y="20" width="120" height="120" rx="14" fill="#dcfce7" stroke="#156138" stroke-width="2.5"/>
+          <circle cx="180" cy="55" r="7" fill="#156138"/><circle cx="220" cy="70" r="7" fill="#156138"/><circle cx="195" cy="100" r="7" fill="#156138"/><circle cx="235" cy="110" r="7" fill="#156138"/>
+          <text x="210" y="160" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">Warm (20°C)</text>
+          <rect x="290" y="20" width="120" height="120" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <circle cx="315" cy="42" r="7" fill="#dc2626"/><circle cx="378" cy="52" r="7" fill="#dc2626"/><circle cx="340" cy="95" r="7" fill="#dc2626"/><circle cx="385" cy="118" r="7" fill="#dc2626"/>
+          <text x="350" y="160" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Hot (100°C)</text>
+        </svg>`;
+      if (id === 'sec2') return `
+        <svg viewBox="0 0 420 180" class="w-full max-w-md">
+          <rect x="30" y="65" width="75" height="75" rx="10" fill="#ea580c"/><text x="67" y="108" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">100°C</text>
+          <text x="67" y="160" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">Cup (Low Mass)</text>
+          <rect x="170" y="35" width="220" height="105" rx="16" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+          <text x="280" y="95" text-anchor="middle" fill="#0c4a6e" font-size="22" font-weight="bold">40°C</text>
+          <text x="280" y="160" text-anchor="middle" font-size="11" font-weight="bold" fill="#075985">Pool (Huge Mass = MORE Thermal Energy)</text>
+        </svg>`;
+      if (id === 'sec3') return `
+        <svg viewBox="0 0 420 180" class="w-full max-w-md">
+          <rect x="20" y="30" width="120" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="80" y="59" text-anchor="middle" font-size="12" font-weight="bold">Temperature</text>
+          <rect x="20" y="100" width="120" height="50" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="80" y="129" text-anchor="middle" font-size="12" font-weight="bold">Mass</text>
+          <line x1="140" y1="55" x2="210" y2="90" stroke="#475569" stroke-width="3"/>
+          <line x1="140" y1="125" x2="210" y2="90" stroke="#475569" stroke-width="3"/>
+          <rect x="210" y="60" width="190" height="60" rx="14" fill="#eaf7ef" stroke="#156138" stroke-width="3"/>
+          <text x="305" y="95" text-anchor="middle" font-size="15" font-weight="bold" fill="#156138">Thermal Energy (J)</text>
+        </svg>`;
+      if (id === 'sec4') return `
+        <svg viewBox="0 0 320 220" class="w-full max-w-xs">
+          <rect x="90" y="15" width="26" height="150" rx="13" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+          <rect x="99" y="65" width="8" height="110" fill="#ef4444"/>
+          <circle cx="103" cy="180" r="20" fill="#ef4444" stroke="#334155" stroke-width="3"/>
+          <text x="132" y="38" font-size="11" font-weight="bold" fill="#dc2626">100°C — Water Boils</text>
+          <text x="132" y="95" font-size="11" font-weight="bold" fill="#ea580c">37°C — Body Temp</text>
+          <text x="132" y="125" font-size="11" font-weight="bold" fill="#156138">20°C — Room Temp</text>
+          <text x="132" y="155" font-size="11" font-weight="bold" fill="#2563eb">0°C — Water Freezes</text>
+          <text x="16" y="185" font-size="11" font-weight="bold" fill="#334155">Bulb →</text>
+        </svg>`;
+      return `
+        <svg viewBox="0 0 420 140" class="w-full max-w-md">
+          <rect x="10" y="40" width="90" height="55" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="55" y="72" text-anchor="middle" font-size="11" font-weight="bold">Source</text>
+          <text x="115" y="73" font-size="18" font-weight="bold">→</text>
+          <rect x="135" y="40" width="120" height="55" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="195" y="72" text-anchor="middle" font-size="11" font-weight="bold">Transformation</text>
+          <text x="270" y="73" font-size="18" font-weight="bold">→</text>
+          <rect x="290" y="40" width="120" height="55" rx="10" fill="#eaf7ef" stroke="#156138" stroke-width="2"/><text x="350" y="72" text-anchor="middle" font-size="11" font-weight="bold">Thermal Energy</text>
+        </svg>`;
+    }
+
+    function renderStageExamples(sec) {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">5. Everyday Examples</h2>
+              <p class="text-sm text-slate-600">Real-world Canadian and Alberta situations that show this science in action.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${sec.everydayExamples.map(ex => `
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                <h3 class="font-bold text-forest-800 mb-1.5">${ex.title}</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">${ex.text}</p>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderStageWorked(sec) {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">6. Worked Examples (Predict → Observe → Explain)</h2>
+              <p class="text-sm text-slate-600">Think through your prediction first, then click <strong>Reveal Solution</strong> to check your reasoning.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="space-y-4">
+            ${sec.workedExamples.map((w, i) => `
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="font-bold text-slate-900">Example ${i + 1}: ${w.q}</div>
+                <button onclick="document.getElementById('we-sol-${i}').classList.toggle('hidden')" class="px-4 py-1.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold transition">Reveal Solution</button>
+                <div id="we-sol-${i}" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+                  <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs"><strong>Predict:</strong> ${w.predict}</div>
+                  <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs"><strong>Observe:</strong> ${w.observe}</div>
+                  <div class="p-3 rounded-xl bg-forest-50 border border-forest-200 text-xs"><strong>Explain:</strong> ${renderTextWeb(w.explain)}</div>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderStageLab(sec) {
+      if (sec.id === 'sec1') return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">7. Interactive Lab: Particle Speed Simulator</h2>
+              <p class="text-sm text-slate-600">Drag the temperature slider to observe how kinetic energy and particle speed change.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <canvas id="sec1-canvas" class="w-full h-56 rounded-2xl bg-slate-900 block"></canvas>
+          <div class="flex items-center gap-4">
+            <span class="text-xs font-bold text-blue-600">−20°C</span>
+            <input type="range" min="-20" max="100" value="25" class="temp-slider flex-1" oninput="updateSec1Sim(this.value)" />
+            <span class="text-xs font-bold text-red-600">100°C</span>
+            <span id="sec1-sim-val" class="text-lg font-extrabold text-forest-700 w-16 text-right">25°C</span>
+          </div>
+        </div>`;
+      if (sec.id === 'sec2') return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">7. Interactive Lab: Cup vs. Swimming Pool Calculator</h2>
+              <p class="text-sm text-slate-600">Adjust the volume of warm water (40°C) vs. a single cup of boiling water (100°C).</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-orange-50 border border-orange-200">
+              <div class="font-bold text-orange-900">Cup of Boiling Water</div>
+              <div class="text-2xl font-extrabold text-orange-600 my-1">100°C • 250 mL</div>
+              <div class="text-xs text-orange-900">Relative Energy Above 0°C: <strong>25,000 units</strong></div>
+            </div>
+            <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
+              <div class="font-bold text-blue-900">Warm Pool (40°C)</div>
+              <input type="range" min="1" max="50" value="10" class="mass-slider w-full my-2" oninput="document.getElementById('pool-vol').textContent=(this.value*100)+' L'; document.getElementById('pool-en').textContent=(this.value*100*40*1000).toLocaleString()+' units';" />
+              <div class="text-lg font-extrabold text-blue-700" id="pool-vol">1000 L</div>
+              <div class="text-xs text-blue-900">Relative Energy Above 0°C: <strong id="pool-en">40,000,000 units</strong></div>
+            </div>
+          </div>
+        </div>`;
+      if (sec.id === 'sec3') return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <h2 class="text-xl font-extrabold text-slate-900">7. Interactive Lab: Thermal Energy Bar</h2>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div><label class="text-sm font-bold">Temperature: <span id="l3-t">50°C</span></label><input id="l3-ts" type="range" min="10" max="100" value="50" class="temp-slider w-full mt-2" oninput="updateSec3Lab()"/></div>
+            <div><label class="text-sm font-bold">Mass: <span id="l3-m">500 g</span></label><input id="l3-ms" type="range" min="100" max="1000" step="50" value="500" class="mass-slider w-full mt-2" oninput="updateSec3Lab()"/></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="flex justify-between text-sm font-bold mb-2"><span>Total Thermal Energy</span><span id="l3-pct" class="text-forest-700">25%</span></div>
+            <div class="w-full h-6 bg-slate-200 rounded-full overflow-hidden"><div id="l3-bar" class="h-full bg-gradient-to-r from-blue-500 via-amber-400 to-red-500 transition-all" style="width:25%"></div></div>
+          </div>
+        </div>`;
+      if (sec.id === 'sec4') return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">7. Interactive Lab: Temperature Scale Converter</h2>
+              <p class="text-sm text-slate-600">Type a Celsius temperature to instantly convert it to Fahrenheit (°F) and Kelvin (K).</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <input id="conv-c" type="number" value="20" class="w-28 px-3 py-2 rounded-xl border-2 border-forest-300 text-lg font-bold" oninput="updateTempConv()"/>
+            <span class="font-bold text-slate-700">°C</span>
+            <span class="text-slate-400">=</span>
+            <div class="px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 font-bold text-amber-900"><span id="conv-f">68.0</span> °F</div>
+            <div class="px-4 py-2 rounded-xl bg-blue-50 border border-blue-200 font-bold text-blue-900"><span id="conv-k">293</span> K</div>
+          </div>
+        </div>`;
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <h2 class="text-xl font-extrabold text-slate-900">7. Interactive Lab: Thermal Energy Sources Explorer</h2>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            ${['Solar|Radiant → Thermal|Renewable|Clean & abundant', 'Natural Gas|Chemical → Thermal|Non-Renewable|Releases CO₂', 'Geothermal|Earth Heat → Thermal|Renewable|Used in Banff', 'Electrical|Electric → Thermal|Depends on grid|Toasters & heaters', 'Friction|Motion → Thermal|Everyday|Brakes & hands', 'Nuclear|Atomic → Thermal|Non-Renewable|Zero CO₂, waste'].map(item => {
+              const [n, t, r, note] = item.split('|');
+              return `<button onclick="document.getElementById('src-detail').innerHTML='<strong>${n}</strong><br/>Transformation: ${t}<br/>Type: ${r}<br/>Note: ${note}'" class="p-4 rounded-2xl bg-forest-50 hover:bg-forest-100 border border-forest-200 font-bold text-forest-800 text-sm text-left transition">${n}</button>`;
+            }).join('')}
+          </div>
+          <div id="src-detail" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-700">Click any energy source above to inspect its transformation chain.</div>
+        </div>`;
+    }
+
+    function initSectionLab(id) {
+      if (id === 'sec1') {
+        const c = document.getElementById('sec1-canvas');
+        if (!c) return;
+        c.width = c.clientWidth || 600; c.height = c.clientHeight || 220;
+        const ctx = c.getContext('2d');
+        const pts = Array.from({ length: 40 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2 }));
+        function loop() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          const sp = 0.3 + ((STATE.sim1Temp + 20) / 120) * 3.5;
+          const col = STATE.sim1Temp < 5 ? '#60a5fa' : STATE.sim1Temp < 50 ? '#4ade80' : '#f97316';
+          pts.forEach(p => {
+            p.x += p.vx * sp; p.y += p.vy * sp;
+            if (p.x < 6 || p.x > c.width - 6) p.vx *= -1;
+            if (p.y < 6 || p.y > c.height - 6) p.vy *= -1;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+          });
+          STATE.sim1Raf = requestAnimationFrame(loop);
+        }
+        loop();
+      }
+    }
+    function updateSec1Sim(v) { STATE.sim1Temp = Number(v); document.getElementById('sec1-sim-val').textContent = v + '°C'; }
+    function updateSec3Lab() {
+      const t = Number(document.getElementById('l3-ts').value), m = Number(document.getElementById('l3-ms').value);
+      document.getElementById('l3-t').textContent = t + '°C'; document.getElementById('l3-m').textContent = m + ' g';
+      const pct = Math.min(100, Math.round((t * m) / 1000));
+      document.getElementById('l3-pct').textContent = pct + '%'; document.getElementById('l3-bar').style.width = pct + '%';
+    }
+    function updateTempConv() {
+      const c = Number(document.getElementById('conv-c').value || 0);
+      document.getElementById('conv-f').textContent = (c * 1.8 + 32).toFixed(1);
+      document.getElementById('conv-k').textContent = Math.round(c + 273);
+    }
+
+    // Guided Practice (Stage 8)
+    let gpSelected = null;
+    function renderStageGuided(sec) {
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">8. Guided Practice: Vocabulary Matching</h2>
+              <p class="text-sm text-slate-600">Click a term on the left, then click its matching definition on the right.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="gp-terms" class="space-y-2"></div>
+            <div id="gp-defs" class="space-y-2"></div>
+          </div>
+          <div id="gp-fb" class="text-sm font-bold text-forest-700"></div>
+        </div>`;
+    }
+    function initGuidedPractice(sec) {
+      gpSelected = null;
+      const tBox = document.getElementById('gp-terms'), dBox = document.getElementById('gp-defs');
+      const items = sec.vocab.slice(0, 5);
+      items.forEach((v, i) => {
+        const b = document.createElement('button');
+        b.className = 'match-chip w-full text-left px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-sm font-bold';
+        b.textContent = v.term; b.dataset.idx = i;
+        b.onclick = () => {
+          if (b.classList.contains('matched')) return;
+          document.querySelectorAll('#gp-terms .match-chip').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected'); gpSelected = b;
+        };
+        tBox.appendChild(b);
+      });
+      items.map((v, i) => ({ v, i })).sort(() => Math.random() - 0.5).forEach(({ v, i }) => {
+        const b = document.createElement('button');
+        b.className = 'match-chip w-full text-left px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-xs sm:text-sm';
+        b.textContent = stripMarkup(v.def); b.dataset.idx = i;
+        b.onclick = () => {
+          if (!gpSelected || b.classList.contains('matched')) return;
+          if (gpSelected.dataset.idx === b.dataset.idx) {
+            gpSelected.classList.remove('selected'); gpSelected.classList.add('matched'); b.classList.add('matched'); gpSelected = null;
+            document.getElementById('gp-fb').textContent = '✓ Correct match!';
+          } else {
+            document.getElementById('gp-fb').textContent = '✗ Not quite — try again!';
+          }
+        };
+        dBox.appendChild(b);
+      });
+    }
+
+    // Independent Practice (Stage 9)
+    function renderStageIndependent(sec) {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">9. Independent Practice</h2>
+              <p class="text-sm text-slate-600">Write your own answer, then click <strong>Check Self-Rubric</strong> to compare your reasoning.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          ${sec.independentPrompts.map((p, i) => `
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="font-bold text-slate-900">${i + 1}. ${p.q}</div>
+              <textarea rows="3" placeholder="Write your scientific explanation here..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-forest-600"></textarea>
+              <button onclick="document.getElementById('ind-r-${i}').classList.toggle('hidden')" class="px-4 py-1.5 rounded-xl bg-forest-700 text-white text-xs font-semibold">Check Self-Rubric</button>
+              <div id="ind-r-${i}" class="hidden p-3 rounded-xl bg-forest-50 border border-forest-200 text-xs text-forest-950"><strong>What to include:</strong> ${p.rubric}</div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // Knowledge Check (Stage 10)
+    function renderStageQuiz(sec) {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">10. Knowledge Check &amp; Section Review (${sec.quiz.length} Questions)</h2>
+              <p class="text-sm text-slate-600">Every question matches your Student Booklet Section Review and Teacher Answer Key!</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="space-y-4">
+            ${sec.quiz.map((q, i) => renderQuestionCard(`${sec.id}-q${i}`, i + 1, q)).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderQuestionCard(id, num, q) {
+      if (q.type === 'mcq') return `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-semibold text-slate-900 mb-3">${num}. ${q.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((o, oi) => `<button onclick="gradeBtn('${id}', ${oi === q.ans}, this, '${q.exp.replace(/'/g, "\\'")}')" class="text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-forest-50 text-sm">${String.fromCharCode(65 + oi)}) ${o}</button>`).join('')}
+          </div>
+          <div id="fb-${id}" class="hidden text-xs font-semibold mt-2"></div>
+        </div>`;
+      if (q.type === 'tf') return `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-semibold text-slate-900 mb-3">${num}. True or False: ${q.q}</div>
+          <div class="flex gap-2">
+            <button onclick="gradeBtn('${id}', ${q.ans === true}, this, '${q.exp.replace(/'/g, "\\'")}')" class="px-5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-forest-50 text-sm font-semibold">True</button>
+            <button onclick="gradeBtn('${id}', ${q.ans === false}, this, '${q.exp.replace(/'/g, "\\'")}')" class="px-5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-forest-50 text-sm font-semibold">False</button>
+          </div>
+          <div id="fb-${id}" class="hidden text-xs font-semibold mt-2"></div>
+        </div>`;
+      if (q.type === 'fib') return `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-semibold text-slate-900 mb-2">${num}. ${q.q}</div>
+          <div class="flex flex-wrap gap-2">
+            <input id="in-${id}" type="text" placeholder="Type answer..." class="px-3 py-2 rounded-xl border border-slate-300 text-sm"/>
+            <button onclick="gradeFib('${id}', ${JSON.stringify(q.ans)}, '${q.exp.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl bg-forest-700 text-white text-xs font-bold">Check</button>
+          </div>
+          <div id="fb-${id}" class="hidden text-xs font-semibold mt-2"></div>
+        </div>`;
+      return `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-semibold text-slate-900 mb-2">${num}. ${q.q}</div>
+          <textarea rows="2" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm mb-2" placeholder="Write your answer..."></textarea>
+          <button onclick="document.getElementById('fb-${id}').classList.remove('hidden')" class="px-3.5 py-1.5 rounded-xl bg-slate-700 text-white text-xs font-semibold">Show Sample Answer</button>
+          <div id="fb-${id}" class="hidden text-xs font-semibold text-forest-800 bg-forest-50 p-2.5 rounded-xl mt-2 border border-forest-200"><strong>Sample:</strong> ${q.sample}</div>
+        </div>`;
+    }
+
+    function gradeBtn(id, ok, btn, exp) {
+      const fb = document.getElementById('fb-' + id);
+      fb.classList.remove('hidden');
+      fb.textContent = (ok ? '✓ Correct! ' : '✗ Try again! ') + exp;
+      fb.className = 'text-xs font-semibold mt-2 ' + (ok ? 'text-forest-700' : 'text-red-600');
+      btn.classList.add(ok ? 'border-forest-600' : 'border-red-400', ok ? 'bg-forest-50' : 'bg-red-50');
+    }
+    function gradeFib(id, ansArr, exp) {
+      const val = document.getElementById('in-' + id).value.trim().toLowerCase();
+      const ok = ansArr.includes(val);
+      const fb = document.getElementById('fb-' + id);
+      fb.classList.remove('hidden');
+      fb.textContent = (ok ? '✓ Correct! ' : '✗ Hint: ') + exp;
+      fb.className = 'text-xs font-semibold mt-2 ' + (ok ? 'text-forest-700' : 'text-red-600');
+    }
+
+    // ---------- FINAL UNIT REVIEW ----------
+    function renderUnitReview() {
+      document.getElementById('app-root').innerHTML = `
+        <div class="fade-in bg-white rounded-3xl border-2 border-amber-200 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <div class="text-xs font-bold uppercase text-amber-700">Unit C Mastery</div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">★ Final Comprehensive Unit Review</h1>
+            </div>
+            <button onclick="showHome()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">← Home</button>
+          </div>
+          <div class="space-y-4">
+            ${window.TEXTBOOK_DATA.unitReview.map((q, i) => renderQuestionCard('ur-' + i, i + 1, { type: 'mcq', ...q })).join('')}
+          </div>
+        </div>`;
+    }
+
+    // ==================== DUAL PDF GENERATOR (STUDENT & TEACHER) ====================
+    let _pendingPdfMode = null;
+
+    function generatePDF(mode) {
+      _pendingPdfMode = mode;
+      const modal = document.getElementById('pdf-pw-modal');
+      const input = document.getElementById('pdf-pw-input');
+      const err = document.getElementById('pdf-pw-error');
+      const title = document.getElementById('pdf-pw-title');
+      if (title) {
+        title.textContent = mode === 'teacher'
+          ? 'Teacher Answer Key Password'
+          : 'Student Booklet Password';
+      }
+      if (err) err.classList.add('hidden');
+      if (input) input.value = '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      setTimeout(() => { if (input) input.focus(); }, 50);
+    }
+
+    function closePasswordModal() {
+      const modal = document.getElementById('pdf-pw-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      _pendingPdfMode = null;
+    }
+
+    function confirmPasswordDownload() {
+      const input = document.getElementById('pdf-pw-input');
+      const err = document.getElementById('pdf-pw-error');
+      if (!input || input.value !== '197Toyot@197') {
+        if (err) err.classList.remove('hidden');
+        if (input) {
+          input.focus();
+          input.select();
+        }
+        return;
+      }
+      const mode = _pendingPdfMode;
+      closePasswordModal();
+      executeGeneratePDF(mode);
+    }
+
+    function executeGeneratePDF(mode) {
+      if (!window.jspdf) return showToast('PDF library still loading — please try again in 1 second.');
+      const isTeacher = mode === 'teacher';
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'letter' }); // 215.9 x 279.4 mm
+      const margin = 16;
+      const contentW = 215.9 - margin * 2;
+      let y = 20;
+
+      const fmt = isTeacher ? renderTextTeacherPDF : renderTextStudentPDF;
+
+      function ensureSpace(h) {
+        if (y + h > 260) {
+          doc.addPage();
+          y = 20;
+        }
+      }
+      function heading(text, size = 14) {
+        ensureSpace(14);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(size);
+        doc.text(text, margin, y);
+        y += 2;
+        doc.setLineWidth(0.4);
+        doc.line(margin, y, 215.9 - margin, y);
+        y += 6;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+      }
+      function wrapped(text, indent = 0, lh = 5.2) {
+        const lines = doc.splitTextToSize(text, contentW - indent);
+        ensureSpace(lines.length * lh + 2);
+        doc.text(lines, margin + indent, y);
+        y += lines.length * lh + 2;
+      }
+
+      // ---------- PAGE 1: COVER PAGE ----------
+      doc.setLineWidth(0.8);
+      doc.rect(12, 12, 191.9, 255.4);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(22);
+      doc.text('Heat and Temperature', 108, 60, { align: 'center' });
+      doc.setFontSize(15);
+      doc.text(isTeacher ? 'TEACHER ANSWER KEY — CONFIDENTIAL' : 'Student Fill-in-the-Blank Workbook', 108, 72, { align: 'center' });
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.text('Alberta Grade 7 Science Program of Studies — Unit C', 108, 84, { align: 'center' });
+
+      if (!isTeacher) {
+        doc.setFontSize(12);
+        doc.text('Student Name: _______________________________________', 34, 120);
+        doc.text('Date: ______________________   Class/Block: ____________', 34, 138);
+      }
+
+      // Table of Contents
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.text('Table of Contents — Lesson 1', 34, 168);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10.5);
+      let tocY = 178;
+      window.TEXTBOOK_DATA.sections.forEach(s => {
+        doc.text(`Section ${s.number}: ${s.title}`, 38, tocY);
+        tocY += 8;
+      });
+      doc.text('Final Comprehensive Unit Review', 38, tocY);
+
+      // ---------- ALL 5 SECTIONS ----------
+      window.TEXTBOOK_DATA.sections.forEach(sec => {
+        doc.addPage();
+        y = 20;
+
+        // Section Banner
+        doc.setFillColor(235, 235, 235);
+        doc.rect(margin, y - 5, contentW, 13, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(14);
+        doc.text(`SECTION ${sec.number}: ${sec.title.toUpperCase()}`, margin + 3, y + 3);
+        y += 14;
+
+        // Learning Objectives
+        doc.setFontSize(9.5);
+        doc.setFont('helvetica', 'bold');
+        doc.text('Learning Objectives:', margin, y); y += 5;
+        doc.setFont('helvetica', 'normal');
+        sec.outcomes.forEach(o => wrapped(`• ${o}`, 3, 4.6));
+        y += 3;
+
+        // 1. Guided Notes
+        heading('A. Guided Notes (Follow along with Stage 3 on the website)', 11.5);
+        sec.explanations.forEach(e => {
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+          ensureSpace(10);
+          doc.text(e.heading, margin, y); y += 5;
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+          wrapped(fmt(e.body), 2, 5.0);
+          y += 1.5;
+        });
+
+        // 2. Vocabulary Table
+        doc.addPage(); y = 20;
+        heading('B. Key Vocabulary Table', 11.5);
+        sec.vocab.forEach(v => {
+          ensureSpace(18);
+          doc.setDrawColor(140);
+          doc.rect(margin, y, 42, 16);
+          doc.rect(margin + 42, y, 90, 16);
+          doc.rect(margin + 132, y, contentW - 132, 16);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
+          doc.text(doc.splitTextToSize(v.term, 38), margin + 2, y + 5);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+          doc.text(doc.splitTextToSize(fmt(v.def), 86), margin + 44, y + 5);
+          if (isTeacher) {
+            doc.text(doc.splitTextToSize(v.example, contentW - 136), margin + 134, y + 5);
+          } else {
+            doc.text('My example:', margin + 134, y + 5);
+          }
+          y += 16;
+        });
+        y += 6;
+
+        // 3. Diagram to Label
+        heading('C. Scientific Diagram to Label', 11.5);
+        ensureSpace(40);
+        doc.setFontSize(9.5);
+        sec.diagramLabels.forEach((lbl, idx) => {
+          if (isTeacher) {
+            wrapped(`${idx + 1}. ${lbl}`, 2, 5);
+          } else {
+            wrapped(`${idx + 1}. ____________________________________________________________`, 2, 6);
+          }
+        });
+        if (!isTeacher) {
+          doc.setFont('helvetica', 'italic'); doc.setFontSize(8.5);
+          wrapped(`Word Bank: ${sec.diagramLabels.join('  |  ')}`, 2, 4.5);
+          doc.setFont('helvetica', 'normal');
+        }
+        y += 4;
+
+        // 4. Worked Examples
+        heading('D. Worked Examples (Predict → Observe → Explain)', 11.5);
+        sec.workedExamples.forEach((w, i) => {
+          ensureSpace(24);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+          wrapped(`Example ${i + 1}: ${w.q}`, 0, 4.8);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+          wrapped(`Explain: ${fmt(w.explain)}`, 4, 4.8);
+          y += 2;
+        });
+
+        // 5. Section Review
+        doc.addPage(); y = 20;
+        heading(`E. Section ${sec.number} Review (${sec.quiz.length} Questions)`, 11.5);
+        sec.quiz.forEach((q, i) => {
+          ensureSpace(16);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+          wrapped(`${i + 1}. ${q.q}`, 0, 4.8);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+          if (q.type === 'mcq') {
+            q.opts.forEach((o, oi) => {
+              const mark = isTeacher && oi === q.ans ? '  [✓ CORRECT]' : '';
+              wrapped(`${String.fromCharCode(65 + oi)}) ${o}${mark}`, 5, 4.4);
+            });
+            if (isTeacher) wrapped(`Explanation: ${q.exp}`, 5, 4.3);
+          } else if (q.type === 'tf') {
+            wrapped(isTeacher ? `Answer: ${q.ans ? 'TRUE' : 'FALSE'} — ${q.exp}` : '[  ] True      [  ] False', 5, 4.8);
+          } else if (q.type === 'fib') {
+            wrapped(isTeacher ? `Answer: ${q.ans[0].toUpperCase()} — ${q.exp}` : 'Answer: __________________________', 5, 5.2);
+          } else {
+            if (isTeacher) wrapped(`Sample Answer: ${q.sample}`, 5, 4.8);
+            else {
+              wrapped('______________________________________________________________________', 5, 6);
+              wrapped('______________________________________________________________________', 5, 6);
+            }
+          }
+          y += 2;
+        });
+      });
+
+      // ---------- FINAL UNIT REVIEW ----------
+      doc.addPage(); y = 20;
+      heading('FINAL COMPREHENSIVE UNIT REVIEW', 14);
+      window.TEXTBOOK_DATA.unitReview.forEach((q, i) => {
+        ensureSpace(20);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+        wrapped(`${i + 1}. ${q.q}`, 0, 4.8);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+        q.opts.forEach((o, oi) => {
+          const mark = isTeacher && oi === q.ans ? '  [✓ CORRECT]' : '';
+          wrapped(`${String.fromCharCode(65 + oi)}) ${o}${mark}`, 5, 4.4);
+        });
+        if (isTeacher) wrapped(`Explanation: ${q.exp}`, 5, 4.3);
+        y += 2;
+      });
+
+      // Page numbers footer
+      const totalPages = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= totalPages; i++) {
+        doc.setPage(i);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.text(
+          `${isTeacher ? 'Teacher Answer Key' : 'Student Booklet'} — Heat and Temperature (Grade 7 Science)   |   Page ${i} of ${totalPages}`,
+          108, 272, { align: 'center' }
+        );
+      }
+
+      const filename = isTeacher
+        ? 'Grade7_Heat_and_Temperature_Teacher_Answer_Key.pdf'
+        : 'Grade7_Heat_and_Temperature_Student_Booklet.pdf';
+      doc.save(filename);
+      showToast(`Downloaded ${filename} (${totalPages} pages)!`);
+    }
+
+    // ---------- BOOT ----------
+    window.onload = () => {
+      updateGlobalProgress();
+      showHome();
+    };
+  </script>
+</body>
+</html>
+
