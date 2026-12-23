@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heat and Temperature — Lesson 8: Energy Use and Sustainability</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- jsPDF for Student Booklet & Teacher Answer Key PDFs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            forest: {
+              50: '#eaf7ef',
+              100: '#d4efe0',
+              200: '#a9dfc1',
+              300: '#7ccca0',
+              600: '#1c7c49',
+              700: '#156138',
+              800: '#0f4a2a',
+              900: '#0a351e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background-color: #f4f7f5; color: #1e293b; }
+    /* Highlighted key terms rendered from [[term]] */
+    .key-term {
+      font-weight: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: text;
+    }
+    /* Smooth transitions */
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Textbook navigation button */
+    .lesson-card-btn {
+      background-color: #eaf7ef;
+      border: 1.5px solid #a9dfc1;
+      color: #156138;
+      transition: all 0.18s ease;
+    }
+    .lesson-card-btn:hover {
+      background-color: #d4efe0;
+      border-color: #156138;
+      transform: translateX(3px);
+    }
+    /* Custom range sliders */
+    input[type="range"].temp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6 0%, #22c55e 45%, #f59e0b 75%, #ef4444 100%);
+      outline: none;
+    }
+    input[type="range"].temp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #156138;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    input[type="range"].mass-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #bae6fd 0%, #0284c7 100%);
+      outline: none;
+    }
+    input[type="range"].mass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #0284c7;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+    /* Matching buttons */
+    .match-chip { transition: all 0.15s ease; }
+    .match-chip.selected { box-shadow: 0 0 0 2px #156138; background-color: #eaf7ef; border-color: #156138; }
+    .match-chip.matched { background-color: #dcfce7; border-color: #16a34a; color: #166534; cursor: default; }
+    /* SVG Hotspots */
+    .svg-hotspot { cursor: pointer; transition: filter 0.15s ease; }
+    .svg-hotspot:hover { filter: drop-shadow(0 0 6px rgba(21, 97, 56, 0.55)); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- ===================== PERSISTENT TOP HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Home -->
+      <button onclick="showHome()" class="flex items-center gap-2.5 text-left group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-forest-50 border border-forest-200 flex items-center justify-center text-forest-700 group-hover:bg-forest-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v10.5a3.5 3.5 0 103.5 3.5A3.5 3.5 0 0012 13.5M12 3a2 2 0 00-2 2v8.5" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-bold text-slate-900">Heat and Temperature — Grade 7 Science</div>
+          <div class="text-[11px] font-medium text-forest-700 hidden sm:block">Alberta Program of Studies • Unit C Digital Textbook</div>
+        </div>
+      </button>
+      <!-- Overall Progress Bar -->
+      <div class="hidden md:flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-full px-3.5 py-1.5">
+        <span class="text-xs font-semibold text-slate-600">Overall Progress:</span>
+        <div class="w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-forest-700 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="global-progress-text" class="text-xs font-bold text-forest-700">0%</span>
+      </div>
+      <!-- Dual PDF Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="generatePDF('student')" class="px-3 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <span class="hidden sm:inline">Download Student Booklet (PDF)</span>
+          <span class="sm:hidden">Student PDF</span>
+        </button>
+        <button onclick="generatePDF('teacher')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="hidden lg:inline">Download Teacher Answer Key (PDF)</span>
+          <span class="lg:hidden">Teacher Key</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ===================== MAIN WORKSPACE ===================== -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8"></main>
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-4 bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl transition-all duration-200"></div>
+  <!-- ===================== PASSWORD MODAL ===================== -->
+  <div id="pdf-pw-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm px-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="pdf-pw-title" class="text-lg font-extrabold text-slate-900">Enter Password</h3>
+        <button type="button" onclick="closePasswordModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">&times;</button>
+      </div>
+      <p class="text-sm text-slate-600">Please enter the password to download this PDF.</p>
+      <input id="pdf-pw-input" type="password" placeholder="Password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-forest-600" onkeydown="if(event.key==='Enter') confirmPasswordDownload()" />
+      <p id="pdf-pw-error" class="hidden text-xs font-semibold text-red-600">Incorrect password. Please try again.</p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Cancel</button>
+        <button type="button" onclick="confirmPasswordDownload()" class="px-5 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-sm font-bold">Unlock &amp; Download</button>
+      </div>
+    </div>
+  </div>
+  <!-- ===================== SINGLE SOURCE OF TRUTH DATA ===================== -->
+  <script>
+    /**
+     * SINGLE SOURCE OF TRUTH: window.TEXTBOOK_DATA
+     * Lesson 8: Energy Use and Sustainability
+     * Every fill-in-the-blank term uses [[term]] syntax:
+     *   - Website renders: term
+     *   - Student PDF renders: __________
+     *   - Teacher PDF renders: [term]
+     */
+    window.TEXTBOOK_DATA = {
+      title: "Heat and Temperature — Lesson 8",
+      subtitle: "Alberta Grade 7 Science Program of Studies — Unit C: Energy Use and Sustainability",
+      stages: [
+        { id: 0, label: "Introduction", short: "1. Intro" },
+        { id: 1, label: "Key Vocabulary", short: "2. Vocab" },
+        { id: 2, label: "Detailed Explanations", short: "3. Concepts" },
+        { id: 3, label: "Scientific Diagrams", short: "4. Diagrams" },
+        { id: 4, label: "Everyday Examples", short: "5. Examples" },
+        { id: 5, label: "Worked Examples", short: "6. Worked" },
+        { id: 6, label: "Interactive Lab", short: "7. Lab" },
+        { id: 7, label: "Guided Practice", short: "8. Guided" },
+        { id: 8, label: "Independent Practice", short: "9. Practice" },
+        { id: 9, label: "Knowledge Check", short: "10. Quiz" }
+      ],
+      sections: [
+        // ==================== SECTION 1 ====================
+        {
+          id: "sec1",
+          number: 1,
+          title: "Energy sources and thermal energy",
+          icon: "🕰️",
+          hook: "How did humans go from huddling around an open campfire in a cave to keeping an entire Alberta home at exactly 21°C during a −30°C blizzard with the tap of a phone screen?",
+          outcomes: [
+            "Trace the historical evolution of heating technologies from open fires to modern heat pumps and smart thermostats.",
+            "Explain how early heating systems wasted thermal energy and how design improvements increased efficiency.",
+            "Compare past and modern thermal energy sources used to heat buildings."
+          ],
+          bigIdeas: [
+            "Heating technology evolved to be safer, cleaner, and far more efficient over time.",
+            "Early open fires lost most of their thermal energy straight up the chimney.",
+            "Modern heat pumps and smart thermostats move and control thermal energy with minimal waste."
+          ],
+          vocab: [
+            { term: "Open Fire", def: "An unenclosed fire used for early heating and cooking that lost most of its \[\[thermal energy\]\] to the surrounding air.", example: "A campfire or early stone hearth inside a dwelling." },
+            { term: "Wood Stove", def: "An enclosed cast-iron box that burned wood slowly, trapping and radiating \[\[heat\]\] into a room much more efficiently than an open fire.", example: "A Franklin stove or cabin cast-iron stove." },
+            { term: "Central Furnace", def: "A single heating unit in a basement or utility room that distributes warm air or water through \[\[ducts\]\] or pipes to the entire building.", example: "A modern high-efficiency natural gas furnace in an Alberta home." },
+            { term: "Heat Pump", def: "A modern electric device that \[\[moves\]\] thermal energy from outside to inside in winter (and reverses in summer) rather than burning fuel.", example: "An air-source or ground-source (geothermal) heat pump." },
+            { term: "Energy Efficiency", def: "The percentage of input energy that is successfully converted into \[\[useful\]\] output energy (like home warmth).", example: "A high-efficiency furnace uses over 95% of its fuel to warm the house." },
+            { term: "Fossil Fuel", def: "Energy-rich fuels like coal, oil, and \[\[natural gas\]\] formed from ancient organisms over millions of years.", example: "Natural gas piped into homes across Edmonton and Calgary." }
+          ],
+          explanations: [
+            {
+              heading: "1.1 Stage 1: Open Fires and Fireplaces",
+              body: "For thousands of years, humans relied on \[\[open fires\]\] and stone fireplaces for warmth. While they provided radiant heat, they were very inefficient—up to 80–90% of the \[\[thermal energy\]\] escaped straight up the chimney or out of the shelter, and smoke filled the living space."
+            },
+            {
+              heading: "1.2 Stage 2: The Enclosed Wood Stove",
+              body: "In the 1700s, inventors like Benjamin Franklin developed the enclosed cast-iron \[\[wood stove\]\]. By controlling the amount of air entering the firebox, wood burned more slowly and completely. The metal walls absorbed thermal energy and transferred it by \[\[conduction\]\] and \[\[radiation\]\] into the room."
+            },
+            {
+              heading: "1.3 Stage 3: Central Furnaces",
+              body: "In the late 1800s and 1900s, homes shifted to \[\[central furnaces\]\] burning coal, oil, and later \[\[natural gas\]\]. Instead of needing a fire in every room, one furnace heated air or water and pumped it through \[\[ducts\]\] or radiators to warm the entire house evenly."
+            },
+            {
+              heading: "1.4 Stage 4: Modern Heat Pumps & Smart Thermostats",
+              body: "Today, \[\[heat pumps\]\] use electricity to transfer existing thermal energy from the outdoor air or underground directly into a home—making them much more \[\[efficient\]\] than burning fuel. Paired with programmable or smart \[\[thermostats\]\], modern systems keep homes comfortable while wasting very little energy."
+            },
+            {
+              heading: "1.5 Why Technology Keeps Improving",
+              body: "Each step in heating history solved a major problem: open fires were smoky and wasteful; wood stoves were safer and warmer; central furnaces automated whole-home comfort; and modern heat pumps reduce \[\[greenhouse gas\]\] emissions."
+            }
+          ],
+          diagramLabels: ["Open Fire (~10–20% efficient): most heat escapes", "Wood Stove (~50–70% efficient): enclosed metal firebox", "Central Furnace (~80–98% efficient): ducts heat whole home", "Heat Pump + Smart Thermostat: transfers heat with electricity"],
+          everydayExamples: [
+            { title: "Pioneer Cabins in Alberta", text: "Early settlers used cast-iron wood stoves to cook meals, boil water, and survive freezing prairie winters all from one central firebox." },
+            { title: "1950s Bungalows", text: "Mid-century homes in Edmonton adopted natural gas central furnaces that eliminated the chore of shovelling coal." },
+            { title: "Campfire Cold Back", text: "Standing near an open campfire warms your front by radiation while your back stays freezing because most hot air rises straight up." },
+            { title: "Modern Net-Zero Homes", text: "New energy-efficient homes combine electric heat pumps, solar panels, and smart thermostats to cut winter heating bills." }
+          ],
+          workedExamples: [
+            {
+              q: "Why did switching from an open fireplace to a cast-iron wood stove drastically reduce the amount of firewood needed?",
+              predict: "The wood stove trapped heat inside the room and slowed down how fast the wood burned.",
+              observe: "A single armful of wood could keep a cabin warm all night in a stove, whereas an open fire burned through it in an hour.",
+              explain: "An enclosed \[\[wood stove\]\] controls airflow so wood burns slowly and radiates \[\[thermal energy\]\] into the room instead of losing it straight up the chimney."
+            },
+            {
+              q: "What is the main difference between a natural gas furnace and a heat pump?",
+              predict: "A furnace burns fuel to create heat; a heat pump moves existing heat.",
+              observe: "A heat pump can both heat a house in winter and cool it like an air conditioner in summer.",
+              explain: "A \[\[central furnace\]\] converts stored chemical energy in \[\[natural gas\]\] into heat, while a \[\[heat pump\]\] uses electricity to transfer thermal energy from outside to inside."
+            },
+            {
+              q: "A homeowner upgrades an old 65% efficient furnace to a 95% efficient furnace. What happens to the wasted energy?",
+              predict: "Wasted energy drops from 35% to just 5%.",
+              observe: "The home uses far less natural gas to stay at the exact same temperature.",
+              explain: "Higher \[\[energy efficiency\]\] means more fuel energy becomes useful indoor warmth and far less escapes out the exhaust pipe."
+            },
+            {
+              q: "Trace the timeline of home heating from oldest to newest.",
+              predict: "Open fire → wood stove → central furnace → heat pump + smart thermostat.",
+              observe: "Each stage increased safety, control, and efficiency.",
+              explain: "Heating evolved from uncontrolled \[\[open fires\]\] to enclosed \[\[wood stoves\]\], then ducted \[\[central furnaces\]\], and now electric \[\[heat pumps\]\]."
+            }
+          ],
+          categorizeTask: {
+            title: "Sort by Heating Era",
+            cats: ["Early Heating", "Modern Heating"],
+            items: [
+              { text: "Open stone hearth with smoke escaping", cat: "Early Heating" },
+              { text: "Cast-iron wood stove in a cabin", cat: "Early Heating" },
+              { text: "Electric air-source heat pump", cat: "Modern Heating" },
+              { text: "High-efficiency natural gas furnace with smart thermostat", cat: "Modern Heating" },
+              { text: "Shovelling coal into a basement boiler", cat: "Early Heating" }
+            ]
+          },
+          independentPrompts: [
+            { q: "Explain in your own words how heating technology evolved from open fires to modern heat pumps. Include at least three stages.", rubric: "Must trace at least 3 stages (open fire → wood stove → central furnace → heat pump/thermostats) and mention increasing efficiency or control." },
+            { q: "Why do scientists say a modern heat pump is different from a furnace that burns fuel?", rubric: "Explain that a furnace burns fuel (chemical → thermal), whereas a heat pump transfers/moves existing thermal energy using electricity." }
+          ],
+          quiz: [
+            { type: "mcq", q: "Which heating technology lost the greatest percentage of thermal energy straight up the chimney?", opts: ["Open fire", "Cast-iron wood stove", "High-efficiency central furnace", "Ground-source heat pump"], ans: 0, exp: "Open fires and fireplaces lose up to 80–90% of their heat up the chimney." },
+            { type: "mcq", q: "What is the main advantage of a central furnace over individual room stoves?", opts: ["It needs no fuel or electricity", "It distributes warmth evenly to every room from one unit", "It only works in summer", "It produces no exhaust"], ans: 1, exp: "Central furnaces send warm air or water through ducts or pipes to heat the entire house." },
+            { type: "mcq", q: "How does a heat pump warm a house?", opts: ["By burning firewood slowly", "By burning coal in the basement", "By using electricity to move existing thermal energy inside", "By trapping sunlight in glass jars"], ans: 2, exp: "Heat pumps transfer thermal energy from outdoor air or ground into the home." },
+            { type: "tf", q: "An enclosed wood stove is more energy efficient than an open campfire.", ans: true, exp: "True! Controlling airflow and enclosing the fire traps far more thermal energy." },
+            { type: "tf", q: "A modern heat pump can only heat a home and cannot cool it in summer.", ans: false, exp: "False! Heat pumps can reverse direction to cool a home like an air conditioner." },
+            { type: "fib", q: "The percentage of input energy converted into useful warmth is called energy __________.", ans: ["efficiency"], exp: "Energy efficiency measures how much input energy becomes useful output." },
+            { type: "fib", q: "Central furnaces distribute warm air throughout a home using metal __________.", ans: ["ducts"], exp: "Ducts carry heated air from the furnace to vents in each room." },
+            { type: "mcq", q: "Put these heating technologies in order from OLDEST to NEWEST:", opts: ["Wood stove → Open fire → Heat pump → Central furnace", "Open fire → Wood stove → Central furnace → Heat pump", "Central furnace → Open fire → Wood stove → Heat pump", "Heat pump → Central furnace → Wood stove → Open fire"], ans: 1, exp: "Heating evolved from open fire → wood stove → central furnace → heat pump." },
+            { type: "sa", q: "Give one reason why modern smart thermostats help make heating systems better than older ones.", sample: "They automatically lower the temperature when nobody is home or at night, preventing wasted energy and lowering heating bills." }
+          ]
+        },
+        // ==================== SECTION 2 ====================
+        {
+          id: "sec2",
+          number: 2,
+          title: "Household energy use",
+          icon: "🏠",
+          hook: "Inside a wall thermostat is a tiny coiled strip made of two different metals. How does that simple piece of metal know the exact moment to turn your furnace on and off?",
+          outcomes: [
+            "Explain how a modern home heating and cooling system works with a thermostat to regulate thermal energy.",
+            "Connect the bimetallic strip (from Lesson 4) directly to how a thermostat acts as a feedback switch.",
+            "Identify the biggest uses of thermal energy inside a typical Canadian home."
+          ],
+          bigIdeas: [
+            "A thermostat is a temperature-activated switch that keeps a home at a set temperature.",
+            "In a traditional thermostat, a coiled bimetallic strip bends with temperature changes to open or close an electrical circuit.",
+            "Space heating and water heating make up the largest share of household energy use in Canada."
+          ],
+          vocab: [
+            { term: "Thermostat", def: "A control device that senses room \[\[temperature\]\] and automatically switches a heating or cooling system on and off.", example: "A wall dial or smart thermostat set to 20°C." },
+            { term: "Bimetallic Strip", def: "Two different metals bonded together that \[\[bend\]\] when heated or cooled because they expand and contract at different rates.", example: "The coiled brass-and-steel strip inside a classic wall thermostat." },
+            { term: "Feedback Loop", def: "A control cycle where a system measures the current state (room temp), compares it to a \[\[target\]\], and responds to fix the difference.", example: "Room cools → thermostat turns furnace ON → room warms → thermostat turns furnace OFF." },
+            { term: "Space Heating", def: "The thermal energy used to warm the \[\[air\]\] inside living spaces of a building.", example: "Makes up over 60% of a typical Alberta home's total energy use." },
+            { term: "Water Heating", def: "Thermal energy used to heat water for showers, laundry, and dishwashing.", example: "A natural gas hot water tank or tankless water heater." },
+            { term: "Air Duct", def: "A metal passage that carries warmed or cooled \[\[air\]\] from the furnace/AC to vents in each room.", example: "Floor registers blowing warm air in winter." }
+          ],
+          explanations: [
+            {
+              heading: "2.1 Where Household Energy Goes",
+              body: "In a cold climate like Alberta, about 60% of all household energy goes to \[\[space heating\]\] and nearly 20% goes to \[\[water heating\]\]. Lighting, electronics, and appliances make up the remaining 20%. That means managing \[\[thermal energy\]\] is the #1 way to control home energy use."
+            },
+            {
+              heading: "2.2 Building on the Bimetallic Strip",
+              body: "Remember from earlier in our booklet that a \[\[bimetallic strip\]\] is made of two metals (like brass and steel) bonded together. When the room cools down, the brass contracts \[\[faster\]\] than the steel, causing the coiled strip to tighten and bend. When the room warms up, it expands faster and uncoils."
+            },
+            {
+              heading: "2.3 How the Thermostat Controls the Furnace",
+              body: "Inside a classic \[\[thermostat\]\], the bending \[\[bimetallic strip\]\] acts as an automatic switch. When the room drops below your set temperature, the strip tilts a switch to \[\[close\]\] the electrical circuit, sending a signal to turn the furnace ON. Once the room warms back up, the strip bends the other way to \[\[open\]\] the circuit and turn the furnace OFF."
+            },
+            {
+              heading: "2.4 Heating AND Cooling Together",
+              body: "A modern home system uses the exact same \[\[thermostat\]\] and \[\[air ducts\]\] for both winter heating and summer cooling. In winter, the furnace warms the air and a blower fan pushes it into rooms. In summer, an air conditioner or heat pump removes thermal energy from indoor air and vents it outside."
+            },
+            {
+              heading: "2.5 Digital & Smart Thermostats",
+              body: "Modern digital thermostats replace the bimetallic strip with an electronic temperature sensor called a \[\[thermistor\]\]. Smart thermostats can also learn your schedule, detect when nobody is home, and automatically adjust the \[\[feedback loop\]\] to save energy."
+            }
+          ],
+          diagramLabels: ["Thermostat senses room temp (Bimetallic Strip / Sensor)", "Furnace heats air (Winter) OR AC cools air (Summer)", "Blower fan pushes air through ducts to rooms", "Return vent pulls room air back to repeat feedback loop"],
+          everydayExamples: [
+            { title: "Clicking Sound on the Wall", text: "When a traditional thermostat clicks, that is the switch flipping after the bimetallic strip bends far enough to turn the furnace on or off." },
+            { title: "Warm Upstairs, Cool Basement", text: "Because warm air rises by convection, return air vents are placed to help pull and mix air back to the furnace evenly." },
+            { title: "Programmable Night Setback", text: "Setting a smart thermostat to drop from 21°C to 17°C while you sleep saves energy without sacrificing comfort under a warm blanket." },
+            { title: "Hot Water Tank", text: "Your water heater uses its own internal thermostat to keep water around 55–60°C so a hot shower is ready anytime." }
+          ],
+          workedExamples: [
+            {
+              q: "Your home thermostat is set to 21°C. You open a window on a freezing day and the room drops to 18°C. Trace the feedback loop.",
+              predict: "The thermostat detects the drop, closes the switch, and turns the furnace ON until the room reaches 21°C again.",
+              observe: "Warm air soon blows from the floor vents and stops once the room feels comfortable.",
+              explain: "As the room cools, the \[\[bimetallic strip\]\] bends and \[\[closes\]\] the circuit. The furnace heats the air via \[\[ducts\]\] until the strip bends back to \[\[open\]\] the switch at 21°C."
+            },
+            {
+              q: "Why does a bimetallic strip bend instead of just getting longer or shorter in a straight line?",
+              predict: "Because the two metals are glued together and expand by different amounts.",
+              observe: "The metal that expands more ends up on the outside of the curve.",
+              explain: "Because one metal expands and contracts \[\[faster\]\] than the other while bonded together, the strip is forced to \[\[bend\]\]."
+            },
+            {
+              q: "Where is the biggest opportunity to reduce energy bills in an Alberta home?",
+              predict: "Space heating and water heating.",
+              observe: "Together they account for roughly 80% of total household energy use.",
+              explain: "Turning down the \[\[thermostat\]\] slightly and insulating the home directly reduces the largest demand: \[\[space heating\]\]."
+            },
+            {
+              q: "How does the same blower fan help in both January and July?",
+              predict: "It circulates air through the ducts regardless of whether the air is heated or cooled.",
+              observe: "Warm air comes out in winter; cool air comes out in summer.",
+              explain: "A modern system shares the \[\[thermostat\]\] and \[\[air ducts\]\], switching between the furnace (adding thermal energy) and the AC/heat pump (removing it)."
+            }
+          ],
+          categorizeTask: {
+            title: "Trace the Thermostat Feedback Loop",
+            cats: ["Room Too Cold (< Set Temp)", "Room Warm Enough (= Set Temp)"],
+            items: [
+              { text: "Bimetallic strip bends to CLOSE the circuit", cat: "Room Too Cold (< Set Temp)" },
+              { text: "Furnace burner ignites and blower fan turns ON", cat: "Room Too Cold (< Set Temp)" },
+              { text: "Bimetallic strip bends to OPEN the circuit", cat: "Room Warm Enough (= Set Temp)" },
+              { text: "Furnace turns OFF to save fuel", cat: "Room Warm Enough (= Set Temp)" }
+            ]
+          },
+          independentPrompts: [
+            { q: "Explain how a bimetallic strip allows a classic thermostat to turn a furnace ON when a room gets cold and OFF when it warms up.", rubric: "Mention two different metals bonded together, different expansion/contraction rates causing bending, closing the circuit when cold (ON), and opening it when warm (OFF)." },
+            { q: "Why do space heating and water heating use so much more energy than TVs and light bulbs in Canada?", rubric: "Raising the temperature of large masses of air and water requires far more thermal energy (Joules), especially during long, cold winters." }
+          ],
+          quiz: [
+            { type: "mcq", q: "Which TWO uses make up about 80% of total energy use in a typical Canadian home?", opts: ["Lighting and gaming consoles", "Space heating and water heating", "Refrigerators and toasters", "Outdoor sprinklers and fans"], ans: 1, exp: "Space heating (~60%) and water heating (~20%) dominate Canadian home energy use." },
+            { type: "mcq", q: "Why does a bimetallic strip bend when the room temperature changes?", opts: ["Gravity pulls one side down", "Air blows it sideways", "The two bonded metals expand and contract at different rates", "Magnets push it away"], ans: 2, exp: "Different expansion/contraction rates force the bonded strip to curve." },
+            { type: "mcq", q: "What happens in a thermostat's feedback loop when a room drops below the set temperature?", opts: ["The circuit opens and the furnace turns off", "The circuit closes and the furnace turns on", "The air conditioner turns on", "The ducts seal shut"], ans: 1, exp: "Closing the electrical circuit signals the furnace to turn ON and warm the room." },
+            { type: "tf", q: "A thermostat is an example of a feedback loop that regulates thermal energy.", ans: true, exp: "True! It constantly measures temperature and adjusts the system to maintain a target." },
+            { type: "tf", q: "Heating and cooling systems must use two completely separate sets of air ducts in a modern home.", ans: false, exp: "False! They share the same thermostat, blower fan, and air duct network." },
+            { type: "fib", q: "A classic wall thermostat uses a coiled __________ strip to sense temperature changes.", ans: ["bimetallic"], exp: "A bimetallic strip bends with temperature to act as a switch." },
+            { type: "fib", q: "The metal passages that carry warmed or cooled air to each room are called __________.", ans: ["ducts"], exp: "Air ducts distribute conditioned air throughout the house." },
+            { type: "mcq", q: "What electronic component replaces the bimetallic strip in most modern digital thermostats?", opts: ["A candle", "A thermistor (electronic sensor)", "A wooden lever", "A water balloon"], ans: 1, exp: "Digital and smart thermostats use electronic sensors to measure temperature precisely." },
+            { type: "sa", q: "Describe what a smart thermostat can do to save energy compared to a manual dial thermostat.", sample: "It can automatically follow a schedule, lower the temperature when everyone leaves or sleeps, and prevent wasted heating." }
+          ]
+        },
+        // ==================== SECTION 3 ====================
+        {
+          id: "sec3",
+          number: 3,
+          title: "Energy conservation methods",
+          icon: "🧥",
+          hook: "If you wear a puffy winter jacket outside in January, does the jacket CREATE heat, or does it just slow down how fast your body loses it?",
+          outcomes: [
+            "Explain how insulation, weatherstripping, and triple-pane windows reduce unwanted heat transfer.",
+            "Distinguish between energy efficiency (using better technology) and energy conservation (changing habits).",
+            "Identify practical personal actions to reduce thermal energy waste at home and school."
+          ],
+          bigIdeas: [
+            "Insulation slows down conduction, convection, and radiation to keep thermal energy inside.",
+            "Sealing air leaks around doors and windows prevents warm air from escaping.",
+            "Conservation = habits (lowering the thermostat, shorter showers); Efficiency = tech (LEDs, better windows)."
+          ],
+          vocab: [
+            { term: "Energy Conservation", def: "Reducing energy use by changing everyday \[\[habits\]\] and behaviours to avoid waste.", example: "Putting on a sweater and turning the thermostat down 2°C." },
+            { term: "Thermal Insulation", def: "A material that is a poor conductor of heat, used to \[\[slow down\]\] thermal energy transfer.", example: "Fibreglass or spray foam inside a home's walls and attic." },
+            { term: "R-Value", def: "A number that measures how well an insulating material \[\[resists\]\] heat flow. Higher R-value = better insulation.", example: "Attics in Alberta use high R-value insulation (R-50 or higher)." },
+            { term: "Weatherstripping", def: "Flexible foam or rubber strips placed around doors and windows to block \[\[air leaks\]\] (drafts).", example: "Sealing the gap under a front door in winter." },
+            { term: "Triple-Pane Window", def: "A window with three layers of glass and trapped insulating \[\[gas\]\] (like argon) between them.", example: "Modern cold-climate windows used in Canadian homes." },
+            { term: "Draft", def: "An unwanted flow of cold outdoor air entering (or warm indoor air escaping) through small \[\[cracks\]\].", example: "Feeling cold air blowing around an unsealed window frame." }
+          ],
+          explanations: [
+            {
+              heading: "3.1 Keeping Heat Inside with Insulation",
+              body: "Because heat always flows from \[\[warmer\]\] to \[\[cooler\]\] places, a heated home constantly loses thermal energy in winter. \[\[Thermal insulation\]\] (like fibreglass, cellulose, or foam) traps tiny pockets of still air, making it a poor conductor that slows heat loss dramatically."
+            },
+            {
+              heading: "3.2 Understanding R-Value",
+              body: "Builders measure insulation strength using \[\[R-value\]\]. The higher the R-value, the better the material resists \[\[conduction\]\] and convection. Because warm air rises, attics need the highest R-value in the house."
+            },
+            {
+              heading: "3.3 Stopping Drafts & Upgrading Windows",
+              body: "Even great insulation won't stop air rushing through gaps. Adding \[\[weatherstripping\]\] and caulking seals \[\[drafts\]\] around doors and windows. Upgrading to \[\[triple-pane windows\]\] reduces both conduction and radiant heat loss."
+            },
+            {
+              heading: "3.4 Conservation vs. Efficiency",
+              body: "\[\[Energy conservation\]\] means using less energy through smarter habits—like wearing a sweater, taking shorter warm showers, and closing blinds at night. \[\[Energy efficiency\]\] means using better technology that does the same job with less energy—like a 96% efficient furnace or LED bulbs."
+            },
+            {
+              heading: "3.5 Personal Ways to Reduce Energy Use",
+              body: "Simple daily choices add up fast: lower your \[\[thermostat\]\] by 1–2°C (and dress warmly), wash clothes in cold water, keep furnace vents unblocked by furniture, and turn off lights and electronics when leaving a room."
+            }
+          ],
+          diagramLabels: ["Attic Insulation (High R-value blocks rising heat)", "Triple-Pane Windows (trapped gas slows conduction)", "Weatherstripping (blocks drafts around doors)", "Lower Thermostat & Smart Habits (Energy Conservation)"],
+          everydayExamples: [
+            { title: "Puffy Winter Parka", text: "Just like attic insulation, a down jacket doesn't make heat—it traps pockets of still air around your body to slow heat loss." },
+            { title: "Closing Blinds at Night", text: "Drawing curtains after sunset adds an extra insulating layer of air over windows, keeping warmth inside." },
+            { title: "Cold-Water Laundry", text: "About 80–90% of the energy a washing machine uses goes toward heating the water, so washing in cold saves huge energy." },
+            { title: "Opening South-Facing Blinds", text: "On sunny winter afternoons in Alberta, letting sunlight hit tile floors provides free passive solar heating." }
+          ],
+          workedExamples: [
+            {
+              q: "Classify each action as Energy Conservation (habit) or Energy Efficiency (technology): (a) Turning the thermostat down 2°C, (b) Installing triple-pane windows.",
+              predict: "(a) Conservation, (b) Efficiency.",
+              observe: "One costs $0 and changes behaviour; the other upgrades building hardware.",
+              explain: "Changing daily habits is \[\[energy conservation\]\], while upgrading technology to waste less energy is \[\[energy efficiency\]\]."
+            },
+            {
+              q: "Why does attic insulation need a much higher R-value than basement wall insulation in Canada?",
+              predict: "Because warm air rises inside a house and pushes heat up toward the roof.",
+              observe: "Snow melts quickly off poorly insulated roofs.",
+              explain: "By \[\[convection\]\], the warmest air gathers at the ceiling, creating the biggest temperature difference and fastest heat loss unless blocked by high \[\[R-value\]\] insulation."
+            },
+            {
+              q: "Why is trapped still air such an effective insulator inside jackets and triple-pane windows?",
+              predict: "Gases are very poor conductors of heat when they can't circulate.",
+              observe: "Air particles are spaced far apart compared to solids.",
+              explain: "Still air slows \[\[conduction\]\] (particles are far apart) and preventing circulation stops \[\[convection\]\]."
+            },
+            {
+              q: "Your bedroom feels cold even though the furnace is running. You notice a cold breeze around the window frame. What is the cheapest fix?",
+              predict: "Apply weatherstripping or caulking to seal the draft.",
+              observe: "The cold breeze stops immediately once the gap is sealed.",
+              explain: "Blocking \[\[drafts\]\] with \[\[weatherstripping\]\] stops warm indoor air from escaping and cold outdoor air from leaking in."
+            }
+          ],
+          categorizeTask: {
+            title: "Sort: Conservation (Habit) vs. Efficiency (Technology)",
+            cats: ["Energy Conservation", "Energy Efficiency"],
+            items: [
+              { text: "Wearing a sweater instead of turning up the thermostat", cat: "Energy Conservation" },
+              { text: "Installing triple-pane argon-filled windows", cat: "Energy Efficiency" },
+              { text: "Taking 5-minute showers instead of 15-minute showers", cat: "Energy Conservation" },
+              { text: "Replacing an old furnace with a 96% efficient model", cat: "Energy Efficiency" },
+              { text: "Washing laundry in cold water", cat: "Energy Conservation" }
+            ]
+          },
+          independentPrompts: [
+            { q: "List three practical, no-cost things you can personally do this week to reduce thermal energy use at home.", rubric: "Valid examples: lower thermostat 1–2°C, wear warm layers, shorten showers, close blinds at night, open south blinds in daytime sun, wash clothes in cold water, keep vents unblocked." },
+            { q: "Explain why a house with great insulation still loses lots of heat if it has unsealed gaps around the front door.", rubric: "Insulation slows conduction through walls, but unsealed gaps let warm air escape directly via drafts/convection." }
+          ],
+          quiz: [
+            { type: "mcq", q: "What does a high R-value tell you about an insulating material?", opts: ["It conducts heat very quickly", "It resists heat flow very well", "It is made of solid metal", "It produces its own electricity"], ans: 1, exp: "Higher R-value means greater resistance to thermal energy transfer." },
+            { type: "mcq", q: "Which of the following is an example of energy CONSERVATION (a habit)?", opts: ["Installing a new heat pump", "Adding triple-pane windows", "Taking shorter showers", "Upgrading attic foam"], ans: 2, exp: "Changing daily habits to use less energy is energy conservation." },
+            { type: "mcq", q: "What is the main purpose of weatherstripping around a door?", opts: ["To make the door heavier", "To block unwanted air leaks (drafts)", "To paint the door frame", "To reflect sunlight"], ans: 1, exp: "Weatherstripping seals gaps so warm air cannot escape and cold air cannot leak in." },
+            { type: "tf", q: "A puffy winter jacket creates its own thermal energy to warm your body.", ans: false, exp: "False! It traps still air to slow down the loss of your body's thermal energy." },
+            { type: "tf", q: "Washing clothes in cold water saves energy because most washer energy goes to heating water.", ans: true, exp: "True! Heating water accounts for 80–90% of a washing machine's energy use." },
+            { type: "fib", q: "The number that measures how well insulation resists heat flow is called its __________-value.", ans: ["r"], exp: "R-value stands for thermal resistance." },
+            { type: "fib", q: "A window with three layers of glass and trapped insulating gas is called a __________-pane window.", ans: ["triple"], exp: "Triple-pane windows reduce heat loss far better than single-pane windows." },
+            { type: "mcq", q: "Why should you keep furniture from blocking floor heating vents?", opts: ["So warm air can circulate freely by convection", "To make vacuuming easier", "To stop radiation from burning the carpet", "So the basement gets colder"], ans: 0, exp: "Blocked vents trap heat and stop warm air from circulating through the room." },
+            { type: "sa", q: "Explain the difference between energy conservation and energy efficiency.", sample: "Conservation means changing habits to use less energy (like lowering the thermostat), while efficiency means using better technology that wastes less energy (like triple-pane windows)." }
+          ]
+        },
+        // ==================== SECTION 4 ====================
+        {
+          id: "sec4",
+          number: 4,
+          title: "Environmental impacts of energy use",
+          icon: "🌍",
+          hook: "Every time a furnace burns natural gas or a power plant burns coal to make electricity, where do the invisible exhaust gases go?",
+          outcomes: [
+            "Describe the environmental impacts of burning fossil fuels for thermal energy.",
+            "Explain how greenhouse gases like carbon dioxide contribute to climate change.",
+            "Evaluate the trade-offs (pros and cons) between cost, reliability, and environmental impact."
+          ],
+          bigIdeas: [
+            "Burning fossil fuels releases carbon dioxide (CO₂) and air pollutants.",
+            "Greenhouse gases trap extra thermal energy in Earth's atmosphere, warming the planet.",
+            "Every energy choice has trade-offs — there is no zero-impact energy source."
+          ],
+          vocab: [
+            { term: "Greenhouse Gas", def: "A gas (like \[\[carbon dioxide\]\] or methane) that traps outgoing thermal energy in Earth's atmosphere.", example: "CO₂ released when natural gas is burned in a furnace." },
+            { term: "Enhanced Greenhouse Effect", def: "Extra warming of Earth's climate caused by human activities adding too many \[\[greenhouse gases\]\] to the air.", example: "Warmer average winters and more frequent extreme weather." },
+            { term: "Air Pollution", def: "Harmful smoke, soot, and gases released into the \[\[atmosphere\]\] that can harm lungs and ecosystems.", example: "Particulate smoke from burning wood or coal." },
+            { term: "Thermal Pollution", def: "Releasing excess \[\[waste heat\]\] (like hot cooling water) into a natural lake or river, harming aquatic life.", example: "Warm water discharged from an industrial plant or power station." },
+            { term: "Carbon Footprint", def: "The total amount of \[\[greenhouse gases\]\] produced by a person, home, or activity.", example: "A home heated with solar + heat pump has a smaller carbon footprint than one burning coal." },
+            { term: "Climate Change", def: "Long-term shifts in Earth's average \[\[temperatures\]\] and weather patterns.", example: "Melting glaciers in the Rocky Mountains and drier summers." }
+          ],
+          explanations: [
+            {
+              heading: "4.1 Burning Fossil Fuels Releases CO₂",
+              body: "When we burn \[\[fossil fuels\]\] (natural gas, coal, oil) for heating or electricity, chemical energy turns into thermal energy—but the reaction also releases \[\[carbon dioxide\]\] (CO₂) into the atmosphere."
+            },
+            {
+              heading: "4.2 The Enhanced Greenhouse Effect",
+              body: "Earth naturally needs some \[\[greenhouse gases\]\] to stay warm enough for life. However, burning massive amounts of fossil fuels traps \[\[extra\]\] thermal energy in the atmosphere. This \[\[enhanced greenhouse effect\]\] drives global \[\[climate change\]\]."
+            },
+            {
+              heading: "4.3 Local Air Quality & Health",
+              body: "Besides CO₂, burning wood, coal, or oil can release soot, smoke, and harmful gases causing \[\[air pollution\]\]. Breathing polluted air can trigger asthma and harm wildlife and forests."
+            },
+            {
+              heading: "4.4 Thermal Pollution in Rivers & Lakes",
+              body: "Some large power plants and factories use river water to cool hot machinery, then pump the warmer water back into the river. This \[\[thermal pollution\]\] lowers oxygen levels in the water and stresses fish and aquatic insects."
+            },
+            {
+              heading: "4.5 Measuring Your Carbon Footprint",
+              body: "Your \[\[carbon footprint\]\] includes the emissions from heating your home, riding in vehicles, and using electricity. Lowering energy use directly shrinks your carbon footprint."
+            }
+          ],
+          diagramLabels: ["Fossil Fuel Combustion (Furnaces / Power Plants)", "Greenhouse Gases (CO₂) rise into atmosphere", "Extra thermal energy trapped (Enhanced Greenhouse Effect)", "Environmental Effects: Warming, Air & Thermal Pollution"],
+          everydayExamples: [
+            { title: "Alberta's Transition Off Coal", text: "Alberta phased out coal-fired power plants to dramatically cut air pollution and CO₂ emissions from electricity generation." },
+            { title: "Athabasca Glacier Melting", text: "Long-term warming has caused glaciers in the Canadian Rockies to shrink steadily over the past century." },
+            { title: "Wood Smoke Advisories", text: "In cold valleys, heavy smoke from wood stoves can get trapped near the ground, lowering air quality." },
+            { title: "River Cooling Water", text: "Industrial plants must cool down discharge water before releasing it into rivers so fish aren't harmed by sudden temperature jumps." }
+          ],
+          workedExamples: [
+            {
+              q: "Why does reducing how much hot water you use in the shower help reduce your carbon footprint?",
+              predict: "Less hot water means the water heater burns less natural gas or uses less electricity.",
+              observe: "Your home's monthly gas bill and CO₂ emissions both drop.",
+              explain: "Heating less water requires fewer Joules of energy, which means burning less \[\[fossil fuel\]\] and releasing less \[\[carbon dioxide\]\]."
+            },
+            {
+              q: "How can warm water alone—even with NO chemicals in it—be considered pollution?",
+              predict: "Warm water holds less dissolved oxygen, which harms fish.",
+              observe: "Fish species that need cold water leave or die when river temperatures rise.",
+              explain: "Adding excess waste heat to a river is called \[\[thermal pollution\]\] because it disrupts natural aquatic ecosystems."
+            },
+            {
+              q: "Explain the difference between the natural greenhouse effect and the enhanced greenhouse effect.",
+              predict: "Natural keeps Earth habitable; enhanced adds extra gases and overheats the planet.",
+              observe: "Average global temperatures have risen as atmospheric CO₂ increased.",
+              explain: "Human burning of fossil fuels adds extra \[\[greenhouse gases\]\], trapping more thermal energy and causing the \[\[enhanced greenhouse effect\]\]."
+            },
+            {
+              q: "If natural gas burns cleaner than coal, why does it still contribute to climate change?",
+              predict: "It still releases carbon dioxide (CO₂) when burned.",
+              observe: "Natural gas produces less CO₂ than coal, but still far more than solar or geothermal.",
+              explain: "As a \[\[fossil fuel\]\], burning natural gas still produces \[\[carbon dioxide\]\], adding to a home's \[\[carbon footprint\]\]."
+            }
+          ],
+          categorizeTask: {
+            title: "Sort the Environmental Impact",
+            cats: ["Greenhouse Effect / Climate", "Air / Thermal Pollution"],
+            items: [
+              { text: "CO₂ trapping outgoing thermal energy in the atmosphere", cat: "Greenhouse Effect / Climate" },
+              { text: "Soot and smoke from wood stoves triggering asthma", cat: "Air / Thermal Pollution" },
+              { text: "Hot cooling water pumped into a river harming fish", cat: "Air / Thermal Pollution" },
+              { text: "Shrinking glaciers from long-term rising temperatures", cat: "Greenhouse Effect / Climate" }
+            ]
+          },
+          independentPrompts: [
+            { q: "Explain in your own words how burning natural gas in a home furnace connects to the enhanced greenhouse effect.", rubric: "Mention that burning natural gas releases CO₂ (a greenhouse gas), which rises into the atmosphere and traps extra thermal energy, warming Earth." },
+            { q: "Define thermal pollution and explain one way it can affect a river ecosystem.", rubric: "Releasing excess waste heat (warm water) into rivers/lakes; reduces oxygen levels and harms cold-water fish." }
+          ],
+          quiz: [
+            { type: "mcq", q: "Which gas is the main greenhouse gas released when burning fossil fuels for heat?", opts: ["Oxygen (O₂)", "Carbon dioxide (CO₂)", "Helium (He)", "Neon (Ne)"], ans: 1, exp: "Burning coal, oil, and natural gas releases carbon dioxide (CO₂)." },
+            { type: "mcq", q: "What is thermal pollution?", opts: ["Litter left beside a furnace", "Releasing excess waste heat into water or air, harming ecosystems", "Burning plastic in a campfire", "Loud noise from an AC unit"], ans: 1, exp: "Thermal pollution happens when waste heat raises natural water/air temperatures." },
+            { type: "mcq", q: "How do greenhouse gases warm Earth's atmosphere?", opts: ["They block all sunlight from arriving", "They trap outgoing thermal energy", "They freeze the oceans", "They turn into solid ice"], ans: 1, exp: "Greenhouse gases act like a blanket, trapping outgoing thermal energy." },
+            { type: "tf", q: "The natural greenhouse effect is harmful and Earth would be better with zero greenhouse gases.", ans: false, exp: "False! Without the natural greenhouse effect, Earth would be far too cold for most life." },
+            { type: "tf", q: "Using less thermal energy at home directly shrinks your carbon footprint.", ans: true, exp: "True! Less energy demand means fewer fossil fuels burned and fewer emissions." },
+            { type: "fib", q: "The total amount of greenhouse gases produced by a person or home is called its carbon __________.", ans: ["footprint"], exp: "A carbon footprint measures total greenhouse gas emissions." },
+            { type: "fib", q: "Long-term shifts in Earth's average temperatures and weather patterns are called climate __________.", ans: ["change"], exp: "Climate change refers to long-term temperature and weather shifts." },
+            { type: "mcq", q: "Why can warm water discharged from a power plant harm fish?", opts: ["It holds less oxygen and stresses cold-water species", "It turns the fish into steam", "It makes the river freeze faster", "It gives fish too much energy"], ans: 0, exp: "Warmer water holds less dissolved oxygen, stressing aquatic life." },
+            { type: "sa", q: "Name one way burning wood or coal affects local air quality.", sample: "It releases smoke, soot, and pollutants that can irritate lungs and cause breathing problems like asthma." }
+          ]
+        },
+        // ==================== SECTION 5 ====================
+        {
+          id: "sec5",
+          number: 5,
+          title: "Sustainable energy choices",
+          icon: "🌱",
+          hook: "If you were designing a brand-new home in Alberta today, which heating system would you pick: natural gas, electric heat pump, solar, or geothermal?",
+          outcomes: [
+            "Evaluate the pros, cons, and environmental impacts of natural gas, solar, geothermal, and heat pump heating.",
+            "Understand why sustainable design balances environmental, economic, and reliability factors.",
+            "Design a realistic plan to combine conservation and clean energy for a Canadian home."
+          ],
+          bigIdeas: [
+            "Natural gas is reliable and affordable in Alberta today, but non-renewable with CO₂ emissions.",
+            "Solar and geothermal are clean and renewable, though they have higher upfront installation costs.",
+            "The smartest solution combines conservation first, then efficient and renewable heating."
+          ],
+          vocab: [
+            { term: "Sustainability", def: "Meeting our energy needs today without harming the \[\[environment\]\] or running out of resources for future generations.", example: "Switching to renewable energy and cutting waste." },
+            { term: "Geothermal Heating", def: "Using underground pipes to pull steady \[\[thermal energy\]\] from deep beneath the Earth's surface.", example: "A ground-source heat pump that works even when it's −35°C above ground." },
+            { term: "Solar Thermal Heating", def: "Capturing the Sun's radiant energy to directly warm \[\[water\]\] or indoor air.", example: "Rooftop solar water heating panels or south-facing passive solar windows." },
+            { term: "Passive Solar Design", def: "Designing a building's windows, orientation, and floors to capture \[\[sunlight\]\] naturally with no motors.", example: "Large south-facing windows with thick tile floors that absorb daytime heat." },
+            { term: "Payback Period", def: "The time it takes for energy savings on a bill to equal the \[\[upfront cost\]\] of buying an upgrade.", example: "Solar panels might pay for themselves in 8–12 years through lower power bills." },
+            { term: "Hybrid System", def: "Combining two heating technologies—such as a \[\[heat pump\]\] plus a natural gas backup—for efficiency and extreme-cold reliability.", example: "Common in cold Alberta winters." }
+          ],
+          explanations: [
+            {
+              heading: "5.1 Natural Gas: Pros & Cons",
+              body: "\[\[Natural gas\]\] is the most common home heating fuel in Alberta. <strong>Pros:</strong> very reliable at −35°C, heats quickly, relatively low upfront cost. <strong>Cons:</strong> non-renewable fossil fuel, releases \[\[CO₂\]\] when burned, and fuel prices can fluctuate."
+            },
+            {
+              heading: "5.2 Solar Heating: Pros & Cons",
+              body: "\[\[Solar\]\] energy uses the Sun's radiation. <strong>Pros:</strong> renewable, zero emissions while operating, free sunlight (Alberta is very sunny!). <strong>Cons:</strong> less sunlight on short winter days and at night, higher \[\[upfront cost\]\], usually needs a backup system."
+            },
+            {
+              heading: "5.3 Geothermal Heating: Pros & Cons",
+              body: "\[\[Geothermal\]\] ground-source heat pumps tap into the Earth's steady underground temperature. <strong>Pros:</strong> renewable, extremely efficient even in deep winter, very low emissions. <strong>Cons:</strong> very high \[\[upfront cost\]\] to drill or dig underground loops."
+            },
+            {
+              heading: "5.4 Electric Heat Pumps & Hybrid Systems",
+              body: "Modern cold-climate \[\[heat pumps\]\] work efficiently down to −20°C or colder. Many Alberta homeowners choose a \[\[hybrid system\]\]—using a heat pump most of the year and automatically switching to a gas furnace during extreme cold snaps."
+            },
+            {
+              heading: "5.5 Choosing Sustainably",
+              body: "True \[\[sustainability\]\] balances three things: <strong>Environmental impact</strong> (low emissions), <strong>Economics</strong> (affordable cost and payback period), and <strong>Reliability</strong> (keeps us safe in winter). The best first step is always \[\[conservation\]\]—because the cleanest energy is the energy you never waste!"
+            }
+          ],
+          diagramLabels: ["Natural Gas: Reliable, low cost | Non-renewable, CO₂", "Solar: Renewable, zero CO₂ | Intermittent, upfront cost", "Geothermal: Steady year-round, efficient | High install cost", "Hybrid + Conservation: Best balance for cold climates"],
+          everydayExamples: [
+            { title: "Sunny Southern Alberta", text: "Cities like Edmonton, Calgary, and Lethbridge get over 2,000 hours of sunshine a year, making solar panels and passive solar design very effective." },
+            { title: "Edmonton District Energy", text: "Some new urban neighbourhoods share centralized geothermal and high-efficiency heating loops across multiple buildings." },
+            { title: "Hybrid Heat Pump Homes", text: "Switching from a heat pump in autumn/spring to natural gas only during −30°C weeks cuts emissions while guaranteeing warmth." },
+            { title: "Energy-Star Appliances", text: "Choosing Energy-Star rated furnaces, windows, and water heaters helps homeowners shorten the payback period with lower bills." }
+          ],
+          workedExamples: [
+            {
+              q: "Compare a natural gas furnace and a geothermal heat pump for a brand-new home in Alberta.",
+              predict: "Natural gas is cheaper to install; geothermal costs more upfront but is cleaner and cheaper to run long-term.",
+              observe: "Geothermal pays back its higher upfront cost over time through lower monthly energy bills.",
+              explain: "\[\[Natural gas\]\] is reliable and affordable upfront but emits \[\[CO₂\]\]. \[\[Geothermal\]\] is renewable and very efficient in winter, with a higher \[\[upfront cost\]\]."
+            },
+            {
+              q: "Why shouldn't a homeowner rely ONLY on solar panels with no backup for winter heating in Fort McMurray?",
+              predict: "Winter days are very short and nights are long and freezing.",
+              observe: "In December, Fort McMurray gets less than 7 hours of daylight.",
+              explain: "\[\[Solar\]\] energy is intermittent at night and during cloudy winter storms, so homes need a battery, \[\[geothermal\]\], or \[\[hybrid system\]\] backup."
+            },
+            {
+              q: "What is the payback period if a $4,000 insulation upgrade saves a family $500 every year on heating?",
+              predict: "8 years ($4,000 ÷ $500 = 8).",
+              observe: "After year 8, every year of savings is pure profit!",
+              explain: "The \[\[payback period\]\] is the time needed for energy savings to cover the \[\[upfront cost\]\] ($4,000 ÷ $500/yr = 8 years)."
+            },
+            {
+              q: "Why do energy experts say 'insulate and seal FIRST, before buying solar panels'?",
+              predict: "If a house leaks heat, you have to buy way more solar panels to replace wasted energy.",
+              observe: "Stopping drafts and adding insulation shrinks the heating load immediately.",
+              explain: "True \[\[sustainability\]\] starts with \[\[conservation\]\]—cutting waste reduces the size and cost of any renewable system you install."
+            }
+          ],
+          categorizeTask: {
+            title: "Match the Heating Option to Its Key Trade-Off",
+            cats: ["Natural Gas", "Solar", "Geothermal"],
+            items: [
+              { text: "Lowest upfront cost and heats fast at −35°C, but releases CO₂", cat: "Natural Gas" },
+              { text: "Uses free sunlight with zero emissions, but weaker on winter nights", cat: "Solar" },
+              { text: "Taps steady underground heat all year, but expensive to drill loops", cat: "Geothermal" }
+            ]
+          },
+          independentPrompts: [
+            { q: "You are advising a family in Edmonton who wants to lower their heating emissions without risking freezing in January. What heating setup and conservation steps would you recommend?", rubric: "Recommend sealing drafts/insulation first + smart thermostat, paired with a reliable clean system like a hybrid heat pump + gas backup, geothermal, or solar." },
+            { q: "Give one pro and one con of geothermal heating compared to natural gas.", rubric: "Pro: renewable, low emissions, very efficient year-round. Con: very high upfront installation/drilling cost." }
+          ],
+          quiz: [
+            { type: "mcq", q: "Which heating choice uses underground pipes to draw steady heat from beneath Earth's surface?", opts: ["Open fire", "Natural gas furnace", "Geothermal heating", "Toaster coil"], ans: 2, exp: "Geothermal (ground-source) heat pumps tap steady underground thermal energy." },
+            { type: "mcq", q: "What is a major CON of relying solely on solar heating during an Alberta winter?", opts: ["It releases too much CO₂", "Short winter days and nighttime mean sunlight isn't always available", "It requires drilling deep underground", "It uses non-renewable coal"], ans: 1, exp: "Solar energy is intermittent at night and during short, cloudy winter days." },
+            { type: "mcq", q: "What does 'payback period' mean for an energy upgrade?", opts: ["How long a furnace warranty lasts", "How long it takes for energy savings to equal the upfront cost", "The time it takes to boil water", "How many days winter lasts"], ans: 1, exp: "Payback period measures how quickly bill savings pay back the initial investment." },
+            { type: "tf", q: "A hybrid system combines a heat pump with a backup furnace for extreme cold snaps.", ans: true, exp: "True! Hybrid systems offer efficiency most of the year and full reliability at −35°C." },
+            { type: "tf", q: "Passive solar design requires large electric motors to capture sunlight.", ans: false, exp: "False! Passive solar uses smart window placement and materials to capture sunlight naturally." },
+            { type: "fib", q: "Meeting our energy needs today without harming the environment for future generations is called __________.", ans: ["sustainability"], exp: "Sustainability balances today's needs with protecting future generations." },
+            { type: "fib", q: "Designing south-facing windows to let winter sun warm tile floors is called __________ solar design.", ans: ["passive"], exp: "Passive solar design captures radiant energy without mechanical motors." },
+            { type: "mcq", q: "What is the BEST first step before buying renewable energy equipment for an old, drafty house?", opts: ["Leave the windows open", "Seal drafts and improve insulation (conservation)", "Buy a bigger furnace", "Paint the roof black"], ans: 1, exp: "Reducing energy waste first shrinks the cost and size of the heating system needed." },
+            { type: "sa", q: "Explain one pro and one con of burning natural gas to heat a home in Alberta.", sample: "Pro: reliable and heats quickly even at −35°C, lower upfront cost. Con: non-renewable fossil fuel that emits CO₂." }
+          ]
+        }
+      ],
+      unitReview: [
+        { q: "Put these heating technologies in historical order from OLDEST to NEWEST:", opts: ["Wood stove → Open fire → Heat pump → Central furnace", "Open fire → Wood stove → Central furnace → Heat pump", "Central furnace → Open fire → Wood stove → Heat pump", "Heat pump → Central furnace → Wood stove → Open fire"], ans: 1, exp: "Heating evolved from open fire → wood stove → central furnace → heat pump + smart thermostats." },
+        { q: "What happens inside a classic wall thermostat when a room cools below the set temperature?", opts: ["The bimetallic strip bends to close the circuit and turn the furnace ON", "The bimetallic strip melts", "The air ducts close shut", "The AC turns ON"], ans: 0, exp: "Two bonded metals contract at different rates, bending the strip to close the switch." },
+        { q: "Which TWO uses make up roughly 80% of energy use in a typical Canadian home?", opts: ["Lighting and electronics", "Space heating and water heating", "Dishwashers and fridges", "Garage doors and clocks"], ans: 1, exp: "Space heating (~60%) and water heating (~20%) are the biggest household energy users." },
+        { q: "Which action is an example of energy CONSERVATION (a habit) rather than energy efficiency (technology)?", opts: ["Installing triple-pane windows", "Adding high R-value attic foam", "Lowering the thermostat 2°C and wearing a sweater", "Buying a 96% efficient furnace"], ans: 2, exp: "Conservation means changing habits to avoid wasting energy." },
+        { q: "What is thermal pollution?", opts: ["CO₂ trapping heat in the air", "Releasing excess waste heat (warm water) into rivers or lakes", "Smoke from a wood stove", "Forgetting to turn off a light"], ans: 1, exp: "Thermal pollution raises natural water temperatures, reducing oxygen and harming fish." },
+        { q: "Why do many Alberta homeowners consider a hybrid system (heat pump + natural gas backup)?", opts: ["To use more fossil fuels", "To combine high efficiency most of the year with reliability in −35°C snaps", "Because solar panels work best at night", "To avoid using a thermostat"], ans: 1, exp: "Hybrid systems give clean efficiency in mild cold and dependable heat in extreme cold." }
+      ]
+    };
+    // ---------- STATE & HELPERS ----------
+    const STATE = {
+      view: 'home',
+      sectionId: 'sec1',
+      stageIdx: 0,
+      sim1Temp: 25,
+      sim1Raf: null,
+      selectedVoice: null,
+      progress: JSON.parse(localStorage.getItem('g7_ht_l8_progress') || '{}')
+    };
+    function getSec(id) {
+      return window.TEXTBOOK_DATA.sections.find(s => s.id === id) || window.TEXTBOOK_DATA.sections[0];
+    }
+    function stripMarkup(text) {
+      return String(text || '').replace(/\[\[(.*?)\]\]/g, '$1');
+    }
+    function renderTextWeb(text) {
+      return String(text || '').replace(/\[\[(.*?)\]\]/g, '$1');
+    }
+    function renderTextStudentPDF(text) {
+      return String(text || '').replace(/\[\[(.*?)\]\]/g, '__________');
+    }
+    function renderTextTeacherPDF(text) {
+      return String(text || '').replace(/\[\[(.*?)\]\]/g, '[$1]');
+    }
+    function markStageDone(secId, stageIdx) {
+      if (!STATE.progress[secId]) STATE.progress[secId] = Array(10).fill(false);
+      STATE.progress[secId][stageIdx] = true;
+      localStorage.setItem('g7_ht_l8_progress', JSON.stringify(STATE.progress));
+      updateGlobalProgress();
+    }
+    function getSecCompletion(secId) {
+      const arr = STATE.progress[secId] || [];
+      const done = arr.filter(Boolean).length;
+      return Math.round((done / 10) * 100);
+    }
+    function updateGlobalProgress() {
+      const total = window.TEXTBOOK_DATA.sections.length * 10;
+      let done = 0;
+      window.TEXTBOOK_DATA.sections.forEach(s => {
+        done += (STATE.progress[s.id] || []).filter(Boolean).length;
+      });
+      const pct = Math.round((done / total) * 100);
+      const bar = document.getElementById('global-progress-bar');
+      const txt = document.getElementById('global-progress-text');
+      if (bar) bar.style.width = pct + '%';
+      if (txt) txt.textContent = pct + '%';
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+    // ---------- TEXT-TO-SPEECH ----------
+    window._ttsQueue = [];
+    window._ttsIndex = 0;
+    window._ttsPaused = false;
+    window._activeUtterance = null;
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const v = window.speechSynthesis.getVoices();
+      STATE.selectedVoice =
+        v.find(x => /google uk english male/i.test(x.name)) ||
+        v.find(x => x.lang === 'en-GB' && /male|daniel|george|oliver|arthur/i.test(x.name)) ||
+        v.find(x => x.lang === 'en-GB') ||
+        v.find(x => x.lang && x.lang.startsWith('en')) ||
+        v[0] || null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+      loadVoices();
+    }
+    function setTTSStatus(msg) {
+      document.querySelectorAll('.tts-status').forEach(el => {
+        if (msg) {
+          el.textContent = msg;
+          el.classList.remove('hidden');
+        } else {
+          el.textContent = '';
+          el.classList.add('hidden');
+        }
+      });
+    }
+    function updateTTSButtons(paused) {
+      document.querySelectorAll('.tts-pause-btn').forEach(btn => {
+        btn.textContent = paused ? 'Resume' : 'Pause';
+      });
+    }
+    function stopAudio() {
+      window._ttsQueue = [];
+      window._ttsIndex = 0;
+      window._ttsPaused = false;
+      window._activeUtterance = null;
+      updateTTSButtons(false);
+      setTTSStatus('');
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+    function splitIntoChunks(text, maxLen = 200) {
+      const clean = text.replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const sentences = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+      const chunks = [];
+      let current = '';
+      sentences.forEach(s => {
+        const trimmed = s.trim();
+        if (!trimmed) return;
+        if ((current + ' ' + trimmed).trim().length <= maxLen) {
+          current = (current + ' ' + trimmed).trim();
+        } else {
+          if (current) chunks.push(current);
+          current = trimmed;
+        }
+      });
+      if (current) chunks.push(current);
+      return chunks;
+    }
+    function getVisibleStageText() {
+      const container = document.getElementById('stage-content');
+      if (!container) return '';
+      const clone = container.cloneNode(true);
+      clone.querySelectorAll('.no-read, button, script, style, svg, input, textarea, select').forEach(el => el.remove());
+      const blocks = clone.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li, div');
+      blocks.forEach(el => {
+        const hasChildBlocks = el.querySelector('h1, h2, h3, h4, h5, h6, p, li, div');
+        if (!hasChildBlocks) {
+          const txt = (el.textContent || '').trim();
+          if (txt) {
+            el.textContent = /[.!?:\u2026]$/.test(txt) ? txt + ' ' : txt + '. ';
+          }
+        }
+      });
+      return (clone.innerText || clone.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+    function speakNextChunk() {
+      if (window._ttsIndex >= window._ttsQueue.length) {
+        window._ttsQueue = [];
+        window._ttsIndex = 0;
+        window._ttsPaused = false;
+        window._activeUtterance = null;
+        updateTTSButtons(false);
+        setTTSStatus('');
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(window._ttsQueue[window._ttsIndex]);
+      window._activeUtterance = u;
+      if (!STATE.selectedVoice) loadVoices();
+      if (STATE.selectedVoice) u.voice = STATE.selectedVoice;
+      u.rate = 0.95;
+      u.pitch = 1.0;
+      u.onend = () => {
+        window._ttsIndex++;
+        if (window._ttsIndex < window._ttsQueue.length) {
+          speakNextChunk();
+        } else {
+          window._ttsQueue = [];
+          window._ttsIndex = 0;
+          window._ttsPaused = false;
+          window._activeUtterance = null;
+          updateTTSButtons(false);
+          setTTSStatus('');
+        }
+      };
+      u.onerror = () => {
+        window._ttsQueue = [];
+        window._ttsIndex = 0;
+        window._ttsPaused = false;
+        window._activeUtterance = null;
+        updateTTSButtons(false);
+        setTTSStatus('');
+      };
+      window.speechSynthesis.speak(u);
+    }
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        setTTSStatus('Speech synthesis is not supported in this browser.');
+        return showToast('Text-to-speech is not supported in this browser.');
+      }
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        window._ttsPaused = false;
+        updateTTSButtons(false);
+        setTTSStatus('Reading...');
+        return;
+      }
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      const plain = stripMarkup(text || getVisibleStageText());
+      if (!plain.trim()) return;
+      window._ttsQueue = splitIntoChunks(plain, 200);
+      window._ttsIndex = 0;
+      window._ttsPaused = false;
+      updateTTSButtons(false);
+      setTTSStatus('Reading...');
+      speakNextChunk();
+    }
+    function pauseResumeAudio() {
+      if (!('speechSynthesis' in window)) {
+        setTTSStatus('Speech synthesis is not supported in this browser.');
+        return showToast('Text-to-speech is not supported in this browser.');
+      }
+      if (window.speechSynthesis.paused || window._ttsPaused) {
+        window.speechSynthesis.resume();
+        window._ttsPaused = false;
+        updateTTSButtons(false);
+        setTTSStatus('Reading...');
+      } else if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        window._ttsPaused = true;
+        updateTTSButtons(true);
+        setTTSStatus('Paused');
+      }
+    }
+    function audioControlsHTML(plainTextEncoded) {
+      const attr = plainTextEncoded ? `data-tts-text="${plainTextEncoded}"` : '';
+      return `
+        <div class="no-read flex flex-col items-end gap-1 shrink-0">
+          <div class="flex items-center gap-1.5 bg-forest-50 border border-forest-200 rounded-2xl p-1">
+            <button type="button" ${attr} class="tts-listen-btn px-3 py-1.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07" />
+              </svg>
+              <span>Listen</span>
+            </button>
+            <button type="button" class="tts-pause-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium">Pause</button>
+            <button type="button" class="tts-stop-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-red-50 border border-slate-200 text-red-600 text-xs font-medium">Stop</button>
+          </div>
+          <span class="tts-status hidden text-[11px] font-medium text-forest-700 px-1"></span>
+        </div>`;
+    }
+    function bindAudioControls() {
+      document.querySelectorAll('.tts-listen-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const enc = btn.getAttribute('data-tts-text');
+          speakText(enc ? decodeURIComponent(enc) : getVisibleStageText());
+        });
+      });
+      document.querySelectorAll('.tts-pause-btn').forEach(btn => {
+        btn.addEventListener('click', () => pauseResumeAudio());
+      });
+      document.querySelectorAll('.tts-stop-btn').forEach(btn => {
+        btn.addEventListener('click', () => stopAudio());
+      });
+      document.querySelectorAll('.tts-vocab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const enc = btn.getAttribute('data-tts-text');
+          if (enc) speakText(decodeURIComponent(enc));
+        });
+      });
+    }
+    // ---------- NAVIGATION ----------
+    function showHome() {
+      stopAudio();
+      if (STATE.sim1Raf) cancelAnimationFrame(STATE.sim1Raf);
+      STATE.view = 'home';
+      renderHome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openSection(secId, stageIdx = 0) {
+      stopAudio();
+      if (STATE.sim1Raf) cancelAnimationFrame(STATE.sim1Raf);
+      STATE.view = 'section';
+      STATE.sectionId = secId;
+      STATE.stageIdx = stageIdx;
+      markStageDone(secId, stageIdx);
+      renderSection();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openUnitReview() {
+      stopAudio();
+      STATE.view = 'unitReview';
+      renderUnitReview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    // ---------- RENDER HOME ----------
+    function renderHome() {
+      const root = document.getElementById('app-root');
+      const secCards = window.TEXTBOOK_DATA.sections.map(s => {
+        const pct = getSecCompletion(s.id);
+        return `
+          <button onclick="openSection('${s.id}', 0)" class="lesson-card-btn w-full rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">${s.icon}</span>
+              <div>
+                <div class="font-bold text-sm sm:text-base">${s.number}. ${s.title}</div>
+                <div class="text-xs text-forest-800/80">${pct}% complete • 10 learning stages</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold bg-white/80 px-2 py-0.5 rounded-full border border-forest-200">${pct}%</span>
+              <span class="text-lg font-bold">→</span>
+            </div>
+          </button>`;
+      }).join('');
+      root.innerHTML = `
+        <div class="fade-in space-y-8">
+          <!-- Hero -->
+          <div class="bg-white rounded-3xl border border-forest-200 shadow-sm p-6 sm:p-10 relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-72 h-72 bg-forest-50 rounded-full pointer-events-none"></div>
+            <div class="relative z-10 max-w-3xl">
+              <span class="inline-block px-3 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-700 text-xs font-bold uppercase tracking-wide mb-3">
+                Alberta Grade 7 Science • Unit C
+              </span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                Energy Use and Sustainability
+                <span class="block text-forest-700 text-2xl sm:text-3xl font-bold mt-1">Lesson 8 — Interactive Digital Textbook</span>
+              </h1>
+              <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+                Trace the history of heating technology, explore how modern thermostat systems regulate thermal energy using the bimetallic strip, and evaluate sustainable energy choices for Alberta homes.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="openSection('sec1', 0)" class="px-6 py-3 rounded-2xl bg-forest-700 hover:bg-forest-800 text-white font-bold shadow-md transition">
+                  Start Lesson 8 →
+                </button>
+                <button onclick="generatePDF('student')" class="px-5 py-3 rounded-2xl bg-forest-50 hover:bg-forest-100 border border-forest-300 text-forest-800 font-semibold transition">
+                  Download Student Booklet (PDF)
+                </button>
+                <button onclick="generatePDF('teacher')" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold transition">
+                  Download Teacher Answer Key (PDF)
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Lesson 8 Card + Guide -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-forest-200 shadow-sm p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-forest-700">Lesson 8: Energy Use and Sustainability</h2>
+                <span class="text-xs font-bold text-forest-700 bg-forest-50 px-2.5 py-1 rounded-full">5 Sections</span>
+              </div>
+              <div class="space-y-3">
+                ${secCards}
+                <button onclick="openUnitReview()" class="w-full rounded-2xl px-4 py-3.5 flex items-center justify-between text-left bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-amber-900 font-bold transition">
+                  <span class="flex items-center gap-3"><span class="text-xl">★</span><span>Final Lesson 8 Comprehensive Review</span></span>
+                  <span class="text-lg">→</span>
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-5">
+              <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-900 mb-3">How to Use This Digital Textbook</h3>
+                <ol class="space-y-2.5 text-sm text-slate-600 list-decimal pl-5">
+                  <li><strong>Download Your Booklet:</strong> Print the <em>Student Booklet (PDF)</em> before starting class.</li>
+                  <li><strong>Work Through All 10 Stages:</strong> Every section progresses from Intro → Vocabulary → Concepts → Diagrams → Examples → Worked → Lab → Guided → Independent → Quiz.</li>
+                  <li><strong>Fill in the Blanks:</strong> Every <span class="key-term">key term</span> matches a blank line in your printed booklet word-for-word!</li>
+                  <li><strong>Listen Along:</strong> Tap <strong>Listen</strong> at the top of explanations to hear them read aloud.</li>
+                </ol>
+              </div>
+              <div class="bg-forest-50 rounded-3xl border border-forest-200 p-6">
+                <h3 class="text-base font-bold text-forest-800 mb-2">Single Source of Truth</h3>
+                <p class="text-xs text-forest-900/80 leading-relaxed">
+                  Teachers can edit <code>window.TEXTBOOK_DATA</code> once in this HTML file, and the website, the Student Fill-in-the-Blank Booklet PDF, and the complete Teacher Answer Key PDF will all update automatically.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+    // ---------- RENDER 10-STAGE SECTION ----------
+    function renderSection() {
+      const sec = getSec(STATE.sectionId);
+      const st = STATE.stageIdx;
+      const doneArr = STATE.progress[sec.id] || Array(10).fill(false);
+      const stepperHTML = window.TEXTBOOK_DATA.stages.map(item => {
+        const active = item.id === st;
+        const done = doneArr[item.id];
+        return `
+          <button onclick="openSection('${sec.id}', ${item.id})"
+            class="px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border transition flex items-center gap-1.5
+            ${active ? 'bg-forest-700 text-white border-forest-700 shadow-sm' : done ? 'bg-forest-50 text-forest-800 border-forest-200 hover:bg-forest-100' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+            <span>${done && !active ? '✓' : ''}</span>
+            <span>${item.short}</span>
+          </button>`;
+      }).join('');
+      let stageBody = '';
+      if (st === 0) stageBody = renderStageIntro(sec);
+      else if (st === 1) stageBody = renderStageVocab(sec);
+      else if (st === 2) stageBody = renderStageConcepts(sec);
+      else if (st === 3) stageBody = renderStageDiagrams(sec);
+      else if (st === 4) stageBody = renderStageExamples(sec);
+      else if (st === 5) stageBody = renderStageWorked(sec);
+      else if (st === 6) stageBody = renderStageLab(sec);
+      else if (st === 7) stageBody = renderStageGuided(sec);
+      else if (st === 8) stageBody = renderStageIndependent(sec);
+      else if (st === 9) stageBody = renderStageQuiz(sec);
+      const secIndex = window.TEXTBOOK_DATA.sections.findIndex(s => s.id === sec.id);
+      const prevBtn = st > 0
+        ? `<button onclick="openSection('${sec.id}', ${st - 1})" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm">← Previous Stage</button>`
+        : `<button onclick="showHome()" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm">← Home</button>`;
+      const nextBtn = st < 9
+        ? `<button onclick="openSection('${sec.id}', ${st + 1})" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm shadow-sm">Next Stage →</button>`
+        : secIndex < window.TEXTBOOK_DATA.sections.length - 1
+          ? `<button onclick="openSection('${window.TEXTBOOK_DATA.sections[secIndex + 1].id}', 0)" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm shadow-sm">Next Section →</button>`
+          : `<button onclick="openUnitReview()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-sm">Final Review ★</button>`;
+      document.getElementById('app-root').innerHTML = `
+        <div class="fade-in space-y-5">
+          <!-- Section Header -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-forest-700">Lesson 8 • Section ${sec.number} of 5 • Stage ${st + 1} of 10</div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${sec.icon} ${sec.title}</h1>
+              </div>
+              <button onclick="showHome()" class="self-start px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Home</button>
+            </div>
+            <!-- Horizontal Stage Stepper -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">${stepperHTML}</div>
+          </div>
+          <!-- Stage Content Card -->
+          <div id="stage-content" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            ${stageBody}
+          </div>
+          <!-- Stage Navigation Footer -->
+          <div class="flex items-center justify-between gap-3">
+            ${prevBtn}
+            <span class="text-xs font-semibold text-slate-500 hidden sm:inline">${window.TEXTBOOK_DATA.stages[st].label}</span>
+            ${nextBtn}
+          </div>
+        </div>`;
+      bindAudioControls();
+      if (st === 6) initSectionLab(sec.id);
+      if (st === 7) initGuidedPractice(sec);
+    }
+    // ---------- INDIVIDUAL STAGE RENDERERS ----------
+    function renderStageIntro(sec) {
+      const audioText = encodeURIComponent(`${sec.title}. Think about this question: ${sec.hook} Learning objectives: ${sec.outcomes.join('. ')}`);
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <h2 class="text-xl font-extrabold text-slate-900">1. Introduction &amp; Learning Objectives</h2>
+            ${audioControlsHTML(audioText)}
+          </div>
+          <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-bold uppercase text-amber-700 mb-1">🤔 Think About It</div>
+            <p class="text-base sm:text-lg font-medium text-amber-950">${sec.hook}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-forest-50 border border-forest-200">
+              <h3 class="font-bold text-forest-800 mb-3">🎯 Learning Objectives (Alberta POS)</h3>
+              <ul class="space-y-2 text-sm text-forest-950">
+                ${sec.outcomes.map(o => `<li class="flex gap-2"><span class="font-bold text-forest-700">✓</span><span>${o}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
+              <h3 class="font-bold text-blue-900 mb-3">💡 Big Ideas to Remember</h3>
+              <ul class="space-y-2 text-sm text-blue-950">
+                ${sec.bigIdeas.map(b => `<li class="flex gap-2"><span class="font-bold text-blue-600">•</span><span>${b}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>`;
+    }
+    function renderStageVocab(sec) {
+      const audioAll = encodeURIComponent(sec.vocab.map(v => `${v.term}: ${stripMarkup(v.def)}`).join('. '));
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">2. Key Vocabulary</h2>
+              <p class="text-xs text-slate-500">Highlighted words match the blank spaces in your Student Booklet Vocabulary Table.</p>
+            </div>
+            ${audioControlsHTML(audioAll)}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${sec.vocab.map(v => `
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-forest-300 transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <h3 class="text-base font-extrabold text-forest-800">${v.term}</h3>
+                  <button type="button" data-tts-text="${encodeURIComponent(v.term + '. ' + stripMarkup(v.def))}" class="tts-vocab-btn text-xs font-semibold text-forest-700 hover:underline">🔊 Listen</button>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed mb-2">${renderTextWeb(v.def)}</p>
+                <div class="text-xs text-slate-600 bg-white rounded-xl p-2.5 border border-slate-100">
+                  <strong>Example:</strong> ${v.example}
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+    function renderStageConcepts(sec) {
+      const audioAll = encodeURIComponent(sec.explanations.map(e => `${e.heading}. ${stripMarkup(e.body)}`).join(' '));
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">3. Detailed Concept Explanations</h2>
+              <p class="text-xs text-slate-500">Read carefully — key terms in this lesson match your Student Booklet Guided Notes.</p>
+            </div>
+            ${audioControlsHTML(audioAll)}
+          </div>
+          <div class="space-y-4">
+            ${sec.explanations.map(e => `
+              <div class="p-5 rounded-2xl ${e.heading.includes('Misconception') ? 'bg-red-50 border border-red-200' : 'bg-slate-50 border border-slate-200'}">
+                <h3 class="text-base sm:text-lg font-bold ${e.heading.includes('Misconception') ? 'text-red-900' : 'text-forest-800'} mb-2">${e.heading}</h3>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${renderTextWeb(e.body)}</p>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+    function renderStageDiagrams(sec) {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">4. Scientific Diagrams &amp; Illustrations</h2>
+              <p class="text-sm text-slate-600">Study these labelled diagrams — you will label the matching version in your Student Booklet.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4 flex justify-center">
+              ${getSectionSVG(sec.id)}
+            </div>
+            <div class="lg:col-span-5 space-y-2.5">
+              <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wide">Key Labels</h3>
+              ${sec.diagramLabels.map((lbl, i) => `
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-forest-50 border border-forest-200 text-sm text-forest-950">
+                  <span class="w-6 h-6 rounded-full bg-forest-700 text-white text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+                  <span>${lbl}</span>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+    function getSectionSVG(id) {
+      if (id === 'sec1') return `
+        <svg viewBox="0 0 460 150" class="w-full max-w-lg">
+          <rect x="10" y="30" width="95" height="75" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="57" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Open Fire</text>
+          <text x="57" y="80" text-anchor="middle" font-size="10" fill="#991b1b">~10–20%</text>
+          <text x="116" y="72" font-size="16" font-weight="bold" fill="#475569">→</text>
+          <rect x="128" y="30" width="95" height="75" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="175" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Wood Stove</text>
+          <text x="175" y="80" text-anchor="middle" font-size="10" fill="#92400e">~50–70%</text>
+          <text x="234" y="72" font-size="16" font-weight="bold" fill="#475569">→</text>
+          <rect x="246" y="30" width="95" height="75" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="293" y="58" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Central</text>
+          <text x="293" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Furnace</text>
+          <text x="293" y="88" text-anchor="middle" font-size="10" fill="#1e3a8a">~80–98%</text>
+          <text x="352" y="72" font-size="16" font-weight="bold" fill="#475569">→</text>
+          <rect x="364" y="30" width="88" height="75" rx="12" fill="#dcfce7" stroke="#156138" stroke-width="2.5"/>
+          <text x="408" y="58" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#14532d">Heat Pump</text>
+          <text x="408" y="72" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#14532d">+ Smart</text>
+          <text x="408" y="85" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#14532d">Thermostat</text>
+          <text x="230" y="132" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Evolution of Heating Efficiency &amp; Control →</text>
+        </svg>`;
+      if (id === 'sec2') return `
+        <svg viewBox="0 0 420 180" class="w-full max-w-md">
+          <rect x="20" y="25" width="160" height="55" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="100" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Thermostat (Wall)</text>
+          <text x="100" y="65" text-anchor="middle" font-size="9.5" fill="#92400e">Bimetallic Strip Switch</text>
+          <line x1="180" y1="52" x2="235" y2="52" stroke="#156138" stroke-width="3"/>
+          <polygon points="235,47 245,52 235,57" fill="#156138"/>
+          <rect x="245" y="25" width="155" height="55" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="322" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Furnace / AC Unit</text>
+          <text x="322" y="65" text-anchor="middle" font-size="9.5" fill="#991b1b">Adds or Removes Heat</text>
+          <line x1="322" y1="80" x2="322" y2="108" stroke="#2563eb" stroke-width="3"/>
+          <polygon points="317,108 322,118 327,108" fill="#2563eb"/>
+          <rect x="115" y="118" width="235" height="44" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="232" y="144" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Air Ducts &amp; Vents → Rooms</text>
+          <line x1="115" y1="140" x2="75" y2="85" stroke="#156138" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <text x="55" y="122" font-size="9" font-weight="bold" fill="#156138">Feedback</text>
+        </svg>`;
+      if (id === 'sec3') return `
+        <svg viewBox="0 0 380 185" class="w-full max-w-sm">
+          <polygon points="190,15 65,80 315,80" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+          <text x="190" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Attic Insulation (High R-Value)</text>
+          <rect x="85" y="80" width="210" height="85" fill="#eaf7ef" stroke="#156138" stroke-width="3"/>
+          <rect x="110" y="102" width="52" height="38" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="136" y="125" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0c4a6e">Triple-Pane</text>
+          <rect x="210" y="105" width="42" height="60" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
+          <text x="231" y="138" text-anchor="middle" font-size="8" font-weight="bold" fill="#9a3412">Sealed</text>
+          <text x="231" y="148" text-anchor="middle" font-size="8" font-weight="bold" fill="#9a3412">Door</text>
+        </svg>`;
+      if (id === 'sec4') return `
+        <svg viewBox="0 0 420 140" class="w-full max-w-md">
+          <rect x="10" y="40" width="110" height="55" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="65" y="64" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">Burning Fuels</text>
+          <text x="65" y="79" text-anchor="middle" font-size="9" fill="#991b1b">(Gas, Coal, Oil)</text>
+          <text x="130" y="73" font-size="18" font-weight="bold">→</text>
+          <rect x="150" y="40" width="115" height="55" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="207" y="64" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">CO₂ &amp; Smoke</text>
+          <text x="207" y="79" text-anchor="middle" font-size="9" fill="#92400e">Released to Air</text>
+          <text x="275" y="73" font-size="18" font-weight="bold">→</text>
+          <rect x="295" y="40" width="115" height="55" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="352" y="64" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Trapped Heat</text>
+          <text x="352" y="79" text-anchor="middle" font-size="9" fill="#1e3a8a">Climate Change</text>
+        </svg>`;
+      return `
+        <svg viewBox="0 0 420 140" class="w-full max-w-md">
+          <rect x="10" y="25" width="90" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="55" y="55" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">Natural Gas</text>
+          <text x="55" y="72" text-anchor="middle" font-size="8.5" fill="#991b1b">Reliable, CO₂</text>
+          <rect x="112" y="25" width="90" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="157" y="55" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Solar</text>
+          <text x="157" y="72" text-anchor="middle" font-size="8.5" fill="#92400e">Clean, Daytime</text>
+          <rect x="214" y="25" width="90" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="259" y="55" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Geothermal</text>
+          <text x="259" y="72" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Steady, $$$ Init</text>
+          <rect x="316" y="25" width="94" height="80" rx="10" fill="#dcfce7" stroke="#156138" stroke-width="2"/>
+          <text x="363" y="55" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#14532d">Hybrid</text>
+          <text x="363" y="72" text-anchor="middle" font-size="8.5" fill="#14532d">Best Balance</text>
+        </svg>`;
+    }
+    function renderStageExamples(sec) {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">5. Everyday Examples</h2>
+              <p class="text-sm text-slate-600">Real-world Canadian and Alberta situations that show this science in action.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${sec.everydayExamples.map(ex => `
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                <h3 class="font-bold text-forest-800 mb-1.5">${ex.title}</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">${ex.text}</p>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+    function renderStageWorked(sec) {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">6. Worked Examples (Predict → Observe → Explain)</h2>
+              <p class="text-sm text-slate-600">Think through your prediction first, then click <strong>Reveal Solution</strong> to check your reasoning.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="space-y-4">
+            ${sec.workedExamples.map((w, i) => `
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="font-bold text-slate-900">Example ${i + 1}: ${w.q}</div>
+                <button onclick="document.getElementById('we-sol-${i}').classList.toggle('hidden')" class="px-4 py-1.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold transition">Reveal Solution</button>
+                <div id="we-sol-${i}" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+                  <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs"><strong>Predict:</strong> ${w.predict}</div>
+                  <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs"><strong>Observe:</strong> ${w.observe}</div>
+                  <div class="p-3 rounded-xl bg-forest-50 border border-forest-200 text-xs"><strong>Explain:</strong> ${renderTextWeb(w.explain)}</div>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+    function renderStageLab(sec) {
+      if (sec.id === 'sec1') return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">7. Interactive Lab: Heating Technology Timeline</h2>
+              <p class="text-sm text-slate-600">Click each stage to compare its efficiency and how it controls thermal energy.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${[
+              '1. Open Fire|10–20%|Most heat escapes straight up the chimney; smoky.',
+              '2. Wood Stove|50–70%|Enclosed metal firebox traps & radiates warmth slowly.',
+              '3. Central Furnace|80–98%|One unit heats the whole home through metal ducts.',
+              '4. Heat Pump + Smart Thermostat|200–400% COP|Moves existing heat electrically with minimal waste.'
+            ].map(item => {
+              const [n, eff, note] = item.split('|');
+              return `<button onclick="document.getElementById('hist-detail').innerHTML='<strong>${n}</strong><br/>Efficiency: <strong>${eff}</strong><br/>${note}'" class="p-4 rounded-2xl bg-forest-50 hover:bg-forest-100 border border-forest-200 font-bold text-forest-800 text-sm text-left transition">${n}</button>`;
+            }).join('')}
+          </div>
+          <div id="hist-detail" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-700">Click any heating technology above to compare its efficiency.</div>
+        </div>`;
+      if (sec.id === 'sec2') return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">7. Interactive Lab: Thermostat &amp; Bimetallic Strip Simulator</h2>
+              <p class="text-sm text-slate-600">Adjust the room temperature (target = 21°C) to see how the feedback loop switches the furnace ON or OFF.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-xs font-bold text-blue-600">12°C (Cold)</span>
+            <input type="range" min="12" max="28" value="18" class="temp-slider flex-1" oninput="updateThermostatSim(this.value)" />
+            <span class="text-xs font-bold text-red-600">28°C (Hot)</span>
+            <span id="th-room-val" class="text-lg font-extrabold text-forest-700 w-16 text-right">18°C</span>
+          </div>
+          <div id="th-status-box" class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-sm font-bold text-amber-900">
+            Room is below 21°C → Bimetallic strip bends to CLOSE circuit → FURNACE IS ON 🔥
+          </div>
+        </div>`;
+      if (sec.id === 'sec3') return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <h2 class="text-xl font-extrabold text-slate-900">7. Interactive Lab: Home Heat-Loss Estimator</h2>
+            ${audioControlsHTML()}
+          </div>
+          <p class="text-sm text-slate-600">Toggle upgrades to see how much winter heat waste you eliminate:</p>
+          <div class="flex flex-wrap gap-3">
+            <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold cursor-pointer"><input type="checkbox" class="cons-chk" value="25" onchange="updateConsSim()"> Attic Insulation (R-50)</label>
+            <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold cursor-pointer"><input type="checkbox" class="cons-chk" value="20" onchange="updateConsSim()"> Triple-Pane Windows</label>
+            <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold cursor-pointer"><input type="checkbox" class="cons-chk" value="15" onchange="updateConsSim()"> Weatherstripping</label>
+            <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold cursor-pointer"><input type="checkbox" class="cons-chk" value="10" onchange="updateConsSim()"> Lower Thermostat 2°C</label>
+          </div>
+          <div class="p-4 rounded-2xl bg-forest-50 border border-forest-200">
+            <div class="flex justify-between text-sm font-bold mb-2"><span>Estimated Heating Energy Saved</span><span id="cons-pct" class="text-forest-800">0%</span></div>
+            <div class="w-full h-5 bg-slate-200 rounded-full overflow-hidden"><div id="cons-bar" class="h-full bg-forest-700 transition-all" style="width:0%"></div></div>
+          </div>
+        </div>`;
+      if (sec.id === 'sec4') return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <h2 class="text-xl font-extrabold text-slate-900">7. Interactive Lab: Carbon Footprint Quick Check</h2>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="text-sm font-bold">Daily Shower Time: <span id="sh-min">10</span> min</label><input id="sh-slider" type="range" min="3" max="20" value="10" class="mass-slider w-full mt-2" oninput="updateShSim()"/></div>
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-sm font-bold text-blue-900">Water Used: <span id="sh-lit">95</span> L/day • Relative CO₂ Impact: <span id="sh-co2">Medium</span></div>
+          </div>
+        </div>`;
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <h2 class="text-xl font-extrabold text-slate-900">7. Interactive Lab: Heating Choice Evaluator</h2>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${[
+              'Natural Gas|Low upfront cost, very reliable at −35°C|Non-renewable, releases CO₂',
+              'Solar Heating|Renewable, zero CO₂ while running|Intermittent on winter nights, upfront cost',
+              'Geothermal|Renewable, steady year-round efficiency|Very high upfront drilling cost',
+              'Hybrid System|High efficiency + extreme-cold backup|Uses small amount of gas in deep cold'
+            ].map(item => {
+              const [n, pro, con] = item.split('|');
+              return `<button onclick="document.getElementById('sus-detail').innerHTML='<strong>${n}</strong><br/><span class=&quot;text-forest-700&quot;>Pro:</span> ${pro}<br/><span class=&quot;text-red-600&quot;>Con:</span> ${con}'" class="p-4 rounded-2xl bg-forest-50 hover:bg-forest-100 border border-forest-200 font-bold text-forest-800 text-sm text-left transition">${n}</button>`;
+            }).join('')}
+          </div>
+          <div id="sus-detail" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-700">Click any heating option above to evaluate its pros and cons.</div>
+        </div>`;
+    }
+    function initSectionLab() {}
+    function updateThermostatSim(v) {
+      const temp = Number(v);
+      document.getElementById('th-room-val').textContent = temp + '°C';
+      const box = document.getElementById('th-status-box');
+      if (temp < 21) {
+        box.className = 'p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-sm font-bold text-amber-900';
+        box.textContent = `Room (${temp}°C) is below 21°C → Bimetallic strip bends to CLOSE circuit → FURNACE IS ON 🔥`;
+      } else {
+        box.className = 'p-5 rounded-2xl bg-forest-50 border-2 border-forest-300 text-sm font-bold text-forest-900';
+        box.textContent = `Room (${temp}°C) reached target (21°C) → Bimetallic strip bends back to OPEN circuit → FURNACE IS OFF ✓`;
+      }
+    }
+    function updateConsSim() {
+      let total = 0;
+      document.querySelectorAll('.cons-chk:checked').forEach(c => { total += Number(c.value); });
+      document.getElementById('cons-pct').textContent = total + '%';
+      document.getElementById('cons-bar').style.width = Math.min(100, total) + '%';
+    }
+    function updateShSim() {
+      const m = Number(document.getElementById('sh-slider').value);
+      document.getElementById('sh-min').textContent = m;
+      document.getElementById('sh-lit').textContent = Math.round(m * 9.5);
+      document.getElementById('sh-co2').textContent = m <= 6 ? 'Low ✓' : m <= 12 ? 'Medium' : 'High';
+    }
+    // Guided Practice (Stage 8)
+    let gpSelected = null;
+    function renderStageGuided(sec) {
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">8. Guided Practice: Vocabulary Matching</h2>
+              <p class="text-sm text-slate-600">Click a term on the left, then click its matching definition on the right.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="gp-terms" class="space-y-2"></div>
+            <div id="gp-defs" class="space-y-2"></div>
+          </div>
+          <div id="gp-fb" class="text-sm font-bold text-forest-700"></div>
+        </div>`;
+    }
+    function initGuidedPractice(sec) {
+      gpSelected = null;
+      const tBox = document.getElementById('gp-terms'), dBox = document.getElementById('gp-defs');
+      const items = sec.vocab.slice(0, 5);
+      items.forEach((v, i) => {
+        const b = document.createElement('button');
+        b.className = 'match-chip w-full text-left px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white text-sm font-bold';
+        b.textContent = v.term; b.dataset.idx = i;
+        b.onclick = () => {
+          if (b.classList.contains('matched')) return;
+          document.querySelectorAll('#gp-terms .match-chip').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected'); gpSelected = b;
+        };
+        tBox.appendChild(b);
+      });
+      items.map((v, i) => ({ v, i })).sort(() => Math.random() - 0.5).forEach(({ v, i }) => {
+        const b = document.createElement('button');
+        b.className = 'match-chip w-full text-left px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-xs sm:text-sm';
+        b.textContent = stripMarkup(v.def); b.dataset.idx = i;
+        b.onclick = () => {
+          if (!gpSelected || b.classList.contains('matched')) return;
+          if (gpSelected.dataset.idx === b.dataset.idx) {
+            gpSelected.classList.remove('selected'); gpSelected.classList.add('matched'); b.classList.add('matched'); gpSelected = null;
+            document.getElementById('gp-fb').textContent = '✓ Correct match!';
+          } else {
+            document.getElementById('gp-fb').textContent = '✗ Not quite — try again!';
+          }
+        };
+        dBox.appendChild(b);
+      });
+    }
+    // Independent Practice (Stage 9)
+    function renderStageIndependent(sec) {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">9. Independent Practice</h2>
+              <p class="text-sm text-slate-600">Write your own answer, then click <strong>Check Self-Rubric</strong> to compare your reasoning.</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          ${sec.independentPrompts.map((p, i) => `
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="font-bold text-slate-900">${i + 1}. ${p.q}</div>
+              <textarea rows="3" placeholder="Write your scientific explanation here..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-forest-600"></textarea>
+              <button onclick="document.getElementById('ind-r-${i}').classList.toggle('hidden')" class="px-4 py-1.5 rounded-xl bg-forest-700 text-white text-xs font-semibold">Check Self-Rubric</button>
+              <div id="ind-r-${i}" class="hidden p-3 rounded-xl bg-forest-50 border border-forest-200 text-xs text-forest-950"><strong>What to include:</strong> ${p.rubric}</div>
+            </div>`).join('')}
+        </div>`;
+    }
+    // Knowledge Check (Stage 10)
+    function renderStageQuiz(sec) {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">10. Knowledge Check &amp; Section Review (${sec.quiz.length} Questions)</h2>
+              <p class="text-sm text-slate-600">Every question matches your Student Booklet Section Review and Teacher Answer Key!</p>
+            </div>
+            ${audioControlsHTML()}
+          </div>
+          <div class="space-y-4">
+            ${sec.quiz.map((q, i) => renderQuestionCard(`${sec.id}-q${i}`, i + 1, q)).join('')}
+          </div>
+        </div>`;
+    }
+    function renderQuestionCard(id, num, q) {
+      if (q.type === 'mcq') return `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-semibold text-slate-900 mb-3">${num}. ${q.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((o, oi) => `<button onclick="gradeBtn('${id}', ${oi === q.ans}, this, '${q.exp.replace(/'/g, "\\'")}')" class="text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-forest-50 text-sm">${String.fromCharCode(65 + oi)}) ${o}</button>`).join('')}
+          </div>
+          <div id="fb-${id}" class="hidden text-xs font-semibold mt-2"></div>
+        </div>`;
+      if (q.type === 'tf') return `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-semibold text-slate-900 mb-3">${num}. True or False: ${q.q}</div>
+          <div class="flex gap-2">
+            <button onclick="gradeBtn('${id}', ${q.ans === true}, this, '${q.exp.replace(/'/g, "\\'")}')" class="px-5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-forest-50 text-sm font-semibold">True</button>
+            <button onclick="gradeBtn('${id}', ${q.ans === false}, this, '${q.exp.replace(/'/g, "\\'")}')" class="px-5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-forest-50 text-sm font-semibold">False</button>
+          </div>
+          <div id="fb-${id}" class="hidden text-xs font-semibold mt-2"></div>
+        </div>`;
+      if (q.type === 'fib') return `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-semibold text-slate-900 mb-2">${num}. ${q.q}</div>
+          <div class="flex flex-wrap gap-2">
+            <input id="in-${id}" type="text" placeholder="Type answer..." class="px-3 py-2 rounded-xl border border-slate-300 text-sm"/>
+            <button onclick="gradeFib('${id}', ${JSON.stringify(q.ans)}, '${q.exp.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl bg-forest-700 text-white text-xs font-bold">Check</button>
+          </div>
+          <div id="fb-${id}" class="hidden text-xs font-semibold mt-2"></div>
+        </div>`;
+      return `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="font-semibold text-slate-900 mb-2">${num}. ${q.q}</div>
+          <textarea rows="2" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm mb-2" placeholder="Write your answer..."></textarea>
+          <button onclick="document.getElementById('fb-${id}').classList.remove('hidden')" class="px-3.5 py-1.5 rounded-xl bg-slate-700 text-white text-xs font-semibold">Show Sample Answer</button>
+          <div id="fb-${id}" class="hidden text-xs font-semibold text-forest-800 bg-forest-50 p-2.5 rounded-xl mt-2 border border-forest-200"><strong>Sample:</strong> ${q.sample}</div>
+        </div>`;
+    }
+    function gradeBtn(id, ok, btn, exp) {
+      const fb = document.getElementById('fb-' + id);
+      fb.classList.remove('hidden');
+      fb.textContent = (ok ? '✓ Correct! ' : '✗ Try again! ') + exp;
+      fb.className = 'text-xs font-semibold mt-2 ' + (ok ? 'text-forest-700' : 'text-red-600');
+      btn.classList.add(ok ? 'border-forest-600' : 'border-red-400', ok ? 'bg-forest-50' : 'bg-red-50');
+    }
+    function gradeFib(id, ansArr, exp) {
+      const val = document.getElementById('in-' + id).value.trim().toLowerCase();
+      const ok = ansArr.includes(val);
+      const fb = document.getElementById('fb-' + id);
+      fb.classList.remove('hidden');
+      fb.textContent = (ok ? '✓ Correct! ' : '✗ Hint: ') + exp;
+      fb.className = 'text-xs font-semibold mt-2 ' + (ok ? 'text-forest-700' : 'text-red-600');
+    }
+    // ---------- FINAL UNIT REVIEW ----------
+    function renderUnitReview() {
+      document.getElementById('app-root').innerHTML = `
+        <div class="fade-in bg-white rounded-3xl border-2 border-amber-200 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <div class="text-xs font-bold uppercase text-amber-700">Unit C • Lesson 8 Mastery</div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">★ Final Lesson 8 Comprehensive Review</h1>
+            </div>
+            <button onclick="showHome()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">← Home</button>
+          </div>
+          <div class="space-y-4">
+            ${window.TEXTBOOK_DATA.unitReview.map((q, i) => renderQuestionCard('ur-' + i, i + 1, { type: 'mcq', ...q })).join('')}
+          </div>
+        </div>`;
+    }
+    // ==================== DUAL PDF GENERATOR (STUDENT & TEACHER) ====================
+    let _pendingPdfMode = null;
+    function generatePDF(mode) {
+      _pendingPdfMode = mode;
+      const modal = document.getElementById('pdf-pw-modal');
+      const input = document.getElementById('pdf-pw-input');
+      const err = document.getElementById('pdf-pw-error');
+      const title = document.getElementById('pdf-pw-title');
+      if (title) {
+        title.textContent = mode === 'teacher'
+          ? 'Teacher Answer Key Password'
+          : 'Student Booklet Password';
+      }
+      if (err) err.classList.add('hidden');
+      if (input) input.value = '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      setTimeout(() => { if (input) input.focus(); }, 50);
+    }
+    function closePasswordModal() {
+      const modal = document.getElementById('pdf-pw-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      _pendingPdfMode = null;
+    }
+    function confirmPasswordDownload() {
+      const input = document.getElementById('pdf-pw-input');
+      const err = document.getElementById('pdf-pw-error');
+      if (!input || input.value !== '197Toyot@197') {
+        if (err) err.classList.remove('hidden');
+        if (input) {
+          input.focus();
+          input.select();
+        }
+        return;
+      }
+      const mode = _pendingPdfMode;
+      closePasswordModal();
+      executeGeneratePDF(mode);
+    }
+    function executeGeneratePDF(mode) {
+      if (!window.jspdf) return showToast('PDF library still loading — please try again in 1 second.');
+      const isTeacher = mode === 'teacher';
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'letter' });
+      const margin = 16;
+      const contentW = 215.9 - margin * 2;
+      let y = 20;
+      const fmt = isTeacher ? renderTextTeacherPDF : renderTextStudentPDF;
+      function ensureSpace(h) {
+        if (y + h > 260) {
+          doc.addPage();
+          y = 20;
+        }
+      }
+      function heading(text, size = 14) {
+        ensureSpace(14);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(size);
+        doc.text(text, margin, y);
+        y += 2;
+        doc.setLineWidth(0.4);
+        doc.line(margin, y, 215.9 - margin, y);
+        y += 6;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+      }
+      function wrapped(text, indent = 0, lh = 5.2) {
+        const lines = doc.splitTextToSize(text, contentW - indent);
+        ensureSpace(lines.length * lh + 2);
+        doc.text(lines, margin + indent, y);
+        y += lines.length * lh + 2;
+      }
+      // ---------- PAGE 1: COVER PAGE ----------
+      doc.setLineWidth(0.8);
+      doc.rect(12, 12, 191.9, 255.4);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(22);
+      doc.text('Energy Use and Sustainability', 108, 60, { align: 'center' });
+      doc.setFontSize(15);
+      doc.text(isTeacher ? 'TEACHER ANSWER KEY — CONFIDENTIAL' : 'Student Fill-in-the-Blank Workbook', 108, 72, { align: 'center' });
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.text('Alberta Grade 7 Science Program of Studies — Unit C • Lesson 8', 108, 84, { align: 'center' });
+      if (!isTeacher) {
+        doc.setFontSize(12);
+        doc.text('Student Name: _______________________________________', 34, 120);
+        doc.text('Date: ______________________   Class/Block: ____________', 34, 138);
+      }
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.text('Table of Contents — Lesson 8', 34, 168);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10.5);
+      let tocY = 178;
+      window.TEXTBOOK_DATA.sections.forEach(s => {
+        doc.text(`Section ${s.number}: ${s.title}`, 38, tocY);
+        tocY += 8;
+      });
+      doc.text('Final Lesson 8 Comprehensive Review', 38, tocY);
+      // ---------- ALL 5 SECTIONS ----------
+      window.TEXTBOOK_DATA.sections.forEach(sec => {
+        doc.addPage();
+        y = 20;
+        doc.setFillColor(235, 235, 235);
+        doc.rect(margin, y - 5, contentW, 13, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(14);
+        doc.text(`SECTION ${sec.number}: ${sec.title.toUpperCase()}`, margin + 3, y + 3);
+        y += 14;
+        doc.setFontSize(9.5);
+        doc.setFont('helvetica', 'bold');
+        doc.text('Learning Objectives:', margin, y); y += 5;
+        doc.setFont('helvetica', 'normal');
+        sec.outcomes.forEach(o => wrapped(`• ${o}`, 3, 4.6));
+        y += 3;
+        heading('A. Guided Notes (Follow along with Stage 3 on the website)', 11.5);
+        sec.explanations.forEach(e => {
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+          ensureSpace(10);
+          doc.text(e.heading, margin, y); y += 5;
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+          wrapped(fmt(e.body), 2, 5.0);
+          y += 1.5;
+        });
+        doc.addPage(); y = 20;
+        heading('B. Key Vocabulary Table', 11.5);
+        sec.vocab.forEach(v => {
+          ensureSpace(18);
+          doc.setDrawColor(140);
+          doc.rect(margin, y, 42, 16);
+          doc.rect(margin + 42, y, 90, 16);
+          doc.rect(margin + 132, y, contentW - 132, 16);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
+          doc.text(doc.splitTextToSize(v.term, 38), margin + 2, y + 5);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+          doc.text(doc.splitTextToSize(fmt(v.def), 86), margin + 44, y + 5);
+          if (isTeacher) {
+            doc.text(doc.splitTextToSize(v.example, contentW - 136), margin + 134, y + 5);
+          } else {
+            doc.text('My example:', margin + 134, y + 5);
+          }
+          y += 16;
+        });
+        y += 6;
+        heading('C. Scientific Diagram to Label', 11.5);
+        ensureSpace(40);
+        doc.setFontSize(9.5);
+        sec.diagramLabels.forEach((lbl, idx) => {
+          if (isTeacher) {
+            wrapped(`${idx + 1}. ${lbl}`, 2, 5);
+          } else {
+            wrapped(`${idx + 1}. ____________________________________________________________`, 2, 6);
+          }
+        });
+        if (!isTeacher) {
+          doc.setFont('helvetica', 'italic'); doc.setFontSize(8.5);
+          wrapped(`Word Bank: ${sec.diagramLabels.join('  |  ')}`, 2, 4.5);
+          doc.setFont('helvetica', 'normal');
+        }
+        y += 4;
+        heading('D. Worked Examples (Predict → Observe → Explain)', 11.5);
+        sec.workedExamples.forEach((w, i) => {
+          ensureSpace(24);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+          wrapped(`Example ${i + 1}: ${w.q}`, 0, 4.8);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+          wrapped(`Explain: ${fmt(w.explain)}`, 4, 4.8);
+          y += 2;
+        });
+        doc.addPage(); y = 20;
+        heading(`E. Section ${sec.number} Review (${sec.quiz.length} Questions)`, 11.5);
+        sec.quiz.forEach((q, i) => {
+          ensureSpace(16);
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+          wrapped(`${i + 1}. ${q.q}`, 0, 4.8);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+          if (q.type === 'mcq') {
+            q.opts.forEach((o, oi) => {
+              const mark = isTeacher && oi === q.ans ? '  [✓ CORRECT]' : '';
+              wrapped(`${String.fromCharCode(65 + oi)}) ${o}${mark}`, 5, 4.4);
+            });
+            if (isTeacher) wrapped(`Explanation: ${q.exp}`, 5, 4.3);
+          } else if (q.type === 'tf') {
+            wrapped(isTeacher ? `Answer: ${q.ans ? 'TRUE' : 'FALSE'} — ${q.exp}` : '[  ] True      [  ] False', 5, 4.8);
+          } else if (q.type === 'fib') {
+            wrapped(isTeacher ? `Answer: ${q.ans[0].toUpperCase()} — ${q.exp}` : 'Answer: __________________________', 5, 5.2);
+          } else {
+            if (isTeacher) wrapped(`Sample Answer: ${q.sample}`, 5, 4.8);
+            else {
+              wrapped('______________________________________________________________________', 5, 6);
+              wrapped('______________________________________________________________________', 5, 6);
+            }
+          }
+          y += 2;
+        });
+      });
+      // ---------- FINAL UNIT REVIEW ----------
+      doc.addPage(); y = 20;
+      heading('FINAL LESSON 8 COMPREHENSIVE REVIEW', 14);
+      window.TEXTBOOK_DATA.unitReview.forEach((q, i) => {
+        ensureSpace(20);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+        wrapped(`${i + 1}. ${q.q}`, 0, 4.8);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+        q.opts.forEach((o, oi) => {
+          const mark = isTeacher && oi === q.ans ? '  [✓ CORRECT]' : '';
+          wrapped(`${String.fromCharCode(65 + oi)}) ${o}${mark}`, 5, 4.4);
+        });
+        if (isTeacher) wrapped(`Explanation: ${q.exp}`, 5, 4.3);
+        y += 2;
+      });
+      const totalPages = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= totalPages; i++) {
+        doc.setPage(i);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.text(
+          `${isTeacher ? 'Teacher Answer Key' : 'Student Booklet'} — Lesson 8: Energy Use and Sustainability (Grade 7 Science)   |   Page ${i} of ${totalPages}`,
+          108, 272, { align: 'center' }
+        );
+      }
+      const filename = isTeacher
+        ? 'Grade7_Lesson8_Energy_Use_Sustainability_Teacher_Answer_Key.pdf'
+        : 'Grade7_Lesson8_Energy_Use_Sustainability_Student_Booklet.pdf';
+      doc.save(filename);
+      showToast(`Downloaded ${filename} (${totalPages} pages)!`);
+    }
+    // ---------- BOOT ----------
+    window.onload = () => {
+      updateGlobalProgress();
+      showHome();
+    };
+  </script>
+</body>
+</html>
+```[cite: 1, 2]
