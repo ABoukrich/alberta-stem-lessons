@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sci 9 Unit C - Topic 6: N.I.M.B.Y. — There Is No Away in Throwing</title>
+  <style>
+    :root {
+      --bg: #f3f7f6;
+      --surface: #ffffff;
+      --surface-alt: #eaf2f0;
+      --text: #162624;
+      --muted: #4b635f;
+      --primary: #0f766e;
+      --primary-dark: #0a524d;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: #d0dfdc;
+      --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1716;
+      --surface: #162322;
+      --surface-alt: #1f2f2e;
+      --text: #e6f2f0;
+      --muted: #98b2ae;
+      --primary: #2dd4bf;
+      --primary-dark: #14b8a6;
+      --primary-light: #134e4a;
+      --border: #2b403e;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #fff;
+      padding: 2.3rem 1.5rem 1.9rem;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+    h1 { font-size: 1.95rem; line-height: 1.2; margin-bottom: 0.35rem; }
+    header p { max-width: 680px; opacity: 0.94; font-size: 1rem; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 10px;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-pdf {
+      background: #f59e0b;
+      color: #111827;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .btn-pdf:hover { background: #fbbf24; }
+    .btn-outline-white {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.28); }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    nav.sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.55rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      white-space: nowrap;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    [data-theme="dark"] .nav-link:hover { color: #2dd4bf; }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem 1.15rem;
+    }
+    .info-box h3 { font-size: 1.02rem; margin-bottom: 0.35rem; color: var(--primary-dark); }
+    [data-theme="dark"] .info-box h3 { color: var(--primary); }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.7rem;
+      text-align: left;
+    }
+    table.data-table th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    table.data-table tr:nth-child(even) { background: var(--surface-alt); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+    .tab-btn {
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [data-theme="dark"] .tab-btn.active { color: #0e1716; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .q-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+    .q-title { font-weight: 700; margin-bottom: 0.55rem; }
+    .opt-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .opt-btn {
+      text-align: left;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.91rem;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .q-feedback {
+      margin-top: 0.5rem;
+      font-size: 0.87rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      display: none;
+    }
+    .q-feedback.show { display: block; background: var(--surface); border-left: 4px solid var(--primary); }
+    .score-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .print-header { display: none; border-bottom: 2px solid #000; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    .pdf-q { margin-bottom: 0.85rem; page-break-inside: avoid; }
+    .pdf-opts { margin-left: 1.25rem; list-style-type: none; font-size: 0.92rem; }
+    .scenario-box {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 0.95rem;
+      margin: 0.85rem 0;
+      page-break-inside: avoid;
+    }
+    .answer-key-section {
+      margin-top: 1.4rem;
+      padding-top: 0.9rem;
+      border-top: 2px dashed var(--border);
+      page-break-before: always;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 1.4rem;
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      header, nav.sticky-nav, .no-print, footer { display: none !important; }
+      main { padding: 0 !important; max-width: 100% !important; gap: 0 !important; }
+      .card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+      #air-ozone, #water-treatment, #biodegrade, #hazardous, #landfills, #quick-quiz { display: none !important; }
+      #practice-bank { display: block !important; }
+      .print-header { display: block !important; }
+      .scenario-box { background: #f8f8f8 !important; border: 1px solid #888 !important; }
+      .answer-key-section.hide-in-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="header-inner">
+    <div>
+      <span class="badge">Alberta Grade 9 Science • Unit C: Environmental Chemistry • Topic 6</span>
+      <h1>Lesson 6: N.I.M.B.Y. — There Is No Away in Throwing</h1>
+      <p>Aligned with <em>ScienceFocus 9</em> Topic 6 (pp. 236–252): global wind transport &amp; CFC ozone depletion, sewage treatment (primary/secondary/tertiary), groundwater &amp; aquifers, biodegradability, hazardous household wastes &amp; organic solvents, sanitary vs. secure landfills, bioremediation, and a printable PAT-style practice bank.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-pdf" onclick="downloadQuestionsPDF()">
+        📄 Download Practice Questions (PDF)
+      </button>
+      <button class="btn btn-outline-white" onclick="toggleTheme()" id="themeBtn">
+        🌙 Dark Mode
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-nav no-print">
+  <div class="nav-inner">
+    <a class="nav-link active" href="#air-ozone">1. Air &amp; Ozone (CFCs)</a>
+    <a class="nav-link" href="#water-treatment">2. Sewage &amp; Groundwater</a>
+    <a class="nav-link" href="#biodegrade">3. Biodegradability</a>
+    <a class="nav-link" href="#hazardous">4. Hazardous Wastes</a>
+    <a class="nav-link" href="#landfills">5. Landfills &amp; Bioremediation</a>
+    <a class="nav-link" href="#quick-quiz">6. Quick Quiz</a>
+    <a class="nav-link" href="#practice-bank">7. PAT Practice PDF</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. AIR & OZONE -->
+  <section id="air-ozone" class="card no-print">
+    <h2>1. Blowing in the Wind &amp; Stratospheric Ozone (CFCs)</h2>
+    <p class="subtitle">Human beings produce over <strong>1000 billion kg</strong> of solid waste each year, and airborne pollutants travel around the globe.</p>
+    <div class="grid-3">
+      <div class="info-box">
+        <h3>🌬️ Global Wind Transport</h3>
+        <p>Circumpolar winds carry industrial air pollution from Europe and America to the Arctic (transit time from Russia to Canada is only ~<strong>3 days</strong>). PCBs bioaccumulate in Arctic food chains.</p>
+      </div>
+      <div class="info-box">
+        <h3>☀️ Ozone Depletion &amp; CFCs</h3>
+        <p><strong>CFCs</strong> (used in Styrofoam, aerosols, refrigerators/AC) are broken down by UV light in the stratosphere to form <strong>chloride ions</strong>, which act as catalysts destroying ozone (O₃ → O₂).</p>
+      </div>
+      <div class="info-box">
+        <h3>🇨🇦 Eureka Observatory (80°N)</h3>
+        <p>Located in Nunavut far from pollution sources with early-spring sunlight. CFCs are stable and persist in the atmosphere for many years even after the 81-country ban.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WATER TREATMENT & GROUNDWATER -->
+  <section id="water-treatment" class="card no-print">
+    <h2>2. Sewage Treatment &amp; Protecting Groundwater</h2>
+    <p class="subtitle">About <strong>57% of Canadians</strong> are served by wastewater treatment plants, and <strong>~26% (nearly 8 million)</strong> rely on groundwater.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('wt-1', this)">Primary Treatment</button>
+      <button class="tab-btn" onclick="openTab('wt-2', this)">Secondary Treatment</button>
+      <button class="tab-btn" onclick="openTab('wt-3', this)">Tertiary Treatment</button>
+      <button class="tab-btn" onclick="openTab('wt-4', this)">Groundwater &amp; Aquifers</button>
+    </div>
+    <div id="wt-1" class="tab-panel active info-box">
+      <h3>(a) Primary Treatment</h3>
+      <p>Physically separates large solids and suspended sediments using a <strong>grate</strong>, <strong>grit chamber</strong>, and <strong>primary sedimentation tank</strong>.</p>
+    </div>
+    <div id="wt-2" class="tab-panel info-box">
+      <h3>(b) Secondary Treatment</h3>
+      <p>Uses <strong>aeration tanks</strong> and <strong>bacterial decomposition</strong> to break down organic compounds. Sludge is removed; remaining liquid effluent is disinfected with <strong>chlorine</strong> or <strong>UV light</strong> to kill pathogens.</p>
+    </div>
+    <div id="wt-3" class="tab-panel info-box">
+      <h3>(c) Tertiary Treatment</h3>
+      <p>Percolation through soil, trickling bed evaporator, and/or a <strong>lagoon or marsh</strong> removes remaining nitrates and phosphates. Specific marsh plants (e.g., <strong>water hyacinths</strong>) can even remove heavy metals.</p>
+    </div>
+    <div id="wt-4" class="tab-panel info-box">
+      <h3>Groundwater &amp; Aquifers</h3>
+      <p>Water filtering through soil/rock pores moves slowly (~<strong>15 m/year</strong> on average) and is naturally filtered of bacteria. Permeable water-yielding layers are called <strong>aquifers</strong>. Dissolved chemicals (solvents, pesticides, leaking gas tanks) are very hard or impossible to clean up.</p>
+    </div>
+  </section>
+
+  <!-- 3. BIODEGRADABILITY -->
+  <section id="biodegrade" class="card no-print">
+    <h2>3. Biodegradability &amp; Household Waste (Table 3.6)</h2>
+    <p class="subtitle"><strong>Biodegradable</strong> organic compounds are broken down by bacteria, fungi, and simple organisms into CO₂ and water—but landfills kept dry to prevent odours slow decay dramatically.</p>
+    <table class="data-table">
+      <thead><tr><th>Household Waste Material</th><th>Time to Biodegrade</th><th>Household Waste Material</th><th>Time to Biodegrade</th></tr></thead>
+      <tbody>
+        <tr><td>Cotton fabric</td><td>1–5 months</td><td>Plastic shopping bags</td><td>10–20 years</td></tr>
+        <tr><td>Paper</td><td>2–5 months</td><td>Leather</td><td>25–40 years</td></tr>
+        <tr><td>Orange peels</td><td>6 months</td><td>Nylon fabric</td><td>30–40 years</td></tr>
+        <tr><td>Wool fabric</td><td>1–5 years</td><td>Tin cans</td><td>50–100 years</td></tr>
+        <tr><td>Cigarette butts</td><td>1–12 years</td><td>Aluminum cans</td><td>80–100 years</td></tr>
+        <tr><td>Milk cartons</td><td>5 years</td><td>Plastic 6-pack holder rings</td><td>450+ years</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 4. HAZARDOUS WASTES -->
+  <section id="hazardous" class="card no-print">
+    <h2>4. Hazardous Household Wastes &amp; Organic Solvents</h2>
+    <p class="subtitle">The average Canadian household contains <strong>12–40 L of hazardous waste</strong> (poisonous, toxic, corrosive, flammable, or explosive).</p>
+    <div class="grid-2">
+      <div class="info-box">
+        <h3>Signal Words &amp; WHMIS</h3>
+        <ul style="margin-left:1.2rem; font-size:0.9rem;">
+          <li><strong>DANGER / POISON:</strong> Highly toxic, corrosive, flammable, or explosive.</li>
+          <li><strong>WARNING / CAUTION:</strong> Moderate or slight toxicity.</li>
+          <li>Common locations: kitchen (drain/oven cleaners), bathroom (disinfectants, nail polish remover), garage (paint thinners, herbicides, antifreeze, motor oil).</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>Organic Solvents</h3>
+        <p style="font-size:0.9rem;">A <strong>solvent</strong> dissolves another substance (water is the most common). Hydrocarbon-based <strong>organic solvents</strong> (paint thinners, turpentine, acetone, gasoline, mineral spirits) are <strong>ALL hazardous</strong>—evaporating quickly into toxic vapours that can cause dizziness, nausea, and long-term brain damage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LANDFILLS & BIOREMEDIATION -->
+  <section id="landfills" class="card no-print">
+    <h2>5. Sanitary vs. Secure Landfills &amp; Bioremediation</h2>
+    <p class="subtitle">Modern waste management combines the <strong>4 Rs</strong> (Reduce is #1!), engineered landfills, and living clean-up systems.</p>
+    <div class="grid-3">
+      <div class="info-box">
+        <h3>🗑️ Sanitary Landfill</h3>
+        <p>Municipal garbage is crushed and covered daily (6-inch earth cover). Clay/plastic liners trap <strong>leachate</strong>. Anaerobic decay produces <strong>methane</strong> (flared off or piped to generate electricity, like Edmonton’s Clover Bar landfill powering 3,600 homes).</p>
+      </div>
+      <div class="info-box">
+        <h3>🔒 Secure Landfill</h3>
+        <p>For hazardous/toxic waste: thick plastic liner, 2+ layers of impervious compacted clay, gravel bed with perforated drain pipes, sand cushions around drums, clay/soil cap, and outside <strong>testing wells</strong>. (Swan Hills incinerates at <strong>1200°C</strong>.)</p>
+      </div>
+      <div class="info-box">
+        <h3>🌱 Bioremediation</h3>
+        <p>Using living organisms to clean up pollutants: <strong>mustard plants, fescue grass, poplar trees</strong> (remove selenium), and <strong>water hyacinths</strong>. Specialized bacteria work inside <strong>bioreactors</strong> to break down persistent wastes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. QUICK QUIZ -->
+  <section id="quick-quiz" class="card no-print">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <h2>6. Quick Interactive Check</h2>
+      <span id="quizScore" class="score-pill">Score: 0 / 6</span>
+    </div>
+    <p class="subtitle">Test your mastery of Topic 6.</p>
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- 7. PAT PRACTICE BANK -->
+  <section id="practice-bank" class="card">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+      <div>
+        <h2>7. Alberta PAT-Style Practice Questions Bank (PDF)</h2>
+        <p class="subtitle" style="margin-bottom:0;"><strong>20 Multiple Choice Questions (MQ)</strong> + <strong>5 Scenario-Based PAT Questions</strong> directly tied to <em>enviro_chem_topic_6.pdf</em> + Complete Answer Key.</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+        <label style="font-size:0.88rem; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+          <input type="checkbox" id="includeKeyCheck" checked onchange="togglePrintKey()" />
+          Include Answer Key in PDF
+        </label>
+        <button class="btn btn-pdf" onclick="downloadQuestionsPDF()">📄 Download as PDF</button>
+      </div>
+    </div>
+
+    <div class="print-header">
+      <h2 style="margin-bottom:0.15rem;">Alberta Grade 9 Science – Unit C: Environmental Chemistry</h2>
+      <p style="font-size:10pt; margin-bottom:0.3rem;"><strong>Topic 6: N.I.M.B.Y. — There Is No Away in Throwing — PAT-Style Practice Questions</strong></p>
+      <p style="font-size:9.5pt;">Name: ____________________________ &nbsp;&nbsp;&nbsp; Date: __________________ &nbsp;&nbsp;&nbsp; Class: _________</p>
+    </div>
+
+    <div id="printable-bank">
+      <h3>Part A: Multiple Choice Questions (MQ)</h3>
+      <div id="pdfMcqContainer" style="margin-top:0.7rem;"></div>
+
+      <h3 style="margin-top:1.4rem;">Part B: Alberta PAT-Style Scenario Questions</h3>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 1: CFCs &amp; the Ozone Layer</strong></p>
+        <p>Even though an 81-country agreement stopped the production and use of chlorofluorocarbons (CFCs), scientists at the Eureka Observatory in Nunavut note that the ozone layer will take decades to recover.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Describe how CFCs destroy stratospheric ozone (O₃).</li>
+          <li>Why does the ozone layer continue to be destroyed long after CFC production was banned?</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 2: Three-Stage Wastewater Treatment</strong></p>
+        <p>A municipality treats raw sewage through primary, secondary, and tertiary stages before releasing the water into a river.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Briefly state the main purpose of each stage (primary, secondary, and tertiary).</li>
+          <li>Name one plant that can be added to a tertiary marsh to remove heavy metals and explain why UV light is sometimes used instead of chlorine.</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 3: Leaking Underground Gas Tank</strong></p>
+        <p>An old steel gas tank leaks petroleum into the soil above a shallow aquifer. One drop of oil can contaminate up to 25 L of water.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Define <em>groundwater</em> and <em>aquifer</em>.</li>
+          <li>Why is groundwater contamination much harder to clean up than surface water pollution?</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 4: Sanitary vs. Secure Landfills</strong></p>
+        <p>A city operates a sanitary landfill for household waste and ships industrial toxic drums to a secure landfill.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>List <strong>two features</strong> that make a sanitary landfill "sanitary," and explain what <em>leachate</em> is.</li>
+          <li>How does a secure landfill provide extra protection against leakage compared to a sanitary landfill?</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 5: Paper Recycling Calculation (Topic 6 Review)</strong></p>
+        <p>There are <strong>15 fewer trees</strong> cut down for every <strong>1,200 kg</strong> of paper recycled. A large city recycles <strong>150,000 kg</strong> of paper every month.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>How many trees are saved every <strong>year</strong> due to recycling? Show your work.</li>
+        </ol>
+      </div>
+
+      <div id="answerKeySection" class="answer-key-section">
+        <h3>Answer Key &amp; Explanations</h3>
+        <div id="answerKeyContent" style="margin-top:0.6rem; font-size:0.89rem;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  Alberta Grade 9 Science • Unit C: Environmental Chemistry • Topic 6 (<code>sci9_uc_1_6_natural_humanmade_substances.html</code>)
+</footer>
+
+<script>
+  function toggleTheme() {
+    const b = document.body;
+    const dark = b.getAttribute('data-theme') === 'dark';
+    b.setAttribute('data-theme', dark ? 'light' : 'dark');
+    document.getElementById('themeBtn').textContent = dark ? '🌙 Dark Mode' : '☀️ Light Mode';
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  const quickQuestions = [
+    { q: '1. What does the acronym N.I.M.B.Y. stand for?', opts: ['No Industry Near My Bay', 'Not in My Backyard', 'New Industrial Method By Yard', 'Never Incinerate My Boxes Yearly'], ans: 1, exp: 'Not in My Backyard.' },
+    { q: '2. Which ions released by UV breakdown of CFCs act as catalysts to destroy ozone?', opts: ['Sodium ions', 'Chloride ions', 'Calcium ions', 'Nitrate ions'], ans: 1, exp: 'Chloride ions catalyze O₃ → O₂.' },
+    { q: '3. Which stage of wastewater treatment uses bacterial decomposition in aeration tanks?', opts: ['Primary', 'Secondary', 'Tertiary', 'Preliminary'], ans: 1, exp: 'Secondary treatment breaks down organic compounds biologically.' },
+    { q: '4. Approximately how long do plastic 6-pack holder rings take to biodegrade?', opts: ['6 months', '5 years', '20 years', '450+ years'], ans: 3, exp: '450+ years according to Table 3.6.' },
+    { q: '5. Which of the 4 Rs is the MOST preferred option?', opts: ['Reduce', 'Reuse', 'Recycle', 'Recover'], ans: 0, exp: 'Reduce saves materials, energy, and disposal costs before waste is created.' },
+    { q: '6. Using mustard plants or bacteria to clean up pollutants is called:', opts: ['Neutralization', 'Bioremediation', 'Chlorination', 'Sedimentation'], ans: 1, exp: 'Bioremediation uses living organisms to fix pollution.' }
+  ];
+  let qAnswered = {};
+
+  function initQuickQuiz() {
+    const c = document.getElementById('quizContainer');
+    c.innerHTML = '';
+    quickQuestions.forEach((item, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<div class="q-title">${item.q}</div><div class="opt-list">` +
+        item.opts.map((o, oi) => `<button class="opt-btn" onclick="answerQuick(${qi}, ${oi}, this)">${String.fromCharCode(65+oi)}. ${o}</button>`).join('') +
+        `</div><div class="q-feedback" id="qf-${qi}"></div>`;
+      c.appendChild(card);
+    });
+  }
+  function answerQuick(qi, oi, btn) {
+    if (qAnswered[qi] !== undefined) return;
+    const item = quickQuestions[qi];
+    const btns = btn.parentElement.querySelectorAll('.opt-btn');
+    btns.forEach(b => b.disabled = true);
+    if (oi === item.ans) { btn.classList.add('correct'); qAnswered[qi] = 1; }
+    else { btn.classList.add('wrong'); btns[item.ans].classList.add('correct'); qAnswered[qi] = 0; }
+    const fb = document.getElementById('qf-' + qi);
+    fb.textContent = (oi === item.ans ? 'Correct! ' : 'Not quite. ') + item.exp;
+    fb.classList.add('show');
+    document.getElementById('quizScore').textContent = `Score: ${Object.values(qAnswered).reduce((a,b)=>a+b,0)} / ${quickQuestions.length}`;
+  }
+
+  const pdfMcqs = [
+    { q: 'Roughly how much solid waste do humans produce every year?', opts: ['1 billion kg', '100 billion kg', 'Over 1000 billion kg', '10 million kg'], ans: 'C', exp: 'Over 1000 billion kg per year.' },
+    { q: 'About how long does it take circumpolar winds to carry air pollution from Russia to Canada?', opts: ['3 hours', '3 days', '3 months', '3 years'], ans: 'B', exp: 'Average transit time is about 3 days.' },
+    { q: 'In what year was the ozone hole over the Antarctic first discovered?', opts: ['1955', '1970', '1985', '1999'], ans: 'C', exp: 'Discovered in 1985.' },
+    { q: 'At what latitude is the Arctic Stratospheric Ozone Observatory at Eureka, Nunavut located?', opts: ['45°N', '60°N', '80°N', '90°N'], ans: 'C', exp: 'Eureka is at 80°N.' },
+    { q: 'Approximately what percentage of Canadians are served by wastewater-treatment plants?', opts: ['26%', '57%', '74%', '99%'], ans: 'B', exp: 'About 57% (vs. 74% U.S., 99% Sweden).' },
+    { q: 'Which plant can be used at wastewater treatment facilities to remove heavy metals and pollutants?', opts: ['Water hyacinth', 'Cactus', 'Pine tree', 'Moss'], ans: 'A', exp: 'Water hyacinths remove many pollutants from water.' },
+    { q: 'About what percentage of Canadians rely on groundwater for domestic water supplies?', opts: ['5%', '26%', '57%', '80%'], ans: 'B', exp: 'About 26% (almost 8 million Canadians).' },
+    { q: 'What is the typical average flow rate of groundwater?', opts: ['15 m/day', '15 m/year', '15 km/year', '100 m/hour'], ans: 'B', exp: 'Average ~15 m per year.' },
+    { q: 'Permeable underground rock/soil layers that produce useful amounts of water from wells are called:', opts: ['Leachates', 'Aquifers', 'Bioreactors', 'Lagoons'], ans: 'B', exp: 'Definition of an aquifer.' },
+    { q: 'Why do newspapers sometimes remain readable in landfills after 20+ years?', opts: ['Landfills are kept too dry/oxygen-poor for decay', 'Ink kills all bacteria', 'Paper is non-biodegradable', 'Sunlight preserves them'], ans: 'A', exp: 'Lack of water, oxygen, and microbes slows decay.' },
+    { q: 'According to Table 3.6, which material biodegrades the FASTEST?', opts: ['Cotton fabric (1–5 mo)', 'Orange peels (6 mo)', 'Milk cartons (5 yr)', 'Tin cans (50–100 yr)'], ans: 'A', exp: 'Cotton fabric takes 1–5 months.' },
+    { q: 'How much hazardous waste does the average Canadian household contain?', opts: ['0.1–1 L', '1–5 L', '12–40 L', '100–200 L'], ans: 'C', exp: 'About 12–40 L of hazardous waste.' },
+    { q: 'Which signal words indicate a HIGHLY toxic, corrosive, flammable, or explosive substance?', opts: ['SAFE / GREEN', 'DANGER / POISON', 'WARNING / CAUTION', 'MILD / LOW'], ans: 'B', exp: 'DANGER and POISON indicate high hazard.' },
+    { q: 'Which statement about hydrocarbon-based organic solvents is TRUE?', opts: ['Most are harmless', 'ALL organic solvents are hazardous', 'Only solids are solvents', 'They never evaporate'], ans: 'B', exp: 'All organic solvents are hazardous.' },
+    { q: 'What fraction of municipal garbage mass is paper waste?', opts: ['One-tenth', 'One-quarter (25%)', 'One-half', 'Three-quarters'], ans: 'B', exp: 'Paper is about 25% of municipal garbage.' },
+    { q: 'The energy needed to make 1 brand-new aluminum can from ore can recycle how many cans?', opts: ['2 cans', '5 cans', '10 cans', '20 cans'], ans: 'D', exp: '20 aluminum cans.' },
+    { q: 'The liquid formed as wastes decompose and rainwater filters through a landfill is called:', opts: ['Effluent', 'Leachate', 'Methane', 'Solvent'], ans: 'B', exp: 'Definition of leachate.' },
+    { q: 'What explosive gas is produced by anaerobic decomposition inside a sanitary landfill?', opts: ['Oxygen', 'Methane', 'Ozone', 'Nitrogen'], ans: 'B', exp: 'Methane is flared off or captured to make electricity.' },
+    { q: 'At what temperature do incinerators operate at the Swan Hills Treatment Centre?', opts: ['100°C', '500°C', '1200°C', '5000°C'], ans: 'C', exp: 'Incinerators operate at 1200°C.' },
+    { q: 'Mustard plants and fescue grass are used in bioremediation to remove which metal from soil?', opts: ['Gold', 'Selenium', 'Sodium', 'Silver'], ans: 'B', exp: 'They remove selenium metals from irrigated soils.' }
+  ];
+
+  function initPdfBank() {
+    const c = document.getElementById('pdfMcqContainer');
+    const ak = document.getElementById('answerKeyContent');
+    c.innerHTML = '';
+    let akHtml = '<p><strong>Part A (Multiple Choice):</strong></p><ol style="margin-left:1.3rem;">';
+    pdfMcqs.forEach((m, i) => {
+      const div = document.createElement('div');
+      div.className = 'pdf-q';
+      div.innerHTML = `<p><strong>${i+1}.</strong> ${m.q}</p><ul class="pdf-opts">` +
+        m.opts.map((o, oi) => `<li>${String.fromCharCode(65+oi)}. ${o}</li>`).join('') + `</ul>`;
+      c.appendChild(div);
+      akHtml += `<li><strong>${m.ans}</strong> — ${m.exp}</li>`;
+    });
+    akHtml += '</ol><p style="margin-top:0.8rem;"><strong>Part B (Scenario Key Points):</strong></p><ul style="margin-left:1.3rem;">' +
+      '<li><strong>Scenario 1:</strong> (1) UV light breaks down CFCs → chloride ions catalyze O₃ → O₂. (2) CFCs are very stable and persist in the atmosphere for many years.</li>' +
+      '<li><strong>Scenario 2:</strong> (1) Primary = physical separation of solids; Secondary = bacterial breakdown + disinfection; Tertiary = lagoon/marsh removes remaining nitrates/phosphates. (2) Water hyacinths remove heavy metals; chlorinating can create cancer-causing agents.</li>' +
+      '<li><strong>Scenario 3:</strong> (1) Groundwater fills spaces/cracks in soil and rock; aquifers are permeable layers yielding water to wells. (2) Moves very slowly (~15 m/year) and is hard to reach/treat underground.</li>' +
+      '<li><strong>Scenario 4:</strong> (1) Daily 6-inch earth cover + clay/plastic liner; leachate is liquid from decomposing waste + rainwater. (2) Multiple clay layers, thick plastic liner, gravel bed, perforated underdrains, sand cushions, and outside testing wells.</li>' +
+      '<li><strong>Scenario 5:</strong> 150,000 kg/month × 12 months = 1,800,000 kg/year. (1,800,000 ÷ 1,200) × 15 = 1,500 × 15 = <strong>22,500 trees/year</strong>.</li></ul>';
+    ak.innerHTML = akHtml;
+  }
+
+  function togglePrintKey() {
+    document.getElementById('answerKeySection').classList.toggle('hide-in-print', !document.getElementById('includeKeyCheck').checked);
+  }
+  function downloadQuestionsPDF() { window.print(); }
+
+  initQuickQuiz();
+  initPdfBank();
+</script>
+</body>
+</html>

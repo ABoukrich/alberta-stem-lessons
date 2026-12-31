@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sci 9 Unit C - Topic 5: Getting Away from It All? (Environmental Monitoring &amp; Water Quality)</title>
+  <style>
+    :root {
+      --bg: #f3f7f6;
+      --surface: #ffffff;
+      --surface-alt: #eaf2f0;
+      --text: #162624;
+      --muted: #4b635f;
+      --primary: #0f766e;
+      --primary-dark: #0a524d;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: #d0dfdc;
+      --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1716;
+      --surface: #162322;
+      --surface-alt: #1f2f2e;
+      --text: #e6f2f0;
+      --muted: #98b2ae;
+      --primary: #2dd4bf;
+      --primary-dark: #14b8a6;
+      --primary-light: #134e4a;
+      --border: #2b403e;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #fff;
+      padding: 2.3rem 1.5rem 1.9rem;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+    h1 { font-size: 1.95rem; line-height: 1.2; margin-bottom: 0.35rem; }
+    header p { max-width: 680px; opacity: 0.94; font-size: 1rem; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 10px;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-pdf {
+      background: #f59e0b;
+      color: #111827;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .btn-pdf:hover { background: #fbbf24; }
+    .btn-outline-white {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.28); }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    nav.sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.55rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      white-space: nowrap;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    [data-theme="dark"] .nav-link:hover { color: #2dd4bf; }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem 1.15rem;
+    }
+    .info-box h3 { font-size: 1.02rem; margin-bottom: 0.35rem; color: var(--primary-dark); }
+    [data-theme="dark"] .info-box h3 { color: var(--primary); }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.7rem;
+      text-align: left;
+    }
+    table.data-table th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    table.data-table tr:nth-child(even) { background: var(--surface-alt); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+    .tab-btn {
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [data-theme="dark"] .tab-btn.active { color: #0e1716; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .q-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+    .q-title { font-weight: 700; margin-bottom: 0.55rem; }
+    .opt-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .opt-btn {
+      text-align: left;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.91rem;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .q-feedback {
+      margin-top: 0.5rem;
+      font-size: 0.87rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      display: none;
+    }
+    .q-feedback.show { display: block; background: var(--surface); border-left: 4px solid var(--primary); }
+    .score-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .print-header { display: none; border-bottom: 2px solid #000; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    .pdf-q { margin-bottom: 0.85rem; page-break-inside: avoid; }
+    .pdf-opts { margin-left: 1.25rem; list-style-type: none; font-size: 0.92rem; }
+    .scenario-box {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 0.95rem;
+      margin: 0.85rem 0;
+      page-break-inside: avoid;
+    }
+    .answer-key-section {
+      margin-top: 1.4rem;
+      padding-top: 0.9rem;
+      border-top: 2px dashed var(--border);
+      page-break-before: always;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 1.4rem;
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      header, nav.sticky-nav, .no-print, footer { display: none !important; }
+      main { padding: 0 !important; max-width: 100% !important; gap: 0 !important; }
+      .card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+      #intro, #water-tests, #oxygen-sag, #indicators, #sources, #quick-quiz { display: none !important; }
+      #practice-bank { display: block !important; }
+      .print-header { display: block !important; }
+      .scenario-box { background: #f8f8f8 !important; border: 1px solid #888 !important; }
+      .answer-key-section.hide-in-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="header-inner">
+    <div>
+      <span class="badge">Alberta Grade 9 Science • Unit C: Environmental Chemistry • Topic 5</span>
+      <h1>Lesson 5: Getting Away from It All? — Environmental Monitoring &amp; Water Quality</h1>
+      <p>Aligned with <em>ScienceFocus 9</em> Topic 5 (pp. 222–235): persistent vs. non-persistent wastes, phosphates &amp; nitrates (algal blooms), dissolved oxygen &amp; CO₂, oxygen sag, biological indicators (macroinvertebrates &amp; lichens), point vs. non-point sources, and a printable PAT-style practice bank.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-pdf" onclick="downloadQuestionsPDF()">
+        📄 Download Practice Questions (PDF)
+      </button>
+      <button class="btn btn-outline-white" onclick="toggleTheme()" id="themeBtn">
+        🌙 Dark Mode
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-nav no-print">
+  <div class="nav-inner">
+    <a class="nav-link active" href="#intro">1. Persistent vs. Non-Persistent</a>
+    <a class="nav-link" href="#water-tests">2. Phosphates, Nitrates &amp; DO</a>
+    <a class="nav-link" href="#oxygen-sag">3. Oxygen Sag Zones</a>
+    <a class="nav-link" href="#indicators">4. Biological Indicators</a>
+    <a class="nav-link" href="#sources">5. Point vs. Non-Point</a>
+    <a class="nav-link" href="#quick-quiz">6. Quick Quiz</a>
+    <a class="nav-link" href="#practice-bank">7. PAT Practice PDF</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. PERSISTENT VS NON-PERSISTENT -->
+  <section id="intro" class="card no-print">
+    <h2>1. Population Growth &amp; Types of Pollutants</h2>
+    <p class="subtitle">The environment stays balanced only if wastes are removed as fast as (or faster than) they are produced.</p>
+    <div class="grid-3">
+      <div class="info-box">
+        <h3>📈 Human Population</h3>
+        <p>~1 billion (early 1800s) → doubled by 1930 → doubled again by 1975 → reached <strong>6 billion</strong> by late 1999.</p>
+      </div>
+      <div class="info-box">
+        <h3>♻️ Non-Persistent Wastes</h3>
+        <p>Broken down into simple, non-polluting compounds by natural chemical reactions or bacterial action (e.g., <em>fertilizers, sewage</em>).</p>
+      </div>
+      <div class="info-box">
+        <h3>☣️ Persistent Pollutants</h3>
+        <p>Accumulate in the environment, break down very slowly or not at all (e.g., <em>pesticides, petroleum products, heavy-metal wastes</em>). Damage can be irreversible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WATER TESTS -->
+  <section id="water-tests" class="card no-print">
+    <h2>2. Chemical Water Quality Tests (Investigations 3-H &amp; 3-I)</h2>
+    <p class="subtitle">Excess nutrients trigger algal blooms that eventually deplete dissolved oxygen.</p>
+    <div class="grid-2">
+      <div class="info-box">
+        <h3>Phosphates &amp; Nitrates (Algal Blooms)</h3>
+        <ul style="margin-left:1.2rem; font-size:0.9rem;">
+          <li><strong>Phosphates</strong> (naturally <strong>&lt; 0.5 ppm</strong>) and <strong>nitrates</strong> (clean water <strong>0.1–0.3 ppm</strong>) promote plant growth.</li>
+          <li>Sewage and agricultural runoff add excess nutrients → dense <strong>algal bloom</strong>.</li>
+          <li>When algae die, bacterial decomposition uses up <strong>dissolved oxygen</strong> → fish and aquatic animals die.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>Dissolved Oxygen (DO) &amp; Carbon Dioxide (CO₂)</h3>
+        <ul style="margin-left:1.2rem; font-size:0.9rem;">
+          <li>Clean water = <strong>high DO</strong>, <strong>low CO₂</strong>. Polluted water = <strong>low DO</strong>, <strong>high CO₂</strong> (from bacterial respiration).</li>
+          <li><strong>Temperature:</strong> Colder water holds MORE dissolved oxygen than warm water.</li>
+          <li><strong>Turbulence:</strong> Rapids and aeration mix more oxygen into water than still water.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OXYGEN SAG -->
+  <section id="oxygen-sag" class="card no-print">
+    <h2>3. The Oxygen Sag Downstream of Organic Waste (Figure 3.22)</h2>
+    <p class="subtitle">Click a zone below to see the dissolved oxygen level and indicator species.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('sag-1', this)">Clean Zone (Upstream)</button>
+      <button class="tab-btn" onclick="openTab('sag-2', this)">Decomposition Zone</button>
+      <button class="tab-btn" onclick="openTab('sag-3', this)">Septic Zone (~2 ppm)</button>
+      <button class="tab-btn" onclick="openTab('sag-4', this)">Recovery Zone</button>
+      <button class="tab-btn" onclick="openTab('sag-5', this)">Clean Zone (~8 ppm)</button>
+    </div>
+    <div id="sag-1" class="tab-panel active info-box">
+      <h3>Clean Zone (High Oxygen)</h3>
+      <p>Supports sensitive fish (<strong>trout, perch, bass</strong>) and sensitive larvae (<strong>mayfly, stonefly, caddisfly</strong>).</p>
+    </div>
+    <div id="sag-2" class="tab-panel info-box">
+      <h3>Decomposition Zone</h3>
+      <p>Organic waste enters; biochemical oxygen demand (BOD) spikes and DO begins to drop. Pollution-tolerant species appear: <strong>carp, catfish, leeches</strong>.</p>
+    </div>
+    <div id="sag-3" class="tab-panel info-box">
+      <h3>Septic Zone (~2 ppm O₂)</h3>
+      <p>Lowest oxygen point (the bottom of the "sag"). <strong>Fish are absent</strong>; only hardy organisms survive: <strong>sludge worms, midge and mosquito larvae</strong>.</p>
+    </div>
+    <div id="sag-4" class="tab-panel info-box">
+      <h3>Recovery Zone</h3>
+      <p>Oxygen slowly rises again as wastes break down. <strong>Carp, catfish, leeches, and isopods</strong> return.</p>
+    </div>
+    <div id="sag-5" class="tab-panel info-box">
+      <h3>Clean Zone (Recovered, ~8 ppm O₂)</h3>
+      <p>Dissolved oxygen recovers enough to support <strong>trout, perch, bass, mayfly, stonefly, and caddisfly larvae</strong> again.</p>
+    </div>
+  </section>
+
+  <!-- 4. BIOLOGICAL INDICATORS -->
+  <section id="indicators" class="card no-print">
+    <h2>4. Biological Indicators: Macroinvertebrates &amp; Lichens</h2>
+    <p class="subtitle">Organisms typical of good water quality are found <strong>only</strong> in good-quality water, while tolerant species can live anywhere.</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Good Quality (8–10 ppm O₂) — Sensitive (×3)</th>
+          <th>Moderate Quality (4–8 ppm O₂) — Moderately Sensitive (×2)</th>
+          <th>Poor Quality (0–4 ppm O₂) — Tolerant (×1)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Stonefly nymph</td><td>Dragonfly nymph</td><td>Midge larvae</td></tr>
+        <tr><td>Mayfly nymph</td><td>Damselfly nymph</td><td>Blackfly larvae</td></tr>
+        <tr><td>Caddisfly larvae</td><td>Cranefly larvae</td><td>Pouch snail</td></tr>
+        <tr><td>Water penny beetle</td><td>Clams and mussels</td><td>Leech</td></tr>
+        <tr><td>Riffle beetle</td><td>Sowbug</td><td>Aquatic worm</td></tr>
+        <tr><td>Gilled snail</td><td>Crayfish</td><td>Planorbid snail</td></tr>
+      </tbody>
+    </table>
+    <div class="info-box" style="margin-top:0.85rem;">
+      <h3>🌿 Lichens (Air Quality) &amp; 🐝 Bee Probes</h3>
+      <p style="font-size:0.9rem;"><strong>Lichens</strong> (fungus + green alga/bacteria) absorb nutrients directly from the air and cannot tolerate poor air quality—acting as an early-warning system. <strong>Electronic beehives</strong> monitor pollutants brought back on bees’ wings, nectar, and pollen.</p>
+    </div>
+  </section>
+
+  <!-- 5. POINT VS NON-POINT -->
+  <section id="sources" class="card no-print">
+    <h2>5. Point vs. Non-Point Sources &amp; the 4 Rs</h2>
+    <p class="subtitle">Tracking pollutants to their source is the hardest part of environmental monitoring.</p>
+    <div class="grid-3">
+      <div class="info-box">
+        <h3>📍 Point Sources</h3>
+        <p>Specific, recognizable locations such as <strong>drainpipes, sewer outfalls, smokestacks, and abandoned mines</strong>. Easy to monitor and control.</p>
+      </div>
+      <div class="info-box">
+        <h3>🌾 Non-Point Sources</h3>
+        <p>Scattered/dispersed sources such as <strong>feedlots, golf courses, construction sites, fertilized fields, and acid rain</strong>. Harder to track and regulate.</p>
+      </div>
+      <div class="info-box">
+        <h3>♻️ The 4 Rs</h3>
+        <p>The cheapest, most effective way to cut pollution is reducing emissions: <strong>Reduce, Reuse, Recycle, and Recover</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. QUICK QUIZ -->
+  <section id="quick-quiz" class="card no-print">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <h2>6. Quick Interactive Check</h2>
+      <span id="quizScore" class="score-pill">Score: 0 / 6</span>
+    </div>
+    <p class="subtitle">Test your mastery of Topic 5.</p>
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- 7. PAT PRACTICE BANK -->
+  <section id="practice-bank" class="card">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+      <div>
+        <h2>7. Alberta PAT-Style Practice Questions Bank (PDF)</h2>
+        <p class="subtitle" style="margin-bottom:0;"><strong>20 Multiple Choice Questions (MQ)</strong> + <strong>5 Scenario-Based PAT Questions</strong> directly tied to <em>enviro_chem_topic_5.pdf</em> + Complete Answer Key.</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+        <label style="font-size:0.88rem; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+          <input type="checkbox" id="includeKeyCheck" checked onchange="togglePrintKey()" />
+          Include Answer Key in PDF
+        </label>
+        <button class="btn btn-pdf" onclick="downloadQuestionsPDF()">📄 Download as PDF</button>
+      </div>
+    </div>
+
+    <div class="print-header">
+      <h2 style="margin-bottom:0.15rem;">Alberta Grade 9 Science – Unit C: Environmental Chemistry</h2>
+      <p style="font-size:10pt; margin-bottom:0.3rem;"><strong>Topic 5: Getting Away from It All? — PAT-Style Practice Questions</strong></p>
+      <p style="font-size:9.5pt;">Name: ____________________________ &nbsp;&nbsp;&nbsp; Date: __________________ &nbsp;&nbsp;&nbsp; Class: _________</p>
+    </div>
+
+    <div id="printable-bank">
+      <h3>Part A: Multiple Choice Questions (MQ)</h3>
+      <div id="pdfMcqContainer" style="margin-top:0.7rem;"></div>
+
+      <h3 style="margin-top:1.4rem;">Part B: Alberta PAT-Style Scenario Questions</h3>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 1: Algal Bloom in a Farm Pond</strong></p>
+        <p>After heavy rains wash fertilizer into a pond, nitrate levels jump above 0.3 ppm and phosphates exceed 0.5 ppm. Weeks later, the pond turns green, smells strongly of decay, and dead fish float to the surface.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Explain step-by-step how excess phosphates and nitrates cause fish to die.</li>
+          <li>Would you expect the pond’s dissolved oxygen (DO) and carbon dioxide (CO₂) to be high or low during decomposition?</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 2: River Macroinvertebrate Survey (Topic 5 Review)</strong></p>
+        <p>At <strong>Site C</strong> (just below a sewage outlet), students find 224 aquatic worms, 117 midgefly larvae, 29 leeches, 0 dragonfly nymphs, and 0 stonefly nymphs. After a small set of <strong>rapids</strong> at <strong>Site D</strong>, 37 dragonfly nymphs appear.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Classify Site C as low-, medium-, or high-quality water and explain why.</li>
+          <li>How do the rapids between Site C and Site D allow dragonfly nymphs to survive at Site D?</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 3: Tolerant Species Warning</strong></p>
+        <p>At Site E, students find 67 aquatic worms (tolerant of low oxygen) alongside 81 dragonfly nymphs and 13 stonefly nymphs.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Based on the textbook rule, would you consider Site E heavily polluted just because aquatic worms are present? Explain.</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 4: Point vs. Non-Point Sources</strong></p>
+        <p>Both a town’s sewage outlet pipe and a nearby farm contribute to lower river quality downstream.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Identify which is the <strong>point source</strong> and which is the <strong>non-point source</strong>.</li>
+          <li>Why are non-point sources much harder to monitor and control?</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 5: Bee Probes &amp; Lichens as Early Warnings</strong></p>
+        <p>Scientists use both electronic beehives and lichen surveys to monitor environmental pollution.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>How do bees bring environmental pollutants back to the hive for chemical probes to detect?</li>
+          <li>Why are lichens sensitive indicators of poor air quality even though they survive extreme temperatures and drought?</li>
+        </ol>
+      </div>
+
+      <div id="answerKeySection" class="answer-key-section">
+        <h3>Answer Key &amp; Explanations</h3>
+        <div id="answerKeyContent" style="margin-top:0.6rem; font-size:0.89rem;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  Alberta Grade 9 Science • Unit C: Environmental Chemistry • Topic 5 (<code>sci9_uc_1_5_environmental_systems.html</code>)
+</footer>
+
+<script>
+  function toggleTheme() {
+    const b = document.body;
+    const dark = b.getAttribute('data-theme') === 'dark';
+    b.setAttribute('data-theme', dark ? 'light' : 'dark');
+    document.getElementById('themeBtn').textContent = dark ? '🌙 Dark Mode' : '☀️ Light Mode';
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  const quickQuestions = [
+    { q: '1. Which of the following is a NON-PERSISTENT waste?', opts: ['Heavy metals', 'DDT pesticide', 'Fertilizers and sewage', 'Petroleum products'], ans: 2, exp: 'Fertilizers and sewage break down naturally via bacterial action or chemical reactions.' },
+    { q: '2. What is the natural phosphate level in most soil and water?', opts: ['Under 0.5 ppm', '5–10 ppm', '50 ppm', '100 ppm'], ans: 0, exp: 'Naturally under 0.5 ppm.' },
+    { q: '3. Which zone of the oxygen sag has the lowest oxygen (~2 ppm) and NO fish?', opts: ['Clean Zone', 'Decomposition Zone', 'Septic Zone', 'Recovery Zone'], ans: 2, exp: 'The Septic Zone has ~2 ppm O₂ and no fish.' },
+    { q: '4. Which macroinvertebrate indicates GOOD water quality (8–10 ppm O₂)?', opts: ['Midge larvae', 'Leech', 'Stonefly nymph', 'Aquatic worm'], ans: 2, exp: 'Stonefly, mayfly, and caddisfly larvae require high oxygen.' },
+    { q: '5. A town’s sewer outfall pipe is an example of a:', opts: ['Non-point source', 'Point source', 'Persistent waste', 'Biotic factor'], ans: 1, exp: 'Specific pipes/smokestacks are point sources.' },
+    { q: '6. What are the 4 Rs of the environmental movement?', opts: ['Read, Write, Run, Rest', 'Reduce, Reuse, Recycle, Recover', 'React, Remove, Rinse, Replace', 'Raise, Reap, Rebuild, Renew'], ans: 1, exp: 'Reduce, Reuse, Recycle, and Recover.' }
+  ];
+  let qAnswered = {};
+
+  function initQuickQuiz() {
+    const c = document.getElementById('quizContainer');
+    c.innerHTML = '';
+    quickQuestions.forEach((item, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<div class="q-title">${item.q}</div><div class="opt-list">` +
+        item.opts.map((o, oi) => `<button class="opt-btn" onclick="answerQuick(${qi}, ${oi}, this)">${String.fromCharCode(65+oi)}. ${o}</button>`).join('') +
+        `</div><div class="q-feedback" id="qf-${qi}"></div>`;
+      c.appendChild(card);
+    });
+  }
+  function answerQuick(qi, oi, btn) {
+    if (qAnswered[qi] !== undefined) return;
+    const item = quickQuestions[qi];
+    const btns = btn.parentElement.querySelectorAll('.opt-btn');
+    btns.forEach(b => b.disabled = true);
+    if (oi === item.ans) { btn.classList.add('correct'); qAnswered[qi] = 1; }
+    else { btn.classList.add('wrong'); btns[item.ans].classList.add('correct'); qAnswered[qi] = 0; }
+    const fb = document.getElementById('qf-' + qi);
+    fb.textContent = (oi === item.ans ? 'Correct! ' : 'Not quite. ') + item.exp;
+    fb.classList.add('show');
+    document.getElementById('quizScore').textContent = `Score: ${Object.values(qAnswered).reduce((a,b)=>a+b,0)} / ${quickQuestions.length}`;
+  }
+
+  const pdfMcqs = [
+    { q: 'Approximately what was the global human population by late 1999?', opts: ['1 billion', '2 billion', '4 billion', '6 billion'], ans: 'D', exp: 'Reached 6 billion by late 1999.' },
+    { q: 'Wastes that accumulate and break down very slowly or not at all are called:', opts: ['Non-persistent', 'Persistent', 'Biodegradable', 'Neutral'], ans: 'B', exp: 'Persistent pollutants include pesticides, petroleum, and heavy metals.' },
+    { q: 'What is the natural nitrate concentration in clean water?', opts: ['0.1 to 0.3 ppm', '5 to 10 ppm', '50 ppm', '500 ppm'], ans: 'A', exp: 'Clean water naturally contains 0.1–0.3 ppm nitrates.' },
+    { q: 'A dense growth of tiny plants in water caused by excess phosphates and nitrates is called an:', opts: ['Oxygen sag', 'Algal bloom', 'Acid shock', 'Indicator zone'], ans: 'B', exp: 'Algal blooms lead to low oxygen when algae die and decompose.' },
+    { q: 'Why was caffeine NOT usable as a sewage pipe leak tracer in Puget Sound?', opts: ['It was invisible', 'It was already polluting two-thirds of test sites from dumped coffee', 'It turned red', 'It froze'], ans: 'B', exp: 'Motorists and coffee stands dumped cold coffee into sewers.' },
+    { q: 'What water softener is commonly added to laundry/dishwasher detergents to bind hard-water salts?', opts: ['Sodium carbonate', 'Sulfuric acid', 'Mercury', 'DDT'], ans: 'A', exp: 'Sodium carbonate binds calcium, magnesium, and iron.' },
+    { q: 'Polluted water typically has:', opts: ['High O₂, low CO₂', 'Low O₂, high CO₂', 'High O₂, high CO₂', 'No CO₂'], ans: 'B', exp: 'Bacterial respiration consumes O₂ and releases CO₂.' },
+    { q: 'In Investigation 3-I (Part 1), each drop of sodium thiosulfate titrant equals how much dissolved oxygen?', opts: ['0.1 ppm', '0.5 ppm', '2.0 ppm', '5.0 ppm'], ans: 'B', exp: 'Each drop = 0.5 mg/L (0.5 ppm) DO.' },
+    { q: 'How does increasing water temperature affect dissolved oxygen content?', opts: ['Increases DO', 'Decreases DO', 'No effect', 'Turns O₂ into CO₂'], ans: 'B', exp: 'Warm water holds less dissolved oxygen than cold water.' },
+    { q: 'How does turbulence (like rapids) affect dissolved oxygen content?', opts: ['Increases DO', 'Decreases DO', 'Removes all gas', 'Kills all insects'], ans: 'A', exp: 'Mixing/aeration increases dissolved oxygen.' },
+    { q: 'Which fish species are found ONLY in clean, well-oxygenated water?', opts: ['Carp and catfish', 'Trout and perch', 'Leeches and carp', 'Sludge worms'], ans: 'B', exp: 'Trout and perch require clean, high-oxygen water.' },
+    { q: 'Organisms visible to the unaided eye and lacking a backbone are called:', opts: ['Vertebrates', 'Macroinvertebrates', 'Lichens', 'Algae'], ans: 'B', exp: 'Definition of macroinvertebrates.' },
+    { q: 'Which organism is an indicator of POOR water quality (0–4 ppm O₂)?', opts: ['Mayfly nymph', 'Caddisfly larvae', 'Water penny beetle', 'Midge larvae'], ans: 'D', exp: 'Midge larvae, leeches, and aquatic worms tolerate low oxygen.' },
+    { q: 'On a macroinvertebrate survey, a Total Index Value above 22 rates the water quality as:', opts: ['Poor', 'Fair', 'Good', 'Excellent'], ans: 'D', exp: 'Excellent (>22), Good (17–22), Fair (11–16), Poor (<11).' },
+    { q: 'A lichen is a combination of a fungus and:', opts: ['A tree root', 'A green alga or photosynthetic bacteria', 'An insect larva', 'A heavy metal'], ans: 'B', exp: 'Lichens are rootless organisms sensitive to poor air quality.' },
+    { q: 'In electronic beehives, how are pollutants released into the hive air for detection?', opts: ['Bees eat the probes', 'Bees fan their wings to control hive temperature', 'Water is boiled inside', 'Rain pours in'], ans: 'B', exp: 'Fanning wings releases picked-up pollutants to chemical probes.' },
+    { q: 'Which of the following is a NON-POINT source of pollution?', opts: ['A factory drainpipe', 'A coal smokestack', 'A fertilized farm field', 'An abandoned mine pipe'], ans: 'C', exp: 'Runoff from fields, feedlots, and golf courses is dispersed (non-point).' },
+    { q: 'Which of the following is a POINT source of pollution?', opts: ['Acid rain', 'A sewer outfall pipe', 'A golf course', 'A construction site'], ans: 'B', exp: 'A specific, traceable pipe is a point source.' },
+    { q: 'In the Clean Zone of a stream, dissolved oxygen is typically around:', opts: ['0–2 ppm', '2–4 ppm', '8–10 ppm', '50 ppm'], ans: 'C', exp: 'Clean Zone supports trout/mayflies at 8–10 ppm.' },
+    { q: 'Which statement about poor-water-quality indicator organisms is TRUE?', opts: ['They can only live in polluted water', 'They may be found in ANY type of water', 'They need 10 ppm O₂', 'They are all fish'], ans: 'B', exp: 'Tolerant organisms live anywhere; sensitive ones live only in clean water.' }
+  ];
+
+  function initPdfBank() {
+    const c = document.getElementById('pdfMcqContainer');
+    const ak = document.getElementById('answerKeyContent');
+    c.innerHTML = '';
+    let akHtml = '<p><strong>Part A (Multiple Choice):</strong></p><ol style="margin-left:1.3rem;">';
+    pdfMcqs.forEach((m, i) => {
+      const div = document.createElement('div');
+      div.className = 'pdf-q';
+      div.innerHTML = `<p><strong>${i+1}.</strong> ${m.q}</p><ul class="pdf-opts">` +
+        m.opts.map((o, oi) => `<li>${String.fromCharCode(65+oi)}. ${o}</li>`).join('') + `</ul>`;
+      c.appendChild(div);
+      akHtml += `<li><strong>${m.ans}</strong> — ${m.exp}</li>`;
+    });
+    akHtml += '</ol><p style="margin-top:0.8rem;"><strong>Part B (Scenario Key Points):</strong></p><ul style="margin-left:1.3rem;">' +
+      '<li><strong>Scenario 1:</strong> (1) Excess nutrients trigger algal bloom → algae die → decomposers consume oxygen → fish suffocate. (2) Low DO, high CO₂.</li>' +
+      '<li><strong>Scenario 2:</strong> (1) Low quality (only tolerant worms, midgefly, leeches; zero sensitive species). (2) Rapids aerate/mix oxygen into the water, raising DO enough for dragonfly nymphs.</li>' +
+      '<li><strong>Scenario 3:</strong> No—tolerant organisms (worms) can live in ANY water quality; the presence of sensitive stonefly nymphs indicates good/recovering water.</li>' +
+      '<li><strong>Scenario 4:</strong> (1) Sewage outlet = point source; farm = non-point source. (2) Non-point pollutants are dispersed over time and location.</li>' +
+      '<li><strong>Scenario 5:</strong> (1) Bees collect water, nectar, pollen, and airborne particles; fanning wings releases them inside the hive. (2) They absorb all nutrients directly from the atmosphere.</li></ul>';
+    ak.innerHTML = akHtml;
+  }
+
+  function togglePrintKey() {
+    document.getElementById('answerKeySection').classList.toggle('hide-in-print', !document.getElementById('includeKeyCheck').checked);
+  }
+  function downloadQuestionsPDF() { window.print(); }
+
+  initQuickQuiz();
+  initPdfBank();
+</script>
+</body>
+</html>

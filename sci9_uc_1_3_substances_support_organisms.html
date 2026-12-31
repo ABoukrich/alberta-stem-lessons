@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sci 9 Unit C - Topic 3: How Do You Spell Relief? (Acids, Bases &amp; pH)</title>
+  <style>
+    :root {
+      --bg: #f3f7f6;
+      --surface: #ffffff;
+      --surface-alt: #eaf2f0;
+      --text: #162624;
+      --muted: #4b635f;
+      --primary: #0f766e;
+      --primary-dark: #0a524d;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: #d0dfdc;
+      --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1716;
+      --surface: #162322;
+      --surface-alt: #1f2f2e;
+      --text: #e6f2f0;
+      --muted: #98b2ae;
+      --primary: #2dd4bf;
+      --primary-dark: #14b8a6;
+      --primary-light: #134e4a;
+      --border: #2b403e;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #fff;
+      padding: 2.3rem 1.5rem 1.9rem;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+    h1 { font-size: 1.95rem; line-height: 1.2; margin-bottom: 0.35rem; }
+    header p { max-width: 680px; opacity: 0.94; font-size: 1rem; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 10px;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-pdf {
+      background: #f59e0b;
+      color: #111827;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .btn-pdf:hover { background: #fbbf24; }
+    .btn-outline-white {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.28); }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    nav.sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.55rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      white-space: nowrap;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    [data-theme="dark"] .nav-link:hover { color: #2dd4bf; }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem 1.15rem;
+    }
+    .info-box h3 { font-size: 1.02rem; margin-bottom: 0.35rem; color: var(--primary-dark); }
+    [data-theme="dark"] .info-box h3 { color: var(--primary); }
+
+    figure.visual-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+    figure.visual-card img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      background: #fff;
+    }
+    figure.visual-card.diagram img {
+      object-fit: contain;
+      padding: 0.5rem;
+    }
+    figure.visual-card figcaption {
+      padding: 0.7rem 0.95rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Interactive pH Scale */
+    .ph-spectrum {
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #dc2626 0%, #f97316 20%, #eab308 38%, #22c55e 50%, #06b6d4 65%, #3b82f6 82%, #7c3aed 100%);
+      margin: 0.9rem 0 0.4rem;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+    .ph-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .ph-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-top: 0.75rem;
+    }
+    .ph-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #fff;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+    .tab-btn {
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [data-theme="dark"] .tab-btn.active { color: #0e1716; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .eq-box {
+      font-family: "Courier New", Courier, monospace;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      margin: 0.45rem 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Sorter */
+    .chip-pool { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.85rem 0; }
+    .chip {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      user-select: none;
+    }
+    .chip.selected { border-color: var(--accent); background: #e0f2fe; color: #0369a1; }
+    .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 0.85rem; }
+    .bin {
+      min-height: 115px;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+    .bin:hover { border-color: var(--primary); }
+    .bin h4 { color: var(--primary); margin-bottom: 0.4rem; }
+    .bin-items { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag { font-size: 0.8rem; padding: 0.22rem 0.55rem; border-radius: 6px; font-weight: 600; }
+    .tag.ok { background: #dcfce7; color: #166534; }
+    .tag.bad { background: #fee2e2; color: #991b1b; }
+
+    /* Quick Quiz */
+    .q-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+    .q-title { font-weight: 700; margin-bottom: 0.55rem; }
+    .opt-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .opt-btn {
+      text-align: left;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.91rem;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .q-feedback {
+      margin-top: 0.5rem;
+      font-size: 0.87rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      display: none;
+    }
+    .q-feedback.show { display: block; background: var(--surface); border-left: 4px solid var(--primary); }
+    .score-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    /* Printable Bank */
+    .print-header { display: none; border-bottom: 2px solid #000; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    .pdf-q { margin-bottom: 0.85rem; page-break-inside: avoid; }
+    .pdf-opts { margin-left: 1.25rem; list-style-type: none; font-size: 0.92rem; }
+    .scenario-box {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 0.95rem;
+      margin: 0.85rem 0;
+      page-break-inside: avoid;
+    }
+    .answer-key-section {
+      margin-top: 1.4rem;
+      padding-top: 0.9rem;
+      border-top: 2px dashed var(--border);
+      page-break-before: always;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 1.4rem;
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      header, nav.sticky-nav, .no-print, footer { display: none !important; }
+      main { padding: 0 !important; max-width: 100% !important; gap: 0 !important; }
+      .card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+      #intro, #ph-lab, #acid-rain, #neutralization, #emissions, #sorter, #quick-quiz { display: none !important; }
+      #practice-bank { display: block !important; }
+      .print-header { display: block !important; }
+      .scenario-box { background: #f8f8f8 !important; border: 1px solid #888 !important; }
+      .answer-key-section.hide-in-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="header-inner">
+    <div>
+      <span class="badge">Alberta Grade 9 Science • Unit C: Environmental Chemistry • Topic 3</span>
+      <h1>Lesson 3: How Do You Spell Relief? — Acids, Bases &amp; pH</h1>
+      <p>Aligned with <em>ScienceFocus 9</em> Topic 3 (pp. 197–212): everyday acids &amp; bases, the pH scale, indicators, acid precipitation, liming &amp; neutralization, catalytic converters, wet/COBRA scrubbers, and a printable PAT-style practice bank.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-pdf" onclick="downloadQuestionsPDF()">
+        📄 Download Practice Questions (PDF)
+      </button>
+      <button class="btn btn-outline-white" onclick="toggleTheme()" id="themeBtn">
+        🌙 Dark Mode
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-nav no-print">
+  <div class="nav-inner">
+    <a class="nav-link active" href="#intro">1. Acids &amp; Bases</a>
+    <a class="nav-link" href="#ph-lab">2. Interactive pH Scale</a>
+    <a class="nav-link" href="#acid-rain">3. Acid Precipitation</a>
+    <a class="nav-link" href="#neutralization">4. Liming &amp; Neutralization</a>
+    <a class="nav-link" href="#emissions">5. Converters &amp; Scrubbers</a>
+    <a class="nav-link" href="#sorter">6. Acid/Base Sorter</a>
+    <a class="nav-link" href="#quick-quiz">7. Quick Quiz</a>
+    <a class="nav-link" href="#practice-bank">8. PAT Practice PDF</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. INTRO -->
+  <section id="intro" class="card no-print">
+    <h2>1. Everyday Acids &amp; Bases + Indicators</h2>
+    <p class="subtitle">We encounter acids and bases every day—but in the lab we NEVER taste or touch unknowns; we use chemical indicators.</p>
+    <div class="grid-3">
+      <div class="info-box">
+        <h3>🍋 Acids (pH &lt; 7)</h3>
+        <p>Taste <strong>sour/tart</strong> (lemons, vinegar, soft drinks). Turn <strong>litmus paper red</strong>. Key examples: <em>phosphoric acid</em> (fertilizers, cola, cheeses) and <em>sulfuric acid</em> (car batteries, paints, oil refining).</p>
+      </div>
+      <div class="info-box">
+        <h3>🧼 Bases (pH &gt; 7)</h3>
+        <p>Taste <strong>bitter</strong> (celery, radishes) and feel <strong>slippery</strong> (soap). Turn <strong>litmus paper blue</strong>. Key examples: <em>sodium hydroxide</em> (cleaners, paper bleaching) and <em>aluminum hydroxide</em> (antacids).</p>
+      </div>
+      <div class="info-box">
+        <h3>🧪 Chemical Indicators</h3>
+        <p><strong>Litmus</strong> (from lichens) turns red in acid, blue in base. <strong>Universal indicator / pH paper</strong> shows a spectrum of colours matching exact pH numbers. <strong>Red cabbage juice</strong> works as a homemade indicator!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE PH SCALE -->
+  <section id="ph-lab" class="card no-print">
+    <h2>2. Interactive pH Scale ("Power of Hydrogen") Lab</h2>
+    <p class="subtitle">Each pH unit represents a <strong>10× change</strong> in acidity or alkalinity! Slide from pH 0 to 14 to explore common substances from Figure 3.9.</p>
+    <div class="ph-spectrum"></div>
+    <div class="ph-labels">
+      <span>0 (Strong Acid)</span><span>3</span><span>5.6 Normal Rain</span><span>7 (Neutral)</span><span>10</span><span>14 (Strong Base)</span>
+    </div>
+    <input type="range" id="phSlider" min="0" max="14" step="1" value="7" oninput="updatePH()" />
+    <div class="ph-readout">
+      <div>
+        <div style="font-size:0.85rem; color:var(--muted); font-weight:600;">SELECTED pH VALUE</div>
+        <div style="font-size:2.1rem; font-weight:800;" id="phNumber">pH 7</div>
+        <span id="phTypeBadge" class="ph-badge" style="background:#16a34a;">Neutral</span>
+      </div>
+      <div>
+        <h3 id="phSubTitle" style="margin-bottom:0.25rem;">Pure / Distilled Water (7.0)</h3>
+        <p id="phSubDesc" style="font-size:0.9rem;">Neither acidic nor basic. Litmus stays neutral; human blood is slightly basic at pH 7.4.</p>
+        <p id="phPowerInfo" style="font-size:0.85rem; color:var(--muted); margin-top:0.4rem;">Comparison to neutral pH 7: <strong>1×</strong></p>
+      </div>
+    </div>
+    <figure class="visual-card diagram">
+      <img src="https://study.com/cimages/videopreview/videopreview-full/acidic-basic-neutral-solutions-determining-ph_01032003_166869.jpg" alt="Color-coded pH scale from 0 to 14 showing battery acid, stomach acid, lemon juice, vinegar, tomatoes, milk, water, baking soda, soap, ammonia, bleach, and drain cleaner" loading="lazy" />
+      <figcaption><strong>Reference pH Scale (0–14):</strong> A pH of 5 is 10× more acidic than pH 6, and 100× more acidic than pH 7.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 3. ACID PRECIPITATION -->
+  <section id="acid-rain" class="card no-print">
+    <h2>3. Acid Precipitation — Chemistry &amp; Impacts</h2>
+    <p class="subtitle">Oxides of sulfur, nitrogen, and carbon from burning fossil fuels react with moisture in the air to form acids.</p>
+    <div class="grid-2" style="align-items:center;">
+      <div>
+        <div class="eq-box">SO₂(g) + H₂O(l) → H₂SO₃(aq) &nbsp;<em>(sulfurous acid)</em></div>
+        <div class="eq-box">SO₃(g) + H₂O(l) → H₂SO₄(aq) &nbsp;<em>(sulfuric acid)</em></div>
+        <div class="eq-box">2NO₂(g) + H₂O(l) → HNO₂(aq) + HNO₃(aq) &nbsp;<em>(nitrous &amp; nitric acid)</em></div>
+        <div class="eq-box">CO₂(g) + H₂O(l) → H₂CO₃(aq) &nbsp;<em>(carbonic acid — normal rain pH 5.6)</em></div>
+        <div class="info-box" style="margin-top:0.85rem;">
+          <h3>Why It Matters</h3>
+          <ul style="margin-left:1.2rem; font-size:0.9rem;">
+            <li><strong>Leaching:</strong> Acids wash mineral nutrients out of soil and free toxic <strong>heavy metals</strong> (density &gt; 4.0 g/mL, like lead, mercury, cadmium, nickel).</li>
+            <li><strong>Global Issue:</strong> Over 50% of acid precipitation in eastern Canada comes from U.S. emissions.</li>
+            <li><strong>Early Warning:</strong> <em>Aquatic insects</em> are among the most acid-sensitive species in lakes.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="visual-card" style="margin-top:0;">
+        <img src="https://cdn.britannica.com/18/182518-050-9DB03435/Statue-acid-rain.jpg" alt="Weathered stone statue showing severe corrosion and pitting caused by acid rain" loading="lazy" />
+        <figcaption><strong>Acid Corrosion on Marble &amp; Limestone:</strong> Calcium carbonate (CaCO₃) reacts with sulfuric acid to form calcium sulfate (CaSO₄), which dissolves and washes away.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. NEUTRALIZATION & LIMING -->
+  <section id="neutralization" class="card no-print">
+    <h2>4. Acid–Base Neutralization &amp; Liming Lakes</h2>
+    <p class="subtitle">When an acid and a base react, the products are a <strong>salt and water</strong>.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('neut-1', this)">Limestone &amp; Liming</button>
+      <button class="tab-btn" onclick="openTab('neut-2', this)">East vs. West Canada</button>
+      <button class="tab-btn" onclick="openTab('neut-3', this)">Antacids &amp; Heartburn</button>
+    </div>
+    <div id="neut-1" class="tab-panel active info-box">
+      <p><strong>Liming</strong> adds powdered <strong>calcium carbonate (CaCO₃ / limestone)</strong> from aircraft to neutralize acidified lakes:</p>
+      <div class="eq-box">CaCO₃(s) + H₂SO₄(aq) → CaSO₄(s) + H₂O(l) + CO₂(g)</div>
+      <p style="font-size:0.89rem; color:var(--muted);">Because rivers constantly bring new acid in, liming would have to be repeated endlessly across 14,000–150,000 affected lakes—making it too expensive as a permanent fix.</p>
+    </div>
+    <div id="neut-2" class="tab-panel info-box">
+      <p>Glaciers 20,000 years ago left crushed alkaline rock debris rich in <strong>calcium carbonate (calcite)</strong> in western Canada's lakes, naturally neutralizing acid rain. Eastern Canada (and the Canadian Shield) lacks this natural buffering capacity, so its lakes acidify much faster.</p>
+    </div>
+    <div id="neut-3" class="tab-panel info-box">
+      <p>Stomach acid has a <strong>pH of about 2</strong>. Heartburn occurs when it enters the esophagus. Swallowing an <strong>antacid</strong> (a weak base like <em>aluminum hydroxide</em>) or <em>baking soda</em> neutralizes the excess acid to bring relief!</p>
+    </div>
+  </section>
+
+  <!-- 5. CONVERTERS & SCRUBBERS -->
+  <section id="emissions" class="card no-print">
+    <h2>5. Controlling Emissions: Catalytic Converters &amp; Scrubbers</h2>
+    <p class="subtitle">Since liming all lakes is impractical, engineers remove oxides <strong>before</strong> they reach the air.</p>
+    <div class="grid-2" style="align-items:center;">
+      <div class="info-box">
+        <h3>🚗 Catalytic Converters (Vehicles)</h3>
+        <p>Contain a ceramic/wire honeycomb coated with metallic catalysts (<strong>platinum, rhodium, palladium</strong>) that speed up chemical reactions without being used up. They promote complete oxidation, cutting carbon monoxide and nitrogen oxides.</p>
+        <p style="font-size:0.86rem; color:var(--muted); margin-top:0.3rem;"><em>Note:</em> Takes ~90 s to warm up, during which a car produces ~70% of its driving-cycle pollutants.</p>
+        <h3 style="margin-top:0.9rem;">🏭 Traditional Wet Scrubbers vs. COBRA</h3>
+        <p>Traditional wet scrubbers react <strong>SO₂</strong> with <strong>calcium oxide / lime (CaO)</strong> to form a wet slurry of waste <strong>calcium sulfite (CaSO₃)</strong> that goes to landfills. The newer <strong>COBRA</strong> system uses reusable <em>copper oxide</em> beads—removing 100% of NOₓ and 95% of SO₂ with reusable byproducts instead of landfill waste!</p>
+      </div>
+      <figure class="visual-card diagram" style="margin-top:0;">
+        <img src="https://cdn.britannica.com/00/27100-004-DC341DBD/scrubber-limestone-slurry-flue-gas-sulfur-dioxide.jpg" alt="Cutaway diagram of a flue gas desulfurization limestone wet scrubber removing sulfur dioxide from smokestack gas" loading="lazy" />
+        <figcaption><strong>Wet Scrubber Diagram:</strong> Flue gas containing SO₂ passes through a lime/limestone slurry spray, trapping sulfur oxides before clean gas exits the smokestack.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6. SORTER GAME -->
+  <section id="sorter" class="card no-print">
+    <h2>6. Mini-Game: Acid, Base, or Neutral?</h2>
+    <p class="subtitle">Click a substance chip, then drop it into the right bin!</p>
+    <div id="chipPool" class="chip-pool"></div>
+    <div class="bins">
+      <div class="bin" onclick="dropInBin('acid')">
+        <h4>🔴 Acid (pH &lt; 7)</h4>
+        <div id="bin-acid" class="bin-items"></div>
+      </div>
+      <div class="bin" onclick="dropInBin('neutral')">
+        <h4>🟢 Neutral (pH = 7)</h4>
+        <div id="bin-neutral" class="bin-items"></div>
+      </div>
+      <div class="bin" onclick="dropInBin('base')">
+        <h4>🔵 Base (pH &gt; 7)</h4>
+        <div id="bin-base" class="bin-items"></div>
+      </div>
+    </div>
+    <div style="margin-top:0.9rem; display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
+      <button class="btn btn-secondary" onclick="initSorter()">↺ Reset Game</button>
+      <span id="sorterScore" class="score-pill">Sorted: 0 / 9</span>
+    </div>
+  </section>
+
+  <!-- 7. QUICK QUIZ -->
+  <section id="quick-quiz" class="card no-print">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <h2>7. Quick Interactive Check</h2>
+      <span id="quizScore" class="score-pill">Score: 0 / 6</span>
+    </div>
+    <p class="subtitle">Test your mastery of Topic 3.</p>
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- 8. PAT PRACTICE BANK (PDF EXPORT) -->
+  <section id="practice-bank" class="card">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+      <div>
+        <h2>8. Alberta PAT-Style Practice Questions Bank (PDF)</h2>
+        <p class="subtitle" style="margin-bottom:0;"><strong>20 Multiple Choice Questions (MQ)</strong> + <strong>5 Scenario-Based PAT Questions</strong> directly tied to <em>enviro_chem_topic_3.pdf</em> + Complete Answer Key.</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+        <label style="font-size:0.88rem; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+          <input type="checkbox" id="includeKeyCheck" checked onchange="togglePrintKey()" />
+          Include Answer Key in PDF
+        </label>
+        <button class="btn btn-pdf" onclick="downloadQuestionsPDF()">📄 Download as PDF</button>
+      </div>
+    </div>
+
+    <div class="print-header">
+      <h2 style="margin-bottom:0.15rem;">Alberta Grade 9 Science – Unit C: Environmental Chemistry</h2>
+      <p style="font-size:10pt; margin-bottom:0.3rem;"><strong>Topic 3: How Do You Spell Relief? — PAT-Style Practice Questions</strong></p>
+      <p style="font-size:9.5pt;">Name: ____________________________ &nbsp;&nbsp;&nbsp; Date: __________________ &nbsp;&nbsp;&nbsp; Class: _________</p>
+    </div>
+
+    <div id="printable-bank">
+      <h3>Part A: Multiple Choice Questions (MQ)</h3>
+      <div id="pdfMcqContainer" style="margin-top:0.7rem;"></div>
+
+      <h3 style="margin-top:1.4rem;">Part B: Alberta PAT-Style Scenario Questions</h3>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 1: The pH Power of Ten</strong></p>
+        <p>A student tests rainwater in two regions: normal unpolluted rain has a pH of <strong>5.6</strong>, while heavily polluted rain near an industrial belt has a pH of <strong>3.6</strong>. Another lake measures <strong>pH 7.6</strong>.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>How many times more acidic is the polluted rain (pH 3.6) than normal rain (pH 5.6)?</li>
+          <li>Why is even "normal" unpolluted rainwater slightly acidic (pH 5.6) instead of neutral (pH 7.0)?</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 2: Red Cabbage Indicator Lab (Investigation 3-D)</strong></p>
+        <p>Students blew bubbles through a straw into a pale green solution of dilute ammonia and cabbage juice indicator. After a minute, the colour shifted toward blue/purple. Then they added vinegar and it turned pink/red.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Which gas in exhaled breath dissolved in water to cause the pH to drop?</li>
+          <li>Write the chemical equation for that gas reacting with water to form an acid.</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 3: Aquatic Survival &amp; Acidified Lakes (Investigation 3-E)</strong></p>
+        <p>As lake pH drops from 7.0 down to 4.0, <strong>aquatic insects</strong> decline sharply starting around pH 6.0 and nearly vanish by pH 5.2, while some <strong>amphibians</strong> remain near 100% survival until pH 5.0.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Why is it said that <em>"when fish start dying, the damage has already been done"</em>?</li>
+          <li>Even if a fish species tolerates pH 5.0, why might its population still drop in an acidified lake?</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 4: East vs. West Canada &amp; Liming</strong></p>
+        <p>Acid precipitation falls across Canada, yet eastern Canadian lakes suffer far more severe damage than many western Canadian lakes.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Explain how glaciers 20,000 years ago helped protect western Canadian lakes from acid rain.</li>
+          <li>Give one major reason why <strong>liming</strong> (adding CaCO₃ by aircraft) is NOT a practical long-term solution for all acidified lakes.</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 5: Wet Scrubbers vs. COBRA Technology</strong></p>
+        <p>A coal-fired power plant wants to reduce SO₂ and NOₓ emissions before they exit the smokestack.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Identify the sorbent used in a <strong>traditional wet scrubber</strong> and the waste product it sends to landfills.</li>
+          <li>State <strong>two advantages</strong> of the newer <strong>COBRA</strong> system over traditional wet scrubbers.</li>
+        </ol>
+      </div>
+
+      <div id="answerKeySection" class="answer-key-section">
+        <h3>Answer Key &amp; Explanations</h3>
+        <div id="answerKeyContent" style="margin-top:0.6rem; font-size:0.89rem;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  Alberta Grade 9 Science • Unit C: Environmental Chemistry • Topic 3 (<code>sci9_uc_1_3_substances_support_organisms.html</code>)
+</footer>
+
+<script>
+  function toggleTheme() {
+    const b = document.body;
+    const dark = b.getAttribute('data-theme') === 'dark';
+    b.setAttribute('data-theme', dark ? 'light' : 'dark');
+    document.getElementById('themeBtn').textContent = dark ? '🌙 Dark Mode' : '☀️ Light Mode';
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  const phSamples = {
+    0: ['Battery Acid (0.5)', 'Extremely strong acid used in vehicle batteries (sulfuric acid).', '#dc2626', 'Acidic'],
+    1: ['Strong Acid (1.0)', 'Ten times less acidic than pH 0.', '#ea580c', 'Acidic'],
+    2: ['Lemon Juice (2.0) / Vinegar (2.2) / Stomach Acid (~2)', 'Sour taste; turns litmus paper red.', '#f97316', 'Acidic'],
+    3: ['Apples (3.0) / Cola (~3.0)', 'Tangy flavour from phosphoric/citric acids.', '#f59e0b', 'Acidic'],
+    4: ['Tomatoes (4.2)', 'Mildly acidic food.', '#eab308', 'Acidic'],
+    5: ['Acid Rain (~5.0) / Normal Rain (5.6)', 'Natural rain contains dissolved CO₂ forming carbonic acid.', '#ca8a04', 'Acidic'],
+    6: ['Milk (6.6)', 'Very weakly acidic.', '#84cc16', 'Acidic'],
+    7: ['Pure / Distilled Water (7.0)', 'Neither acidic nor basic; human blood is slightly basic at 7.4.', '#16a34a', 'Neutral'],
+    8: ['Baking Soda (8.2) / Great Lakes Water (8.5)', 'Mildly basic; baking soda can neutralize stomach acid.', '#0d9488', 'Basic'],
+    9: ['Toothpaste / Hand Soap (~9)', 'Feels slippery; turns litmus blue.', '#0284c7', 'Basic'],
+    10: ['Milk of Magnesia (10.5)', 'Common antacid base used to relieve heartburn.', '#2563eb', 'Basic'],
+    11: ['Household Ammonia (11.1)', 'Corrosive and toxic cleaner; turns litmus blue.', '#4f46e5', 'Basic'],
+    12: ['Soapy Water (~12)', 'Strong alkaline cleaning solution.', '#6366f1', 'Basic'],
+    13: ['Bleach / Oven Cleaner (~13)', 'Very strong corrosive base.', '#7c3aed', 'Basic'],
+    14: ['Drain Cleaner (14.0)', 'Extremely strong base (e.g., sodium hydroxide).', '#6d28d9', 'Basic']
+  };
+  function updatePH() {
+    const val = Number(document.getElementById('phSlider').value);
+    const s = phSamples[val];
+    document.getElementById('phNumber').textContent = 'pH ' + val;
+    const badge = document.getElementById('phTypeBadge');
+    badge.textContent = s[3];
+    badge.style.background = s[2];
+    document.getElementById('phSubTitle').textContent = s[0];
+    document.getElementById('phSubDesc').textContent = s[1];
+    const diff = Math.abs(7 - val);
+    const factor = Math.pow(10, diff).toLocaleString();
+    const label = val < 7 ? `${factor}× more acidic than neutral pH 7` : val > 7 ? `${factor}× more basic than neutral pH 7` : '1× (Neutral baseline)';
+    document.getElementById('phPowerInfo').innerHTML = `Comparison to neutral pH 7: <strong>${label}</strong>`;
+  }
+
+  // Sorter
+  const sorterItems = [
+    { name: 'Lemon Juice (pH 2.0)', type: 'acid' },
+    { name: 'Vinegar (pH 2.2)', type: 'acid' },
+    { name: 'Battery Acid (pH 0.5)', type: 'acid' },
+    { name: 'Distilled Water (pH 7.0)', type: 'neutral' },
+    { name: 'Salt + Water (Neutralized)', type: 'neutral' },
+    { name: 'Baking Soda (pH 8.2)', type: 'base' },
+    { name: 'Milk of Magnesia (pH 10.5)', type: 'base' },
+    { name: 'Ammonia (pH 11.1)', type: 'base' },
+    { name: 'Drain Cleaner (pH 14.0)', type: 'base' }
+  ];
+  let selectedChip = null, sortedCount = 0;
+
+  function initSorter() {
+    const pool = document.getElementById('chipPool');
+    pool.innerHTML = '';
+    ['acid','neutral','base'].forEach(b => document.getElementById('bin-'+b).innerHTML = '');
+    selectedChip = null; sortedCount = 0;
+    document.getElementById('sorterScore').textContent = `Sorted: 0 / ${sorterItems.length}`;
+    sorterItems.forEach(item => {
+      const chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.textContent = item.name;
+      chip.onclick = () => {
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        selectedChip = { el: chip, item };
+      };
+      pool.appendChild(chip);
+    });
+  }
+  function dropInBin(binType) {
+    if (!selectedChip) return;
+    const { el, item } = selectedChip;
+    const ok = item.type === binType;
+    const tag = document.createElement('span');
+    tag.className = 'tag ' + (ok ? 'ok' : 'bad');
+    tag.textContent = item.name + (ok ? ' ✓' : ' ✗');
+    document.getElementById('bin-' + binType).appendChild(tag);
+    el.remove(); selectedChip = null; sortedCount++;
+    document.getElementById('sorterScore').textContent = `Sorted: ${sortedCount} / ${sorterItems.length}`;
+  }
+
+  // Quick Quiz
+  const quickQuestions = [
+    { q: '1. Litmus paper turns which colour in an acid?', opts: ['Blue', 'Red', 'Green', 'Clear'], ans: 1, exp: 'Acids turn litmus red; bases turn litmus blue.' },
+    { q: '2. A solution with a pH of 4.0 is how many times more acidic than a solution with pH 6.0?', opts: ['2×', '10×', '20×', '100×'], ans: 3, exp: 'Each pH unit is a 10× change, so 2 units = 10 × 10 = 100×.' },
+    { q: '3. Which acid is found in vehicle batteries and used to measure industrial activity?', opts: ['Phosphoric acid', 'Sulfuric acid', 'Carbonic acid', 'Nitric acid'], ans: 1, exp: 'Sulfuric acid (H₂SO₄) is in car batteries and widely used in industry.' },
+    { q: '4. What is the pH of normal, unpolluted rainwater?', opts: ['2.0', '4.2', '5.6', '7.0'], ans: 2, exp: 'Dissolved CO₂ forms carbonic acid, giving normal rainwater a pH of ~5.6.' },
+    { q: '5. When an acid and a base neutralize each other, the products are:', opts: ['A salt and water', 'Oxygen and nitrogen', 'Carbon monoxide only', 'An indicator'], ans: 0, exp: 'Acid + Base → Salt + Water.' },
+    { q: '6. What is the purpose of a catalyst in a vehicle’s catalytic converter?', opts: ['To get used up turning gas into salt', 'To speed up a chemical reaction without being used up', 'To lower the pH of exhaust', 'To release lead into the air'], ans: 1, exp: 'Catalysts speed up reactions without being consumed.' }
+  ];
+  let qAnswered = {};
+
+  function initQuickQuiz() {
+    const c = document.getElementById('quizContainer');
+    c.innerHTML = '';
+    quickQuestions.forEach((item, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<div class="q-title">${item.q}</div><div class="opt-list">` +
+        item.opts.map((o, oi) => `<button class="opt-btn" onclick="answerQuick(${qi}, ${oi}, this)">${String.fromCharCode(65+oi)}. ${o}</button>`).join('') +
+        `</div><div class="q-feedback" id="qf-${qi}"></div>`;
+      c.appendChild(card);
+    });
+  }
+  function answerQuick(qi, oi, btn) {
+    if (qAnswered[qi] !== undefined) return;
+    const item = quickQuestions[qi];
+    const btns = btn.parentElement.querySelectorAll('.opt-btn');
+    btns.forEach(b => b.disabled = true);
+    if (oi === item.ans) { btn.classList.add('correct'); qAnswered[qi] = 1; }
+    else { btn.classList.add('wrong'); btns[item.ans].classList.add('correct'); qAnswered[qi] = 0; }
+    const fb = document.getElementById('qf-' + qi);
+    fb.textContent = (oi === item.ans ? 'Correct! ' : 'Not quite. ') + item.exp;
+    fb.classList.add('show');
+    document.getElementById('quizScore').textContent = `Score: ${Object.values(qAnswered).reduce((a,b)=>a+b,0)} / ${quickQuestions.length}`;
+  }
+
+  // 20 PDF MCQs
+  const pdfMcqs = [
+    { q: 'Which acid is a flavouring agent in carbonated beverages, cheeses, jams, and jellies?', opts: ['Sulfuric acid', 'Phosphoric acid', 'Nitric acid', 'Hydrochloric acid'], ans: 'B', exp: 'Phosphoric acid gives tangy flavour to sodas, cheeses, and jams.' },
+    { q: 'Aluminum hydroxide is a weak base commonly used as the key ingredient in:', opts: ['Car batteries', 'Antacid tablets', 'Drain cleaner', 'Fertilizers'], ans: 'B', exp: 'Aluminum hydroxide neutralizes stomach acid in antacids.' },
+    { q: 'Sodium hydroxide is commonly found in:', opts: ['Lemon juice', 'Household and industrial cleaners', 'Normal rainwater', 'Apples'], ans: 'B', exp: 'Sodium hydroxide is a strong base used in cleaners and paper bleaching.' },
+    { q: 'Which property is SAFE to use in a science lab to identify an unknown acid or base?', opts: ['Tasting it', 'Rubbing it on bare hands', 'Testing it with a chemical indicator like litmus', 'Inhaling fumes directly'], ans: 'C', exp: 'Never taste or touch unknowns; use indicators like litmus or pH paper.' },
+    { q: 'Litmus paper is made from plant compounds extracted from:', opts: ['Pine needles', 'Lichens', 'Red cabbage', 'Potatoes'], ans: 'B', exp: 'Litmus is extracted from certain lichens.' },
+    { q: 'A substance with a pH of 7.4 (like human blood) is considered:', opts: ['Strongly acidic', 'Weakly acidic', 'Neutral', 'Weakly basic'], ans: 'D', exp: 'Above 7 is basic (alkaline).' },
+    { q: 'A solution of pH 5.3 is how many times more acidic than a solution of pH 6.3?', opts: ['1×', '5×', '10×', '100×'], ans: 'C', exp: '1 pH unit = 10× difference.' },
+    { q: 'What does "pH" literally mean?', opts: ['Power of heat', 'Power of hydrogen', 'Percent of hydroxide', 'Pressure of helium'], ans: 'B', exp: 'pH stands for "power of hydrogen."' },
+    { q: 'Which equation correctly shows the formation of sulfuric acid in air?', opts: ['SO₃(g) + H₂O(l) → H₂SO₄(aq)', 'CO₂(g) + H₂O(l) → H₂CO₃(aq)', 'SO₂(g) + CaO(s) → CaSO₃(s)', 'HCl + NaOH → NaCl + H₂O'], ans: 'A', exp: 'SO₃ reacts with water to form sulfuric acid (H₂SO₄).' },
+    { q: 'More than 50% of the acid precipitation affecting eastern Canada originates from oxides in:', opts: ['Alberta', 'The United States', 'Australia', 'Italy'], ans: 'B', exp: 'Transboundary emissions from the U.S. account for over 50% of eastern Canada’s acid rain.' },
+    { q: 'Heavy metals freed by acid rain leaching have a density greater than:', opts: ['1.0 g/mL', '2.0 g/mL', '4.0 g/mL', '10.0 g/mL'], ans: 'C', exp: 'Heavy metals (lead, mercury, cadmium, nickel) have densities > 4.0 g/mL.' },
+    { q: 'Which aquatic organism group is MOST sensitive to falling lake pH (early warning indicator)?', opts: ['Algae', 'Aquatic insects', 'Amphibians', 'All fish equally'], ans: 'B', exp: 'Aquatic insects decline sharply starting around pH 6.0.' },
+    { q: 'What compound is dropped from aircraft during "liming" of acidified lakes?', opts: ['Sulfuric acid (H₂SO₄)', 'Calcium carbonate (CaCO₃)', 'Sodium hydroxide (NaOH)', 'Ammonia (NH₃)'], ans: 'B', exp: 'Powdered limestone (CaCO₃) neutralizes lake acidity.' },
+    { q: 'Why do many lakes in western Canada resist acidification better than eastern Canadian lakes?', opts: ['They have glacial debris rich in calcium carbonate.', 'They receive zero rainfall.', 'They have higher mercury levels.', 'They are heated by volcanoes.'], ans: 'A', exp: 'Calcite/CaCO₃ from glacial debris buffers/neutralizes incoming acid.' },
+    { q: 'Which metals coat the honeycomb structure inside a car’s catalytic converter?', opts: ['Iron, lead, zinc', 'Platinum, rhodium, palladium', 'Sodium, potassium, calcium', 'Copper, gold, silver'], ans: 'B', exp: 'Platinum, rhodium, and palladium act as catalysts.' },
+    { q: 'Approximately what percentage of a car’s driving-cycle pollutants are released during the first 90 seconds of warm-up?', opts: ['10%', '30%', '50%', '70%'], ans: 'D', exp: 'About 70% of pollutants are produced during the ~90 s warm-up.' },
+    { q: 'In a traditional wet scrubber, calcium oxide (CaO) reacts with sulfur dioxide (SO₂) to form:', opts: ['Carbon dioxide (CO₂)', 'Calcium sulfite (CaSO₃)', 'Nitric acid (HNO₃)', 'Methane (CH₄)'], ans: 'B', exp: 'SO₂ + CaO → CaSO₃ (wet slurry waste).' },
+    { q: 'In the COBRA scrubber system, what percentage of SO₂ and NOₓ are removed?', opts: ['50% SO₂, 50% NOₓ', '95% SO₂, 100% NOₓ', '10% SO₂, 20% NOₓ', '100% SO₂, 0% NOₓ'], ans: 'B', exp: 'COBRA removed all nitrogen oxides and 95% of sulfur dioxide.' },
+    { q: 'Hydrofluoric acid (HF) reacting with sodium hydroxide (NaOH) produces water and:', opts: ['Sodium chloride (NaCl)', 'Sodium fluoride (NaF)', 'Calcium sulfate (CaSO₄)', 'Hydrogen peroxide'], ans: 'B', exp: 'HF + NaOH → NaF + H₂O (sodium fluoride is used in toothpaste).' },
+    { q: 'Which type of coal makes up most of Alberta’s 70% share of Canadian coal reserves and burns cleaner due to low sulfur?', opts: ['Anthracite', 'Sub-bituminous', 'Peat', 'Charcoal'], ans: 'B', exp: 'Alberta coal is mostly sub-bituminous and low in sulfur.' }
+  ];
+
+  function initPdfBank() {
+    const c = document.getElementById('pdfMcqContainer');
+    const ak = document.getElementById('answerKeyContent');
+    c.innerHTML = '';
+    let akHtml = '<p><strong>Part A (Multiple Choice):</strong></p><ol style="margin-left:1.3rem;">';
+    pdfMcqs.forEach((m, i) => {
+      const div = document.createElement('div');
+      div.className = 'pdf-q';
+      div.innerHTML = `<p><strong>${i+1}.</strong> ${m.q}</p><ul class="pdf-opts">` +
+        m.opts.map((o, oi) => `<li>${String.fromCharCode(65+oi)}. ${o}</li>`).join('') + `</ul>`;
+      c.appendChild(div);
+      akHtml += `<li><strong>${m.ans}</strong> — ${m.exp}</li>`;
+    });
+    akHtml += '</ol><p style="margin-top:0.8rem;"><strong>Part B (Scenario Key Points):</strong></p><ul style="margin-left:1.3rem;">' +
+      '<li><strong>Scenario 1:</strong> (1) 5.6 - 3.6 = 2 pH units → 10² = 100× more acidic. (2) CO₂ dissolves in rainwater to form weak carbonic acid (H₂CO₃).</li>' +
+      '<li><strong>Scenario 2:</strong> (1) Carbon dioxide (CO₂). (2) CO₂(g) + H₂O(l) → H₂CO₃(aq).</li>' +
+      '<li><strong>Scenario 3:</strong> (1) Sensitive species like aquatic insects and zooplankton have already died off before fish start dying. (2) Their food sources (aquatic insects/zooplankton) disappear.</li>' +
+      '<li><strong>Scenario 4:</strong> (1) Glaciers deposited crushed rock rich in alkaline calcium carbonate (calcite), which neutralizes acids. (2) Rivers continually bring in more acid, so thousands of lakes would need constant, very expensive re-liming.</li>' +
+      '<li><strong>Scenario 5:</strong> (1) Calcium oxide/lime (CaO) → waste calcium sulfite (CaSO₃). (2) Reusable copper oxide beads (no landfill waste), produces sellable products (sulfur, sulfuric acid, fertilizer), removes 100% NOₓ &amp; 95% SO₂.</li></ul>';
+    ak.innerHTML = akHtml;
+  }
+
+  function togglePrintKey() {
+    document.getElementById('answerKeySection').classList.toggle('hide-in-print', !document.getElementById('includeKeyCheck').checked);
+  }
+  function downloadQuestionsPDF() { window.print(); }
+
+  updatePH();
+  initSorter();
+  initQuickQuiz();
+  initPdfBank();
+</script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sci 9 Unit C - Topic 4: How Much Is Too Much? (Toxicity, ppm/ppb &amp; LD50)</title>
+  <style>
+    :root {
+      --bg: #f3f7f6;
+      --surface: #ffffff;
+      --surface-alt: #eaf2f0;
+      --text: #162624;
+      --muted: #4b635f;
+      --primary: #0f766e;
+      --primary-dark: #0a524d;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: #d0dfdc;
+      --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1716;
+      --surface: #162322;
+      --surface-alt: #1f2f2e;
+      --text: #e6f2f0;
+      --muted: #98b2ae;
+      --primary: #2dd4bf;
+      --primary-dark: #14b8a6;
+      --primary-light: #134e4a;
+      --border: #2b403e;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #fff;
+      padding: 2.3rem 1.5rem 1.9rem;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+    h1 { font-size: 1.95rem; line-height: 1.2; margin-bottom: 0.35rem; }
+    header p { max-width: 680px; opacity: 0.94; font-size: 1rem; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 10px;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-pdf {
+      background: #f59e0b;
+      color: #111827;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .btn-pdf:hover { background: #fbbf24; }
+    .btn-outline-white {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.28); }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    nav.sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.55rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      white-space: nowrap;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    [data-theme="dark"] .nav-link:hover { color: #2dd4bf; }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem 1.15rem;
+    }
+    .info-box h3 { font-size: 1.02rem; margin-bottom: 0.35rem; color: var(--primary-dark); }
+    [data-theme="dark"] .info-box h3 { color: var(--primary); }
+
+    .eq-box {
+      font-family: "Courier New", Courier, monospace;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 0.65rem 0.95rem;
+      border-radius: 8px;
+      margin: 0.45rem 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.91rem;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+    table.data-table th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    table.data-table tr:nth-child(even) { background: var(--surface-alt); }
+
+    /* Interactive Calculator */
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin: 0.6rem 0;
+    }
+    .calc-row input {
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 130px;
+      font-size: 0.95rem;
+    }
+    .result-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.4rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+    .tab-btn {
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [data-theme="dark"] .tab-btn.active { color: #0e1716; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Quick Quiz */
+    .q-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+    .q-title { font-weight: 700; margin-bottom: 0.55rem; }
+    .opt-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .opt-btn {
+      text-align: left;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.91rem;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .q-feedback {
+      margin-top: 0.5rem;
+      font-size: 0.87rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      display: none;
+    }
+    .q-feedback.show { display: block; background: var(--surface); border-left: 4px solid var(--primary); }
+    .score-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    /* Printable Bank */
+    .print-header { display: none; border-bottom: 2px solid #000; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    .pdf-q { margin-bottom: 0.85rem; page-break-inside: avoid; }
+    .pdf-opts { margin-left: 1.25rem; list-style-type: none; font-size: 0.92rem; }
+    .scenario-box {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 0.95rem;
+      margin: 0.85rem 0;
+      page-break-inside: avoid;
+    }
+    .answer-key-section {
+      margin-top: 1.4rem;
+      padding-top: 0.9rem;
+      border-top: 2px dashed var(--border);
+      page-break-before: always;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 1.4rem;
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      header, nav.sticky-nav, .no-print, footer { display: none !important; }
+      main { padding: 0 !important; max-width: 100% !important; gap: 0 !important; }
+      .card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+      #intro, #concentration, #toxicity, #ld50, #risk, #quick-quiz { display: none !important; }
+      #practice-bank { display: block !important; }
+      .print-header { display: block !important; }
+      .scenario-box { background: #f8f8f8 !important; border: 1px solid #888 !important; }
+      .answer-key-section.hide-in-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="header-inner">
+    <div>
+      <span class="badge">Alberta Grade 9 Science • Unit C: Environmental Chemistry • Topic 4</span>
+      <h1>Lesson 4: How Much Is Too Much? — Toxicity, ppm/ppb &amp; LD50</h1>
+      <p>Aligned with <em>ScienceFocus 9</em> Topic 4 (pp. 213–221): pollutants vs. pollution, serial dilutions (%, ppm, ppb, ppt), acute vs. chronic toxicity, LD50, acceptable risk, and a printable PAT-style practice bank.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-pdf" onclick="downloadQuestionsPDF()">
+        📄 Download Practice Questions (PDF)
+      </button>
+      <button class="btn btn-outline-white" onclick="toggleTheme()" id="themeBtn">
+        🌙 Dark Mode
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky-nav no-print">
+  <div class="nav-inner">
+    <a class="nav-link active" href="#intro">1. Pollutant vs. Pollution</a>
+    <a class="nav-link" href="#concentration">2. %, ppm, ppb &amp; ppt Lab</a>
+    <a class="nav-link" href="#toxicity">3. Acute vs. Chronic Toxicity</a>
+    <a class="nav-link" href="#ld50">4. LD50 Explorer</a>
+    <a class="nav-link" href="#risk">5. Acceptable Risk Cases</a>
+    <a class="nav-link" href="#quick-quiz">6. Quick Quiz</a>
+    <a class="nav-link" href="#practice-bank">7. PAT Practice PDF</a>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. POLLUTANT VS POLLUTION -->
+  <section id="intro" class="card no-print">
+    <h2>1. Pollutant vs. Pollution</h2>
+    <p class="subtitle">Even a crystal-clear lake in the Canadian Rockies may harbour invisible hazards—you can’t always tell just by looking!</p>
+    <div class="grid-3">
+      <div class="info-box">
+        <h3>⚠️ Pollutant</h3>
+        <p>Any <strong>material, or form of energy</strong>, that will cause harm to a living organism through physical, chemical, or biological mechanisms.</p>
+      </div>
+      <div class="info-box">
+        <h3>🌍 Pollution</h3>
+        <p>Any <strong>alteration of the environment</strong> producing a condition that is harmful to living things (e.g., DDT accumulation). Harm may not be immediate, but it does occur.</p>
+      </div>
+      <div class="info-box">
+        <h3>💧 Rockies Lake &amp; <em>Giardia</em></h3>
+        <p>Authorities advise filtering or boiling mountain lake water for at least <strong>5 minutes</strong> to remove the parasite <em>Giardia</em>, which causes <strong>beaver fever</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CONCENTRATION & SERIAL DILUTIONS -->
+  <section id="concentration" class="card no-print">
+    <h2>2. Measuring Tiny Amounts: %, ppm, ppb &amp; ppt</h2>
+    <p class="subtitle">From serial dilutions (Investigation 3-G) to nutrition labels (Figure 3.18) and water-quality limits.</p>
+    <div class="grid-2">
+      <div class="info-box">
+        <h3>Concentration Units</h3>
+        <table class="data-table">
+          <thead><tr><th>Unit</th><th>Meaning</th><th>Ratio / Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>% (percent)</strong></td><td>Parts per hundred</td><td>1% milk fat = 1 g per 100 g yogurt</td></tr>
+            <tr><td><strong>ppm</strong></td><td>Parts per million (mg/kg)</td><td>76 ppm KI in iodized table salt</td></tr>
+            <tr><td><strong>ppb</strong></td><td>Parts per billion (µg/kg)</td><td>Max permitted lead in water = 7.0 ppb</td></tr>
+            <tr><td><strong>ppt</strong></td><td>Parts per trillion (ng/kg)</td><td>1 quarter in a stack 2,000 km high!</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-box">
+        <h3>🧮 Interactive ppm Calculator (mg/kg = ppm)</h3>
+        <p style="font-size:0.89rem;">Try the textbook yogurt example: <strong>7 mg cholesterol</strong> in a <strong>125 g</strong> serving!</p>
+        <div class="calc-row">
+          <label>Solute (mg): <input type="number" id="soluteMg" value="7" min="0" step="0.1" oninput="calcPPM()" /></label>
+          <label>Sample (g): <input type="number" id="sampleG" value="125" min="0.1" step="1" oninput="calcPPM()" /></label>
+        </div>
+        <div class="eq-box" id="ppmSteps">(7 mg ÷ 125 g) × 1000 g/kg = 56 mg/kg</div>
+        <span class="result-pill" id="ppmResult">Result: 56 ppm</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ACUTE VS CHRONIC TOXICITY -->
+  <section id="toxicity" class="card no-print">
+    <h2>3. Acute vs. Chronic Toxicity &amp; Heavy Metals</h2>
+    <p class="subtitle"><strong>Toxicity</strong> is the ability of a chemical to cause harm. The danger is in the <strong>dose</strong>!</p>
+    <div class="grid-2">
+      <div>
+        <div class="info-box" style="margin-bottom:0.85rem;">
+          <h3>⚡ Acute Toxicity</h3>
+          <p>Serious symptoms occur after <strong>only one exposure</strong> to a chemical (e.g., <em>methyl isocyanate</em>).</p>
+        </div>
+        <div class="info-box">
+          <h3>⏳ Chronic Toxicity</h3>
+          <p>Symptoms appear only after a chemical <strong>accumulates over many exposures</strong> over time (e.g., <em>lead</em>).</p>
+        </div>
+      </div>
+      <div class="info-box">
+        <h3>Canadian Fresh-Water Limits (ppb)</h3>
+        <table class="data-table">
+          <thead><tr><th>Mineral Pollutant</th><th>Max Level (ppb)</th></tr></thead>
+          <tbody>
+            <tr><td>Barium</td><td>1000.0</td></tr>
+            <tr><td>Chromium (trivalent)</td><td>8.9</td></tr>
+            <tr><td>Lead</td><td>7.0</td></tr>
+            <tr><td>Arsenic</td><td>5.0</td></tr>
+            <tr><td>Chromium (hexavalent) / Selenium</td><td>1.0</td></tr>
+            <tr><td>Mercury / Silver</td><td>0.1</td></tr>
+            <tr><td>Cadmium</td><td>0.017 (17 ppt)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LD50 EXPLORER -->
+  <section id="ld50" class="card no-print">
+    <h2>4. Lethal Dose 50 (LD50) Explorer</h2>
+    <p class="subtitle"><strong>LD50</strong> is the dose of a chemical that will kill <strong>50% of the population</strong> to which it is applied (expressed in ppm within the body). A <strong>smaller LD50 = MORE toxic!</strong></p>
+    <table class="data-table">
+      <thead><tr><th>Toxin Name</th><th>Source</th><th>Approx. LD50 (ppm)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Botulinum toxin A</strong></td><td><em>Clostridium botulinum</em> bacterium</td><td>0.00000003</td></tr>
+        <tr><td><strong>Tetanus toxin A</strong></td><td><em>Clostridium tetani</em> bacterium</td><td>0.000005</td></tr>
+        <tr><td><strong>Dioxin</strong></td><td>Contaminant in some herbicides &amp; PCBs</td><td>0.03</td></tr>
+        <tr><td><strong>Nicotine</strong></td><td>Cigarette smoke</td><td>0.86</td></tr>
+        <tr><td><strong>Strychnine</strong></td><td>Pesticide</td><td>5.0</td></tr>
+        <tr><td><strong>Solanine</strong></td><td>Potatoes</td><td>6.0</td></tr>
+        <tr><td><strong>Chlordane</strong></td><td>Insecticide</td><td>40.0</td></tr>
+        <tr><td><strong>Dieldrin</strong></td><td>Insecticide</td><td>80.0</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.86rem; color:var(--muted); margin-top:0.65rem;"><em>Key Insight:</em> Natural bacterial toxins (botulinum, tetanus) are far more lethal than dioxin, the most deadly human-made toxin.</p>
+  </section>
+
+  <!-- 5. ACCEPTABLE RISK CASE STUDIES -->
+  <section id="risk" class="card no-print">
+    <h2>5. An Acceptable Risk? — Case Studies</h2>
+    <p class="subtitle">Different species react differently to the same dose, so we weigh <strong>benefits vs. drawbacks</strong>.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('risk-1', this)">Thalidomide</button>
+      <button class="tab-btn" onclick="openTab('risk-2', this)">Saccharin</button>
+      <button class="tab-btn" onclick="openTab('risk-3', this)">Coffee (Caffeine)</button>
+      <button class="tab-btn" onclick="openTab('risk-4', this)">Natural vs. Synthetic</button>
+    </div>
+    <div id="risk-1" class="tab-panel active info-box">
+      <h3>Thalidomide Issue (1950s–1960s)</h3>
+      <p>Developed as a sleeping pill and declared harmless in rat tests (rats tolerate up to <strong>4,000 ppm</strong> with no ill effect). Yet pregnant women taking just <strong>0.5 ppm</strong> at the wrong stage had babies born with absent or severely shortened limbs—proving you can’t blindly assume humans react like lab rats.</p>
+    </div>
+    <div id="risk-2" class="tab-panel info-box">
+      <h3>Saccharin (Sweet’N Low)</h3>
+      <p>500× sweeter than sugar. Produced cancerous effects in some lab animals, so it is a controlled food additive that requires warning labels—even though it creates an almost undetectable cancer risk in humans.</p>
+    </div>
+    <div id="risk-3" class="tab-panel info-box">
+      <h3>Caffeine in Coffee</h3>
+      <p>Caffeine is a nervous system toxin with an LD50 for mice of <strong>130 ppm</strong>. However, a human would have to drink <strong>70 cups at one sitting</strong> to reach that equivalent dose. For most people, drinking coffee is an acceptable risk.</p>
+    </div>
+    <div id="risk-4" class="tab-panel info-box">
+      <h3>Natural vs. Synthetic Pesticides</h3>
+      <p>For every <strong>1 molecule</strong> of human-made pesticide in our diet from agriculture, there are as many as <strong>10,000 molecules</strong> of naturally formed plant/animal pesticides—often just as toxic!</p>
+    </div>
+  </section>
+
+  <!-- 6. QUICK QUIZ -->
+  <section id="quick-quiz" class="card no-print">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <h2>6. Quick Interactive Check</h2>
+      <span id="quizScore" class="score-pill">Score: 0 / 6</span>
+    </div>
+    <p class="subtitle">Test your mastery of Topic 4.</p>
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- 7. PAT PRACTICE BANK -->
+  <section id="practice-bank" class="card">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+      <div>
+        <h2>7. Alberta PAT-Style Practice Questions Bank (PDF)</h2>
+        <p class="subtitle" style="margin-bottom:0;"><strong>20 Multiple Choice Questions (MQ)</strong> + <strong>5 Scenario-Based PAT Questions</strong> directly tied to <em>enviro_chem_topic_4.pdf</em> + Complete Answer Key.</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+        <label style="font-size:0.88rem; display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+          <input type="checkbox" id="includeKeyCheck" checked onchange="togglePrintKey()" />
+          Include Answer Key in PDF
+        </label>
+        <button class="btn btn-pdf" onclick="downloadQuestionsPDF()">📄 Download as PDF</button>
+      </div>
+    </div>
+
+    <div class="print-header">
+      <h2 style="margin-bottom:0.15rem;">Alberta Grade 9 Science – Unit C: Environmental Chemistry</h2>
+      <p style="font-size:10pt; margin-bottom:0.3rem;"><strong>Topic 4: How Much Is Too Much? — PAT-Style Practice Questions</strong></p>
+      <p style="font-size:9.5pt;">Name: ____________________________ &nbsp;&nbsp;&nbsp; Date: __________________ &nbsp;&nbsp;&nbsp; Class: _________</p>
+    </div>
+
+    <div id="printable-bank">
+      <h3>Part A: Multiple Choice Questions (MQ)</h3>
+      <div id="pdfMcqContainer" style="margin-top:0.7rem;"></div>
+
+      <h3 style="margin-top:1.4rem;">Part B: Alberta PAT-Style Scenario Questions</h3>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 1: Serial Dilutions &amp; Blind Taste Test (Investigation 3-G)</strong></p>
+        <p>In Investigation 3-G, each glass (1 through 7) is diluted to one-tenth of the concentration of the previous glass. Students perform a "blind" test with three unmarked glasses.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Approximately how many times more concentrated is the solution in glass 1 than in glass 7?</li>
+          <li>What is the purpose of a "blind" study, and what is a "double blind" study?</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 2: Calculating ppm &amp; Checking Water Safety</strong></p>
+        <p>A 125 g serving of yogurt contains 7 mg of cholesterol. Meanwhile, a river water sample contains <strong>0.20 mg of mercury per litre (1 kg)</strong> of water. The Canadian maximum permitted level of mercury is <strong>0.10 ppb</strong>.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Calculate the concentration of cholesterol in the yogurt in ppm.</li>
+          <li>Convert 0.20 mg/L mercury to ppb and explain whether this river water is safe to drink.</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 3: Comparing LD50 Values (Table 3.4)</strong></p>
+        <p>Botulinum toxin A has an LD50 of <strong>0.00000003 ppm</strong>, dioxin has an LD50 of <strong>0.03 ppm</strong>, and dieldrin has an LD50 of <strong>80.0 ppm</strong>.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Rank the three toxins from <strong>most toxic</strong> to <strong>least toxic</strong>.</li>
+          <li>Explain why LD50 is a more accurate measure of toxicity than reporting a single individual’s toxic dose.</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 4: Thalidomide &amp; Lab Animal Testing</strong></p>
+        <p>Lab rats can tolerate <strong>4,000 ppm</strong> of thalidomide with no ill effect, while pregnant women exposed to just <strong>0.5 ppm</strong> at a critical stage gave birth to babies with missing or shortened limbs.</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Give <strong>two reasons</strong> why published toxicity values from animal tests cannot always reliably predict human effects.</li>
+          <li>Why should strict testing periods remain in place before approving new drugs?</li>
+        </ol>
+      </div>
+
+      <div class="scenario-box">
+        <p><strong>Scenario 5: Carbon "Snowfall" River</strong></p>
+        <p>Two children play in a river across from a factory producing a black carbon "snowfall."</p>
+        <ol style="margin-left:1.3rem; margin-top:0.35rem;">
+          <li>Using the definitions of <em>pollutant</em> and <em>pollution</em>, explain why you might consider the river polluted.</li>
+          <li>How could scientists actually test and confirm whether the river water is polluted?</li>
+        </ol>
+      </div>
+
+      <div id="answerKeySection" class="answer-key-section">
+        <h3>Answer Key &amp; Explanations</h3>
+        <div id="answerKeyContent" style="margin-top:0.6rem; font-size:0.89rem;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  Alberta Grade 9 Science • Unit C: Environmental Chemistry • Topic 4 (<code>sci9_uc_1_4_substrates_and_nutrients.html</code>)
+</footer>
+
+<script>
+  function toggleTheme() {
+    const b = document.body;
+    const dark = b.getAttribute('data-theme') === 'dark';
+    b.setAttribute('data-theme', dark ? 'light' : 'dark');
+    document.getElementById('themeBtn').textContent = dark ? '🌙 Dark Mode' : '☀️ Light Mode';
+  }
+
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function calcPPM() {
+    const mg = parseFloat(document.getElementById('soluteMg').value) || 0;
+    const g = parseFloat(document.getElementById('sampleG').value) || 1;
+    const ppm = (mg / g) * 1000;
+    document.getElementById('ppmSteps').textContent = `(${mg} mg ÷ ${g} g) × 1000 g/kg = ${ppm.toFixed(2).replace(/\.00$/,'')} mg/kg`;
+    document.getElementById('ppmResult').textContent = `Result: ${ppm.toFixed(2).replace(/\.00$/,'')} ppm`;
+  }
+
+  const quickQuestions = [
+    { q: '1. Any material or form of energy that causes harm to a living organism is called a:', opts: ['Pollution', 'Pollutant', 'Catalyst', 'Buffer'], ans: 1, exp: 'A pollutant is the harmful material/energy; pollution is the harmful alteration of the environment.' },
+    { q: '2. Which unit is equivalent to mg/kg?', opts: ['%', 'ppm', 'ppb', 'ppt'], ans: 1, exp: 'Parts per million (ppm) = mg/kg.' },
+    { q: '3. Serious symptoms appearing after only ONE exposure to a chemical describes:', opts: ['Chronic toxicity', 'Acute toxicity', 'LD50', 'Biomagnification'], ans: 1, exp: 'Acute = one exposure; chronic = accumulation over many exposures.' },
+    { q: '4. Which toxin from Table 3.4 is the MOST lethal?', opts: ['Dieldrin (80 ppm)', 'Dioxin (0.03 ppm)', 'Nicotine (0.86 ppm)', 'Botulinum toxin A (0.00000003 ppm)'], ans: 3, exp: 'The smallest LD50 value indicates the most lethal toxin.' },
+    { q: '5. How many cups of coffee would a human have to drink at once to match the caffeine LD50 for mice?', opts: ['2 cups', '10 cups', '70 cups', '500 cups'], ans: 2, exp: 'About 70 cups at one sitting.' },
+    { q: '6. Boiling Rockies lake water for at least 5 minutes removes which parasite?', opts: ['DDT', 'Giardia', 'Saccharin', 'Lead'], ans: 1, exp: 'Giardia causes beaver fever.' }
+  ];
+  let qAnswered = {};
+
+  function initQuickQuiz() {
+    const c = document.getElementById('quizContainer');
+    c.innerHTML = '';
+    quickQuestions.forEach((item, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `<div class="q-title">${item.q}</div><div class="opt-list">` +
+        item.opts.map((o, oi) => `<button class="opt-btn" onclick="answerQuick(${qi}, ${oi}, this)">${String.fromCharCode(65+oi)}. ${o}</button>`).join('') +
+        `</div><div class="q-feedback" id="qf-${qi}"></div>`;
+      c.appendChild(card);
+    });
+  }
+  function answerQuick(qi, oi, btn) {
+    if (qAnswered[qi] !== undefined) return;
+    const item = quickQuestions[qi];
+    const btns = btn.parentElement.querySelectorAll('.opt-btn');
+    btns.forEach(b => b.disabled = true);
+    if (oi === item.ans) { btn.classList.add('correct'); qAnswered[qi] = 1; }
+    else { btn.classList.add('wrong'); btns[item.ans].classList.add('correct'); qAnswered[qi] = 0; }
+    const fb = document.getElementById('qf-' + qi);
+    fb.textContent = (oi === item.ans ? 'Correct! ' : 'Not quite. ') + item.exp;
+    fb.classList.add('show');
+    document.getElementById('quizScore').textContent = `Score: ${Object.values(qAnswered).reduce((a,b)=>a+b,0)} / ${quickQuestions.length}`;
+  }
+
+  const pdfMcqs = [
+    { q: 'What parasite in Canadian Rockies lakes causes "beaver fever"?', opts: ['Clostridium', 'Giardia', 'Malaria', 'Salmonella'], ans: 'B', exp: 'Boiling water 5+ minutes kills Giardia.' },
+    { q: 'Which term describes any alteration of the environment producing a condition harmful to living things?', opts: ['Pollutant', 'Pollution', 'Toxicity', 'Dilution'], ans: 'B', exp: 'Pollution is the harmful alteration of the environment.' },
+    { q: 'What does "percent" literally mean?', opts: ['Parts per million', 'Parts per hundred', 'Parts per billion', 'Parts per trillion'], ans: 'B', exp: 'Percent = parts per hundred.' },
+    { q: 'Iodized table salt contains about 76 g of KI per 1,000,000 g of NaCl. What concentration is that?', opts: ['76%', '76 ppm', '76 ppb', '76 ppt'], ans: 'B', exp: '76 per million = 76 ppm.' },
+    { q: 'Cadmium is considered toxic at 17 parts per trillion (ppt), which is also:', opts: ['0.017 ppb', '1.7 ppb', '17 ppm', '17%'], ans: 'A', exp: '17 ppt = 0.017 ppb.' },
+    { q: 'The ability of a chemical to cause harm to an organism is called:', opts: ['Neutralization', 'Toxicity', 'Dilution', 'Buffering'], ans: 'B', exp: 'Definition of toxicity.' },
+    { q: 'Methyl isocyanate causes serious symptoms after one exposure. This is an example of:', opts: ['Chronic toxicity', 'Acute toxicity', 'Acceptable risk', 'Liming'], ans: 'B', exp: 'Acute = single exposure.' },
+    { q: 'Lead causes symptoms after accumulating over many exposures. This is an example of:', opts: ['Chronic toxicity', 'Acute toxicity', 'Blind testing', 'Neutralization'], ans: 'A', exp: 'Chronic = repeated exposures over time.' },
+    { q: 'What is the maximum permitted level of lead in Canadian fresh-water supplies?', opts: ['0.1 ppb', '1.0 ppb', '7.0 ppb', '1000 ppb'], ans: 'C', exp: 'Lead max permitted level = 7.0 ppb.' },
+    { q: 'Which heavy metal causes death of nerve cells and permanent neurological damage?', opts: ['Sodium', 'Mercury', 'Potassium', 'Calcium'], ans: 'B', exp: 'Heavy metals like mercury and lead damage nerve cells.' },
+    { q: 'LD50 refers to the dose of a chemical that will kill:', opts: ['50 individuals', '50% of the population', '50% of all plants only', '5 mg per kg'], ans: 'B', exp: 'Lethal Dose 50 = kills 50% of the population.' },
+    { q: 'The most lethal poison known comes from which bacterium?', opts: ['Giardia', 'Clostridium botulinum', 'E. coli', 'Yeast'], ans: 'B', exp: 'Botulinum toxin A has LD50 of 0.00000003 ppm.' },
+    { q: 'The word "botulism" comes from the Latin "botulus," meaning:', opts: ['Poison', 'Sausage', 'Water', 'Acid'], ans: 'B', exp: 'Named after a contaminated sausage outbreak in Germany.' },
+    { q: 'In Table 3.4, which human-made contaminant is listed as the most deadly synthetic toxin?', opts: ['Dieldrin', 'Chlordane', 'Dioxin', 'Strychnine'], ans: 'C', exp: 'Dioxin has an LD50 of 0.03 ppm.' },
+    { q: 'Lab rats can tolerate 4,000 ppm of thalidomide, while pregnant women were harmed by just:', opts: ['0.5 ppm', '50 ppm', '500 ppm', '2,000 ppm'], ans: 'A', exp: '0.5 ppm at the wrong stage of pregnancy.' },
+    { q: 'How many times sweeter than sugar is saccharin?', opts: ['10×', '50×', '100×', '500×'], ans: 'D', exp: 'Saccharin is 500× sweeter than sugar.' },
+    { q: 'Rachel Carson’s famous 1960s book that rallied the environmental movement was:', opts: ['Green Earth', 'Silent Spring', 'Clean Water', 'Toxic World'], ans: 'B', exp: 'Silent Spring highlighted pesticide impacts.' },
+    { q: 'For every 1 molecule of synthetic agricultural pesticide in our diet, how many molecules of natural pesticides are present?', opts: ['1', '10', '100', '10,000'], ans: 'D', exp: 'As many as 10,000 molecules of naturally formed pesticides.' },
+    { q: 'Which route of chemical exposure is usually MORE likely to cause harm than skin contact?', opts: ['Looking at it', 'Inhaling or ingesting', 'Standing 10 m away', 'Reading its label'], ans: 'B', exp: 'Inhaling or ingesting delivers higher internal doses.' },
+    { q: 'In a strawberry study, applying parathion caused cyclamen mites to increase 35× because:', opts: ['It fed the mites', 'It wiped out their predator mite species', 'It neutralized the soil', 'It turned rain basic'], ans: 'B', exp: 'The predator species was more sensitive to parathion.' }
+  ];
+
+  function initPdfBank() {
+    const c = document.getElementById('pdfMcqContainer');
+    const ak = document.getElementById('answerKeyContent');
+    c.innerHTML = '';
+    let akHtml = '<p><strong>Part A (Multiple Choice):</strong></p><ol style="margin-left:1.3rem;">';
+    pdfMcqs.forEach((m, i) => {
+      const div = document.createElement('div');
+      div.className = 'pdf-q';
+      div.innerHTML = `<p><strong>${i+1}.</strong> ${m.q}</p><ul class="pdf-opts">` +
+        m.opts.map((o, oi) => `<li>${String.fromCharCode(65+oi)}. ${o}</li>`).join('') + `</ul>`;
+      c.appendChild(div);
+      akHtml += `<li><strong>${m.ans}</strong> — ${m.exp}</li>`;
+    });
+    akHtml += '</ol><p style="margin-top:0.8rem;"><strong>Part B (Scenario Key Points):</strong></p><ul style="margin-left:1.3rem;">' +
+      '<li><strong>Scenario 1:</strong> (1) 10⁶ = 1,000,000× more concentrated. (2) Blind = test subject doesn’t know which sample is which (reduces bias). Double blind = neither subject nor researcher knows until after.</li>' +
+      '<li><strong>Scenario 2:</strong> (1) (7 ÷ 125) × 1000 = 56 ppm. (2) 0.20 mg/L = 0.20 ppm = 200 ppb, which is 2,000× HIGHER than the 0.10 ppb limit → UNSAFE.</li>' +
+      '<li><strong>Scenario 3:</strong> (1) Botulinum toxin A → Dioxin → Dieldrin. (2) Individuals vary in resistance; LD50 measures a population response (50%).</li>' +
+      '<li><strong>Scenario 4:</strong> (1) Different species react differently; route of entry matters; human data is mostly from accidental exposures. (2) To catch hidden developmental or chronic risks before mass use.</li>' +
+      '<li><strong>Scenario 5:</strong> (1) Black carbon particles may alter the river (pollution) and harm organisms (pollutant). (2) Collect water samples for chemical testing and observe effects on living organisms.</li></ul>';
+    ak.innerHTML = akHtml;
+  }
+
+  function togglePrintKey() {
+    document.getElementById('answerKeySection').classList.toggle('hide-in-print', !document.getElementById('includeKeyCheck').checked);
+  }
+  function downloadQuestionsPDF() { window.print(); }
+
+  calcPPM();
+  initQuickQuiz();
+  initPdfBank();
+</script>
+</body>
+</html>
