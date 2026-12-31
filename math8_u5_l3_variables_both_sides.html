@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math 8 | Unit 5, Lesson 3: Rational Coefficients, Variables on Both Sides &amp; Verification</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- jsPDF CDN for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+    }
+
+    .lesson-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .lesson-card-top-accent {
+      border-top: 4px solid #2563eb;
+    }
+
+    .pill-badge {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .section-label {
+      color: #059669;
+    }
+
+    /* Balance beam smooth animation */
+    #balance-beam-group {
+      transform-origin: 250px 155px;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-emerald {
+      background: #059669;
+      color: #ffffff;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-emerald:hover {
+      background: #047857;
+    }
+    .btn-emerald:active {
+      transform: scale(0.98);
+    }
+
+    /* Toast notification */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+    }
+
+    /* Print fallback styling */
+    #print-worksheet {
+      display: none;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-worksheet {
+        display: block !important;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation & Progress Bar -->
+  <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- Brand / Breadcrumb -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+            M8
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 leading-none">Grade 8 Math &gt; Unit 5 &gt; Lesson 3</div>
+            <div class="text-sm font-bold text-slate-900 leading-tight">Rational Coefficients, Variables on Both Sides &amp; Verification</div>
+          </div>
+        </div>
+
+        <!-- Nav Links + PDF Button -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="#sec-balance" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">1. Scale</a>
+          <a href="#sec-rationals" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">2. Rationals</a>
+          <a href="#sec-solver" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">3. Solver</a>
+          <a href="#sec-challenge" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">4. Practice</a>
+          <button onclick="downloadPracticePDF()" class="btn-emerald inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            </svg>
+            Download Practice PDF (48 Questions)
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 15%;"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-slate-600 whitespace-nowrap">15% Complete</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="no-print flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- 1. HERO & LEARNING GOALS -->
+    <section class="lesson-card lesson-card-top-accent p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="pill-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+            Mathematics 8 • Unit 5 • Lesson 3
+          </span>
+          <a href="math8_u5_l2_multistep_distributive.html" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">
+            ← Back to Lesson 2
+          </a>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">Alberta New Curriculum • Linear Equations</span>
+      </div>
+
+      <h1 class="mt-4 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Lesson 3: Rational Coefficients, Variables on Both Sides &amp; Verification
+      </h1>
+      <p class="mt-2 text-base sm:text-lg text-slate-600 max-w-3xl">
+        Learn how to collect variable terms onto one side of the equal sign, clear tricky fractions and decimals by multiplying every term by the LCD or powers of 10, and prove your answer is 100% correct using <strong class="text-slate-800">L.S. = R.S.</strong>
+      </p>
+
+      <!-- Learning Goals Grid -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 1</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Collect variables on one side and constants on the other while keeping the equation balanced.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 2</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Clear fraction coefficients using the <strong>LCD</strong> and decimal coefficients using <strong>×10 / ×100</strong>.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 3</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Perform formal <strong>L.S. = R.S.</strong> verification by substituting into both sides of the original equation.</p>
+        </div>
+      </div>
+
+      <!-- Primary CTAs -->
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="#sec-balance" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm">
+          Start Interactive Lesson
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <button onclick="downloadPracticePDF()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Download Practice PDF (48 Questions + Key)
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE "COLLECT VARIABLES" BALANCE SCALE (SVG) -->
+    <section id="sec-balance" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 1 • Visual Concept</span>
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">5 Preset Equations</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Interactive “Collect Variables” Balance Scale</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        When <strong>x</strong> appears on <em>both</em> sides of the equal sign, apply inverse operations to remove the smaller variable term from one side so all <strong>x</strong>-tiles sit together.
+      </p>
+
+      <!-- Preset Buttons -->
+      <div id="scale-presets" class="mt-4 flex flex-wrap gap-2"></div>
+
+      <!-- Scale Container -->
+      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Equation</div>
+            <div id="scale-equation-display" class="text-2xl sm:text-3xl font-extrabold text-blue-700 font-mono mt-0.5">5x + 2 = 2x + 11</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="resetCurrentScale()" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition">Reset</button>
+            <button onclick="nextScaleEquation()" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm">New Equation →</button>
+          </div>
+        </div>
+
+        <!-- SVG Balance Beam -->
+        <div class="w-full max-w-2xl mx-auto bg-white rounded-xl border border-slate-200 p-3 shadow-inner">
+          <svg viewBox="0 0 500 225" class="w-full h-auto" aria-label="Variables on Both Sides Balance Scale">
+            <!-- Base & Fulcrum -->
+            <rect x="190" y="202" width="120" height="12" rx="6" fill="#334155"/>
+            <polygon points="250,152 228,202 272,202" fill="#475569"/>
+            <circle cx="250" cy="155" r="8" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+
+            <!-- Rotating Beam Group -->
+            <g id="balance-beam-group">
+              <!-- Beam Bar -->
+              <rect x="55" y="148" width="390" height="10" rx="5" fill="#1e293b"/>
+
+              <!-- Left Pan Strings -->
+              <line x1="100" y1="148" x2="60" y2="112" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="100" y1="148" x2="140" y2="112" stroke="#64748b" stroke-width="2.5"/>
+              <!-- Left Pan -->
+              <path d="M32,112 L168,112 Q160,126 100,126 Q40,126 32,112 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text id="scale-left-text" x="100" y="100" text-anchor="middle" font-size="20" font-weight="800" fill="#1d4ed8" font-family="Inter, sans-serif">5x + 2</text>
+
+              <!-- Right Pan Strings -->
+              <line x1="400" y1="148" x2="360" y2="112" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="400" y1="148" x2="440" y2="112" stroke="#64748b" stroke-width="2.5"/>
+              <!-- Right Pan -->
+              <path d="M332,112 L468,112 Q460,126 400,126 Q340,126 332,112 Z" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+              <text id="scale-right-text" x="400" y="100" text-anchor="middle" font-size="20" font-weight="800" fill="#047857" font-family="Inter, sans-serif">2x + 11</text>
+
+              <!-- Dynamic Tile Badges above pans -->
+              <g id="scale-left-tiles"></g>
+              <g id="scale-right-tiles"></g>
+            </g>
+
+            <!-- Equal sign indicator -->
+            <text x="250" y="136" text-anchor="middle" font-size="16" font-weight="800" fill="#64748b">=</text>
+          </svg>
+        </div>
+
+        <!-- Operation Buttons -->
+        <div class="mt-5">
+          <div class="text-xs font-bold text-slate-600 mb-2 text-center">Apply an operation to <strong>BOTH sides</strong>:</div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="applyScaleOp('subX', 2)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 border border-blue-200 text-blue-800 hover:bg-blue-100 transition">− 2x</button>
+            <button onclick="applyScaleOp('subX', 1)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 border border-blue-200 text-blue-800 hover:bg-blue-100 transition">− x</button>
+            <button onclick="applyScaleOp('addX', 2)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 border border-blue-200 text-blue-800 hover:bg-blue-100 transition">+ 2x</button>
+            <button onclick="applyScaleOp('addX', 3)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 border border-blue-200 text-blue-800 hover:bg-blue-100 transition">+ 3x</button>
+            <button onclick="applyScaleOp('subC', 2)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition">− 2</button>
+            <button onclick="applyScaleOp('subC', 4)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition">− 4</button>
+            <button onclick="applyScaleOp('addC', 5)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition">+ 5</button>
+            <button onclick="applyScaleOp('addC', 6)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition">+ 6</button>
+            <button onclick="applyScaleOp('div', 2)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 transition">÷ 2</button>
+            <button onclick="applyScaleOp('div', 3)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 transition">÷ 3</button>
+            <button onclick="applyScaleOp('div', 4)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 transition">÷ 4</button>
+            <button onclick="applyScaleOp('div', 5)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 transition">÷ 5</button>
+          </div>
+        </div>
+
+        <div id="scale-feedback" class="mt-4 p-3 rounded-xl text-sm font-medium bg-blue-50 border border-blue-200 text-blue-800 text-center"></div>
+        <div id="scale-history" class="mt-3 flex flex-wrap justify-center gap-2 text-xs font-mono text-slate-600"></div>
+      </div>
+    </section>
+
+    <!-- 3. CLEARING RATIONAL COEFFICIENTS (FRACTIONS & DECIMALS) LAB -->
+    <section id="sec-rationals" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 2 • Rational Coefficients</span>
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">LCD &amp; ×10 / ×100 Lab</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Clearing Fractions &amp; Decimals Interactive Lab</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Don't like fractions or decimals in your equations? Multiply <strong>every single term on both sides</strong> by the Least Common Denominator (LCD) or by a power of 10 (10 or 100) to turn the equation into clean integers!
+      </p>
+
+      <!-- Mode Switch Tabs -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        <button onclick="selectRationalMode('frac1')" id="rat-btn-frac1" class="px-3.5 py-2 rounded-xl text-xs font-bold font-mono bg-blue-600 text-white shadow-sm transition">x/2 + 3 = x/4 + 5</button>
+        <button onclick="selectRationalMode('frac2')" id="rat-btn-frac2" class="px-3.5 py-2 rounded-xl text-xs font-bold font-mono bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">x/3 − 2 = x/2 − 4</button>
+        <button onclick="selectRationalMode('dec1')" id="rat-btn-dec1" class="px-3.5 py-2 rounded-xl text-xs font-bold font-mono bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">0.5x + 1.2 = 0.2x + 3.6</button>
+        <button onclick="selectRationalMode('dec2')" id="rat-btn-dec2" class="px-3.5 py-2 rounded-xl text-xs font-bold font-mono bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">0.25x + 1.5 = 0.75x − 0.5</button>
+      </div>
+
+      <!-- Interactive Transformation Card -->
+      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Original Rational Equation</div>
+        <div id="rat-orig-eq" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 mt-1">x/2 + 3 = x/4 + 5</div>
+
+        <div class="mt-5">
+          <div class="text-xs font-bold text-slate-700 mb-2">Step 1: Choose the best multiplier to clear ALL fractions/decimals:</div>
+          <div id="rat-mult-buttons" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="rat-transform-box" class="hidden mt-5 space-y-3">
+          <div class="p-4 rounded-xl bg-white border border-blue-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-1">Step 2: Multiply Every Term</div>
+            <div id="rat-step-mult" class="text-sm sm:text-base font-mono text-slate-800"></div>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-emerald-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1">Step 3: Clean Integer Equation</div>
+            <div id="rat-step-clean" class="text-lg sm:text-xl font-extrabold font-mono text-emerald-800"></div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">Step 4: Solve &amp; Verify</div>
+            <div id="rat-step-solve" class="text-sm font-mono text-slate-900"></div>
+          </div>
+        </div>
+        <div id="rat-feedback" class="mt-3 text-xs font-bold"></div>
+      </div>
+    </section>
+
+    <!-- 4. GUIDED STEP-BY-STEP SOLVER (6 EQUATIONS) -->
+    <section id="sec-solver" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 3 • Guided Walkthrough</span>
+        <span id="solver-counter-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Equation 1 of 6</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Guided Step-by-Step Solver (6 Equations)</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Work through variables on both sides, distributive property on both sides, fractions, decimals, and formal <strong class="font-mono">L.S. = R.S.</strong> verification.
+      </p>
+
+      <!-- Picker Pills -->
+      <div id="solver-picker" class="mt-4 flex flex-wrap gap-2"></div>
+
+      <!-- Active Solver Card -->
+      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Equation</div>
+            <div id="solver-eq-title" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 mt-0.5">4x + 3 = 2x + 11</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="showSolverHint()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">Hint</button>
+            <button onclick="revealAllSolverSteps()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">Reveal All Steps</button>
+            <button onclick="nextSolverEq()" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm">Next →</button>
+          </div>
+        </div>
+
+        <div id="solver-hint-banner" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 font-medium"></div>
+
+        <!-- Steps Container -->
+        <div id="solver-steps-container" class="mt-4 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. MULTI-LEVEL PRACTICE CHALLENGE -->
+    <section id="sec-challenge" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 4 • Mastery Quiz</span>
+        <div class="flex items-center gap-2">
+          <span id="streak-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Streak: 0 🔥</span>
+          <span id="challenge-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Correct: 0</span>
+        </div>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Multi-Level Practice Challenge</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Select a difficulty tier, solve for <strong class="font-mono">x</strong>, and verify your answer with instant feedback.
+      </p>
+
+      <!-- Difficulty Selector -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        <button onclick="setChallengeLevel('mild')" id="lvl-mild" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">
+          Mild (Integer Both Sides)
+        </button>
+        <button onclick="setChallengeLevel('medium')" id="lvl-medium" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+          Medium (Distributive &amp; Like Terms)
+        </button>
+        <button onclick="setChallengeLevel('spicy')" id="lvl-spicy" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+          Spicy (Fractions, Decimals &amp; Words)
+        </button>
+      </div>
+
+      <!-- Quiz Box -->
+      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="challenge-prompt" class="text-xs font-bold uppercase tracking-wider text-slate-500">Solve for x:</div>
+          <button onclick="toggleChallengeSolution()" class="text-xs font-bold text-slate-600 hover:text-blue-700 underline">Show Solution</button>
+        </div>
+        <div id="challenge-question" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 font-mono">5x − 3 = 2x + 9</div>
+
+        <div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-md">
+          <div class="flex items-center gap-2 flex-1">
+            <span class="text-lg font-mono font-bold text-slate-700">x =</span>
+            <input id="challenge-input" type="number" step="any" placeholder="Enter value" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <button onclick="submitChallengeAnswer()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm">Check Answer</button>
+        </div>
+
+        <div id="challenge-feedback" class="hidden mt-4 p-4 rounded-xl text-sm"></div>
+        <div id="challenge-solution" class="hidden mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-mono text-emerald-900"></div>
+
+        <div class="mt-4">
+          <button onclick="generateChallengeQuestion()" class="text-xs font-bold text-blue-700 hover:underline">
+            New Problem →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & PDF DOWNLOAD CTA -->
+    <footer class="lesson-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Extra Practice Worksheet</div>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Download the 48-Question Practice PDF</h3>
+        <p class="text-sm text-slate-600">Parts A–D covering Variables on Both Sides, Distributive &amp; Like Terms, Rational Coefficients (Fractions &amp; Decimals), Word Problems &amp; Verification, plus a complete Answer Key.</p>
+      </div>
+      <button onclick="downloadPracticePDF()" class="btn-emerald inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold shadow-md whitespace-nowrap">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download Practice PDF
+      </button>
+    </footer>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Hidden Print Fallback Worksheet -->
+  <div id="print-worksheet">
+    <h1 style="font-size:20px;font-weight:bold;margin-bottom:4px;">Alberta Math 8 — Unit 5, Lesson 3: Practice Worksheet (48 Questions)</h1>
+    <p style="font-size:12px;color:#475569;margin-bottom:16px;">Rational Coefficients, Variables on Both Sides &amp; Verification</p>
+    <div id="print-content"></div>
+  </div>
+
+  <script>
+    /* =========================================================
+       PROGRESS TRACKING & TOAST NOTIFICATIONS
+    ========================================================= */
+    const completedSections = new Set(['intro']);
+
+    function markProgress(key) {
+      completedSections.add(key);
+      // 5 milestones: intro, balance, rationals, solver, challenge
+      const pct = Math.min(100, Math.round((completedSections.size / 5) * 100));
+      document.getElementById('progress-bar-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = pct + '% Complete';
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-700 text-white border-emerald-800'
+        : type === 'error'
+          ? 'bg-rose-700 text-white border-rose-800'
+          : 'bg-slate-800 text-white border-slate-900';
+      el.className = `px-4 py-3 rounded-xl shadow-lg border text-sm font-semibold mb-2 transition-opacity duration-300 ${colors}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function fmtNum(n) {
+      return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+    }
+
+    function fmtSide(xCoeff, cVal) {
+      const parts = [];
+      if (xCoeff !== 0) {
+        if (xCoeff === 1) parts.push('x');
+        else if (xCoeff === -1) parts.push('−x');
+        else parts.push(`${fmtNum(xCoeff)}x`);
+      }
+      if (cVal !== 0) {
+        if (parts.length === 0) parts.push(fmtNum(cVal));
+        else parts.push(cVal > 0 ? `+ ${fmtNum(cVal)}` : `− ${fmtNum(Math.abs(cVal))}`);
+      }
+      return parts.length ? parts.join(' ') : '0';
+    }
+
+    /* =========================================================
+       SECTION 1: INTERACTIVE "COLLECT VARIABLES" BALANCE SCALE
+    ========================================================= */
+    const scalePresets = [
+      { lx: 5, lc: 2, rx: 2, rc: 11, label: '5x + 2 = 2x + 11', hint: 'Try −2x from both sides first!' },
+      { lx: 4, lc: -5, rx: 1, rc: 7, label: '4x − 5 = x + 7', hint: 'Try −x from both sides, then +5!' },
+      { lx: 3, lc: 4, rx: 1, rc: 12, label: '3x + 4 = x + 12', hint: 'Collect x on the left with −x.' },
+      { lx: 2, lc: 6, rx: -2, rc: 14, label: '2x + 6 = −2x + 14', hint: 'Undo −2x by adding +2x to both sides!' },
+      { lx: 2, lc: -6, rx: -3, rc: 14, label: '2x − 6 = −3x + 14', hint: 'Try +3x to both sides first!' }
+    ];
+
+    let scaleIdx = 0;
+    let sLX = 5, sLC = 2, sRX = 2, sRC = 11;
+    let scaleHistory = [];
+
+    function renderScalePresets() {
+      const container = document.getElementById('scale-presets');
+      container.innerHTML = scalePresets.map((p, i) => `
+        <button onclick="selectScalePreset(${i})" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono border transition ${i === scaleIdx ? 'bg-blue-600 text-white border-blue-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50'}">
+          ${p.label}
+        </button>
+      `).join('');
+    }
+
+    function selectScalePreset(i) {
+      scaleIdx = i;
+      renderScalePresets();
+      resetCurrentScale();
+    }
+
+    function resetCurrentScale() {
+      const p = scalePresets[scaleIdx];
+      sLX = p.lx; sLC = p.lc; sRX = p.rx; sRC = p.rc;
+      scaleHistory = [`${fmtSide(sLX, sLC)} = ${fmtSide(sRX, sRC)}`];
+      const fb = document.getElementById('scale-feedback');
+      fb.className = 'mt-4 p-3 rounded-xl text-sm font-medium bg-blue-50 border border-blue-200 text-blue-800 text-center';
+      fb.innerHTML = `Goal: Isolate <strong>x</strong> on one side. ${p.hint}`;
+      renderScale(0);
+    }
+
+    function nextScaleEquation() {
+      selectScalePreset((scaleIdx + 1) % scalePresets.length);
+    }
+
+    function renderScale(tilt = 0) {
+      const lStr = fmtSide(sLX, sLC);
+      const rStr = fmtSide(sRX, sRC);
+      document.getElementById('scale-left-text').textContent = lStr;
+      document.getElementById('scale-right-text').textContent = rStr;
+      document.getElementById('scale-equation-display').textContent = `${lStr} = ${rStr}`;
+      document.getElementById('balance-beam-group').style.transform = `rotate(${tilt}deg)`;
+
+      // Simple tile badges representing x-terms visually
+      const lt = document.getElementById('scale-left-tiles');
+      const rt = document.getElementById('scale-right-tiles');
+      let lHtml = '', rHtml = '';
+      const lCount = Math.min(Math.abs(Math.round(sLX)), 6);
+      for (let i = 0; i < lCount; i++) {
+        const cx = 56 + i * 16;
+        lHtml += `<rect x="${cx}" y="60" width="13" height="16" rx="3" fill="${sLX > 0 ? '#2563eb' : '#e11d48'}" />`;
+      }
+      const rCount = Math.min(Math.abs(Math.round(sRX)), 6);
+      for (let i = 0; i < rCount; i++) {
+        const cx = 356 + i * 16;
+        rHtml += `<rect x="${cx}" y="60" width="13" height="16" rx="3" fill="${sRX > 0 ? '#059669' : '#e11d48'}" />`;
+      }
+      lt.innerHTML = lHtml;
+      rt.innerHTML = rHtml;
+
+      document.getElementById('scale-history').innerHTML = scaleHistory
+        .map(s => `<span class="px-2 py-1 rounded bg-white border border-slate-200">${s}</span>`).join(' → ');
+    }
+
+    function applyScaleOp(op, val) {
+      let label = '';
+      if (op === 'subX') { sLX -= val; sRX -= val; label = `−${val}x`; }
+      if (op === 'addX') { sLX += val; sRX += val; label = `+${val}x`; }
+      if (op === 'subC') { sLC -= val; sRC -= val; label = `−${val}`; }
+      if (op === 'addC') { sLC += val; sRC += val; label = `+${val}`; }
+      if (op === 'div') { sLX /= val; sLC /= val; sRX /= val; sRC /= val; label = `÷${val}`; }
+
+      sLX = Math.round(sLX * 100) / 100;
+      sLC = Math.round(sLC * 100) / 100;
+      sRX = Math.round(sRX * 100) / 100;
+      sRC = Math.round(sRC * 100) / 100;
+
+      scaleHistory.push(`(${label}) ${fmtSide(sLX, sLC)} = ${fmtSide(sRX, sRC)}`);
+
+      const fb = document.getElementById('scale-feedback');
+      const solvedLeft = Math.abs(sLX - 1) < 1e-6 && Math.abs(sLC) < 1e-6 && Math.abs(sRX) < 1e-6;
+      const solvedRight = Math.abs(sRX - 1) < 1e-6 && Math.abs(sRC) < 1e-6 && Math.abs(sLX) < 1e-6;
+
+      if (solvedLeft || solvedRight) {
+        const ans = solvedLeft ? sRC : sLC;
+        fb.className = 'mt-4 p-3 rounded-xl text-sm font-bold bg-emerald-50 border border-emerald-300 text-emerald-800 text-center';
+        fb.innerHTML = `🎉 Balanced &amp; Solved! <strong>x = ${fmtNum(ans)}</strong>.`;
+        markProgress('balance');
+        showToast(`Solved! x = ${fmtNum(ans)}`);
+        renderScale(0);
+      } else {
+        renderScale(op.startsWith('add') ? -2.5 : 2.5);
+        setTimeout(() => renderScale(0), 350);
+        fb.className = 'mt-4 p-3 rounded-xl text-sm font-medium bg-slate-100 border border-slate-300 text-slate-800 text-center';
+        fb.innerHTML = `Applied <strong>${label}</strong> to both sides. Keep going to isolate <strong>x</strong>!`;
+      }
+    }
+
+    /* =========================================================
+       SECTION 2: CLEARING RATIONAL COEFFICIENTS LAB
+    ========================================================= */
+    const rationalData = {
+      frac1: {
+        orig: 'x/2 + 3 = x/4 + 5',
+        opts: [2, 4, 5, 10],
+        correct: 4,
+        stepMult: '4(x/2) + 4(3) = 4(x/4) + 4(5)',
+        stepClean: '2x + 12 = x + 20',
+        stepSolve: '2x − x = 20 − 12  →  <strong>x = 8</strong>  |  Check: L.S. = 8/2 + 3 = 7, R.S. = 8/4 + 5 = 7 ✓'
+      },
+      frac2: {
+        orig: 'x/3 − 2 = x/2 − 4',
+        opts: [2, 3, 6, 10],
+        correct: 6,
+        stepMult: '6(x/3) − 6(2) = 6(x/2) − 6(4)',
+        stepClean: '2x − 12 = 3x − 24',
+        stepSolve: '−12 + 24 = 3x − 2x  →  <strong>x = 12</strong>  |  Check: L.S. = 12/3 − 2 = 2, R.S. = 12/2 − 4 = 2 ✓'
+      },
+      dec1: {
+        orig: '0.5x + 1.2 = 0.2x + 3.6',
+        opts: [2, 5, 10, 100],
+        correct: 10,
+        stepMult: '10(0.5x) + 10(1.2) = 10(0.2x) + 10(3.6)',
+        stepClean: '5x + 12 = 2x + 36',
+        stepSolve: '3x = 24  →  <strong>x = 8</strong>  |  Check: L.S. = 4 + 1.2 = 5.2, R.S. = 1.6 + 3.6 = 5.2 ✓'
+      },
+      dec2: {
+        orig: '0.25x + 1.5 = 0.75x − 0.5',
+        opts: [2, 10, 50, 100],
+        correct: 100,
+        stepMult: '100(0.25x) + 100(1.5) = 100(0.75x) − 100(0.5)',
+        stepClean: '25x + 150 = 75x − 50',
+        stepSolve: '200 = 50x  →  <strong>x = 4</strong>  |  Check: L.S. = 1 + 1.5 = 2.5, R.S. = 3 − 0.5 = 2.5 ✓'
+      }
+    };
+
+    let curRatKey = 'frac1';
+
+    function selectRationalMode(key) {
+      curRatKey = key;
+      ['frac1', 'frac2', 'dec1', 'dec2'].forEach(k => {
+        const b = document.getElementById('rat-btn-' + k);
+        b.className = k === key
+          ? 'px-3.5 py-2 rounded-xl text-xs font-bold font-mono bg-blue-600 text-white shadow-sm transition'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold font-mono bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition';
+      });
+      const d = rationalData[key];
+      document.getElementById('rat-orig-eq').textContent = d.orig;
+      document.getElementById('rat-transform-box').classList.add('hidden');
+      document.getElementById('rat-feedback').textContent = '';
+
+      document.getElementById('rat-mult-buttons').innerHTML = d.opts.map(m => `
+        <button onclick="checkRationalMult(${m})" class="px-4 py-2 rounded-xl text-sm font-mono font-bold bg-white border border-slate-300 text-slate-800 hover:border-blue-500 hover:bg-blue-50 transition">
+          Multiply all terms by ${m}
+        </button>
+      `).join('');
+    }
+
+    function checkRationalMult(val) {
+      const d = rationalData[curRatKey];
+      const fb = document.getElementById('rat-feedback');
+      if (val === d.correct) {
+        fb.className = 'mt-3 text-xs font-bold text-emerald-700';
+        fb.textContent = `✓ Perfect! Multiplying every term by ${val} clears all rational coefficients.`;
+        document.getElementById('rat-step-mult').textContent = d.stepMult;
+        document.getElementById('rat-step-clean').textContent = d.stepClean;
+        document.getElementById('rat-step-solve').innerHTML = d.stepSolve;
+        document.getElementById('rat-transform-box').classList.remove('hidden');
+        markProgress('rationals');
+      } else {
+        fb.className = 'mt-3 text-xs font-bold text-rose-700';
+        fb.textContent = `✗ Multiplying by ${val} won't clear every fraction/decimal cleanly. Try the LCD or next power of 10!`;
+      }
+    }
+
+    /* =========================================================
+       SECTION 3: GUIDED STEP-BY-STEP SOLVER (6 EQUATIONS)
+    ========================================================= */
+    const solverData = [
+      {
+        title: '4x + 3 = 2x + 11',
+        hint: 'Subtract 2x from both sides first to collect variables on the left.',
+        steps: [
+          { label: '1. Collect Variables', prompt: 'Subtract 2x from both sides:', ans: '2x + 3 = 11', note: '4x − 2x = 2x' },
+          { label: '2. Isolate Variable Term', prompt: 'Subtract 3 from both sides:', ans: '2x = 8', note: '11 − 3 = 8' },
+          { label: '3. Solve for x', prompt: 'Divide both sides by 2:', ans: 'x = 4', note: '8 ÷ 2 = 4' },
+          { label: '4. Verify (L.S. = R.S.)', prompt: 'Substitute x = 4 into both sides:', ans: 'L.S. = 4(4)+3 = 19 | R.S. = 2(4)+11 = 19 ✓', note: 'Verified!' }
+        ]
+      },
+      {
+        title: '3(x + 2) = 2(x + 5)',
+        hint: 'Expand both brackets using the distributive property before collecting terms.',
+        steps: [
+          { label: '1. Distribute Both Sides', prompt: 'Multiply out both brackets:', ans: '3x + 6 = 2x + 10', note: 'Watch every term!' },
+          { label: '2. Collect Variables', prompt: 'Subtract 2x from both sides:', ans: 'x + 6 = 10', note: '3x − 2x = x' },
+          { label: '3. Solve for x', prompt: 'Subtract 6 from both sides:', ans: 'x = 4', note: '10 − 6 = 4' },
+          { label: '4. Verify (L.S. = R.S.)', prompt: 'Substitute x = 4:', ans: 'L.S. = 3(6) = 18 | R.S. = 2(9) = 18 ✓', note: 'Verified!' }
+        ]
+      },
+      {
+        title: 'x/2 + 3 = x/4 + 5',
+        hint: 'Multiply every term by the LCD (4) to eliminate fractions.',
+        steps: [
+          { label: '1. Clear Fractions (×4)', prompt: 'Multiply every term by 4:', ans: '2x + 12 = x + 20', note: 'No more fractions!' },
+          { label: '2. Collect Variables', prompt: 'Subtract x from both sides:', ans: 'x + 12 = 20', note: '2x − x = x' },
+          { label: '3. Solve for x', prompt: 'Subtract 12 from both sides:', ans: 'x = 8', note: '20 − 12 = 8' },
+          { label: '4. Verify (L.S. = R.S.)', prompt: 'Substitute x = 8:', ans: 'L.S. = 4 + 3 = 7 | R.S. = 2 + 5 = 7 ✓', note: 'Verified!' }
+        ]
+      },
+      {
+        title: '0.5x + 1.2 = 0.2x + 3.6',
+        hint: 'Multiply every term by 10 to clear the tenths place decimals.',
+        steps: [
+          { label: '1. Clear Decimals (×10)', prompt: 'Multiply every term by 10:', ans: '5x + 12 = 2x + 36', note: 'All integers now!' },
+          { label: '2. Collect Variables', prompt: 'Subtract 2x from both sides:', ans: '3x + 12 = 36', note: '5x − 2x = 3x' },
+          { label: '3. Isolate & Solve', prompt: 'Subtract 12, then divide by 3:', ans: '3x = 24 → x = 8', note: '24 ÷ 3 = 8' },
+          { label: '4. Verify (L.S. = R.S.)', prompt: 'Substitute x = 8:', ans: 'L.S. = 5.2 | R.S. = 5.2 ✓', note: 'Verified!' }
+        ]
+      },
+      {
+        title: '5x − 2(x + 1) = x + 6',
+        hint: 'Distribute −2 first, combine like terms on the left, then collect x.',
+        steps: [
+          { label: '1. Distribute', prompt: 'Expand −2(x + 1):', ans: '5x − 2x − 2 = x + 6', note: 'Watch the negative!' },
+          { label: '2. Combine Like Terms', prompt: 'Combine 5x − 2x:', ans: '3x − 2 = x + 6', note: '5x − 2x = 3x' },
+          { label: '3. Collect & Solve', prompt: 'Subtract x, add 2, divide by 2:', ans: '2x = 8 → x = 4', note: 'x = 4' },
+          { label: '4. Verify (L.S. = R.S.)', prompt: 'Substitute x = 4:', ans: 'L.S. = 20 − 10 = 10 | R.S. = 4 + 6 = 10 ✓', note: 'Verified!' }
+        ]
+      },
+      {
+        title: '2(x − 1) = 2x + 3',
+        hint: 'This is a special case! Watch what happens when you subtract 2x from both sides.',
+        steps: [
+          { label: '1. Distribute', prompt: 'Expand 2(x − 1):', ans: '2x − 2 = 2x + 3', note: 'Same x-term on both sides' },
+          { label: '2. Collect Variables', prompt: 'Subtract 2x from both sides:', ans: '−2 = 3 (FALSE!)', note: 'Variables cancel out' },
+          { label: '3. Interpret Result', prompt: 'Is −2 = 3 ever true?', ans: 'No Solution', note: 'Parallel lines never intersect' }
+        ]
+      }
+    ];
+
+    let curSolverIdx = 0;
+    let revealedSteps = new Set();
+
+    function renderSolverPicker() {
+      document.getElementById('solver-picker').innerHTML = solverData.map((d, i) => `
+        <button onclick="selectSolverEq(${i})" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono border transition ${i === curSolverIdx ? 'bg-blue-600 text-white border-blue-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50'}">
+          ${d.title}
+        </button>
+      `).join('');
+    }
+
+    function selectSolverEq(idx) {
+      curSolverIdx = idx;
+      revealedSteps = new Set();
+      document.getElementById('solver-hint-banner').classList.add('hidden');
+      renderSolverPicker();
+      renderSolverSteps();
+    }
+
+    function nextSolverEq() {
+      selectSolverEq((curSolverIdx + 1) % solverData.length);
+    }
+
+    function showSolverHint() {
+      const b = document.getElementById('solver-hint-banner');
+      b.textContent = '💡 Hint: ' + solverData[curSolverIdx].hint;
+      b.classList.toggle('hidden');
+    }
+
+    function revealStep(i) {
+      revealedSteps.add(i);
+      renderSolverSteps();
+      if (revealedSteps.size >= 2) markProgress('solver');
+    }
+
+    function revealAllSolverSteps() {
+      solverData[curSolverIdx].steps.forEach((_, i) => revealedSteps.add(i));
+      renderSolverSteps();
+      markProgress('solver');
+    }
+
+    function renderSolverSteps() {
+      const d = solverData[curSolverIdx];
+      document.getElementById('solver-counter-badge').textContent = `Equation ${curSolverIdx + 1} of ${solverData.length}`;
+      document.getElementById('solver-eq-title').textContent = d.title;
+
+      document.getElementById('solver-steps-container').innerHTML = d.steps.map((st, i) => {
+        const isOpen = revealedSteps.has(i);
+        return `
+          <div class="bg-white border ${isOpen ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'} rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">${st.label}</div>
+              <div class="text-sm text-slate-600">${st.prompt}</div>
+            </div>
+            <div>
+              ${isOpen
+                ? `<div class="text-right"><div class="text-sm sm:text-base font-extrabold font-mono text-slate-900">${st.ans}</div><div class="text-xs text-emerald-700 font-medium">${st.note}</div></div>`
+                : `<button onclick="revealStep(${i})" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">Reveal Step</button>`
+              }
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* =========================================================
+       SECTION 4: MULTI-LEVEL PRACTICE CHALLENGE
+    ========================================================= */
+    let challengeLevel = 'mild';
+    let challengeStreak = 0;
+    let challengeCorrect = 0;
+    let curChallenge = null;
+
+    const challengeBanks = {
+      mild: [
+        { q: '5x − 3 = 2x + 9', a: 4, sol: '3x = 12 → x = 4' },
+        { q: '4x + 2 = x + 14', a: 4, sol: '3x = 12 → x = 4' },
+        { q: '7x − 5 = 3x + 7', a: 3, sol: '4x = 12 → x = 3' },
+        { q: '6x + 1 = 4x + 11', a: 5, sol: '2x = 10 → x = 5' },
+        { q: '2x + 10 = 5x − 5', a: 5, sol: '15 = 3x → x = 5' }
+      ],
+      medium: [
+        { q: '3(x + 2) = 2(x + 5)', a: 4, sol: '3x + 6 = 2x + 10 → x = 4' },
+        { q: '4(x − 1) = 2x + 6', a: 5, sol: '4x − 4 = 2x + 6 → 2x = 10 → x = 5' },
+        { q: '5x − 2(x + 1) = x + 6', a: 4, sol: '3x − 2 = x + 6 → 2x = 8 → x = 4' },
+        { q: '2(x + 4) = 3(x + 1)', a: 5, sol: '2x + 8 = 3x + 3 → x = 5' },
+        { q: '3(2x − 1) = 4x + 5', a: 4, sol: '6x − 3 = 4x + 5 → 2x = 8 → x = 4' }
+      ],
+      spicy: [
+        { q: 'x/2 + 3 = x/4 + 5', a: 8, sol: '×4: 2x + 12 = x + 20 → x = 8' },
+        { q: '0.5x + 1.2 = 0.2x + 3.6', a: 8, sol: '×10: 5x + 12 = 2x + 36 → 3x = 24 → x = 8' },
+        { q: 'x/3 + 4 = x/2 + 2', a: 12, sol: '×6: 2x + 24 = 3x + 12 → x = 12' },
+        { q: '0.25x + 1.5 = 0.75x − 0.5', a: 4, sol: '×100: 25x + 150 = 75x − 50 → x = 4' },
+        { q: 'Plan A: $20 + $3x. Plan B: $5 + $6x. When are they equal?', a: 5, sol: '20 + 3x = 5 + 6x → 15 = 3x → x = 5' }
+      ]
+    };
+
+    function setChallengeLevel(lvl) {
+      challengeLevel = lvl;
+      ['mild', 'medium', 'spicy'].forEach(l => {
+        const btn = document.getElementById('lvl-' + l);
+        btn.className = l === lvl
+          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition'
+          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition';
+      });
+      generateChallengeQuestion();
+    }
+
+    function generateChallengeQuestion() {
+      const pool = challengeBanks[challengeLevel];
+      curChallenge = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('challenge-question').textContent = curChallenge.q;
+      document.getElementById('challenge-input').value = '';
+      document.getElementById('challenge-feedback').classList.add('hidden');
+      document.getElementById('challenge-solution').classList.add('hidden');
+      document.getElementById('challenge-solution').textContent = 'Worked Solution: ' + curChallenge.sol;
+    }
+
+    function toggleChallengeSolution() {
+      document.getElementById('challenge-solution').classList.toggle('hidden');
+    }
+
+    function submitChallengeAnswer() {
+      const val = parseFloat(document.getElementById('challenge-input').value);
+      const fb = document.getElementById('challenge-feedback');
+      fb.classList.remove('hidden');
+
+      if (isNaN(val)) {
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-amber-50 border border-amber-200 text-amber-900 font-semibold';
+        fb.textContent = 'Please enter a number before checking.';
+        return;
+      }
+
+      if (Math.abs(val - curChallenge.a) < 0.01) {
+        challengeStreak++;
+        challengeCorrect++;
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<strong>✓ Correct!</strong> ${curChallenge.sol}`;
+        markProgress('challenge');
+      } else {
+        challengeStreak = 0;
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `<strong>✗ Not quite.</strong> Correct answer: <strong>x = ${curChallenge.a}</strong>. ${curChallenge.sol}`;
+      }
+
+      document.getElementById('streak-badge').textContent = `Streak: ${challengeStreak} 🔥`;
+      document.getElementById('challenge-score-badge').textContent = `Correct: ${challengeCorrect}`;
+    }
+
+    /* =========================================================
+       CLIENT-SIDE PDF GENERATOR (48 QUESTIONS + ANSWER KEY)
+    ========================================================= */
+    const pdfSections = [
+      {
+        title: 'Part A: Variables on Both Sides — Integers (12 Questions)',
+        items: [
+          ['1. 4x + 3 = 2x + 11', 'x = 4'],
+          ['2. 5x - 2 = 2x + 10', 'x = 4'],
+          ['3. 7x + 1 = 3x + 13', 'x = 3'],
+          ['4. 6x - 5 = 4x + 7', 'x = 6'],
+          ['5. 3x + 8 = x + 18', 'x = 5'],
+          ['6. 8x - 4 = 5x + 11', 'x = 5'],
+          ['7. 2x + 9 = 5x - 6', 'x = 5'],
+          ['8. 4x - 7 = 6x + 3', 'x = -5'],
+          ['9. -2x + 5 = x - 7', 'x = 4'],
+          ['10. 3x - 10 = -2x + 15', 'x = 5'],
+          ['11. 9x + 2 = 7x - 8', 'x = -5'],
+          ['12. -3x + 12 = x + 4', 'x = 2']
+        ]
+      },
+      {
+        title: 'Part B: Distributive Property & Like Terms on Both Sides (12 Questions)',
+        items: [
+          ['13. 3(x + 2) = 2(x + 5)', 'x = 4'],
+          ['14. 4(x - 1) = 2(x + 3)', 'x = 5'],
+          ['15. 5(x - 2) = 3(x + 2)', 'x = 8'],
+          ['16. 2(x + 4) = 3(x + 1)', 'x = 5'],
+          ['17. 4(x - 2) = 2x + 6', 'x = 7'],
+          ['18. 3(2x - 1) = 4x + 5', 'x = 4'],
+          ['19. 5x - 2(x + 1) = x + 6', 'x = 4'],
+          ['20. 2(x + 3) + x = 4x + 1', 'x = 5'],
+          ['21. -2(x - 3) = x - 9', 'x = 5'],
+          ['22. 3(x - 4) + 2 = 2(x - 1)', 'x = 8'],
+          ['23. 4(x + 1) - x = 2(x + 5)', 'x = 6'],
+          ['24. 2(x - 1) = 2x + 3', 'No Solution']
+        ]
+      },
+      {
+        title: 'Part C: Rational Coefficients — Fractions & Decimals (12 Questions)',
+        items: [
+          ['25. x/2 + 3 = x/4 + 5', 'x = 8'],
+          ['26. x/3 + 4 = x/2 + 2', 'x = 12'],
+          ['27. x/2 - 1 = x/3 + 2', 'x = 18'],
+          ['28. (2/3)x + 1 = (1/3)x + 5', 'x = 12'],
+          ['29. (3/4)x - 2 = (1/4)x + 3', 'x = 10'],
+          ['30. x/5 + 6 = x/2', 'x = 20'],
+          ['31. 0.5x + 1.2 = 0.2x + 3.6', 'x = 8'],
+          ['32. 0.8x - 1.5 = 0.3x + 2.5', 'x = 8'],
+          ['33. 1.5x + 2 = 0.5x + 9', 'x = 7'],
+          ['34. 0.25x + 1.5 = 0.75x - 0.5', 'x = 4'],
+          ['35. 0.4x + 1.8 = 0.1x + 3.3', 'x = 5'],
+          ['36. 2.5x - 3 = 1.5x + 4.5', 'x = 7.5']
+        ]
+      },
+      {
+        title: 'Part D: Word Problems & L.S. = R.S. Verification (12 Questions)',
+        items: [
+          ['37. Plan A costs $20 + $3/GB. Plan B costs $5 + $6/GB. When do they cost the same?', '20 + 3x = 5 + 6x; x = 5 GB'],
+          ['38. Tank A has 40 L and drains 2 L/min. Tank B has 10 L and fills 3 L/min. When are they equal?', '40 - 2x = 10 + 3x; x = 6 min'],
+          ['39. Five times a number minus 4 equals twice the number plus 11. Find the number.', '5x - 4 = 2x + 11; x = 5'],
+          ['40. A square of side (x + 2) has the same perimeter as a rectangle of length (x + 5) and width x. Find x.', '4(x+2) = 2(x+5+x); No Solution'],
+          ['41. Verify whether x = 6 is a solution to 3x - 4 = 2x + 2.', 'Yes (L.S. = 14, R.S. = 14)'],
+          ['42. Verify whether x = 3 is a solution to 4(x + 1) = 5x + 2.', 'No (L.S. = 16, R.S. = 17)'],
+          ['43. Gym A charges $30 + $10/month. Gym B charges $15/month with no fee. When do they match?', '30 + 10m = 15m; m = 6 months'],
+          ['44. Half of a number plus 7 equals one-fourth of the number plus 11. Find the number.', 'x/2 + 7 = x/4 + 11; x = 16'],
+          ['45. Alex has $15 and saves $4/week. Sam has $45 and spends $2/week. When will they have the same?', '15 + 4w = 45 - 2w; w = 5 weeks'],
+          ['46. Solve and verify: 2.5x + 1 = 1.5x + 6.', 'x = 5 (L.S. = 13.5, R.S. = 13.5)'],
+          ['47. Solve and verify: 2(x + 5) = 3x + 4.', 'x = 6 (L.S. = 22, R.S. = 22)'],
+          ['48. Three times a number increased by 6 equals the number increased by 20. Find the number.', '3x + 6 = x + 20; x = 7']
+        ]
+      }
+    ];
+
+    function buildPrintFallback() {
+      const container = document.getElementById('print-content');
+      let html = '';
+      pdfSections.forEach(sec => {
+        html += `<h2 style="font-size:14px;font-weight:bold;color:#059669;margin:14px 0 6px;">${sec.title}</h2>`;
+        sec.items.forEach(([q]) => {
+          html += `<p style="font-size:12px;margin:4px 0;">${q}</p>`;
+        });
+      });
+      html += `<div style="page-break-before:always;"></div><h2 style="font-size:16px;font-weight:bold;color:#1d4ed8;margin:12px 0;">Answer Key (Questions 1–48)</h2>`;
+      pdfSections.forEach(sec => {
+        html += `<p style="font-size:12px;font-weight:bold;margin:8px 0 4px;">${sec.title}</p>`;
+        sec.items.forEach(([q, a]) => {
+          const num = q.split('.')[0];
+          html += `<span style="display:inline-block;width:48%;font-size:11px;margin-bottom:3px;"><strong>${num}.</strong> ${a}</span>`;
+        });
+      });
+      container.innerHTML = html;
+    }
+
+    function downloadPracticePDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('PDF library unavailable offline — opening print view.', 'info');
+        buildPrintFallback();
+        window.print();
+        return;
+      }
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const margin = 48;
+        const maxW = pageW - margin * 2;
+        let y = 52;
+
+        function ensureSpace(needed = 24) {
+          if (y + needed > pageH - 48) {
+            doc.addPage();
+            y = 52;
+          }
+        }
+
+        // Header Bar
+        doc.setFillColor(37, 99, 235);
+        doc.rect(0, 0, pageW, 10, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(29, 78, 216);
+        doc.text('ALBERTA MATHEMATICS 8  •  UNIT 5  •  LESSON 3', margin, y);
+        y += 20;
+
+        doc.setFontSize(18);
+        doc.setTextColor(15, 23, 42);
+        doc.text('Rational Coefficients, Variables on Both Sides (48 Qs)', margin, y);
+        y += 16;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(71, 85, 105);
+        doc.text('Name: ___________________________    Date: _______________    Score: ______ / 48', margin, y);
+        y += 24;
+
+        pdfSections.forEach(sec => {
+          ensureSpace(36);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(12);
+          doc.setTextColor(5, 150, 105);
+          doc.text(sec.title, margin, y);
+          y += 6;
+          doc.setDrawColor(203, 213, 225);
+          doc.line(margin, y, pageW - margin, y);
+          y += 14;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          doc.setTextColor(15, 23, 42);
+
+          sec.items.forEach(([q]) => {
+            const lines = doc.splitTextToSize(q, maxW);
+            ensureSpace(lines.length * 14 + 12);
+            doc.text(lines, margin, y);
+            y += lines.length * 13 + 9;
+          });
+          y += 6;
+        });
+
+        // Answer Key
+        doc.addPage();
+        y = 52;
+        doc.setFillColor(5, 150, 105);
+        doc.rect(0, 0, pageW, 8, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.setTextColor(15, 23, 42);
+        doc.text('Answer Key — Questions 1 to 48', margin, y);
+        y += 22;
+
+        pdfSections.forEach(sec => {
+          ensureSpace(30);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(29, 78, 216);
+          doc.text(sec.title, margin, y);
+          y += 14;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9.5);
+          doc.setTextColor(30, 41, 59);
+
+          sec.items.forEach(([q, a]) => {
+            const num = q.split('.')[0];
+            const lines = doc.splitTextToSize(`${num}.  ${a}`, maxW);
+            ensureSpace(lines.length * 13 + 4);
+            doc.text(lines, margin + 8, y);
+            y += lines.length * 12 + 4;
+          });
+          y += 8;
+        });
+
+        doc.save('math8_u5_l3_practice_questions.pdf');
+        showToast('Downloaded math8_u5_l3_practice_questions.pdf (48 Qs + Key)!');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not generate PDF — opening print view.', 'info');
+        buildPrintFallback();
+        window.print();
+      }
+    }
+
+    /* =========================================================
+       INIT
+    ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderScalePresets();
+      resetCurrentScale();
+      selectRationalMode('frac1');
+      selectSolverEq(0);
+      generateChallengeQuestion();
+      buildPrintFallback();
+    });
+  </script>
+</body>
+</html>

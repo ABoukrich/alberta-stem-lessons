@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math 8 | Unit 5, Lesson 2: Multi-Step Equations &amp; Distributive Property</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- jsPDF CDN for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+    }
+
+    .lesson-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .lesson-card-top-accent {
+      border-top: 4px solid #2563eb;
+    }
+
+    .pill-badge {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .section-label {
+      color: #059669;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-emerald {
+      background: #059669;
+      color: #ffffff;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-emerald:hover {
+      background: #047857;
+    }
+    .btn-emerald:active {
+      transform: scale(0.98);
+    }
+
+    /* Animated rainbow arrows for distributive property */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    .rainbow-arc {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: dashFlow 0.85s ease forwards;
+    }
+
+    /* Toast notification */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+    }
+
+    /* Print fallback styling */
+    #print-worksheet {
+      display: none;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-worksheet {
+        display: block !important;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation & Progress Bar -->
+  <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- Brand / Breadcrumb -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+            M8
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 leading-none">Grade 8 Math &gt; Unit 5 &gt; Lesson 2</div>
+            <div class="text-sm font-bold text-slate-900 leading-tight">Multi-Step Equations &amp; Distributive Property</div>
+          </div>
+        </div>
+
+        <!-- Nav Links + PDF Button -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="#sec-area" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">1. Area Model</a>
+          <a href="#sec-liketerms" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">2. Like Terms</a>
+          <a href="#sec-solver" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">3. Solver</a>
+          <a href="#sec-challenge" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">4. Practice</a>
+          <button onclick="downloadPracticePDF()" class="btn-emerald inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            </svg>
+            Download Practice PDF (48 Qs)
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 15%;"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-slate-600 whitespace-nowrap">15% Complete</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="no-print flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- 1. HERO / LESSON OVERVIEW -->
+    <section class="lesson-card lesson-card-top-accent p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="pill-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+            Mathematics 8 • Unit 5 • Lesson 2
+          </span>
+          <a href="math8_u5_l1_one_two_step_equations.html" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">
+            ← Back to Lesson 1
+          </a>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">Alberta New Curriculum • Linear Equations</span>
+      </div>
+
+      <h1 class="mt-4 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Lesson 2: Multi-Step Equations &amp; the Distributive Property
+      </h1>
+      <p class="mt-2 text-base sm:text-lg text-slate-600 max-w-3xl">
+        Master expanding brackets with the distributive property, grouping like terms, and solving multi-step linear equations with integers, decimals, and fractions—then verify every answer using <strong class="text-slate-800">L.S. = R.S.</strong>
+      </p>
+
+      <!-- Learning Goals Grid -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 1</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Expand brackets using the distributive property: <span class="font-mono font-bold">a(bx + c) = abx + ac</span>.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 2</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Combine like terms (x-terms and constants) to simplify expressions cleanly.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 3</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Solve multi-step linear equations involving integers, decimals, and fractions.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 4</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Verify solutions by substituting back into the original equation (<span class="font-mono font-bold">L.S. = R.S.</span>).</p>
+        </div>
+      </div>
+
+      <!-- Primary CTAs -->
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="#sec-area" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm">
+          Explore Interactive Area Model
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <button onclick="downloadPracticePDF()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Download Practice PDF (48 Questions + Key)
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE DISTRIBUTIVE PROPERTY AREA MODEL (SVG) -->
+    <section id="sec-area" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 1 • Visual Concept</span>
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Interactive SVG Model</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">The Distributive Property Area Model</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        The distributive property says multiplying a number by a sum or difference is the same as multiplying it by <em>each term inside the brackets</em>: <strong class="font-mono text-slate-900">a(bx + c) = abx + ac</strong>. Pick a preset or drag the sliders below to explore!
+      </p>
+
+      <!-- Presets -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        <button onclick="setAreaPreset(3, 1, 4)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">3(x + 4)</button>
+        <button onclick="setAreaPreset(2, 3, -5)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">2(3x − 5)</button>
+        <button onclick="setAreaPreset(-2, 1, -6)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">−2(x − 6)</button>
+        <button onclick="setAreaPreset(-3, 2, 4)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">−3(2x + 4)</button>
+        <button onclick="setAreaPreset(0.5, 4, 6)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">0.5(4x + 6)</button>
+        <button onclick="setAreaPreset(1.5, 2, -4)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">1.5(2x − 4)</button>
+      </div>
+
+      <!-- Sliders + Live Equation -->
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5 items-center bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6">
+        <!-- Sliders -->
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>Outside Factor (<span class="text-blue-700 font-mono">a</span>)</span>
+              <span id="val-a" class="font-mono text-blue-700">3</span>
+            </div>
+            <input id="slider-a" type="range" min="-5" max="5" step="0.5" value="3" oninput="updateAreaModel()" class="w-full accent-blue-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>Variable Coeff (<span class="text-emerald-700 font-mono">b</span>)</span>
+              <span id="val-b" class="font-mono text-emerald-700">1</span>
+            </div>
+            <input id="slider-b" type="range" min="-4" max="5" step="1" value="1" oninput="updateAreaModel()" class="w-full accent-emerald-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>Constant (<span class="text-amber-700 font-mono">c</span>)</span>
+              <span id="val-c" class="font-mono text-amber-700">4</span>
+            </div>
+            <input id="slider-c" type="range" min="-8" max="8" step="1" value="4" oninput="updateAreaModel()" class="w-full accent-amber-500" />
+          </div>
+
+          <button onclick="toggleRainbowArrows()" class="w-full btn-primary px-4 py-2 rounded-xl text-xs font-bold shadow-sm">
+            Toggle Rainbow Arrows Animation
+          </button>
+        </div>
+
+        <!-- SVG Area Model & Symbolic Display -->
+        <div class="lg:col-span-2 space-y-4">
+          <!-- Symbolic Rainbow Equation -->
+          <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-inner">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Symbolic Expansion</div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+              <div class="relative inline-block">
+                <svg id="rainbow-svg" viewBox="0 0 220 42" class="w-52 h-9 mx-auto -mb-2 hidden">
+                  <path class="rainbow-arc" d="M 38 38 Q 78 6 118 38" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+                  <polygon points="118,38 112,30 120,29" fill="#2563eb"/>
+                  <path class="rainbow-arc" d="M 38 38 Q 112 -8 186 38" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+                  <polygon points="186,38 179,31 187,29" fill="#059669"/>
+                </svg>
+                <div id="area-expr-factored" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900">3(x + 4)</div>
+              </div>
+              <span class="text-2xl font-extrabold text-slate-400">=</span>
+              <div id="area-expr-expanded" class="text-2xl sm:text-3xl font-extrabold font-mono text-blue-700">3x + 12</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Split Rectangle SVG -->
+          <div class="bg-white border border-slate-200 rounded-xl p-3">
+            <svg viewBox="0 0 460 180" class="w-full h-auto" aria-label="Distributive Property Area Model">
+              <!-- Top Labels -->
+              <text id="svg-label-bx" x="175" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#059669" font-family="Inter, sans-serif">x</text>
+              <text id="svg-label-c" x="345" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#d97706" font-family="Inter, sans-serif">+ 4</text>
+
+              <!-- Left Label (a) -->
+              <text id="svg-label-a" x="55" y="108" text-anchor="middle" font-size="18" font-weight="800" fill="#2563eb" font-family="Inter, sans-serif">3</text>
+
+              <!-- Left Rectangle (a * bx) -->
+              <rect x="85" y="48" width="180" height="106" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+              <text id="svg-area-left-math" x="175" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1e40af" font-family="Inter, sans-serif">3 × x</text>
+              <text id="svg-area-left-val" x="175" y="122" text-anchor="middle" font-size="22" font-weight="800" fill="#1d4ed8" font-family="Inter, sans-serif">3x</text>
+
+              <!-- Plus Separator -->
+              <circle cx="265" cy="101" r="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="265" y="106" text-anchor="middle" font-size="16" font-weight="800" fill="#475569">+</text>
+
+              <!-- Right Rectangle (a * c) -->
+              <rect x="265" y="48" width="160" height="106" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+              <text id="svg-area-right-math" x="345" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#065f46" font-family="Inter, sans-serif">3 × 4</text>
+              <text id="svg-area-right-val" x="345" y="122" text-anchor="middle" font-size="22" font-weight="800" fill="#047857" font-family="Inter, sans-serif">12</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMBINING LIKE TERMS INTERACTIVE ACTIVITY -->
+    <section id="sec-liketerms" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 2 • Algebraic Simplification</span>
+        <span id="liketerms-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Score: 0 / 6</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Combining Like Terms Sorter &amp; Simplifier</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Before solving an equation, always group <strong>like terms</strong> together: add/subtract the <span class="text-blue-700 font-bold font-mono">x-terms</span> with each other, and the <span class="text-emerald-700 font-bold font-mono">constants</span> with each other.
+      </p>
+
+      <!-- Quick Sorting Interactive Warmup -->
+      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Quick Sort: Tap a term, then tap its group!</h3>
+          <button onclick="resetTermSorter()" class="text-xs font-bold text-blue-700 hover:underline">Reset Sorter</button>
+        </div>
+
+        <div id="sorter-bank" class="flex flex-wrap gap-2 mb-4"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div onclick="placeInBucket('x')" class="cursor-pointer bg-blue-50 border-2 border-dashed border-blue-300 rounded-xl p-4 min-h-[84px] hover:bg-blue-100/70 transition">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2">Variable Terms (x-terms)</div>
+            <div id="bucket-x" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div onclick="placeInBucket('c')" class="cursor-pointer bg-emerald-50 border-2 border-dashed border-emerald-300 rounded-xl p-4 min-h-[84px] hover:bg-emerald-100/70 transition">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">Constant Terms (Numbers only)</div>
+            <div id="bucket-c" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+        <div id="sorter-feedback" class="mt-3 text-xs font-bold text-slate-600">Select a term chip above to start sorting.</div>
+      </div>
+
+      <!-- 6 Simplify Expressions Cards -->
+      <div class="mt-6">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800 mb-3">Simplify These 6 Expressions:</h3>
+        <div id="liketerms-quiz" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GUIDED MULTI-STEP EQUATION SOLVER -->
+    <section id="sec-solver" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 3 • Guided Walkthrough</span>
+        <span id="solver-counter-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Equation 1 of 6</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Guided Multi-Step Equation Solver</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Follow the 5-step roadmap to solve multi-step equations cleanly: <strong>1. Distribute</strong> → <strong>2. Combine Like Terms</strong> → <strong>3. Add/Subtract</strong> → <strong>4. Multiply/Divide</strong> → <strong>5. Verify (L.S. = R.S.)</strong>.
+      </p>
+
+      <!-- Problem Picker Pills -->
+      <div id="solver-picker" class="mt-4 flex flex-wrap gap-2"></div>
+
+      <!-- Active Solver Card -->
+      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Equation</div>
+            <div id="solver-eq-title" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 mt-0.5">3(x + 4) = 27</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="showSolverHint()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">Hint</button>
+            <button onclick="revealAllSolverSteps()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">Reveal All Steps</button>
+            <button onclick="nextSolverEq()" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm">Next →</button>
+          </div>
+        </div>
+
+        <div id="solver-hint-banner" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 font-medium"></div>
+
+        <!-- Step-by-Step List -->
+        <div id="solver-steps-container" class="mt-4 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. MULTI-LEVEL PRACTICE CHALLENGE -->
+    <section id="sec-challenge" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 4 • Mastery Quiz</span>
+        <div class="flex items-center gap-2">
+          <span id="streak-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Streak: 0 🔥</span>
+          <span id="challenge-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Correct: 0</span>
+        </div>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Multi-Level Practice Challenge</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Choose your challenge level, solve the equation for <strong class="font-mono">x</strong>, and build your streak!
+      </p>
+
+      <!-- Difficulty Tabs -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        <button onclick="setChallengeLevel('mild')" id="lvl-mild" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">
+          Mild (2-Step &amp; Basic Distributive)
+        </button>
+        <button onclick="setChallengeLevel('medium')" id="lvl-medium" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+          Medium (Combine Terms &amp; Negatives)
+        </button>
+        <button onclick="setChallengeLevel('spicy')" id="lvl-spicy" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+          Spicy (Rationals &amp; Multi-Step)
+        </button>
+      </div>
+
+      <!-- Quiz Box -->
+      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="challenge-prompt" class="text-xs font-bold uppercase tracking-wider text-slate-500">Solve for x:</div>
+          <button onclick="toggleChallengeSolution()" class="text-xs font-bold text-slate-600 hover:text-blue-700 underline">Show Solution</button>
+        </div>
+        <div id="challenge-question" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 font-mono">2(x + 3) = 16</div>
+
+        <div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-md">
+          <div class="flex items-center gap-2 flex-1">
+            <span class="text-lg font-mono font-bold text-slate-700">x =</span>
+            <input id="challenge-input" type="number" step="any" placeholder="Enter value" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <button onclick="submitChallengeAnswer()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm">Check Answer</button>
+        </div>
+
+        <div id="challenge-feedback" class="hidden mt-4 p-4 rounded-xl text-sm"></div>
+        <div id="challenge-solution" class="hidden mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-mono text-emerald-900"></div>
+
+        <div class="mt-4">
+          <button onclick="generateChallengeQuestion()" class="text-xs font-bold text-blue-700 hover:underline">
+            New Problem →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & PDF DOWNLOAD CTA -->
+    <footer class="lesson-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Extra Practice Worksheet</div>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Download the 48-Question Practice PDF</h3>
+        <p class="text-sm text-slate-600">Includes Parts A–D (Distributive Property, Combining Like Terms, Two-Step &amp; Distributive, and Multi-Step Rationals &amp; Word Problems) plus a full Answer Key.</p>
+      </div>
+      <button onclick="downloadPracticePDF()" class="btn-emerald inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold shadow-md whitespace-nowrap">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download Practice PDF
+      </button>
+    </footer>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Hidden Print Fallback Worksheet -->
+  <div id="print-worksheet">
+    <h1 style="font-size:20px;font-weight:bold;margin-bottom:4px;">Alberta Math 8 — Unit 5, Lesson 2: Practice Worksheet (48 Questions)</h1>
+    <p style="font-size:12px;color:#475569;margin-bottom:16px;">Multi-Step Equations and the Distributive Property</p>
+    <div id="print-content"></div>
+  </div>
+
+  <script>
+    /* =========================================================
+       PROGRESS TRACKING & TOAST NOTIFICATIONS
+    ========================================================= */
+    const completedSections = new Set(['intro']);
+
+    function markProgress(key) {
+      completedSections.add(key);
+      // 5 milestones: intro, area, liketerms, solver, challenge
+      const pct = Math.min(100, Math.round((completedSections.size / 5) * 100));
+      document.getElementById('progress-bar-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = pct + '% Complete';
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-700 text-white border-emerald-800'
+        : type === 'error'
+          ? 'bg-rose-700 text-white border-rose-800'
+          : 'bg-slate-800 text-white border-slate-900';
+      el.className = `px-4 py-3 rounded-xl shadow-lg border text-sm font-semibold mb-2 transition-opacity duration-300 ${colors}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function fmtNum(n) {
+      return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+    }
+
+    function fmtSigned(n) {
+      return n < 0 ? `− ${fmtNum(Math.abs(n))}` : `+ ${fmtNum(n)}`;
+    }
+
+    function fmtCoeffX(coeff) {
+      if (coeff === 1) return 'x';
+      if (coeff === -1) return '−x';
+      return `${fmtNum(coeff)}x`;
+    }
+
+    /* =========================================================
+       SECTION 1: INTERACTIVE DISTRIBUTIVE PROPERTY AREA MODEL
+    ========================================================= */
+    let rainbowVisible = false;
+
+    function setAreaPreset(a, b, c) {
+      document.getElementById('slider-a').value = a;
+      document.getElementById('slider-b').value = b;
+      document.getElementById('slider-c').value = c;
+      updateAreaModel();
+      markProgress('area');
+    }
+
+    function updateAreaModel() {
+      const a = parseFloat(document.getElementById('slider-a').value);
+      const b = parseFloat(document.getElementById('slider-b').value);
+      const c = parseFloat(document.getElementById('slider-c').value);
+
+      document.getElementById('val-a').textContent = fmtNum(a);
+      document.getElementById('val-b').textContent = fmtNum(b);
+      document.getElementById('val-c').textContent = fmtNum(c);
+
+      const ab = Math.round(a * b * 100) / 100;
+      const ac = Math.round(a * c * 100) / 100;
+
+      const insideStr = b === 0 ? fmtNum(c) : `${fmtCoeffX(b)} ${fmtSigned(c)}`;
+      const factored = `${fmtNum(a)}(${insideStr})`;
+      const expanded = b === 0
+        ? fmtNum(ac)
+        : (ab === 0 ? fmtNum(ac) : `${fmtCoeffX(ab)} ${fmtSigned(ac)}`);
+
+      document.getElementById('area-expr-factored').textContent = factored;
+      document.getElementById('area-expr-expanded').textContent = expanded;
+
+      // Update SVG labels
+      document.getElementById('svg-label-a').textContent = fmtNum(a);
+      document.getElementById('svg-label-bx').textContent = b === 0 ? '0' : fmtCoeffX(b);
+      document.getElementById('svg-label-c').textContent = c >= 0 ? `+ ${fmtNum(c)}` : `− ${fmtNum(Math.abs(c))}`;
+
+      document.getElementById('svg-area-left-math').textContent = `${fmtNum(a)} × (${b === 0 ? '0' : fmtCoeffX(b)})`;
+      document.getElementById('svg-area-left-val').textContent = ab === 0 ? '0' : fmtCoeffX(ab);
+
+      document.getElementById('svg-area-right-math').textContent = `${fmtNum(a)} × (${fmtNum(c)})`;
+      document.getElementById('svg-area-right-val').textContent = fmtNum(ac);
+    }
+
+    function toggleRainbowArrows() {
+      rainbowVisible = !rainbowVisible;
+      const svg = document.getElementById('rainbow-svg');
+      if (rainbowVisible) {
+        svg.classList.remove('hidden');
+        // Restart CSS animation
+        svg.querySelectorAll('.rainbow-arc').forEach(p => {
+          p.style.animation = 'none';
+          void p.offsetWidth;
+          p.style.animation = 'dashFlow 0.85s ease forwards';
+        });
+        markProgress('area');
+      } else {
+        svg.classList.add('hidden');
+      }
+    }
+
+    /* =========================================================
+       SECTION 2: COMBINING LIKE TERMS SORTER & QUIZ
+    ========================================================= */
+    const sorterTerms = [
+      { id: 1, text: '4x', type: 'x' },
+      { id: 2, text: '−7', type: 'c' },
+      { id: 3, text: '−2x', type: 'x' },
+      { id: 4, text: '+9', type: 'c' },
+      { id: 5, text: '0.5x', type: 'x' },
+      { id: 6, text: '−3.5', type: 'c' }
+    ];
+    let selectedTermId = null;
+    let placedTerms = {}; // id -> 'x' | 'c'
+
+    function renderTermSorter() {
+      const bank = document.getElementById('sorter-bank');
+      const bx = document.getElementById('bucket-x');
+      const bc = document.getElementById('bucket-c');
+
+      bank.innerHTML = sorterTerms
+        .filter(t => !placedTerms[t.id])
+        .map(t => {
+          const active = selectedTermId === t.id
+            ? 'bg-blue-600 text-white border-blue-700 ring-2 ring-blue-300'
+            : 'bg-white text-slate-800 border-slate-300 hover:border-blue-400';
+          return `<button onclick="selectTerm(${t.id})" class="px-3 py-1.5 rounded-lg border text-sm font-mono font-bold transition ${active}">${t.text}</button>`;
+        }).join('');
+
+      bx.innerHTML = sorterTerms
+        .filter(t => placedTerms[t.id] === 'x')
+        .map(t => `<span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-mono font-bold">${t.text}</span>`).join('');
+
+      bc.innerHTML = sorterTerms
+        .filter(t => placedTerms[t.id] === 'c')
+        .map(t => `<span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-mono font-bold">${t.text}</span>`).join('');
+    }
+
+    function selectTerm(id) {
+      selectedTermId = id;
+      renderTermSorter();
+      const term = sorterTerms.find(t => t.id === id);
+      document.getElementById('sorter-feedback').textContent = `Selected "${term.text}". Now tap the Variable Terms or Constant Terms box!`;
+    }
+
+    function placeInBucket(bucket) {
+      if (!selectedTermId) return;
+      const term = sorterTerms.find(t => t.id === selectedTermId);
+      const fb = document.getElementById('sorter-feedback');
+      if (term.type === bucket) {
+        placedTerms[term.id] = bucket;
+        selectedTermId = null;
+        fb.className = 'mt-3 text-xs font-bold text-emerald-700';
+        fb.textContent = `✓ Correct! "${term.text}" is a ${bucket === 'x' ? 'variable (x-term)' : 'constant'}.`;
+        if (Object.keys(placedTerms).length === sorterTerms.length) {
+          fb.textContent = '🎉 All terms sorted correctly! Variable terms sum to 2.5x, constants sum to −1.5.';
+          markProgress('liketerms');
+        }
+      } else {
+        fb.className = 'mt-3 text-xs font-bold text-rose-700';
+        fb.textContent = `✗ Oops! "${term.text}" belongs in the other group.`;
+      }
+      renderTermSorter();
+    }
+
+    function resetTermSorter() {
+      selectedTermId = null;
+      placedTerms = {};
+      document.getElementById('sorter-feedback').className = 'mt-3 text-xs font-bold text-slate-600';
+      document.getElementById('sorter-feedback').textContent = 'Select a term chip above to start sorting.';
+      renderTermSorter();
+    }
+
+    const likeTermQuestions = [
+      { expr: '3x + 5 + 2x − 1', opts: ['5x + 4', '5x + 6', '6x + 4', 'x + 4'], ans: 0 },
+      { expr: '7x − 4 − 9x + 10', opts: ['2x + 6', '−2x + 6', '−2x − 6', '16x + 6'], ans: 1 },
+      { expr: '2(x + 3) + 4x', opts: ['6x + 3', '2x + 7', '6x + 6', '8x + 6'], ans: 2 },
+      { expr: '−3(x − 2) + 5x', opts: ['2x − 6', '8x + 6', '−8x + 6', '2x + 6'], ans: 3 },
+      { expr: '4x − 2(x + 5) + 3', opts: ['2x − 7', '2x + 13', '6x − 7', '2x − 13'], ans: 0 },
+      { expr: '0.5(4x + 6) − x', opts: ['3x + 3', 'x + 3', 'x + 6', '2x + 3'], ans: 1 }
+    ];
+    let ltAnswered = {};
+
+    function renderLikeTermsQuiz() {
+      const container = document.getElementById('liketerms-quiz');
+      container.innerHTML = likeTermQuestions.map((q, idx) => {
+        const chosen = ltAnswered[idx];
+        const btns = q.opts.map((opt, oIdx) => {
+          let cls = 'bg-white border-slate-300 text-slate-800 hover:border-blue-400 hover:bg-blue-50';
+          if (chosen !== undefined) {
+            if (oIdx === q.ans) cls = 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold';
+            else if (oIdx === chosen) cls = 'bg-rose-100 border-rose-500 text-rose-900';
+            else cls = 'bg-slate-100 border-slate-200 text-slate-400';
+          }
+          return `<button onclick="answerLikeTerm(${idx}, ${oIdx})" ${chosen !== undefined ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border text-xs font-mono transition ${cls}">${opt}</button>`;
+        }).join('');
+
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="text-sm font-extrabold font-mono text-slate-900 mb-2.5">${idx + 1}. ${q.expr}</div>
+            <div class="grid grid-cols-2 gap-2">${btns}</div>
+          </div>`;
+      }).join('');
+
+      const score = Object.entries(ltAnswered).filter(([i, o]) => o === likeTermQuestions[i].ans).length;
+      document.getElementById('liketerms-score-badge').textContent = `Score: ${score} / ${likeTermQuestions.length}`;
+      if (Object.keys(ltAnswered).length >= 3) markProgress('liketerms');
+    }
+
+    function answerLikeTerm(qIdx, oIdx) {
+      ltAnswered[qIdx] = oIdx;
+      renderLikeTermsQuiz();
+    }
+
+    /* =========================================================
+       SECTION 3: GUIDED MULTI-STEP EQUATION SOLVER (6 EQ)
+    ========================================================= */
+    const solverData = [
+      {
+        title: '3(x + 4) = 27',
+        hint: 'First distribute 3 to both x and 4, giving 3x + 12 = 27.',
+        steps: [
+          { label: '1. Distribute', prompt: 'Multiply 3 across (x + 4):', ans: '3x + 12 = 27', note: '3·x + 3·4 = 27' },
+          { label: '2. Combine Like Terms', prompt: 'Any like terms on the left side?', ans: 'Already simplified', note: '3x and 12 are unlike terms.' },
+          { label: '3. Add / Subtract', prompt: 'Subtract 12 from both sides:', ans: '3x = 15', note: '27 − 12 = 15' },
+          { label: '4. Multiply / Divide', prompt: 'Divide both sides by 3:', ans: 'x = 5', note: '15 ÷ 3 = 5' },
+          { label: '5. Verify (L.S. = R.S.)', prompt: 'Substitute x = 5 into 3(x + 4):', ans: '3(5 + 4) = 3(9) = 27 = R.S. ✓', note: 'Verified!' }
+        ]
+      },
+      {
+        title: '−2(x − 5) = 14',
+        hint: 'Watch the double negative! −2 × (−5) = +10.',
+        steps: [
+          { label: '1. Distribute', prompt: 'Multiply −2 across (x − 5):', ans: '−2x + 10 = 14', note: '−2·x + (−2)(−5) = 14' },
+          { label: '2. Combine Like Terms', prompt: 'Check left side:', ans: 'Already simplified', note: 'No extra terms to combine.' },
+          { label: '3. Add / Subtract', prompt: 'Subtract 10 from both sides:', ans: '−2x = 4', note: '14 − 10 = 4' },
+          { label: '4. Multiply / Divide', prompt: 'Divide both sides by −2:', ans: 'x = −2', note: '4 ÷ (−2) = −2' },
+          { label: '5. Verify (L.S. = R.S.)', prompt: 'Substitute x = −2 into −2(x − 5):', ans: '−2(−2 − 5) = −2(−7) = 14 = R.S. ✓', note: 'Verified!' }
+        ]
+      },
+      {
+        title: '4(2x − 1) + 3 = 19',
+        hint: 'Distribute 4 first to get 8x − 4 + 3 = 19, then combine −4 + 3.',
+        steps: [
+          { label: '1. Distribute', prompt: 'Expand 4(2x − 1):', ans: '8x − 4 + 3 = 19', note: '4·2x − 4·1 + 3 = 19' },
+          { label: '2. Combine Like Terms', prompt: 'Combine −4 and +3:', ans: '8x − 1 = 19', note: '−4 + 3 = −1' },
+          { label: '3. Add / Subtract', prompt: 'Add 1 to both sides:', ans: '8x = 20', note: '19 + 1 = 20' },
+          { label: '4. Multiply / Divide', prompt: 'Divide both sides by 8:', ans: 'x = 2.5', note: '20 ÷ 8 = 2.5' },
+          { label: '5. Verify (L.S. = R.S.)', prompt: 'Substitute x = 2.5:', ans: '4(5 − 1) + 3 = 16 + 3 = 19 = R.S. ✓', note: 'Verified!' }
+        ]
+      },
+      {
+        title: '0.5(4x + 6) = 9',
+        hint: 'Multiplying by 0.5 is the same as taking half of each term inside the brackets.',
+        steps: [
+          { label: '1. Distribute', prompt: 'Take half of 4x and 6:', ans: '2x + 3 = 9', note: '0.5·4x + 0.5·6 = 9' },
+          { label: '2. Combine Like Terms', prompt: 'Check left side:', ans: 'Already simplified', note: 'No extra terms.' },
+          { label: '3. Add / Subtract', prompt: 'Subtract 3 from both sides:', ans: '2x = 6', note: '9 − 3 = 6' },
+          { label: '4. Multiply / Divide', prompt: 'Divide both sides by 2:', ans: 'x = 3', note: '6 ÷ 2 = 3' },
+          { label: '5. Verify (L.S. = R.S.)', prompt: 'Substitute x = 3:', ans: '0.5(12 + 6) = 0.5(18) = 9 = R.S. ✓', note: 'Verified!' }
+        ]
+      },
+      {
+        title: '2(x + 3) + 3(x − 1) = 18',
+        hint: 'Distribute BOTH brackets first, then combine x-terms and constants.',
+        steps: [
+          { label: '1. Distribute', prompt: 'Expand both brackets:', ans: '2x + 6 + 3x − 3 = 18', note: 'Be careful with signs.' },
+          { label: '2. Combine Like Terms', prompt: 'Group x-terms & constants:', ans: '5x + 3 = 18', note: '(2x+3x) + (6−3) = 5x + 3' },
+          { label: '3. Add / Subtract', prompt: 'Subtract 3 from both sides:', ans: '5x = 15', note: '18 − 3 = 15' },
+          { label: '4. Multiply / Divide', prompt: 'Divide both sides by 5:', ans: 'x = 3', note: '15 ÷ 5 = 3' },
+          { label: '5. Verify (L.S. = R.S.)', prompt: 'Substitute x = 3:', ans: '2(6) + 3(2) = 12 + 6 = 18 = R.S. ✓', note: 'Verified!' }
+        ]
+      },
+      {
+        title: '−3(x + 2) + x = 4',
+        hint: 'Remember that + x is the same as + 1x when combining with −3x.',
+        steps: [
+          { label: '1. Distribute', prompt: 'Expand −3(x + 2):', ans: '−3x − 6 + x = 4', note: '−3·x + (−3)·2 = −3x − 6' },
+          { label: '2. Combine Like Terms', prompt: 'Combine −3x and +x:', ans: '−2x − 6 = 4', note: '−3x + 1x = −2x' },
+          { label: '3. Add / Subtract', prompt: 'Add 6 to both sides:', ans: '−2x = 10', note: '4 + 6 = 10' },
+          { label: '4. Multiply / Divide', prompt: 'Divide both sides by −2:', ans: 'x = −5', note: '10 ÷ (−2) = −5' },
+          { label: '5. Verify (L.S. = R.S.)', prompt: 'Substitute x = −5:', ans: '−3(−3) + (−5) = 9 − 5 = 4 = R.S. ✓', note: 'Verified!' }
+        ]
+      }
+    ];
+
+    let curSolverIdx = 0;
+    let revealedSteps = new Set();
+
+    function renderSolverPicker() {
+      const picker = document.getElementById('solver-picker');
+      picker.innerHTML = solverData.map((d, i) => `
+        <button onclick="selectSolverEq(${i})" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono border transition ${i === curSolverIdx ? 'bg-blue-600 text-white border-blue-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50'}">
+          ${d.title}
+        </button>
+      `).join('');
+    }
+
+    function selectSolverEq(idx) {
+      curSolverIdx = idx;
+      revealedSteps = new Set();
+      document.getElementById('solver-hint-banner').classList.add('hidden');
+      renderSolverPicker();
+      renderSolverSteps();
+    }
+
+    function nextSolverEq() {
+      selectSolverEq((curSolverIdx + 1) % solverData.length);
+    }
+
+    function showSolverHint() {
+      const b = document.getElementById('solver-hint-banner');
+      b.textContent = '💡 Hint: ' + solverData[curSolverIdx].hint;
+      b.classList.toggle('hidden');
+    }
+
+    function revealStep(i) {
+      revealedSteps.add(i);
+      renderSolverSteps();
+      if (revealedSteps.size >= 3) markProgress('solver');
+    }
+
+    function revealAllSolverSteps() {
+      solverData[curSolverIdx].steps.forEach((_, i) => revealedSteps.add(i));
+      renderSolverSteps();
+      markProgress('solver');
+    }
+
+    function renderSolverSteps() {
+      const d = solverData[curSolverIdx];
+      document.getElementById('solver-counter-badge').textContent = `Equation ${curSolverIdx + 1} of ${solverData.length}`;
+      document.getElementById('solver-eq-title').textContent = d.title;
+
+      const cont = document.getElementById('solver-steps-container');
+      cont.innerHTML = d.steps.map((st, i) => {
+        const isOpen = revealedSteps.has(i);
+        return `
+          <div class="bg-white border ${isOpen ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'} rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">${st.label}</div>
+              <div class="text-sm text-slate-600">${st.prompt}</div>
+            </div>
+            <div>
+              ${isOpen
+                ? `<div class="text-right"><div class="text-sm sm:text-base font-extrabold font-mono text-slate-900">${st.ans}</div><div class="text-xs text-emerald-700 font-medium">${st.note}</div></div>`
+                : `<button onclick="revealStep(${i})" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">Reveal Step</button>`
+              }
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* =========================================================
+       SECTION 4: MULTI-LEVEL PRACTICE CHALLENGE
+    ========================================================= */
+    let challengeLevel = 'mild';
+    let challengeStreak = 0;
+    let challengeCorrect = 0;
+    let curChallenge = null;
+
+    const challengeBanks = {
+      mild: [
+        { q: '2(x + 3) = 16', a: 5, sol: '2x + 6 = 16 → 2x = 10 → x = 5' },
+        { q: '3(x − 2) = 15', a: 7, sol: '3x − 6 = 15 → 3x = 21 → x = 7' },
+        { q: '4(x + 1) = 20', a: 4, sol: '4x + 4 = 20 → 4x = 16 → x = 4' },
+        { q: '5(x − 4) = 5', a: 5, sol: '5x − 20 = 5 → 5x = 25 → x = 5' },
+        { q: '2x + 3x = 30', a: 6, sol: '5x = 30 → x = 6' }
+      ],
+      medium: [
+        { q: '−2(x − 4) = 12', a: -2, sol: '−2x + 8 = 12 → −2x = 4 → x = −2' },
+        { q: '3(x + 2) + 2x = 21', a: 3, sol: '3x + 6 + 2x = 21 → 5x + 6 = 21 → 5x = 15 → x = 3' },
+        { q: '4(x − 1) − x = 8', a: 4, sol: '4x − 4 − x = 8 → 3x − 4 = 8 → 3x = 12 → x = 4' },
+        { q: '−3(x + 2) = −15', a: 3, sol: '−3x − 6 = −15 → −3x = −9 → x = 3' },
+        { q: '2(3x − 2) + 4 = 12', a: 2, sol: '6x − 4 + 4 = 12 → 6x = 12 → x = 2' }
+      ],
+      spicy: [
+        { q: '0.5(4x + 6) = 9', a: 3, sol: '2x + 3 = 9 → 2x = 6 → x = 3' },
+        { q: '1.5(2x − 4) = 6', a: 4, sol: '3x − 6 = 6 → 3x = 12 → x = 4' },
+        { q: '2(x + 3) + 3(x − 1) = 18', a: 3, sol: '2x+6+3x−3 = 18 → 5x+3 = 18 → 5x = 15 → x = 3' },
+        { q: '0.2(10x + 15) = 11', a: 4, sol: '2x + 3 = 11 → 2x = 8 → x = 4' },
+        { q: '−0.5(2x − 8) = 1', a: 3, sol: '−x + 4 = 1 → −x = −3 → x = 3' }
+      ]
+    };
+
+    function setChallengeLevel(lvl) {
+      challengeLevel = lvl;
+      ['mild', 'medium', 'spicy'].forEach(l => {
+        const btn = document.getElementById('lvl-' + l);
+        btn.className = l === lvl
+          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition'
+          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition';
+      });
+      generateChallengeQuestion();
+    }
+
+    function generateChallengeQuestion() {
+      const pool = challengeBanks[challengeLevel];
+      curChallenge = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('challenge-question').textContent = curChallenge.q;
+      document.getElementById('challenge-input').value = '';
+      document.getElementById('challenge-feedback').classList.add('hidden');
+      document.getElementById('challenge-solution').classList.add('hidden');
+      document.getElementById('challenge-solution').textContent = 'Worked Solution: ' + curChallenge.sol;
+    }
+
+    function toggleChallengeSolution() {
+      document.getElementById('challenge-solution').classList.toggle('hidden');
+    }
+
+    function submitChallengeAnswer() {
+      const val = parseFloat(document.getElementById('challenge-input').value);
+      const fb = document.getElementById('challenge-feedback');
+      fb.classList.remove('hidden');
+
+      if (isNaN(val)) {
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-amber-50 border border-amber-200 text-amber-900 font-semibold';
+        fb.textContent = 'Please enter a number before checking.';
+        return;
+      }
+
+      if (Math.abs(val - curChallenge.a) < 0.01) {
+        challengeStreak++;
+        challengeCorrect++;
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<strong>✓ Correct!</strong> ${curChallenge.sol}`;
+        markProgress('challenge');
+      } else {
+        challengeStreak = 0;
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `<strong>✗ Not quite.</strong> Correct answer: <strong>x = ${curChallenge.a}</strong>. ${curChallenge.sol}`;
+      }
+
+      document.getElementById('streak-badge').textContent = `Streak: ${challengeStreak} 🔥`;
+      document.getElementById('challenge-score-badge').textContent = `Correct: ${challengeCorrect}`;
+    }
+
+    /* =========================================================
+       CLIENT-SIDE PDF GENERATOR (48 QUESTIONS + ANSWER KEY)
+    ========================================================= */
+    const pdfSections = [
+      {
+        title: 'Part A: Expanding with the Distributive Property (12 Questions)',
+        items: [
+          ['1. 3(x + 5)', '3x + 15'],
+          ['2. 4(x - 2)', '4x - 8'],
+          ['3. -2(x + 6)', '-2x - 12'],
+          ['4. -5(x - 3)', '-5x + 15'],
+          ['5. 2(3x + 4)', '6x + 8'],
+          ['6. -3(2x - 5)', '-6x + 15'],
+          ['7. 0.5(4x + 8)', '2x + 4'],
+          ['8. 1.5(2x - 6)', '3x - 9'],
+          ['9. -0.5(6x - 10)', '-3x + 5'],
+          ['10. 6(x - 1.5)', '6x - 9'],
+          ['11. 4(2x + 3y)', '8x + 12y'],
+          ['12. -1(3x - 7)', '-3x + 7']
+        ]
+      },
+      {
+        title: 'Part B: Combining Like Terms (12 Questions)',
+        items: [
+          ['13. 4x + 3 + 2x + 5', '6x + 8'],
+          ['14. 7x - 2 - 4x + 9', '3x + 7'],
+          ['15. -3x + 5 + x - 8', '-2x - 3'],
+          ['16. 2.5x + 4 - 1.5x - 1', 'x + 3'],
+          ['17. 5x - 2(x + 3)', '3x - 6'],
+          ['18. 3(x + 2) + 4x', '7x + 6'],
+          ['19. -2(x - 4) + 5x', '3x + 8'],
+          ['20. 4(2x - 1) - 3x + 6', '5x + 2'],
+          ['21. 2(x + 3) + 3(x - 2)', '5x'],
+          ['22. 5(x - 1) - 2(x + 3)', '3x - 11'],
+          ['23. 0.5(6x + 4) - x + 3', '2x + 5'],
+          ['24. -3(x - 2) - 2(x + 1)', '-5x + 4']
+        ]
+      },
+      {
+        title: 'Part C: Two-Step & Distributive Equations (12 Questions)',
+        items: [
+          ['25. 2(x + 4) = 18', 'x = 5'],
+          ['26. 3(x - 2) = 15', 'x = 7'],
+          ['27. 4(x + 3) = 20', 'x = 2'],
+          ['28. -2(x + 5) = 8', 'x = -9'],
+          ['29. -3(x - 4) = 18', 'x = -2'],
+          ['30. 5(2x - 1) = 25', 'x = 3'],
+          ['31. 2(3x + 4) = 20', 'x = 2'],
+          ['32. -4(x - 2) = -12', 'x = 5'],
+          ['33. 3(x + 1) + 2 = 14', 'x = 3'],
+          ['34. 4(x - 2) - 3 = 9', 'x = 5'],
+          ['35. 2(x + 5) + 3x = 25', 'x = 3'],
+          ['36. 5(x - 1) - 2x = 10', 'x = 5']
+        ]
+      },
+      {
+        title: 'Part D: Multi-Step Rationals & Word Problems (12 Questions)',
+        items: [
+          ['37. 0.5(4x + 6) = 9', 'x = 3'],
+          ['38. 1.5(2x - 4) = 6', 'x = 4'],
+          ['39. 0.2(10x + 15) = 11', 'x = 4'],
+          ['40. -0.5(2x - 8) = 1', 'x = 3'],
+          ['41. 2(x + 3) + 3(x - 1) = 18', 'x = 3'],
+          ['42. 4(x - 1) - 2(x + 2) = 4', 'x = 6'],
+          ['43. (1/2)(4x + 8) = 10', 'x = 3'],
+          ['44. (1/3)(6x - 9) = 5', 'x = 4'],
+          ['45. A rectangle has width 3 cm and length (x + 4) cm. If its area is 27 cm², find x.', '3(x + 4) = 27; x = 5'],
+          ['46. The perimeter of a square with side length (x + 2) cm is 28 cm. Find x.', '4(x + 2) = 28; x = 5'],
+          ['47. Three friends each bought a movie ticket (x) and a $4 snack for $39 total. Find x.', '3(x + 4) = 39; x = $9'],
+          ['48. Twice the sum of a number x and 5 is 26. Write the equation and solve for x.', '2(x + 5) = 26; x = 8']
+        ]
+      }
+    ];
+
+    function buildPrintFallback() {
+      const container = document.getElementById('print-content');
+      let html = '';
+      pdfSections.forEach(sec => {
+        html += `<h2 style="font-size:14px;font-weight:bold;color:#059669;margin:14px 0 6px;">${sec.title}</h2>`;
+        sec.items.forEach(([q]) => {
+          html += `<p style="font-size:12px;margin:4px 0;">${q}</p>`;
+        });
+      });
+      html += `<div style="page-break-before:always;"></div><h2 style="font-size:16px;font-weight:bold;color:#1d4ed8;margin:12px 0;">Answer Key (Questions 1–48)</h2>`;
+      pdfSections.forEach(sec => {
+        html += `<p style="font-size:12px;font-weight:bold;margin:8px 0 4px;">${sec.title}</p>`;
+        sec.items.forEach(([q, a]) => {
+          const num = q.split('.')[0];
+          html += `<span style="display:inline-block;width:48%;font-size:11px;margin-bottom:3px;"><strong>${num}.</strong> ${a}</span>`;
+        });
+      });
+      container.innerHTML = html;
+    }
+
+    function downloadPracticePDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('PDF library unavailable offline — opening print view.', 'info');
+        buildPrintFallback();
+        window.print();
+        return;
+      }
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const margin = 48;
+        const maxW = pageW - margin * 2;
+        let y = 52;
+
+        function ensureSpace(needed = 24) {
+          if (y + needed > pageH - 48) {
+            doc.addPage();
+            y = 52;
+          }
+        }
+
+        // Header Bar
+        doc.setFillColor(37, 99, 235);
+        doc.rect(0, 0, pageW, 10, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(29, 78, 216);
+        doc.text('ALBERTA MATHEMATICS 8  •  UNIT 5  •  LESSON 2', margin, y);
+        y += 20;
+
+        doc.setFontSize(18);
+        doc.setTextColor(15, 23, 42);
+        doc.text('Multi-Step Equations & Distributive Property (48 Qs)', margin, y);
+        y += 16;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(71, 85, 105);
+        doc.text('Name: ___________________________    Date: _______________    Score: ______ / 48', margin, y);
+        y += 24;
+
+        pdfSections.forEach(sec => {
+          ensureSpace(36);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(12);
+          doc.setTextColor(5, 150, 105);
+          doc.text(sec.title, margin, y);
+          y += 6;
+          doc.setDrawColor(203, 213, 225);
+          doc.line(margin, y, pageW - margin, y);
+          y += 14;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          doc.setTextColor(15, 23, 42);
+
+          sec.items.forEach(([q]) => {
+            const lines = doc.splitTextToSize(q, maxW);
+            ensureSpace(lines.length * 14 + 12);
+            doc.text(lines, margin, y);
+            y += lines.length * 13 + 9;
+          });
+          y += 6;
+        });
+
+        // Answer Key
+        doc.addPage();
+        y = 52;
+        doc.setFillColor(5, 150, 105);
+        doc.rect(0, 0, pageW, 8, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.setTextColor(15, 23, 42);
+        doc.text('Answer Key — Questions 1 to 48', margin, y);
+        y += 22;
+
+        pdfSections.forEach(sec => {
+          ensureSpace(30);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(29, 78, 216);
+          doc.text(sec.title, margin, y);
+          y += 14;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9.5);
+          doc.setTextColor(30, 41, 59);
+
+          sec.items.forEach(([q, a]) => {
+            const num = q.split('.')[0];
+            const lines = doc.splitTextToSize(`${num}.  ${a}`, maxW);
+            ensureSpace(lines.length * 13 + 4);
+            doc.text(lines, margin + 8, y);
+            y += lines.length * 12 + 4;
+          });
+          y += 8;
+        });
+
+        doc.save('math8_u5_l2_practice_questions.pdf');
+        showToast('Downloaded math8_u5_l2_practice_questions.pdf (48 Qs + Key)!');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not generate PDF — opening print view.', 'info');
+        buildPrintFallback();
+        window.print();
+      }
+    }
+
+    /* =========================================================
+       INIT
+    ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAreaModel();
+      renderTermSorter();
+      renderLikeTermsQuiz();
+      selectSolverEq(0);
+      generateChallengeQuestion();
+      buildPrintFallback();
+    });
+  </script>
+</body>
+</html>

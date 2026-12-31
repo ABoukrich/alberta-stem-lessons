@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math 8 | Unit 5, Lesson 4: Inequality Symbols, Number-Line Graphs &amp; Semester 1 Review</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- jsPDF CDN for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+    }
+
+    .lesson-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .lesson-card-top-accent {
+      border-top: 4px solid #2563eb;
+    }
+
+    .pill-badge {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .section-label {
+      color: #059669;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-emerald {
+      background: #059669;
+      color: #ffffff;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-emerald:hover {
+      background: #047857;
+    }
+    .btn-emerald:active {
+      transform: scale(0.98);
+    }
+
+    /* Toast notification */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+    }
+
+    /* Print fallback styling */
+    #print-worksheet {
+      display: none;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-worksheet {
+        display: block !important;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation & Progress Bar -->
+  <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- Brand / Breadcrumb -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+            M8
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 leading-none">Grade 8 Math &gt; Unit 5 &gt; Lesson 4</div>
+            <div class="text-sm font-bold text-slate-900 leading-tight">Inequality Symbols, Number-Line Graphs &amp; Semester 1 Review</div>
+          </div>
+        </div>
+
+        <!-- Nav Links + PDF Button -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="#sec-symbols" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">1. Symbols</a>
+          <a href="#sec-numberline" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">2. Grapher</a>
+          <a href="#sec-golden" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">3. Flip Rule</a>
+          <a href="#sec-solver" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">4. Solver</a>
+          <a href="#sec-challenge" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">5. Quiz</a>
+          <button onclick="downloadPracticePDF()" class="btn-emerald inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            </svg>
+            Download Practice PDF (48 Qs)
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 15%;"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-slate-600 whitespace-nowrap">15% Complete</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="no-print flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- HERO HEADER & LEARNING GOALS -->
+    <section class="lesson-card lesson-card-top-accent p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="pill-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+            Mathematics 8 • Unit 5 • Lesson 4
+          </span>
+          <a href="math8_u5_l3_variables_both_sides.html" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">
+            ← Back to Lesson 3
+          </a>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">Alberta New Curriculum • Inequalities &amp; Review</span>
+      </div>
+
+      <h1 class="mt-4 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Lesson 4: Inequality Symbols, Number-Line Graphs &amp; Semester 1 Review
+      </h1>
+      <p class="mt-2 text-base sm:text-lg text-slate-600 max-w-3xl">
+        Explore how linear inequalities compare values, graph solutions on a number line using open (<span class="font-mono font-bold">○</span>) and closed (<span class="font-mono font-bold">●</span>) circles, master the golden rule of multiplying/dividing by a negative, and review all of Unit 5.
+      </p>
+
+      <!-- Learning Goals -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 1</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Translate English phrases using <span class="font-mono font-bold">&lt;, &gt;, ≤, ≥, ≠</span> into inequalities.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 2</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Graph inequalities accurately with open/closed boundary circles and shading arrows.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 3</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Apply the <strong>Flip Rule</strong> when multiplying or dividing both sides by a negative.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Goal 4</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Synthesize Unit 5 skills with a comprehensive Semester 1 review.</p>
+        </div>
+      </div>
+
+      <!-- Primary CTAs -->
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="#sec-symbols" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm">
+          Start Interactive Lesson
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <button onclick="downloadPracticePDF()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Download Practice PDF (48 Questions + Key)
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INEQUALITY SYMBOLS & TRANSLATING WORDS -->
+    <section id="sec-symbols" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 1 • Symbols &amp; Language</span>
+        <span id="sym-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Quiz Score: 0 / 6</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Inequality Symbols &amp; Translating Words</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Unlike equations (which have one exact balance point), <strong>inequalities</strong> describe a <em>range</em> of possible solutions. Click any symbol card to inspect its real-world Grade 8 example and boundary circle!
+      </p>
+
+      <!-- Interactive Reference Cards -->
+      <div id="symbol-cards" class="mt-5 grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Detail Panel for Selected Symbol -->
+      <div id="symbol-detail-panel" class="mt-4 bg-blue-50 border border-blue-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700" id="sym-det-name">Less Than (&lt;)</div>
+          <div class="text-sm font-semibold text-slate-900 mt-0.5" id="sym-det-words">Key words: less than, under, fewer than, below</div>
+          <div class="text-xs text-slate-600 mt-0.5" id="sym-det-ex">Example: A rider must be under 140 cm tall → h &lt; 140</div>
+        </div>
+        <div class="shrink-0 bg-white border border-blue-200 rounded-lg px-3 py-2 text-center">
+          <div class="text-xs font-bold text-slate-500">Boundary Circle</div>
+          <div class="text-sm font-extrabold text-blue-700 mt-0.5" id="sym-det-circle">Open ○ (not included)</div>
+        </div>
+      </div>
+
+      <!-- 6-Question Translating Phrases to Inequalities Quiz -->
+      <div class="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Translate Phrases to Inequalities (6 Questions)</h3>
+          <button onclick="resetSymQuiz()" class="text-xs font-bold text-blue-700 hover:underline">Restart Quiz</button>
+        </div>
+        <div id="sym-quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE NUMBER-LINE GRAPHER (SVG) -->
+    <section id="sec-numberline" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 2 • Visual Graphing</span>
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Interactive SVG Grapher</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Interactive Number-Line Grapher</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Build your own graph! Pick a preset inequality (or customize the symbol and slider from <strong>−10 to 10</strong>), toggle between an <strong>open circle (○)</strong> and a <strong>closed circle (●)</strong>, and choose the shading direction.
+      </p>
+
+      <!-- Target Inequality Presets -->
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button onclick="setNLTarget('>', 3)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">x &gt; 3</button>
+        <button onclick="setNLTarget('<=', -2)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">x ≤ −2</button>
+        <button onclick="setNLTarget('<', 0)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">x &lt; 0</button>
+        <button onclick="setNLTarget('>=', -5)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">x ≥ −5</button>
+        <button onclick="setNLTarget('>', -1)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">x &gt; −1</button>
+        <button onclick="setNLTarget('<=', 6)" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono bg-slate-100 border border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">x ≤ 6</button>
+      </div>
+
+      <!-- Grapher Controls + SVG -->
+      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Target Inequality to Graph</div>
+            <div id="nl-target-display" class="text-3xl font-extrabold font-mono text-blue-700 mt-0.5">x &gt; 3</div>
+          </div>
+
+          <!-- Customizer -->
+          <div class="flex flex-wrap items-center gap-3 bg-white border border-slate-200 rounded-xl p-3">
+            <label class="text-xs font-bold text-slate-600">Symbol:
+              <select id="nl-sym-select" onchange="updateNLFromControls()" class="ml-1 px-2 py-1 rounded-lg border border-slate-300 font-mono font-bold text-sm">
+                <option value="<">&lt;</option>
+                <option value=">" selected>&gt;</option>
+                <option value="<=">≤</option>
+                <option value=">=">≥</option>
+              </select>
+            </label>
+            <label class="text-xs font-bold text-slate-600 flex items-center gap-2">
+              Value: <span id="nl-val-label" class="font-mono text-blue-700 w-6 text-center">3</span>
+              <input id="nl-val-slider" type="range" min="-10" max="10" step="1" value="3" oninput="updateNLFromControls()" class="w-28 accent-blue-600" />
+            </label>
+          </div>
+        </div>
+
+        <!-- SVG Number Line (-10 to 10) -->
+        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-inner overflow-x-auto">
+          <svg id="numberline-svg" viewBox="0 0 700 120" class="w-full min-w-[520px] h-auto" aria-label="Interactive Number Line Grapher">
+            <!-- Base Horizontal Line -->
+            <line x1="30" y1="68" x2="670" y2="68" stroke="#334155" stroke-width="3" />
+            <!-- Left & Right Axis Arrows -->
+            <polygon points="22,68 34,62 34,74" fill="#334155" />
+            <polygon points="678,68 666,62 666,74" fill="#334155" />
+
+            <!-- Dynamic Ticks & Labels injected by JS -->
+            <g id="nl-ticks"></g>
+
+            <!-- Dynamic Shaded Ray & Boundary Circle injected by JS -->
+            <g id="nl-solution-layer"></g>
+          </svg>
+        </div>
+
+        <!-- Student Graphing Controls -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <div class="inline-flex rounded-xl border border-slate-300 bg-white overflow-hidden">
+            <button onclick="setUserCircle('open')" id="btn-circle-open" class="px-4 py-2 text-xs sm:text-sm font-bold bg-blue-600 text-white transition">○ Open Circle</button>
+            <button onclick="setUserCircle('closed')" id="btn-circle-closed" class="px-4 py-2 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">● Closed Circle</button>
+          </div>
+          <div class="inline-flex rounded-xl border border-slate-300 bg-white overflow-hidden">
+            <button onclick="setUserDir('left')" id="btn-dir-left" class="px-4 py-2 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">← Shade Left</button>
+            <button onclick="setUserDir('right')" id="btn-dir-right" class="px-4 py-2 text-xs sm:text-sm font-bold bg-emerald-600 text-white transition">Shade Right →</button>
+          </div>
+          <button onclick="checkNumberLineGraph()" class="btn-primary px-5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm">Check My Graph</button>
+        </div>
+
+        <div id="nl-feedback" class="mt-4 p-3 rounded-xl text-sm font-medium bg-blue-50 border border-blue-200 text-blue-800 text-center">
+          Adjust the circle type and shading direction, then click <strong>Check My Graph</strong>!
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GOLDEN RULE OF MULTIPLYING/DIVIDING BY A NEGATIVE -->
+    <section id="sec-golden" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 3 • Key Rule</span>
+        <span id="flip-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Drill: 0 / 6</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">The Golden Rule: Multiplying or Dividing by a Negative</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        When you add, subtract, or multiply/divide by a <em>positive</em> number, the inequality sign stays the same. But when you <strong>multiply or divide both sides by a NEGATIVE number, you MUST FLIP the inequality sign!</strong>
+      </p>
+
+      <!-- Side-by-Side Comparison -->
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Divide by POSITIVE (+2) → KEEP Sign</div>
+          <div class="mt-2 text-2xl font-extrabold font-mono text-slate-900">2x &lt; 6</div>
+          <div class="mt-2 text-sm font-mono text-slate-700 space-y-1">
+            <div>2x ÷ 2 &lt; 6 ÷ 2</div>
+            <div class="font-bold text-emerald-800">x &lt; 3</div>
+          </div>
+          <div class="mt-3 p-3 rounded-xl bg-white border border-emerald-200 text-xs text-slate-700">
+            <strong>Test x = 0:</strong> Is 2(0) &lt; 6? → 0 &lt; 6 <strong>TRUE! ✓</strong><br/>
+            <strong>Test x = 4:</strong> Is 2(4) &lt; 6? → 8 &lt; 6 FALSE.
+          </div>
+        </div>
+
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700">Divide by NEGATIVE (−2) → FLIP Sign!</div>
+          <div class="mt-2 text-2xl font-extrabold font-mono text-slate-900">−2x &lt; 6</div>
+          <div class="mt-2 text-sm font-mono text-slate-700 space-y-1">
+            <div>−2x ÷ (−2) <span class="px-1.5 py-0.5 rounded bg-rose-200 text-rose-900 font-bold">&gt;</span> 6 ÷ (−2)</div>
+            <div class="font-bold text-rose-800">x &gt; −3</div>
+          </div>
+          <div class="mt-3 p-3 rounded-xl bg-white border border-rose-200 text-xs text-slate-700">
+            <strong>Test x = 0:</strong> Is −2(0) &lt; 6? → 0 &lt; 6 <strong>TRUE! ✓</strong> (And 0 &gt; −3!)<br/>
+            <strong>Test x = −5:</strong> Is −2(−5) &lt; 6? → 10 &lt; 6 FALSE. (If we didn't flip, it would fail!)
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive "Flip or Keep?" Mini-Drill -->
+      <div class="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Quick Drill: Flip or Keep the Sign? (6 Questions)</h3>
+          <button onclick="resetFlipDrill()" class="text-xs font-bold text-blue-700 hover:underline">Reset Drill</button>
+        </div>
+        <div id="flip-drill-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: GUIDED INEQUALITY & SEMESTER 1 REVIEW SOLVER -->
+    <section id="sec-solver" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 4 • Guided Review</span>
+        <span id="solver-counter-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Problem 1 of 6</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Guided Inequality &amp; Semester 1 Review Solver</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Step through 6 essential problem types from across Unit 5, including negative-division flips, distributive property, variables on both sides, rational coefficients, and a word problem.
+      </p>
+
+      <!-- Problem Picker -->
+      <div id="solver-picker" class="mt-4 flex flex-wrap gap-2"></div>
+
+      <!-- Active Solver Box -->
+      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+          <div>
+            <div id="solver-tag" class="text-xs font-bold uppercase tracking-wider text-emerald-700">One-Step Inequality</div>
+            <div id="solver-title" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 mt-0.5">x + 6 ≥ 2</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="showSolverHint()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">Hint</button>
+            <button onclick="revealAllSolverSteps()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">Reveal All Steps</button>
+            <button onclick="nextSolverProblem()" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm">Next →</button>
+          </div>
+        </div>
+
+        <div id="solver-hint-banner" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 font-medium"></div>
+        <div id="solver-steps-container" class="mt-4 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MULTI-LEVEL PRACTICE CHALLENGE & SEMESTER 1 REVIEW QUIZ -->
+    <section id="sec-challenge" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 5 • Mastery Quiz</span>
+        <div class="flex items-center gap-2">
+          <span id="streak-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Streak: 0 🔥</span>
+          <span id="challenge-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Correct: 0</span>
+        </div>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Practice Challenge &amp; Semester 1 Review Quiz</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Choose your difficulty level and test your readiness for Unit 5 and Semester 1!
+      </p>
+
+      <!-- Difficulty Selector -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        <button onclick="setChallengeLevel('mild')" id="lvl-mild" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">
+          Mild (Symbols &amp; Graphing)
+        </button>
+        <button onclick="setChallengeLevel('medium')" id="lvl-medium" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+          Medium (1- &amp; 2-Step Inequalities)
+        </button>
+        <button onclick="setChallengeLevel('spicy')" id="lvl-spicy" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+          Spicy (Negatives &amp; Unit 5 Review)
+        </button>
+      </div>
+
+      <!-- Quiz Box -->
+      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="challenge-prompt" class="text-xs font-bold uppercase tracking-wider text-slate-500">Multiple Choice</div>
+          <button onclick="toggleChallengeSolution()" class="text-xs font-bold text-slate-600 hover:text-blue-700 underline">Show Worked Solution</button>
+        </div>
+        <div id="challenge-question" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Which symbol represents “at most 15”?</div>
+
+        <div id="challenge-options" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="challenge-feedback" class="hidden mt-4 p-4 rounded-xl text-sm"></div>
+        <div id="challenge-solution" class="hidden mt-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-mono text-emerald-900"></div>
+
+        <div class="mt-4">
+          <button onclick="generateChallengeQuestion()" class="text-xs font-bold text-blue-700 hover:underline">
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & PDF DOWNLOAD CTA -->
+    <footer class="lesson-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Complete Unit 5 Review Pack</div>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Download the 48-Question Practice PDF</h3>
+        <p class="text-sm text-slate-600">Parts A–D covering Symbols &amp; Translating Words, Number-Line Graphing, Solving 1- &amp; 2-Step Inequalities, and Unit 5 &amp; Semester 1 Mixed Review—complete with an Answer Key.</p>
+      </div>
+      <button onclick="downloadPracticePDF()" class="btn-emerald inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold shadow-md whitespace-nowrap">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download Practice PDF
+      </button>
+    </footer>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Hidden Print Fallback Worksheet -->
+  <div id="print-worksheet">
+    <h1 style="font-size:20px;font-weight:bold;margin-bottom:4px;">Alberta Math 8 — Unit 5, Lesson 4: Practice Worksheet (48 Questions)</h1>
+    <p style="font-size:12px;color:#475569;margin-bottom:16px;">Inequality Symbols, Number-Line Graphs &amp; Semester 1 Review</p>
+    <div id="print-content"></div>
+  </div>
+
+  <script>
+    /* =========================================================
+       PROGRESS TRACKING & TOAST NOTIFICATIONS
+    ========================================================= */
+    const completedSections = new Set(['intro']);
+
+    function markProgress(key) {
+      completedSections.add(key);
+      // 6 milestones: intro, symbols, numberline, golden, solver, challenge
+      const pct = Math.min(100, Math.round((completedSections.size / 6) * 100));
+      document.getElementById('progress-bar-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = pct + '% Complete';
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-700 text-white border-emerald-800'
+        : type === 'error'
+          ? 'bg-rose-700 text-white border-rose-800'
+          : 'bg-slate-800 text-white border-slate-900';
+      el.className = `px-4 py-3 rounded-xl shadow-lg border text-sm font-semibold mb-2 transition-opacity duration-300 ${colors}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    /* =========================================================
+       SECTION 1: INEQUALITY SYMBOLS & TRANSLATING QUIZ
+    ========================================================= */
+    const symbolInfo = [
+      { sym: '<', name: 'Less Than (<)', words: 'less than, under, fewer than, below', ex: 'A rider must be under 140 cm tall → h < 140', circle: 'Open ○ (not included)' },
+      { sym: '>', name: 'Greater Than (>)', words: 'greater than, more than, over, above, exceeds', ex: 'Temperature is above 0°C → t > 0', circle: 'Open ○ (not included)' },
+      { sym: '≤', name: 'Less Than or Equal To (≤)', words: 'at most, maximum, no more than, up to', ex: 'Elevator holds at most 12 people → p ≤ 12', circle: 'Closed ● (included)' },
+      { sym: '≥', name: 'Greater Than or Equal To (≥)', words: 'at least, minimum, no less than, or more', ex: 'Must be at least 13 years old → a ≥ 13', circle: 'Closed ● (included)' },
+      { sym: '≠', name: 'Not Equal To (≠)', words: 'is not, cannot be, does not equal', ex: 'Denominator cannot equal zero → x ≠ 0', circle: 'Open ○ (hole only)' }
+    ];
+
+    let activeSymIdx = 0;
+
+    function renderSymbolCards() {
+      document.getElementById('symbol-cards').innerHTML = symbolInfo.map((s, i) => `
+        <button onclick="selectSymbolCard(${i})" class="p-4 rounded-xl border text-center transition ${i === activeSymIdx ? 'bg-blue-600 text-white border-blue-700 shadow-md' : 'bg-slate-50 text-slate-900 border-slate-200 hover:bg-blue-50 hover:border-blue-300'}">
+          <div class="text-3xl font-extrabold font-mono">${s.sym}</div>
+          <div class="text-xs font-bold mt-1 ${i === activeSymIdx ? 'text-blue-100' : 'text-slate-600'}">${s.name.split(' (')[0]}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectSymbolCard(i) {
+      activeSymIdx = i;
+      const s = symbolInfo[i];
+      document.getElementById('sym-det-name').textContent = s.name;
+      document.getElementById('sym-det-words').textContent = 'Key words: ' + s.words;
+      document.getElementById('sym-det-ex').textContent = 'Example: ' + s.ex;
+      document.getElementById('sym-det-circle').textContent = s.circle;
+      renderSymbolCards();
+    }
+
+    const symQuizQuestions = [
+      { phrase: 'A number x is at least 12', opts: ['x > 12', 'x ≥ 12', 'x < 12', 'x ≤ 12'], ans: 1 },
+      { phrase: 'You can spend at most $25', opts: ['s ≤ 25', 's < 25', 's ≥ 25', 's > 25'], ans: 0 },
+      { phrase: 'Fewer than 8 students were absent', opts: ['n ≤ 8', 'n > 8', 'n < 8', 'n ≥ 8'], ans: 2 },
+      { phrase: 'The temperature stayed above −5°C', opts: ['t ≥ −5', 't < −5', 't ≤ −5', 't > −5'], ans: 3 },
+      { phrase: 'Speed limit is no more than 60 km/h', opts: ['v ≤ 60', 'v < 60', 'v ≥ 60', 'v ≠ 60'], ans: 0 },
+      { phrase: 'A number x cannot equal −3', opts: ['x < −3', 'x ≠ −3', 'x ≤ −3', 'x > −3'], ans: 1 }
+    ];
+    let symAnswered = {};
+
+    function renderSymQuiz() {
+      document.getElementById('sym-quiz-container').innerHTML = symQuizQuestions.map((q, idx) => {
+        const chosen = symAnswered[idx];
+        const btns = q.opts.map((opt, oIdx) => {
+          let cls = 'bg-white border-slate-300 text-slate-800 hover:border-blue-400 hover:bg-blue-50';
+          if (chosen !== undefined) {
+            if (oIdx === q.ans) cls = 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold';
+            else if (oIdx === chosen) cls = 'bg-rose-100 border-rose-500 text-rose-900';
+            else cls = 'bg-slate-100 border-slate-200 text-slate-400';
+          }
+          return `<button onclick="answerSymQuiz(${idx}, ${oIdx})" ${chosen !== undefined ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border text-xs font-mono font-bold transition ${cls}">${opt}</button>`;
+        }).join('');
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <div class="text-sm font-bold text-slate-900 mb-2.5">${idx + 1}. “${q.phrase}”</div>
+            <div class="grid grid-cols-2 gap-2">${btns}</div>
+          </div>`;
+      }).join('');
+
+      const score = Object.entries(symAnswered).filter(([i, o]) => o === symQuizQuestions[i].ans).length;
+      document.getElementById('sym-score-badge').textContent = `Quiz Score: ${score} / ${symQuizQuestions.length}`;
+      if (Object.keys(symAnswered).length >= 3) markProgress('symbols');
+    }
+
+    function answerSymQuiz(qIdx, oIdx) {
+      symAnswered[qIdx] = oIdx;
+      renderSymQuiz();
+    }
+
+    function resetSymQuiz() {
+      symAnswered = {};
+      renderSymQuiz();
+    }
+
+    /* =========================================================
+       SECTION 2: INTERACTIVE NUMBER-LINE GRAPHER (SVG)
+    ========================================================= */
+    let nlTargetSym = '>';
+    let nlTargetVal = 3;
+    let userCircle = 'open';
+    let userDir = 'right';
+
+    function symToDisplay(s) {
+      if (s === '<=') return '≤';
+      if (s === '>=') return '≥';
+      return s;
+    }
+
+    function valToX(v) {
+      // Maps -10..10 to 50..650 (step = 30px per unit)
+      return 350 + v * 30;
+    }
+
+    function buildNumberLineTicks() {
+      const g = document.getElementById('nl-ticks');
+      let html = '';
+      for (let v = -10; v <= 10; v++) {
+        const x = valToX(v);
+        const isMajor = v % 5 === 0 || v === 0;
+        html += `<line x1="${x}" y1="${isMajor ? 58 : 62}" x2="${x}" y2="${isMajor ? 78 : 74}" stroke="#475569" stroke-width="${isMajor ? 2.5 : 1.5}" />`;
+        html += `<text x="${x}" y="98" text-anchor="middle" font-size="${isMajor ? 12 : 10}" font-weight="${isMajor ? 800 : 600}" fill="${v === 0 ? '#1d4ed8' : '#475569'}" font-family="Inter, sans-serif">${v < 0 ? '−' + Math.abs(v) : v}</text>`;
+      }
+      g.innerHTML = html;
+    }
+
+    function renderNumberLineGraph() {
+      const layer = document.getElementById('nl-solution-layer');
+      const cx = valToX(nlTargetVal);
+      const y = 68;
+      const color = '#2563eb';
+
+      let rayHtml = '';
+      if (userDir === 'left') {
+        rayHtml = `
+          <line x1="${cx}" y1="${y}" x2="34" y2="${y}" stroke="${color}" stroke-width="6" stroke-linecap="round" />
+          <polygon points="22,${y} 38,${y - 8} 38,${y + 8}" fill="${color}" />
+        `;
+      } else {
+        rayHtml = `
+          <line x1="${cx}" y1="${y}" x2="666" y2="${y}" stroke="${color}" stroke-width="6" stroke-linecap="round" />
+          <polygon points="678,${y} 662,${y - 8} 662,${y + 8}" fill="${color}" />
+        `;
+      }
+
+      const circleFill = userCircle === 'closed' ? color : '#ffffff';
+      const circleHtml = `<circle cx="${cx}" cy="${y}" r="8" fill="${circleFill}" stroke="${color}" stroke-width="3.5" />`;
+
+      layer.innerHTML = rayHtml + circleHtml;
+    }
+
+    function setNLTarget(sym, val) {
+      nlTargetSym = sym;
+      nlTargetVal = val;
+      document.getElementById('nl-sym-select').value = sym;
+      document.getElementById('nl-val-slider').value = val;
+      document.getElementById('nl-val-label').textContent = val < 0 ? '−' + Math.abs(val) : val;
+      document.getElementById('nl-target-display').textContent = `x ${symToDisplay(sym)} ${val < 0 ? '−' + Math.abs(val) : val}`;
+      renderNumberLineGraph();
+    }
+
+    function updateNLFromControls() {
+      const sym = document.getElementById('nl-sym-select').value;
+      const val = parseInt(document.getElementById('nl-val-slider').value, 10);
+      setNLTarget(sym, val);
+    }
+
+    function setUserCircle(type) {
+      userCircle = type;
+      document.getElementById('btn-circle-open').className = type === 'open'
+        ? 'px-4 py-2 text-xs sm:text-sm font-bold bg-blue-600 text-white transition'
+        : 'px-4 py-2 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition';
+      document.getElementById('btn-circle-closed').className = type === 'closed'
+        ? 'px-4 py-2 text-xs sm:text-sm font-bold bg-blue-600 text-white transition'
+        : 'px-4 py-2 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition';
+      renderNumberLineGraph();
+    }
+
+    function setUserDir(dir) {
+      userDir = dir;
+      document.getElementById('btn-dir-left').className = dir === 'left'
+        ? 'px-4 py-2 text-xs sm:text-sm font-bold bg-emerald-600 text-white transition'
+        : 'px-4 py-2 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition';
+      document.getElementById('btn-dir-right').className = dir === 'right'
+        ? 'px-4 py-2 text-xs sm:text-sm font-bold bg-emerald-600 text-white transition'
+        : 'px-4 py-2 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition';
+      renderNumberLineGraph();
+    }
+
+    function checkNumberLineGraph() {
+      const reqCircle = (nlTargetSym === '<=' || nlTargetSym === '>=') ? 'closed' : 'open';
+      const reqDir = (nlTargetSym === '<' || nlTargetSym === '<=') ? 'left' : 'right';
+      const fb = document.getElementById('nl-feedback');
+
+      if (userCircle === reqCircle && userDir === reqDir) {
+        fb.className = 'mt-4 p-3 rounded-xl text-sm font-bold bg-emerald-50 border border-emerald-300 text-emerald-800 text-center';
+        fb.innerHTML = `🎉 Spot on! For <strong>x ${symToDisplay(nlTargetSym)} ${nlTargetVal}</strong>, we use an <strong>${reqCircle} circle</strong> and shade <strong>${reqDir}</strong>.`;
+        markProgress('numberline');
+        showToast('Graph matches perfectly!');
+      } else {
+        const hints = [];
+        if (userCircle !== reqCircle) hints.push(`use a <strong>${reqCircle} circle</strong>`);
+        if (userDir !== reqDir) hints.push(`shade to the <strong>${reqDir}</strong>`);
+        fb.className = 'mt-4 p-3 rounded-xl text-sm font-bold bg-rose-50 border border-rose-200 text-rose-800 text-center';
+        fb.innerHTML = `Not quite — for <strong>x ${symToDisplay(nlTargetSym)} ${nlTargetVal}</strong>, try to ${hints.join(' and ')}.`;
+      }
+    }
+
+    /* =========================================================
+       SECTION 3: FLIP OR KEEP MINI-DRILL
+    ========================================================= */
+    const flipDrillData = [
+      { eq: '−3x ≤ 12', step: '÷ (−3)', ans: 'flip', res: 'x ≥ −4' },
+      { eq: '4x > −8', step: '÷ 4', ans: 'keep', res: 'x > −2' },
+      { eq: 'x − 5 < −2', step: '+ 5', ans: 'keep', res: 'x < 3' },
+      { eq: '−x/2 ≥ 3', step: '× (−2)', ans: 'flip', res: 'x ≤ −6' },
+      { eq: '−5x < −25', step: '÷ (−5)', ans: 'flip', res: 'x > 5' },
+      { eq: 'x + 7 ≥ −1', step: '− 7', ans: 'keep', res: 'x ≥ −8' }
+    ];
+    let flipAnswered = {};
+
+    function renderFlipDrill() {
+      document.getElementById('flip-drill-container').innerHTML = flipDrillData.map((d, i) => {
+        const ch = flipAnswered[i];
+        let fb = '';
+        if (ch !== undefined) {
+          const ok = ch === d.ans;
+          fb = `<div class="mt-2 text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? '✓' : '✗'} ${d.ans.toUpperCase()} → ${d.res}</div>`;
+        }
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <div class="text-base font-extrabold font-mono text-slate-900">${d.eq}</div>
+            <div class="text-xs text-slate-500 mb-2.5">Operation: <strong class="font-mono">${d.step}</strong></div>
+            <div class="flex gap-2">
+              <button onclick="answerFlip(${i}, 'flip')" ${ch !== undefined ? 'disabled' : ''} class="flex-1 py-1.5 rounded-lg text-xs font-bold border transition ${ch === 'flip' ? (d.ans === 'flip' ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-rose-600 text-white border-rose-700') : 'bg-slate-50 border-slate-300 hover:bg-rose-50'}">Flip Sign</button>
+              <button onclick="answerFlip(${i}, 'keep')" ${ch !== undefined ? 'disabled' : ''} class="flex-1 py-1.5 rounded-lg text-xs font-bold border transition ${ch === 'keep' ? (d.ans === 'keep' ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-rose-600 text-white border-rose-700') : 'bg-slate-50 border-slate-300 hover:bg-emerald-50'}">Keep Sign</button>
+            </div>
+            ${fb}
+          </div>`;
+      }).join('');
+
+      const score = Object.entries(flipAnswered).filter(([i, a]) => a === flipDrillData[i].ans).length;
+      document.getElementById('flip-score-badge').textContent = `Drill: ${score} / ${flipDrillData.length}`;
+      if (Object.keys(flipAnswered).length >= 3) markProgress('golden');
+    }
+
+    function answerFlip(i, choice) {
+      flipAnswered[i] = choice;
+      renderFlipDrill();
+    }
+
+    function resetFlipDrill() {
+      flipAnswered = {};
+      renderFlipDrill();
+    }
+
+    /* =========================================================
+       SECTION 4: GUIDED INEQUALITY & SEMESTER 1 REVIEW SOLVER
+    ========================================================= */
+    const solverData = [
+      {
+        tag: 'One-Step Inequality',
+        title: 'x + 6 ≥ 2',
+        hint: 'Subtract 6 from both sides. Adding or subtracting never flips the inequality sign.',
+        steps: [
+          { label: '1. Subtract 6', prompt: 'Subtract 6 from both sides:', ans: 'x ≥ −4', note: 'Keep the ≥ sign' },
+          { label: '2. Graph Info', prompt: 'Circle & shading direction:', ans: 'Closed ● at −4, shade right →', note: 'Includes −4' }
+        ]
+      },
+      {
+        tag: 'Two-Step Inequality (Negative Flip!)',
+        title: '−3x + 4 ≤ 13',
+        hint: 'Subtract 4 first, then divide by −3 and FLIP the ≤ sign to ≥.',
+        steps: [
+          { label: '1. Subtract 4', prompt: 'Subtract 4 from both sides:', ans: '−3x ≤ 9', note: 'Sign stays ≤ for now' },
+          { label: '2. Divide by −3 (FLIP!)', prompt: 'Divide by −3 and flip ≤ to ≥:', ans: 'x ≥ −3', note: 'Negative division!' },
+          { label: '3. Verify with x = 0', prompt: 'Is −3(0) + 4 ≤ 13?', ans: '4 ≤ 13 (TRUE ✓)', note: 'Confirmed!' }
+        ]
+      },
+      {
+        tag: 'Distributive Inequality',
+        title: '2(x − 3) > 4',
+        hint: 'Expand 2(x − 3) first using the distributive property.',
+        steps: [
+          { label: '1. Distribute', prompt: 'Expand 2(x − 3):', ans: '2x − 6 > 4', note: '2·x − 2·3 > 4' },
+          { label: '2. Add 6', prompt: 'Add 6 to both sides:', ans: '2x > 10', note: '4 + 6 = 10' },
+          { label: '3. Divide by 2', prompt: 'Divide by +2 (keep sign):', ans: 'x > 5', note: 'Open ○ at 5, shade right' }
+        ]
+      },
+      {
+        tag: 'Semester 1 Review: Variables on Both Sides',
+        title: '5x − 2 = 2x + 10',
+        hint: 'Collect x-terms on the left by subtracting 2x from both sides.',
+        steps: [
+          { label: '1. Collect Variables', prompt: 'Subtract 2x from both sides:', ans: '3x − 2 = 10', note: '5x − 2x = 3x' },
+          { label: '2. Add 2 & Divide by 3', prompt: 'Isolate x:', ans: '3x = 12 → x = 4', note: 'L.S. = 18, R.S. = 18 ✓' }
+        ]
+      },
+      {
+        tag: 'Semester 1 Review: Rational Equation',
+        title: '0.5x + 1.5 = 4',
+        hint: 'Multiply every term by 10 (or subtract 1.5 first).',
+        steps: [
+          { label: '1. Clear Decimals (×10)', prompt: 'Multiply every term by 10:', ans: '5x + 15 = 40', note: 'All clean integers' },
+          { label: '2. Solve', prompt: 'Subtract 15, then divide by 5:', ans: '5x = 25 → x = 5', note: '0.5(5) + 1.5 = 4 ✓' }
+        ]
+      },
+      {
+        tag: 'Word Problem Inequality',
+        title: 'Taxi: $4 + $2/km ≤ $18',
+        hint: 'Write the inequality 2k + 4 ≤ 18 and solve for k (kilometres).',
+        steps: [
+          { label: '1. Write Inequality', prompt: 'Base fee + per-km cost ≤ budget:', ans: '2k + 4 ≤ 18', note: '“At most $18” means ≤' },
+          { label: '2. Solve for k', prompt: 'Subtract 4, then divide by 2:', ans: '2k ≤ 14 → k ≤ 7 km', note: 'At most 7 km!' }
+        ]
+      }
+    ];
+
+    let curSolverIdx = 0;
+    let revealedSteps = new Set();
+
+    function renderSolverPicker() {
+      document.getElementById('solver-picker').innerHTML = solverData.map((d, i) => `
+        <button onclick="selectSolverProblem(${i})" class="px-3 py-1.5 rounded-lg text-xs font-bold font-mono border transition ${i === curSolverIdx ? 'bg-blue-600 text-white border-blue-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50'}">
+          ${d.title}
+        </button>
+      `).join('');
+    }
+
+    function selectSolverProblem(i) {
+      curSolverIdx = i;
+      revealedSteps = new Set();
+      document.getElementById('solver-hint-banner').classList.add('hidden');
+      renderSolverPicker();
+      renderSolverSteps();
+    }
+
+    function nextSolverProblem() {
+      selectSolverProblem((curSolverIdx + 1) % solverData.length);
+    }
+
+    function showSolverHint() {
+      const b = document.getElementById('solver-hint-banner');
+      b.textContent = '💡 Hint: ' + solverData[curSolverIdx].hint;
+      b.classList.toggle('hidden');
+    }
+
+    function revealStep(i) {
+      revealedSteps.add(i);
+      renderSolverSteps();
+      if (revealedSteps.size >= 2) markProgress('solver');
+    }
+
+    function revealAllSolverSteps() {
+      solverData[curSolverIdx].steps.forEach((_, i) => revealedSteps.add(i));
+      renderSolverSteps();
+      markProgress('solver');
+    }
+
+    function renderSolverSteps() {
+      const d = solverData[curSolverIdx];
+      document.getElementById('solver-counter-badge').textContent = `Problem ${curSolverIdx + 1} of ${solverData.length}`;
+      document.getElementById('solver-tag').textContent = d.tag;
+      document.getElementById('solver-title').textContent = d.title;
+
+      document.getElementById('solver-steps-container').innerHTML = d.steps.map((st, i) => {
+        const isOpen = revealedSteps.has(i);
+        return `
+          <div class="bg-white border ${isOpen ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'} rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">${st.label}</div>
+              <div class="text-sm text-slate-600">${st.prompt}</div>
+            </div>
+            <div>
+              ${isOpen
+                ? `<div class="text-right"><div class="text-sm sm:text-base font-extrabold font-mono text-slate-900">${st.ans}</div><div class="text-xs text-emerald-700 font-medium">${st.note}</div></div>`
+                : `<button onclick="revealStep(${i})" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">Reveal Step</button>`
+              }
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* =========================================================
+       SECTION 5: MULTI-LEVEL PRACTICE CHALLENGE QUIZ
+    ========================================================= */
+    let challengeLevel = 'mild';
+    let challengeStreak = 0;
+    let challengeCorrect = 0;
+    let curChallenge = null;
+
+    const challengeBanks = {
+      mild: [
+        { q: 'Which symbol represents “at most 15”?', opts: ['x > 15', 'x ≤ 15', 'x < 15', 'x ≥ 15'], ans: 1, sol: '“At most” means 15 is the maximum value allowed: x ≤ 15.' },
+        { q: 'How do you graph x > −2?', opts: ['Open ○, shade right', 'Closed ●, shade right', 'Open ○, shade left', 'Closed ●, shade left'], ans: 0, sol: 'Strict > uses an open circle ○ and shades right.' },
+        { q: 'How do you graph x ≤ 4?', opts: ['Open ○, shade left', 'Closed ●, shade right', 'Closed ●, shade left', 'Open ○, shade right'], ans: 2, sol: '≤ includes 4 (closed ●) and shades left.' }
+      ],
+      medium: [
+        { q: 'Solve: x − 5 ≥ 3', opts: ['x ≥ −2', 'x ≥ 8', 'x ≤ 8', 'x > 8'], ans: 1, sol: 'Add 5 to both sides: x ≥ 8.' },
+        { q: 'Solve: 2x + 3 < 11', opts: ['x < 4', 'x > 4', 'x < 7', 'x ≤ 4'], ans: 0, sol: 'Subtract 3 (2x < 8), divide by 2: x < 4.' },
+        { q: 'Solve: 3(x − 1) ≤ 9', opts: ['x ≤ 2', 'x ≤ 3', 'x ≤ 4', 'x ≥ 4'], ans: 2, sol: '3x − 3 ≤ 9 → 3x ≤ 12 → x ≤ 4.' }
+      ],
+      spicy: [
+        { q: 'Solve: −4x > 12', opts: ['x > −3', 'x < −3', 'x < 3', 'x > 3'], ans: 1, sol: 'Divide by −4 and FLIP the sign: x < −3.' },
+        { q: 'Solve: −2x + 5 ≤ 1', opts: ['x ≤ 2', 'x ≥ −2', 'x ≥ 2', 'x ≤ −2'], ans: 2, sol: 'Subtract 5 (−2x ≤ −4), divide by −2 and flip: x ≥ 2.' },
+        { q: 'Unit 5 Review: Solve 4x + 2 = 2x + 10', opts: ['x = 2', 'x = 4', 'x = 6', 'x = 3'], ans: 1, sol: 'Subtract 2x (2x + 2 = 10), subtract 2 (2x = 8), divide by 2: x = 4.' }
+      ]
+    };
+
+    function setChallengeLevel(lvl) {
+      challengeLevel = lvl;
+      ['mild', 'medium', 'spicy'].forEach(l => {
+        const btn = document.getElementById('lvl-' + l);
+        btn.className = l === lvl
+          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition'
+          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition';
+      });
+      generateChallengeQuestion();
+    }
+
+    function generateChallengeQuestion() {
+      const pool = challengeBanks[challengeLevel];
+      curChallenge = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('challenge-question').textContent = curChallenge.q;
+      document.getElementById('challenge-feedback').classList.add('hidden');
+      document.getElementById('challenge-solution').classList.add('hidden');
+      document.getElementById('challenge-solution').textContent = 'Worked Solution: ' + curChallenge.sol;
+
+      document.getElementById('challenge-options').innerHTML = curChallenge.opts.map((opt, i) => `
+        <button onclick="answerChallenge(${i})" class="px-4 py-3 rounded-xl border border-slate-300 bg-white text-left text-sm font-mono font-bold text-slate-800 hover:border-blue-500 hover:bg-blue-50 transition">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function answerChallenge(i) {
+      const fb = document.getElementById('challenge-feedback');
+      fb.classList.remove('hidden');
+      if (i === curChallenge.ans) {
+        challengeStreak++;
+        challengeCorrect++;
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<strong>✓ Correct!</strong> ${curChallenge.sol}`;
+        markProgress('challenge');
+      } else {
+        challengeStreak = 0;
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `<strong>✗ Not quite.</strong> Correct answer: <strong>${curChallenge.opts[curChallenge.ans]}</strong>. ${curChallenge.sol}`;
+      }
+      document.getElementById('streak-badge').textContent = `Streak: ${challengeStreak} 🔥`;
+      document.getElementById('challenge-score-badge').textContent = `Correct: ${challengeCorrect}`;
+    }
+
+    function toggleChallengeSolution() {
+      document.getElementById('challenge-solution').classList.toggle('hidden');
+    }
+
+    /* =========================================================
+       CLIENT-SIDE PDF GENERATOR (48 QUESTIONS + ANSWER KEY)
+    ========================================================= */
+    const pdfSections = [
+      {
+        title: 'Part A: Inequality Symbols & Translating Words (12 Questions)',
+        items: [
+          ['1. A number x is less than 9.', 'x < 9'],
+          ['2. A number x is at least 14.', 'x >= 14'],
+          ['3. You can spend at most $30 (s).', 's <= 30'],
+          ['4. The temperature is above -4°C (t).', 't > -4'],
+          ['5. Fewer than 12 people attended (p).', 'p < 12'],
+          ['6. The speed limit is no more than 80 km/h (v).', 'v <= 80'],
+          ['7. Must be 16 or older (a).', 'a >= 16'],
+          ['8. A number x cannot equal 0.', 'x != 0'],
+          ['9. Twice a number is greater than 18.', '2x > 18'],
+          ['10. Five less than a number is at least 10.', 'x - 5 >= 10'],
+          ['11. Half of a number is under 7.', 'x/2 < 7'],
+          ['12. Maximum weight capacity is 250 kg (w).', 'w <= 250']
+        ]
+      },
+      {
+        title: 'Part B: Number-Line Graphing & Writing Inequalities (12 Questions)',
+        items: [
+          ['13. Describe graph of x > 2.', 'Open circle at 2, shade right'],
+          ['14. Describe graph of x <= -3.', 'Closed circle at -3, shade left'],
+          ['15. Describe graph of x < 0.', 'Open circle at 0, shade left'],
+          ['16. Describe graph of x >= 5.', 'Closed circle at 5, shade right'],
+          ['17. Write inequality: Open circle at -4, shaded right.', 'x > -4'],
+          ['18. Write inequality: Closed circle at 6, shaded left.', 'x <= 6'],
+          ['19. Write inequality: Closed circle at -1, shaded right.', 'x >= -1'],
+          ['20. Write inequality: Open circle at 8, shaded left.', 'x < 8'],
+          ['21. Is x = -2 a solution to x > -2?', 'No (open circle)'],
+          ['22. Is x = 5 a solution to x <= 5?', 'Yes (closed circle)'],
+          ['23. Is x = -6 a solution to x < -4?', 'Yes'],
+          ['24. Is x = 0 a solution to x >= 1?', 'No']
+        ]
+      },
+      {
+        title: 'Part C: Solving One- & Two-Step Inequalities (12 Questions)',
+        items: [
+          ['25. x + 5 > 12', 'x > 7'],
+          ['26. x - 4 <= 9', 'x <= 13'],
+          ['27. 3x >= 15', 'x >= 5'],
+          ['28. -4x < 20', 'x > -5 (flip!)'],
+          ['29. x / (-2) >= 3', 'x <= -6 (flip!)'],
+          ['30. 2x + 3 < 11', 'x < 4'],
+          ['31. 4x - 5 >= 11', 'x >= 4'],
+          ['32. -2x + 6 <= 14', 'x >= -4 (flip!)'],
+          ['33. -3x - 1 > 8', 'x < -3 (flip!)'],
+          ['34. 2(x + 3) < 14', 'x < 4'],
+          ['35. -2(x - 1) >= 6', 'x <= -2 (flip!)'],
+          ['36. 0.5x + 1 <= 4', 'x <= 6']
+        ]
+      },
+      {
+        title: 'Part D: Unit 5 & Semester 1 Mixed Review (12 Questions)',
+        items: [
+          ['37. Solve: x + 9 = -3', 'x = -12'],
+          ['38. Solve: 4x - 7 = 13', 'x = 5'],
+          ['39. Solve: 3(x + 2) = 21', 'x = 5'],
+          ['40. Solve: -2(x - 4) = 12', 'x = -2'],
+          ['41. Solve: 5x - 3 = 2x + 9', 'x = 4'],
+          ['42. Solve: 3(x + 1) = 2(x + 5)', 'x = 7'],
+          ['43. Solve: x/2 + 3 = x/4 + 5', 'x = 8'],
+          ['44. Solve: 0.5x + 1.2 = 0.2x + 3.6', 'x = 8'],
+          ['45. Simplify: 4x - 2(x + 3) + 5', '2x - 1'],
+          ['46. Verify if x = 3 solves 2x + 5 = 11.', 'Yes (L.S.=11, R.S.=11)'],
+          ['47. Taxi charges $4 + $2/km. Max budget $18. Max km?', '2k + 4 <= 18; k <= 7 km'],
+          ['48. Solve & graph: -3x + 2 < 11.', 'x > -3 (open circle, right)']
+        ]
+      }
+    ];
+
+    function buildPrintFallback() {
+      const container = document.getElementById('print-content');
+      let html = '';
+      pdfSections.forEach(sec => {
+        html += `<h2 style="font-size:14px;font-weight:bold;color:#059669;margin:14px 0 6px;">${sec.title}</h2>`;
+        sec.items.forEach(([q]) => {
+          html += `<p style="font-size:12px;margin:4px 0;">${q}</p>`;
+        });
+      });
+      html += `<div style="page-break-before:always;"></div><h2 style="font-size:16px;font-weight:bold;color:#1d4ed8;margin:12px 0;">Answer Key (Questions 1–48)</h2>`;
+      pdfSections.forEach(sec => {
+        html += `<p style="font-size:12px;font-weight:bold;margin:8px 0 4px;">${sec.title}</p>`;
+        sec.items.forEach(([q, a]) => {
+          const num = q.split('.')[0];
+          html += `<span style="display:inline-block;width:48%;font-size:11px;margin-bottom:3px;"><strong>${num}.</strong> ${a}</span>`;
+        });
+      });
+      container.innerHTML = html;
+    }
+
+    function downloadPracticePDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('PDF library unavailable offline — opening print view.', 'info');
+        buildPrintFallback();
+        window.print();
+        return;
+      }
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const margin = 48;
+        const maxW = pageW - margin * 2;
+        let y = 52;
+
+        function ensureSpace(needed = 24) {
+          if (y + needed > pageH - 48) {
+            doc.addPage();
+            y = 52;
+          }
+        }
+
+        doc.setFillColor(37, 99, 235);
+        doc.rect(0, 0, pageW, 10, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(29, 78, 216);
+        doc.text('ALBERTA MATHEMATICS 8  •  UNIT 5  •  LESSON 4', margin, y);
+        y += 20;
+
+        doc.setFontSize(18);
+        doc.setTextColor(15, 23, 42);
+        doc.text('Inequalities, Graphing & Semester 1 Review (48 Qs)', margin, y);
+        y += 16;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(71, 85, 105);
+        doc.text('Name: ___________________________    Date: _______________    Score: ______ / 48', margin, y);
+        y += 24;
+
+        pdfSections.forEach(sec => {
+          ensureSpace(36);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(12);
+          doc.setTextColor(5, 150, 105);
+          doc.text(sec.title, margin, y);
+          y += 6;
+          doc.setDrawColor(203, 213, 225);
+          doc.line(margin, y, pageW - margin, y);
+          y += 14;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          doc.setTextColor(15, 23, 42);
+
+          sec.items.forEach(([q]) => {
+            const lines = doc.splitTextToSize(q, maxW);
+            ensureSpace(lines.length * 14 + 12);
+            doc.text(lines, margin, y);
+            y += lines.length * 13 + 9;
+          });
+          y += 6;
+        });
+
+        // Answer Key
+        doc.addPage();
+        y = 52;
+        doc.setFillColor(5, 150, 105);
+        doc.rect(0, 0, pageW, 8, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.setTextColor(15, 23, 42);
+        doc.text('Answer Key — Questions 1 to 48', margin, y);
+        y += 22;
+
+        pdfSections.forEach(sec => {
+          ensureSpace(30);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(29, 78, 216);
+          doc.text(sec.title, margin, y);
+          y += 14;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9.5);
+          doc.setTextColor(30, 41, 59);
+
+          sec.items.forEach(([q, a]) => {
+            const num = q.split('.')[0];
+            const lines = doc.splitTextToSize(`${num}.  ${a}`, maxW);
+            ensureSpace(lines.length * 13 + 4);
+            doc.text(lines, margin + 8, y);
+            y += lines.length * 12 + 4;
+          });
+          y += 8;
+        });
+
+        doc.save('math8_u5_l4_practice_questions.pdf');
+        showToast('Downloaded math8_u5_l4_practice_questions.pdf (48 Qs + Key)!');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not generate PDF — opening print view.', 'info');
+        buildPrintFallback();
+        window.print();
+      }
+    }
+
+    /* =========================================================
+       INIT
+    ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSymbolCards();
+      renderSymQuiz();
+      buildNumberLineTicks();
+      renderNumberLineGraph();
+      renderFlipDrill();
+      selectSolverProblem(0);
+      generateChallengeQuestion();
+      buildPrintFallback();
+    });
+  </script>
+</body>
+</html>

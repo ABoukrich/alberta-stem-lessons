@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math 8 | Unit 5, Lesson 1: One-Step & Two-Step Equations</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- jsPDF CDN for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: #0f172a;
+    }
+
+    .lesson-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .lesson-card-top-accent {
+      border-top: 4px solid #2563eb;
+    }
+
+    .pill-badge {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .section-label {
+      color: #047857;
+    }
+
+    /* Balance beam smooth animation */
+    #balance-beam-group {
+      transform-origin: 250px 150px;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-emerald {
+      background: #047857;
+      color: #ffffff;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-emerald:hover {
+      background: #065f46;
+    }
+    .btn-emerald:active {
+      transform: scale(0.98);
+    }
+
+    .nav-link.active {
+      color: #1d4ed8;
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    /* Toast notification */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+    }
+
+    /* Print fallback styling */
+    #print-worksheet {
+      display: none;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-worksheet {
+        display: block !important;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation & Progress Bar -->
+  <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- Brand / Breadcrumb -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+            M8
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 leading-none">Unit 5 • Lesson 1</div>
+            <div class="text-sm font-bold text-slate-900 leading-tight">One-Step &amp; Two-Step Equations</div>
+          </div>
+        </div>
+
+        <!-- Nav Links + PDF Button -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a href="#sec-balance" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">1. Balance</a>
+          <a href="#sec-translate" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">2. Words</a>
+          <a href="#sec-onestep" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">3. Solver</a>
+          <a href="#sec-challenge" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 border border-transparent hover:bg-slate-100 transition">4. Practice</a>
+          <button onclick="downloadPracticePDF()" class="btn-emerald inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            </svg>
+            PDF (48 Qs)
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 10%;"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-bold text-slate-600 whitespace-nowrap">10% Complete</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="no-print flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- HERO HEADER & LEARNING GOALS -->
+    <section class="lesson-card lesson-card-top-accent p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <span class="pill-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+          Mathematics 8 • Unit 5 • Lesson 1
+        </span>
+        <span class="text-xs font-semibold text-slate-500">Alberta Curriculum • Rational Numbers &amp; Linear Equations</span>
+      </div>
+
+      <h1 class="mt-4 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        One-Step and Two-Step Equations with Rational Numbers
+      </h1>
+      <p class="mt-2 text-base sm:text-lg text-slate-600 max-w-3xl">
+        Learn how to translate everyday math language into algebra, keep equations balanced using inverse operations, and solve linear equations with integers, decimals, and fractions.
+      </p>
+
+      <!-- Learning Goals Grid -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Goal 1</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Identify linear equations and model balance by applying inverse operations to both sides.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Goal 2</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Translate English phrases and word problems into algebraic expressions and equations.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Goal 3</div>
+          <p class="mt-1 text-sm font-medium text-slate-800">Solve one-step and intro two-step equations and verify using L.S. = R.S. substitution.</p>
+        </div>
+      </div>
+
+      <!-- Primary CTA -->
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="#sec-balance" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm">
+          Start Interactive Lesson
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <button onclick="downloadPracticePDF()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Download Practice PDF (48 Questions + Key)
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTRO TO LINEAR EQUATIONS & BALANCE SCALE -->
+    <section id="sec-balance" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 1 • Visual Concept</span>
+        <span id="badge-sec1" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Interactive Lab</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Introduction to Linear Equations &amp; The Balance Scale</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        A <strong>linear equation</strong> is a mathematical statement showing that two expressions are equal (using an <strong>=</strong> sign), where the variable (like <em>x</em>) is only raised to the power of 1. Think of the equal sign like the center fulcrum of a <strong>balance scale</strong>: whatever operation you do to one side, you <em>must</em> do to the exact same thing to the other side to keep it balanced!
+      </p>
+
+      <!-- Interactive Balance Scale Lab -->
+      <div class="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Equation</div>
+            <div id="scale-equation-display" class="text-2xl sm:text-3xl font-extrabold text-blue-700 font-mono mt-0.5">x + 4 = 9</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="resetCurrentScale()" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition">
+              Reset
+            </button>
+            <button onclick="nextScaleEquation()" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm">
+              New Equation →
+            </button>
+          </div>
+        </div>
+
+        <!-- SVG Balance Beam -->
+        <div class="w-full max-w-xl mx-auto bg-white rounded-xl border border-slate-200 p-3 shadow-inner">
+          <svg viewBox="0 0 500 220" class="w-full h-auto" aria-label="Interactive Equation Balance Scale">
+            <!-- Base & Fulcrum -->
+            <rect x="190" y="198" width="120" height="12" rx="6" fill="#334155"/>
+            <polygon points="250,148 228,198 272,198" fill="#475569"/>
+            <circle cx="250" cy="150" r="8" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+
+            <!-- Rotating Beam Group -->
+            <g id="balance-beam-group">
+              <!-- Beam Bar -->
+              <rect x="65" y="143" width="370" height="10" rx="5" fill="#1e293b"/>
+
+              <!-- Left Pan Strings -->
+              <line x1="95" y1="143" x2="65" y2="108" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="95" y1="143" x2="125" y2="108" stroke="#64748b" stroke-width="2.5"/>
+              <!-- Left Pan -->
+              <path d="M40,108 L150,108 Q145,122 95,122 Q45,122 40,108 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+              <text id="scale-left-text" x="95" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#1d4ed8" font-family="Inter, sans-serif">x + 4</text>
+
+              <!-- Right Pan Strings -->
+              <line x1="405" y1="143" x2="375" y2="108" stroke="#64748b" stroke-width="2.5"/>
+              <line x1="405" y1="143" x2="435" y2="108" stroke="#64748b" stroke-width="2.5"/>
+              <!-- Right Pan -->
+              <path d="M350,108 L460,108 Q455,122 405,122 Q355,122 350,108 Z" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+              <text id="scale-right-text" x="405" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#047857" font-family="Inter, sans-serif">9</text>
+            </g>
+
+            <!-- Equal sign indicator -->
+            <text x="250" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#64748b">=</text>
+          </svg>
+        </div>
+
+        <!-- Operation Buttons -->
+        <div class="mt-5">
+          <div class="text-xs font-bold text-slate-600 mb-2 text-center">Apply an operation to <strong>BOTH sides</strong> to isolate <span class="text-blue-700 font-mono">x</span>:</div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="applyScaleOp('sub', 4)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-800 hover:border-blue-500 hover:bg-blue-50 transition shadow-sm">− 4</button>
+            <button onclick="applyScaleOp('add', 3)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-800 hover:border-blue-500 hover:bg-blue-50 transition shadow-sm">+ 3</button>
+            <button onclick="applyScaleOp('sub', 2)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-800 hover:border-blue-500 hover:bg-blue-50 transition shadow-sm">− 2</button>
+            <button onclick="applyScaleOp('add', 1.5)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-800 hover:border-blue-500 hover:bg-blue-50 transition shadow-sm">+ 1.5</button>
+            <button onclick="applyScaleOp('div', 2)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-800 hover:border-blue-500 hover:bg-blue-50 transition shadow-sm">÷ 2</button>
+            <button onclick="applyScaleOp('div', 3)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-800 hover:border-blue-500 hover:bg-blue-50 transition shadow-sm">÷ 3</button>
+            <button onclick="applyScaleOp('mul', 2)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-800 hover:border-blue-500 hover:bg-blue-50 transition shadow-sm">× 2</button>
+            <button onclick="applyScaleOp('mul', 4)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-800 hover:border-blue-500 hover:bg-blue-50 transition shadow-sm">× 4</button>
+          </div>
+        </div>
+
+        <!-- Feedback & Steps History -->
+        <div id="scale-feedback" class="mt-4 p-3 rounded-xl text-sm font-medium bg-blue-50 border border-blue-200 text-blue-800 text-center">
+          Goal: Isolate <strong>x</strong> on the left pan. Try subtracting 4 from both sides!
+        </div>
+        <div id="scale-history" class="mt-3 flex flex-wrap justify-center gap-2 text-xs font-mono text-slate-600"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VARIABLES, EXPRESSIONS & TRANSLATING WORDS -->
+    <section id="sec-translate" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 2 • Algebra Language</span>
+        <span id="translate-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Score: 0 / 8</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Variables, Expressions &amp; Translating Words</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        A <strong>variable</strong> (like <em>n</em> or <em>x</em>) represents an unknown number. Use this quick reference chart to translate English phrases into algebra. Watch out for phrases like <em>“less than”</em> — they reverse the order!
+      </p>
+
+      <!-- Reference Table -->
+      <div class="mt-5 overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+            <tr>
+              <th class="px-4 py-3 font-bold">Operation</th>
+              <th class="px-4 py-3 font-bold">Common English Phrases</th>
+              <th class="px-4 py-3 font-bold">Example Phrase</th>
+              <th class="px-4 py-3 font-bold">Algebra</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-bold text-blue-700">Addition (+)</td>
+              <td class="px-4 py-2.5">sum of, more than, increased by, plus</td>
+              <td class="px-4 py-2.5">7 more than a number</td>
+              <td class="px-4 py-2.5 font-mono font-bold text-slate-900">n + 7</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-bold text-rose-700">Subtraction (−)</td>
+              <td class="px-4 py-2.5">difference between, less than, decreased by, minus</td>
+              <td class="px-4 py-2.5">5 less than a number</td>
+              <td class="px-4 py-2.5 font-mono font-bold text-slate-900">n − 5</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-bold text-emerald-700">Multiplication (×)</td>
+              <td class="px-4 py-2.5">product of, times, twice (×2), triple (×3)</td>
+              <td class="px-4 py-2.5">twice a number</td>
+              <td class="px-4 py-2.5 font-mono font-bold text-slate-900">2n</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-bold text-amber-700">Division (÷)</td>
+              <td class="px-4 py-2.5">quotient of, divided by, half of, split equally</td>
+              <td class="px-4 py-2.5">a number divided by 4</td>
+              <td class="px-4 py-2.5 font-mono font-bold text-slate-900">n / 4</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-bold text-slate-900">Equals (=)</td>
+              <td class="px-4 py-2.5">is, equals, gives, results in, is the same as</td>
+              <td class="px-4 py-2.5">three times a number is 18</td>
+              <td class="px-4 py-2.5 font-mono font-bold text-slate-900">3n = 18</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Translating Words Quiz -->
+      <div class="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">Interactive Phrase Translator (8 Questions)</h3>
+          <button onclick="resetTranslateQuiz()" class="text-xs font-bold text-blue-700 hover:underline">Restart Activity</button>
+        </div>
+
+        <div id="translate-quiz-container" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SOLVING ONE-STEP LINEAR EQUATIONS -->
+    <section id="sec-onestep" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 3 • Guided Practice</span>
+        <span id="solver-counter-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Problem 1 of 5</span>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Solving One-Step Linear Equations</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        To isolate the variable, undo the operation attached to it using its <strong>inverse operation</strong>:
+      </p>
+
+      <!-- Inverse Operation Cards -->
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+          <div class="text-lg font-extrabold text-blue-700">+ ↔ −</div>
+          <div class="text-xs font-semibold text-blue-900 mt-0.5">Add undoes Subtract</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          <div class="text-lg font-extrabold text-emerald-700">− ↔ +</div>
+          <div class="text-xs font-semibold text-emerald-900 mt-0.5">Subtract undoes Add</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+          <div class="text-lg font-extrabold text-amber-700">× ↔ ÷</div>
+          <div class="text-xs font-semibold text-amber-900 mt-0.5">Divide undoes Multiply</div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 rounded-xl p-3">
+          <div class="text-lg font-extrabold text-purple-700">÷ ↔ ×</div>
+          <div class="text-xs font-semibold text-purple-900 mt-0.5">Multiply undoes Divide</div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Guided Solver -->
+      <div class="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Solve for the variable:</div>
+            <div id="solver-equation" class="text-3xl font-extrabold font-mono text-slate-900 mt-1">x + 7 = −3</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleSolverHint()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">Hint</button>
+            <button onclick="toggleSolverSolution()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">Show Solution</button>
+            <button onclick="nextSolverProblem()" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-sm">Next →</button>
+          </div>
+        </div>
+
+        <!-- Hint Box -->
+        <div id="solver-hint-box" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900"></div>
+
+        <!-- Step 1: Choose Inverse Operation -->
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Step 1: Choose the Inverse Operation</div>
+            <div id="solver-op-buttons" class="flex flex-wrap gap-2">
+              <!-- Populated by JS -->
+            </div>
+            <div id="solver-step1-feedback" class="mt-2.5 text-xs font-semibold"></div>
+          </div>
+
+          <!-- Step 2: Enter Solution -->
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">Step 2: Enter the Solution</div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg font-mono font-bold text-slate-700">x =</span>
+              <input id="solver-answer-input" type="number" step="any" placeholder="e.g. -10" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <button onclick="checkSolverAnswer()" class="btn-emerald px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap">Check</button>
+            </div>
+            <div id="solver-step2-feedback" class="mt-2.5 text-xs font-semibold"></div>
+          </div>
+        </div>
+
+        <!-- Full Worked Solution & L.S. = R.S. Check -->
+        <div id="solver-solution-box" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800 space-y-1 font-mono"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE PRACTICE CHALLENGE -->
+    <section id="sec-challenge" class="lesson-card p-6 sm:p-8 scroll-mt-24">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="section-label text-xs font-extrabold uppercase tracking-wider">Section 4 • Mastery Quiz</span>
+        <div class="flex items-center gap-2">
+          <span id="streak-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Streak: 0 🔥</span>
+          <span id="challenge-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Correct: 0</span>
+        </div>
+      </div>
+      <h2 class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">Practice Challenge: One-Step &amp; Two-Step</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">
+        Pick your difficulty level and test your skills! Every answer includes a full step-by-step explanation.
+      </p>
+
+      <!-- Difficulty Selector -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        <button onclick="setChallengeLevel('mild')" id="lvl-mild" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">
+          Mild (Integers)
+        </button>
+        <button onclick="setChallengeLevel('medium')" id="lvl-medium" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+          Medium (Decimals &amp; Fractions)
+        </button>
+        <button onclick="setChallengeLevel('spicy')" id="lvl-spicy" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+          Spicy (Two-Step &amp; Words)
+        </button>
+      </div>
+
+      <!-- Quiz Box -->
+      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <div id="challenge-prompt" class="text-xs font-bold uppercase tracking-wider text-slate-500">Solve for x:</div>
+        <div id="challenge-question" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 font-mono">x − 9 = 14</div>
+
+        <div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-md">
+          <div class="flex items-center gap-2 flex-1">
+            <span class="text-lg font-mono font-bold text-slate-700">x =</span>
+            <input id="challenge-input" type="number" step="any" placeholder="Enter value" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <button onclick="submitChallengeAnswer()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm">Check Answer</button>
+        </div>
+
+        <div id="challenge-feedback" class="hidden mt-4 p-4 rounded-xl text-sm"></div>
+
+        <div class="mt-4">
+          <button onclick="generateChallengeQuestion()" class="text-xs font-bold text-blue-700 hover:underline">
+            Skip / Generate New Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & PDF DOWNLOAD CTA -->
+    <footer class="lesson-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Ready for extra practice?</div>
+        <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Download the Complete 48-Question Practice Worksheet</h3>
+        <p class="text-sm text-slate-600">Includes Parts A–E covering translating words, integers, decimals, fractions, two-step equations, word problems, and a full Answer Key.</p>
+      </div>
+      <button onclick="downloadPracticePDF()" class="btn-emerald inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold shadow-md whitespace-nowrap">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download Practice PDF
+      </button>
+    </footer>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Hidden Print Fallback Worksheet -->
+  <div id="print-worksheet">
+    <h1 style="font-size:20px;font-weight:bold;margin-bottom:4px;">Alberta Math 8 — Unit 5, Lesson 1: Practice Worksheet (48 Questions)</h1>
+    <p style="font-size:12px;color:#475569;margin-bottom:16px;">One-Step &amp; Two-Step Equations with Rational Numbers</p>
+    <div id="print-content"></div>
+  </div>
+
+  <script>
+    /* =========================================================
+       PROGRESS TRACKING & TOASTS
+    ========================================================= */
+    const completedSections = new Set(['intro']);
+
+    function markProgress(key) {
+      completedSections.add(key);
+      // 5 milestones: intro, balance, translate, solver, challenge
+      const pct = Math.min(100, Math.round((completedSections.size / 5) * 100));
+      document.getElementById('progress-bar-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = pct + '% Complete';
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-700 text-white border-emerald-800'
+        : type === 'error'
+          ? 'bg-rose-700 text-white border-rose-800'
+          : 'bg-slate-800 text-white border-slate-900';
+      el.className = `px-4 py-3 rounded-xl shadow-lg border text-sm font-semibold mb-2 transition-opacity duration-300 ${colors}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    /* =========================================================
+       SECTION 1: INTERACTIVE BALANCE SCALE SIMULATOR
+    ========================================================= */
+    const scaleEquations = [
+      { a: 1, b: 4, c: 9, label: 'x + 4 = 9', hint: 'Try subtracting 4 from both sides!' },
+      { a: 1, b: -3, c: 5, label: 'x − 3 = 5', hint: 'Try adding 3 to both sides!' },
+      { a: 2, b: 0, c: 8, label: '2x = 8', hint: 'Try dividing both sides by 2!' },
+      { a: 3, b: 2, c: 11, label: '3x + 2 = 11', hint: 'Undo +2 first, then divide by 3!' },
+      { a: 0.5, b: 0, c: 6, label: 'x/2 = 6', hint: 'Try multiplying both sides by 2!' },
+      { a: 1, b: -1.5, c: 3.5, label: 'x − 1.5 = 3.5', hint: 'Try adding 1.5 to both sides!' }
+    ];
+
+    let scaleIdx = 0;
+    let curA = 1, curB = 4, curC = 9;
+    let scaleSteps = [];
+
+    function fmtNum(n) {
+      return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+    }
+
+    function fmtLeftSide(a, b) {
+      let termX = '';
+      if (a === 1) termX = 'x';
+      else if (a === -1) termX = '−x';
+      else if (a === 0.5) termX = 'x/2';
+      else if (a === 0.25) termX = 'x/4';
+      else if (a === 0) termX = '';
+      else termX = `${fmtNum(a)}x`;
+
+      if (b === 0) return termX || '0';
+      const sign = b > 0 ? ' + ' : ' − ';
+      return `${termX}${sign}${fmtNum(Math.abs(b))}`;
+    }
+
+    function renderScale(tilt = 0) {
+      const leftStr = fmtLeftSide(curA, curB);
+      const rightStr = fmtNum(curC);
+      document.getElementById('scale-left-text').textContent = leftStr;
+      document.getElementById('scale-right-text').textContent = rightStr;
+      document.getElementById('scale-equation-display').textContent = `${leftStr} = ${rightStr}`;
+      document.getElementById('balance-beam-group').style.transform = `rotate(${tilt}deg)`;
+
+      const histEl = document.getElementById('scale-history');
+      histEl.innerHTML = scaleSteps.map(s => `<span class="px-2 py-1 rounded bg-white border border-slate-200">${s}</span>`).join(' → ');
+    }
+
+    function resetCurrentScale() {
+      const eq = scaleEquations[scaleIdx];
+      curA = eq.a; curB = eq.b; curC = eq.c;
+      scaleSteps = [`${fmtLeftSide(curA, curB)} = ${fmtNum(curC)}`];
+      const fb = document.getElementById('scale-feedback');
+      fb.className = 'mt-4 p-3 rounded-xl text-sm font-medium bg-blue-50 border border-blue-200 text-blue-800 text-center';
+      fb.innerHTML = `Goal: Isolate <strong>x</strong> on the left pan. ${eq.hint}`;
+      renderScale(0);
+    }
+
+    function nextScaleEquation() {
+      scaleIdx = (scaleIdx + 1) % scaleEquations.length;
+      resetCurrentScale();
+    }
+
+    function applyScaleOp(op, val) {
+      if (Math.abs(curA - 1) < 1e-6 && Math.abs(curB) < 1e-6) {
+        showToast('Already solved! Click "New Equation" to try another.');
+        return;
+      }
+
+      let symbol = '';
+      if (op === 'add') { curB += val; curC += val; symbol = `+ ${val}`; }
+      if (op === 'sub') { curB -= val; curC -= val; symbol = `− ${val}`; }
+      if (op === 'mul') { curA *= val; curB *= val; curC *= val; symbol = `× ${val}`; }
+      if (op === 'div') { curA /= val; curB /= val; curC /= val; symbol = `÷ ${val}`; }
+
+      curA = Math.round(curA * 1000) / 1000;
+      curB = Math.round(curB * 1000) / 1000;
+      curC = Math.round(curC * 1000) / 1000;
+
+      scaleSteps.push(`(${symbol}) ${fmtLeftSide(curA, curB)} = ${fmtNum(curC)}`);
+
+      const fb = document.getElementById('scale-feedback');
+      if (Math.abs(curA - 1) < 1e-6 && Math.abs(curB) < 1e-6) {
+        fb.className = 'mt-4 p-3 rounded-xl text-sm font-bold bg-emerald-50 border border-emerald-300 text-emerald-800 text-center';
+        fb.innerHTML = `🎉 Balanced &amp; Solved! <strong>x = ${fmtNum(curC)}</strong>. Great job keeping both sides equal!`;
+        markProgress('balance');
+        showToast(`Solved! x = ${fmtNum(curC)}`);
+        renderScale(0);
+      } else {
+        // Slight visual bounce tilt to show dynamic scale action
+        renderScale(op === 'add' || op === 'mul' ? -2.5 : 2.5);
+        setTimeout(() => renderScale(0), 350);
+        fb.className = 'mt-4 p-3 rounded-xl text-sm font-medium bg-slate-100 border border-slate-300 text-slate-800 text-center';
+        fb.innerHTML = `Applied <strong>${symbol}</strong> to both sides. Still balanced! Keep going to isolate <strong>x</strong>.`;
+      }
+    }
+
+    /* =========================================================
+       SECTION 2: TRANSLATING WORDS QUIZ
+    ========================================================= */
+    const translateQuestions = [
+      { phrase: 'A number increased by 9', options: ['n + 9', 'n − 9', '9n', 'n / 9'], answer: 0, explain: '“Increased by” means addition: n + 9.' },
+      { phrase: 'Five less than a number', options: ['5 − n', 'n − 5', '5n', 'n + 5'], answer: 1, explain: '“Less than” reverses the order: start with n and subtract 5.' },
+      { phrase: 'The product of a number and 6', options: ['n + 6', 'n / 6', '6n', 'n − 6'], answer: 2, explain: '“Product” means multiplication: 6n.' },
+      { phrase: 'A number divided by 3', options: ['3n', '3 / n', 'n − 3', 'n / 3'], answer: 3, explain: 'The number is the numerator: n / 3.' },
+      { phrase: 'Twice a number is 18', options: ['2n = 18', 'n + 2 = 18', 'n/2 = 18', '2n + 18'], answer: 0, explain: '“Twice” means 2×, and “is” means equals (=).' },
+      { phrase: 'Five less than twice a number is 11', options: ['5 − 2n = 11', '2n − 5 = 11', '2(n − 5) = 11', '2n + 5 = 11'], answer: 1, explain: 'Start with twice a number (2n), then subtract 5.' },
+      { phrase: 'The sum of a number and 4 equals −2', options: ['4n = −2', 'n − 4 = −2', 'n + 4 = −2', 'n/4 = −2'], answer: 2, explain: '“Sum” means addition, “equals” means =.' },
+      { phrase: 'Half of a number increased by 3 is 10', options: ['2n + 3 = 10', 'n/2 − 3 = 10', 'n + 1.5 = 10', 'n/2 + 3 = 10'], answer: 3, explain: '“Half of a number” is n/2, then add 3.' }
+    ];
+
+    let translateAnswered = {};
+
+    function renderTranslateQuiz() {
+      const container = document.getElementById('translate-quiz-container');
+      container.innerHTML = translateQuestions.map((q, idx) => {
+        const chosen = translateAnswered[idx];
+        const btns = q.options.map((opt, oIdx) => {
+          let cls = 'bg-white border-slate-300 text-slate-800 hover:border-blue-400 hover:bg-blue-50';
+          if (chosen !== undefined) {
+            if (oIdx === q.answer) cls = 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold';
+            else if (oIdx === chosen) cls = 'bg-rose-100 border-rose-500 text-rose-900';
+            else cls = 'bg-slate-100 border-slate-200 text-slate-400';
+          }
+          return `<button onclick="answerTranslate(${idx}, ${oIdx})" ${chosen !== undefined ? 'disabled' : ''} class="px-3 py-2 rounded-lg border text-xs sm:text-sm font-mono transition ${cls}">${opt}</button>`;
+        }).join('');
+
+        let fb = '';
+        if (chosen !== undefined) {
+          const ok = chosen === q.answer;
+          fb = `<div class="mt-2 text-xs font-semibold ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? '✓ Correct!' : '✗ Not quite.'} ${q.explain}</div>`;
+        }
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <div class="text-sm font-bold text-slate-900 mb-2.5">${idx + 1}. “${q.phrase}”</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${btns}</div>
+            ${fb}
+          </div>`;
+      }).join('');
+
+      const correctCount = Object.entries(translateAnswered).filter(([i, o]) => o === translateQuestions[i].answer).length;
+      document.getElementById('translate-score-badge').textContent = `Score: ${correctCount} / ${translateQuestions.length}`;
+      if (Object.keys(translateAnswered).length >= 3) markProgress('translate');
+    }
+
+    function answerTranslate(qIdx, oIdx) {
+      translateAnswered[qIdx] = oIdx;
+      renderTranslateQuiz();
+    }
+
+    function resetTranslateQuiz() {
+      translateAnswered = {};
+      renderTranslateQuiz();
+    }
+
+    /* =========================================================
+       SECTION 3: STEP-BY-STEP ONE-STEP SOLVER
+    ========================================================= */
+    const solverProblems = [
+      {
+        eq: 'x + 7 = −3',
+        ops: ['Subtract 7', 'Add 7', 'Multiply by 7', 'Divide by 7'],
+        correctOp: 0,
+        ans: -10,
+        hint: '7 is being added to x. Do the opposite: subtract 7 from both sides.',
+        steps: [
+          'x + 7 = −3',
+          'x + 7 − 7 = −3 − 7',
+          'x = −10',
+          'Check: L.S. = (−10) + 7 = −3 = R.S. ✓'
+        ]
+      },
+      {
+        eq: 'x − 4.5 = 2.1',
+        ops: ['Subtract 4.5', 'Add 4.5', 'Divide by 4.5', 'Multiply by 4.5'],
+        correctOp: 1,
+        ans: 6.6,
+        hint: '4.5 is being subtracted from x. Add 4.5 to both sides.',
+        steps: [
+          'x − 4.5 = 2.1',
+          'x − 4.5 + 4.5 = 2.1 + 4.5',
+          'x = 6.6',
+          'Check: L.S. = 6.6 − 4.5 = 2.1 = R.S. ✓'
+        ]
+      },
+      {
+        eq: '4x = −24',
+        ops: ['Add 4', 'Subtract 4', 'Multiply by 4', 'Divide by 4'],
+        correctOp: 3,
+        ans: -6,
+        hint: 'x is multiplied by 4. Divide both sides by 4.',
+        steps: [
+          '4x = −24',
+          '4x ÷ 4 = −24 ÷ 4',
+          'x = −6',
+          'Check: L.S. = 4(−6) = −24 = R.S. ✓'
+        ]
+      },
+      {
+        eq: 'x / 3 = −5',
+        ops: ['Multiply by 3', 'Divide by 3', 'Add 3', 'Subtract 3'],
+        correctOp: 0,
+        ans: -15,
+        hint: 'x is divided by 3. Multiply both sides by 3.',
+        steps: [
+          'x / 3 = −5',
+          '(x / 3) × 3 = −5 × 3',
+          'x = −15',
+          'Check: L.S. = (−15) / 3 = −5 = R.S. ✓'
+        ]
+      },
+      {
+        eq: '(2/3)x = 8',
+        ops: ['Multiply by 2/3', 'Multiply by 3/2', 'Subtract 2/3', 'Add 3/2'],
+        correctOp: 1,
+        ans: 12,
+        hint: 'Multiply both sides by the reciprocal of 2/3, which is 3/2.',
+        steps: [
+          '(2/3)x = 8',
+          '(3/2)(2/3)x = 8 × (3/2)',
+          'x = 24 / 2 = 12',
+          'Check: L.S. = (2/3)(12) = 8 = R.S. ✓'
+        ]
+      }
+    ];
+
+    let solverIdx = 0;
+
+    function loadSolverProblem() {
+      const p = solverProblems[solverIdx];
+      document.getElementById('solver-counter-badge').textContent = `Problem ${solverIdx + 1} of ${solverProblems.length}`;
+      document.getElementById('solver-equation').textContent = p.eq;
+      document.getElementById('solver-answer-input').value = '';
+      document.getElementById('solver-step1-feedback').textContent = '';
+      document.getElementById('solver-step2-feedback').textContent = '';
+      document.getElementById('solver-hint-box').classList.add('hidden');
+      document.getElementById('solver-hint-box').textContent = '💡 Hint: ' + p.hint;
+      document.getElementById('solver-solution-box').classList.add('hidden');
+      document.getElementById('solver-solution-box').innerHTML = p.steps.map(s => `<div>${s}</div>`).join('');
+
+      document.getElementById('solver-op-buttons').innerHTML = p.ops.map((label, i) => `
+        <button onclick="checkSolverOp(${i})" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-50 border border-slate-300 text-slate-800 hover:bg-blue-50 hover:border-blue-400 transition">
+          ${label}
+        </button>
+      `).join('');
+    }
+
+    function checkSolverOp(i) {
+      const p = solverProblems[solverIdx];
+      const fb = document.getElementById('solver-step1-feedback');
+      if (i === p.correctOp) {
+        fb.className = 'mt-2.5 text-xs font-bold text-emerald-700';
+        fb.textContent = '✓ Spot on! That inverse operation isolates x.';
+      } else {
+        fb.className = 'mt-2.5 text-xs font-bold text-rose-700';
+        fb.textContent = '✗ Try again! Look at the operation currently attached to x.';
+      }
+    }
+
+    function checkSolverAnswer() {
+      const p = solverProblems[solverIdx];
+      const val = parseFloat(document.getElementById('solver-answer-input').value);
+      const fb = document.getElementById('solver-step2-feedback');
+      if (isNaN(val)) {
+        fb.className = 'mt-2.5 text-xs font-bold text-amber-700';
+        fb.textContent = 'Please enter a number first.';
+        return;
+      }
+      if (Math.abs(val - p.ans) < 0.01) {
+        fb.className = 'mt-2.5 text-xs font-bold text-emerald-700';
+        fb.textContent = `✓ Correct! x = ${p.ans}.`;
+        document.getElementById('solver-solution-box').classList.remove('hidden');
+        markProgress('solver');
+        showToast('Great work! Verified with L.S. = R.S.');
+      } else {
+        fb.className = 'mt-2.5 text-xs font-bold text-rose-700';
+        fb.textContent = '✗ Not quite. Check your signs or use the Hint button.';
+      }
+    }
+
+    function toggleSolverHint() {
+      document.getElementById('solver-hint-box').classList.toggle('hidden');
+    }
+
+    function toggleSolverSolution() {
+      document.getElementById('solver-solution-box').classList.toggle('hidden');
+    }
+
+    function nextSolverProblem() {
+      solverIdx = (solverIdx + 1) % solverProblems.length;
+      loadSolverProblem();
+    }
+
+    /* =========================================================
+       SECTION 4: DYNAMIC PRACTICE CHALLENGE
+    ========================================================= */
+    let challengeLevel = 'mild';
+    let challengeStreak = 0;
+    let challengeCorrect = 0;
+    let currentChallenge = null;
+
+    const challengeBanks = {
+      mild: [
+        { prompt: 'Solve for x:', q: 'x − 9 = 14', a: 23, ex: 'Add 9 to both sides: x = 14 + 9 = 23.' },
+        { prompt: 'Solve for x:', q: 'x + 12 = 5', a: -7, ex: 'Subtract 12 from both sides: x = 5 − 12 = −7.' },
+        { prompt: 'Solve for x:', q: '−6x = 42', a: -7, ex: 'Divide both sides by −6: x = 42 ÷ (−6) = −7.' },
+        { prompt: 'Solve for x:', q: 'x / 5 = −4', a: -20, ex: 'Multiply both sides by 5: x = −4 × 5 = −20.' },
+        { prompt: 'Solve for x:', q: 'x + 8 = −11', a: -19, ex: 'Subtract 8 from both sides: x = −11 − 8 = −19.' }
+      ],
+      medium: [
+        { prompt: 'Solve for x:', q: 'x + 2.4 = 7.1', a: 4.7, ex: 'Subtract 2.4: x = 7.1 − 2.4 = 4.7.' },
+        { prompt: 'Solve for x:', q: 'x − 3.5 = −1.2', a: 2.3, ex: 'Add 3.5: x = −1.2 + 3.5 = 2.3.' },
+        { prompt: 'Solve for x:', q: '0.5x = 9', a: 18, ex: 'Divide by 0.5 (or multiply by 2): x = 18.' },
+        { prompt: 'Solve for x:', q: '(3/4)x = 9', a: 12, ex: 'Multiply by 4/3: x = 9 × (4/3) = 12.' },
+        { prompt: 'Solve for x:', q: 'x / 2.5 = 4', a: 10, ex: 'Multiply by 2.5: x = 4 × 2.5 = 10.' }
+      ],
+      spicy: [
+        { prompt: 'Solve for x:', q: '2x + 5 = 17', a: 6, ex: 'Subtract 5 (2x = 12), then divide by 2: x = 6.' },
+        { prompt: 'Solve for x:', q: '3x − 4 = 11', a: 5, ex: 'Add 4 (3x = 15), then divide by 3: x = 5.' },
+        { prompt: 'Solve for x:', q: 'x/2 + 3 = 8', a: 10, ex: 'Subtract 3 (x/2 = 5), then multiply by 2: x = 10.' },
+        { prompt: 'Word Problem:', q: '5 less than twice a number x is 13. Find x.', a: 9, ex: 'Equation: 2x − 5 = 13 → 2x = 18 → x = 9.' },
+        { prompt: 'Solve for x:', q: '−2x + 7 = −1', a: 4, ex: 'Subtract 7 (−2x = −8), then divide by −2: x = 4.' }
+      ]
+    };
+
+    function setChallengeLevel(lvl) {
+      challengeLevel = lvl;
+      ['mild', 'medium', 'spicy'].forEach(l => {
+        const btn = document.getElementById('lvl-' + l);
+        if (l === lvl) {
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition';
+        }
+      });
+      generateChallengeQuestion();
+    }
+
+    function generateChallengeQuestion() {
+      const pool = challengeBanks[challengeLevel];
+      currentChallenge = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('challenge-prompt').textContent = currentChallenge.prompt;
+      document.getElementById('challenge-question').textContent = currentChallenge.q;
+      document.getElementById('challenge-input').value = '';
+      document.getElementById('challenge-feedback').classList.add('hidden');
+    }
+
+    function submitChallengeAnswer() {
+      const val = parseFloat(document.getElementById('challenge-input').value);
+      const fb = document.getElementById('challenge-feedback');
+      fb.classList.remove('hidden');
+
+      if (isNaN(val)) {
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-amber-50 border border-amber-200 text-amber-900 font-semibold';
+        fb.textContent = 'Please enter a numerical value before checking.';
+        return;
+      }
+
+      if (Math.abs(val - currentChallenge.a) < 0.01) {
+        challengeStreak++;
+        challengeCorrect++;
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<strong>✓ Correct!</strong> ${currentChallenge.ex}`;
+        markProgress('challenge');
+      } else {
+        challengeStreak = 0;
+        fb.className = 'mt-4 p-4 rounded-xl text-sm bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `<strong>✗ Not quite.</strong> Correct answer: <strong>x = ${currentChallenge.a}</strong>. ${currentChallenge.ex}`;
+      }
+
+      document.getElementById('streak-badge').textContent = `Streak: ${challengeStreak} 🔥`;
+      document.getElementById('challenge-score-badge').textContent = `Correct: ${challengeCorrect}`;
+    }
+
+    /* =========================================================
+       PDF PRACTICE WORKSHEET (48 QUESTIONS + ANSWER KEY)
+    ========================================================= */
+    const pdfSections = [
+      {
+        title: 'Part A: Translating Words to Algebraic Expressions & Equations (10 Questions)',
+        items: [
+          ['1. A number increased by 8', 'n + 8'],
+          ['2. Seven less than a number', 'n - 7'],
+          ['3. The product of a number and -4', '-4n'],
+          ['4. A number divided by 5', 'n / 5'],
+          ['5. Twice a number is 24', '2n = 24'],
+          ['6. Three more than a number equals 11', 'n + 3 = 11'],
+          ['7. Five less than twice a number is 15', '2n - 5 = 15'],
+          ['8. Half of a number decreased by 2 is 6', 'n/2 - 2 = 6'],
+          ['9. The sum of four times a number and 9 is 29', '4n + 9 = 29'],
+          ['10. The quotient of a number and 3 equals -8', 'n / 3 = -8']
+        ]
+      },
+      {
+        title: 'Part B: Solving One-Step Equations with Integers (12 Questions)',
+        items: [
+          ['11. x + 6 = 14', 'x = 8'],
+          ['12. x - 9 = 4', 'x = 13'],
+          ['13. x + 11 = 3', 'x = -8'],
+          ['14. x - 5 = -12', 'x = -7'],
+          ['15. 5x = 35', 'x = 7'],
+          ['16. -4x = 28', 'x = -7'],
+          ['17. -3x = -27', 'x = 9'],
+          ['18. x / 4 = 6', 'x = 24'],
+          ['19. x / (-3) = 5', 'x = -15'],
+          ['20. x / 7 = -2', 'x = -14'],
+          ['21. -8 + x = 10', 'x = 18'],
+          ['22. 12 = x - 6', 'x = 18']
+        ]
+      },
+      {
+        title: 'Part C: Solving One-Step Equations with Decimals & Fractions (10 Questions)',
+        items: [
+          ['23. x + 2.5 = 8.1', 'x = 5.6'],
+          ['24. x - 4.2 = 1.9', 'x = 6.1'],
+          ['25. 0.5x = 6.5', 'x = 13'],
+          ['26. 1.5x = -9', 'x = -6'],
+          ['27. x / 2.5 = 4', 'x = 10'],
+          ['28. x + 1/2 = 3/4', 'x = 1/4 (0.25)'],
+          ['29. x - 1/3 = 2/3', 'x = 1'],
+          ['30. (2/3)x = 10', 'x = 15'],
+          ['31. (3/4)x = -12', 'x = -16'],
+          ['32. x / (-0.5) = 8', 'x = -4']
+        ]
+      },
+      {
+        title: 'Part D: Solving Two-Step Linear Equations (10 Questions)',
+        items: [
+          ['33. 2x + 3 = 11', 'x = 4'],
+          ['34. 3x - 5 = 10', 'x = 5'],
+          ['35. 4x + 7 = -9', 'x = -4'],
+          ['36. -2x + 6 = 14', 'x = -4'],
+          ['37. -5x - 3 = 12', 'x = -3'],
+          ['38. x/2 + 4 = 9', 'x = 10'],
+          ['39. x/3 - 2 = 3', 'x = 15'],
+          ['40. 1.5x + 2 = 8', 'x = 4'],
+          ['41. 2x - 3.5 = 4.5', 'x = 4'],
+          ['42. 17 = 5x + 2', 'x = 3']
+        ]
+      },
+      {
+        title: 'Part E: Real-World Word Problems (6 Questions)',
+        items: [
+          ['43. Maya bought 3 identical notebooks and a $2 pen for $14 total. Write & solve for the cost (c) of one notebook.', '3c + 2 = 14; c = $4'],
+          ['44. The temperature dropped 6.5°C overnight and is now -2.0°C. What was the starting temperature (t)?', 't - 6.5 = -2.0; t = 4.5°C'],
+          ['45. A rectangle has a width of 4.5 cm and an area of 36 cm². Find its length (L).', '4.5L = 36; L = 8 cm'],
+          ['46. Four friends split a pizza bill equally and each paid $7.25. What was the total bill (b)?', 'b / 4 = 7.25; b = $29'],
+          ['47. Liam had some savings. After spending $18, he had $43 left. How much did he start with (s)?', 's - 18 = 43; s = $61'],
+          ['48. A plumber charges a $50 flat fee plus $40 per hour. If the bill is $170, how many hours (h) did she work?', '40h + 50 = 170; h = 3 hours']
+        ]
+      }
+    ];
+
+    function buildPrintFallback() {
+      const container = document.getElementById('print-content');
+      let html = '';
+      pdfSections.forEach(sec => {
+        html += `<h2 style="font-size:14px;font-weight:bold;color:#047857;margin:14px 0 6px;">${sec.title}</h2>`;
+        sec.items.forEach(([q]) => {
+          html += `<p style="font-size:12px;margin:4px 0;">${q}</p>`;
+        });
+      });
+      html += `<div style="page-break-before:always;"></div><h2 style="font-size:16px;font-weight:bold;color:#1d4ed8;margin:12px 0;">Answer Key (Questions 1–48)</h2>`;
+      pdfSections.forEach(sec => {
+        html += `<p style="font-size:12px;font-weight:bold;margin:8px 0 4px;">${sec.title}</p>`;
+        sec.items.forEach(([q, a]) => {
+          const num = q.split('.')[0];
+          html += `<span style="display:inline-block;width:48%;font-size:11px;margin-bottom:3px;"><strong>${num}.</strong> ${a}</span>`;
+        });
+      });
+      container.innerHTML = html;
+    }
+
+    function downloadPracticePDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('PDF library unavailable offline — opening print view.', 'info');
+        buildPrintFallback();
+        window.print();
+        return;
+      }
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const margin = 48;
+        const maxW = pageW - margin * 2;
+        let y = 52;
+
+        function ensureSpace(needed = 24) {
+          if (y + needed > pageH - 48) {
+            doc.addPage();
+            y = 52;
+          }
+        }
+
+        // Title Header
+        doc.setFillColor(37, 99, 235);
+        doc.rect(0, 0, pageW, 10, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(29, 78, 216);
+        doc.text('ALBERTA MATHEMATICS 8  •  UNIT 5  •  LESSON 1', margin, y);
+        y += 20;
+
+        doc.setFontSize(18);
+        doc.setTextColor(15, 23, 42);
+        doc.text('One-Step & Two-Step Equations Practice (48 Questions)', margin, y);
+        y += 16;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(71, 85, 105);
+        doc.text('Name: ___________________________    Date: _______________    Score: ______ / 48', margin, y);
+        y += 24;
+
+        // Questions
+        pdfSections.forEach(sec => {
+          ensureSpace(36);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(12);
+          doc.setTextColor(4, 120, 87);
+          doc.text(sec.title, margin, y);
+          y += 6;
+          doc.setDrawColor(203, 213, 225);
+          doc.line(margin, y, pageW - margin, y);
+          y += 14;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          doc.setTextColor(15, 23, 42);
+
+          sec.items.forEach(([q]) => {
+            const lines = doc.splitTextToSize(q, maxW);
+            ensureSpace(lines.length * 14 + 14);
+            doc.text(lines, margin, y);
+            y += lines.length * 13 + 10;
+          });
+          y += 6;
+        });
+
+        // Answer Key on new page
+        doc.addPage();
+        y = 52;
+        doc.setFillColor(4, 120, 87);
+        doc.rect(0, 0, pageW, 8, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.setTextColor(15, 23, 42);
+        doc.text('Answer Key — Questions 1 to 48', margin, y);
+        y += 22;
+
+        pdfSections.forEach(sec => {
+          ensureSpace(30);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(29, 78, 216);
+          doc.text(sec.title, margin, y);
+          y += 14;
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9.5);
+          doc.setTextColor(30, 41, 59);
+
+          sec.items.forEach(([q, a]) => {
+            const num = q.split('.')[0];
+            const lines = doc.splitTextToSize(`${num}.  ${a}`, maxW);
+            ensureSpace(lines.length * 13 + 4);
+            doc.text(lines, margin + 8, y);
+            y += lines.length * 12 + 4;
+          });
+          y += 8;
+        });
+
+        doc.save('math8_u5_l1_practice_questions.pdf');
+        showToast('Downloaded math8_u5_l1_practice_questions.pdf (48 Qs + Key)!');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not generate PDF — opening print view.', 'info');
+        buildPrintFallback();
+        window.print();
+      }
+    }
+
+    /* =========================================================
+       INITIALIZE ALL INTERACTIVE WIDGETS
+    ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      resetCurrentScale();
+      renderTranslateQuiz();
+      loadSolverProblem();
+      generateChallengeQuestion();
+      buildPrintFallback();
+    });
+  </script>
+</body>
+</html>
